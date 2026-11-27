@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy · specification draft v0.1</title>
+<meta name="description" content="The open specification, draft v0.1: JSON Schemas and worked examples for an autonomy policy, a track record event and a promotion decision. MIT licensed.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/spec/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy · open specification, draft v0.1">
+<meta property="og:description" content="Autonomy policy, track record event and promotion decision as JSON Schemas, with worked examples from a fictional bank.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/spec/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/assets/og/spec.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Proven Autonomy · open specification, draft v0.1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proven Autonomy · open specification, draft v0.1">
+<meta name="twitter:description" content="Autonomy policy, track record event and promotion decision as JSON Schemas, with worked examples from a fictional bank.">
+<meta name="twitter:image" content="https://muthu4all.github.io/proven-autonomy/assets/og/spec.png">
+<meta name="theme-color" content="#0A1220">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pa.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="19" width="8" height="11" rx="2" class="f-l1"/><rect x="12" y="11" width="8" height="19" rx="2" class="f-l3"/><rect x="22" y="3" width="8" height="27" rx="2" class="f-l5"/></svg>Proven Autonomy</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Overview</a></li>
+    <li><a class="link" href="../architecture/">Architecture</a></li>
+    <li><a class="link" href="../spec/" aria-current="page">Spec</a></li>
+    <li><a class="link" href="../industries/">Industries</a></li>
+    <li><a class="link" href="../explore/">Explore</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+  </ul></nav>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:20px">
+  <div class="eyebrow">Specification · draft v0.1 · MIT licence</div>
+  <h1>Three documents make it real</h1>
+  <p class="lede">An <strong>autonomy policy</strong> says what an agent may do on its own, per action class and context, and what moves it up or down. A <strong>track record event</strong> is one line in the append-only ledger, including the <em>verified outcome</em> once the window closes. A <strong>promotion decision</strong> records every change of level, signed by people going up and fired by a trigger going down.</p>
+  <p class="credit">Specification by <b>Muthukumar Subramanian</b>. Feedback and proposals are welcome as GitHub issues.</p>
+</section>
+
+<section class="block" aria-labelledby="docs-h">
+  <div class="head"><h2 id="docs-h">The documents</h2><p>Each schema follows JSON Schema 2020-12. The <code>spec</code> field carries a version string, such as <code>proven-autonomy/autonomy-policy/v0.1</code>, so tools can check which draft a document follows.</p></div>
+  <div class="scroll-x">
+  <table>
+    <thead><tr><th>Document</th><th>Answers</th><th>Key fields</th><th>Schema</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><b>Autonomy policy</b></td><td>Which action classes exist, in which contexts, at what level today; the envelope and sampling floor per level; what earns a promotion; what forces a demotion; how a new version resets trust</td><td><code>action_classes[].contexts[].current_level</code>, <code>envelopes</code>, <code>sampling_floors</code>, <code>promotion_criteria</code>, <code>demotion_triggers</code>, <code>version_reset</code>, <code>max_level</code></td><td><a href="schemas/autonomy-policy.schema.json">autonomy-policy.schema.json</a></td><td><a href="examples/corvalle-payments-exceptions.policy.json">payments exceptions policy</a></td></tr>
+      <tr><td><b>Track record event</b></td><td>What the agent did or proposed, in which context, at which level, with which versions; what a person said; whether the envelope held; what happened in the end</td><td><code>event_type</code>, <code>ledger.prev_hash</code>, <code>agent.model_version</code>, <code>human_verdict</code>, <code>envelope_check</code>, <code>outcome.status</code>, <code>outcome.severity</code>, <code>verification_window_days</code></td><td><a href="schemas/track-record-event.schema.json">track-record-event.schema.json</a></td><td><a href="examples/corvalle-repair-incident.event.json">incident event</a></td></tr>
+      <tr><td><b>Promotion decision</b></td><td>Which level changed, from what to what, on what evidence, recommended by whom, approved by whom, effective when, and why</td><td><code>kind</code>, <code>from_level</code>, <code>to_level</code>, <code>evidence</code>, <code>recommended_by</code>, <code>approved_by</code>, <code>automatic</code>, <code>review_by</code></td><td><a href="schemas/promotion-decision.schema.json">promotion-decision.schema.json</a></td><td><a href="examples/corvalle-repair-eu-promotion.decision.json">promotion</a> · <a href="examples/corvalle-repair-uk-demotion.decision.json">automatic demotion</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="inv-h">
+  <div class="head"><h2 id="inv-h">Invariants</h2><p>Rules every conforming implementation keeps, whatever its technology. Where JSON Schema can express a rule, the schemas enforce it; the rest are checked by the gateway and the board.</p></div>
+  <ol class="steps">
+    <li><div><b>Trust is per action class and context</b><span>Levels live on <code>action_classes[].contexts[]</code>. There is no agent-wide level, and <code>context_transfer</code> is always <code>none-by-default</code>.</span></div></li>
+    <li><div><b>The envelope is enforced outside the agent</b><span>Every executed or blocked event carries an <code>envelope_check</code> with <code>enforced_by</code> set to <code>gateway</code> or <code>tool-layer</code>. "The agent" is not an allowed value.</span></div></li>
+    <li><div><b>Sampling never reaches zero</b><span>Every <code>sampling_floors</code> rate is greater than zero, at every level.</span></div></li>
+    <li><div><b>Promotions move one level, with named people</b><span>A promotion goes exactly one level up, is never automatic, and is signed by at least one named approver; two for L3 and above.</span></div></li>
+    <li><div><b>Demotions are automatic</b><span>Every demotion trigger has <code>automatic: true</code>. An automatic demotion names its trigger and triggering event and carries a <code>review_by</code> date for people to look at it.</span></div></li>
+    <li><div><b>Trust belongs to versions</b><span>Each grant records the model, prompt and tool versions that earned it. A version change applies the class's <code>version_reset</code> rule and runs a canary.</span></div></li>
+    <li><div><b>Bad news counts at once; good news waits</b><span>An outcome counts as held only after its verification window closes. Reversals, complaints and incidents count the moment they are known.</span></div></li>
+    <li><div><b>The ledger is append-only</b><span>Each event carries a sequence number and the previous entry's hash. Corrections are new events.</span></div></li>
+    <li><div><b>Ceilings beat track records</b><span>No context may hold a level above its class's <code>max_level</code>, whatever the evidence.</span></div></li>
+  </ol>
+</section>
+
+<section class="block" aria-labelledby="ex-h">
+  <div class="head"><h2 id="ex-h">Worked example: Corvalle Bank</h2><p>A fictional bank with a payments exceptions agent. The policy grants three action classes in five contexts; an incident in the UK fires an automatic demotion while the EU context, with its own evidence, has just been promoted. All names and figures are illustrative.</p></div>
+  <div class="grid g2">
+<pre class="code" aria-label="Promotion decision example">{
+  <span class="k">"spec"</span>: "proven-autonomy/promotion-decision/v0.1",
+  <span class="k">"kind"</span>: "promotion",
+  <span class="k">"action_class"</span>: "repair-payment-field",
+  <span class="k">"context"</span>: "eu-sepa",
+  <span class="k">"from_level"</span>: "L2", <span class="k">"to_level"</span>: <span class="s">"L3"</span>,
+  <span class="k">"evidence"</span>: {
+    "actions_settled": 2640,
+    "verified_good_rate": <span class="s">0.997</span>,
+    "edit_rate": 0.012,
+    "median_review_seconds": 41
+  },
+  <span class="k">"recommended_by"</span>: { "kind": "promotion-board" },
+  <span class="k">"automatic"</span>: false,
+  <span class="k">"approved_by"</span>: [
+    { "role": <span class="a">"Head of Payments Operations"</span> },
+    { "role": <span class="a">"Operational Risk Lead"</span> }
+  ]
+}</pre>
+<pre class="code" aria-label="Automatic demotion example">{
+  <span class="k">"spec"</span>: "proven-autonomy/promotion-decision/v0.1",
+  <span class="k">"kind"</span>: "demotion",
+  <span class="k">"action_class"</span>: "repair-payment-field",
+  <span class="k">"context"</span>: "uk-domestic",
+  <span class="k">"from_level"</span>: "L3", <span class="k">"to_level"</span>: <span class="a">"L2"</span>,
+  <span class="k">"evidence"</span>: {
+    "triggering_event": "ev-2026-1118-0004418208"
+  },
+  <span class="k">"recommended_by"</span>: {
+    "kind": "automatic-trigger",
+    "trigger_id": <span class="a">"severe-incident"</span>
+  },
+  <span class="k">"automatic"</span>: <span class="a">true</span>,
+  <span class="k">"effective_from"</span>: "2026-11-18T14:52:11Z",
+  <span class="k">"review_by"</span>: "2026-11-25"
+}</pre>
+  </div>
+  <p class="note">Excerpts; open the full examples from the table above. Every example validates against its schema, and the test suite also checks that the schemas reject a zero sampling floor, a promotion that skips a level, a promotion to L3 with one approver, an automatic promotion and an envelope "enforced" by the agent.</p>
+</section>
+
+<section class="block" aria-labelledby="use-h">
+  <div class="head"><h2 id="use-h">Using the spec</h2><p>The documents are deliberately small, so they fit into whatever stack you already run.</p></div>
+  <div class="grid g3">
+    <article class="card"><div class="k l3">Gateway</div><h3>Enforce</h3><p>Load the policy into the agent gateway or tool proxy. Look up the class and context of each action, apply the envelope for the current level, and write the event.</p></article>
+    <article class="card"><div class="k l2">Ledger</div><h3>Record</h3><p>Append events to any store that can hold JSON with a hash chain: an event stream, a ledger table or object storage. Feed outcomes back from the business systems when windows close.</p></article>
+    <article class="card"><div class="k l5">Board</div><h3>Decide</h3><p>Run the board as a scheduled job over the ledger. Emit promotion decisions for people to sign; apply demotions directly and notify the Oversight Desk.</p></article>
+  </div>
+  <p class="credit" style="margin-top:18px">Status: draft v0.1. Fields may change before v1.0. Schemas and examples are MIT licensed; the text on this page is CC BY 4.0.</p>
+</section>
+</main>
+
+<footer class="site">
+  <div><b>Proven Autonomy</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and pages: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and schemas: MIT · <a href="https://github.com/muthu4all/proven-autonomy" target="_blank" rel="noopener">Source on GitHub</a> · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a></div>
+</footer>
+</div>
+</body>
+</html>

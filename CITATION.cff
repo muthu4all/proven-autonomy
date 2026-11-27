@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use or refer to this architecture, please cite it as below."
+title: "Proven Autonomy: an architecture for trusting AI agents"
+version: "0.1"
+date-released: 2026-11-27
+authors:
+  - family-names: Subramanian
+    given-names: Muthukumar
+url: "https://muthu4all.github.io/proven-autonomy/"
+repository-code: "https://github.com/muthu4all/proven-autonomy"
+license: CC-BY-4.0
+keywords:
+  - AI agents
+  - agentic AI
+  - autonomy levels
+  - human oversight
+  - AI governance

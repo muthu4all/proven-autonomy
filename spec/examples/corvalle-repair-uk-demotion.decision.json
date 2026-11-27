@@ -1,0 +1,28 @@
+{
+  "spec": "proven-autonomy/promotion-decision/v0.1",
+  "decision_id": "pd-2026-1118-uk-repair-auto",
+  "kind": "demotion",
+  "action_class": "repair-payment-field",
+  "context": "uk-domestic",
+  "agent": {
+    "id": "payments-exceptions-agent",
+    "model_version": "2026-08",
+    "prompt_version": "repair-v12",
+    "tool_versions": { "payments-api": "4.2", "customer-master": "2.9" }
+  },
+  "from_level": "L3",
+  "to_level": "L2",
+  "evidence": {
+    "window": { "from": "2026-11-18", "to": "2026-11-18" },
+    "actions_settled": 0,
+    "triggering_event": "ev-2026-1118-0004418208",
+    "ledger_query_ref": "incidents/PAY-2026-0412/ledger-slice.sql"
+  },
+  "recommended_by": { "kind": "automatic-trigger", "trigger_id": "severe-incident" },
+  "automatic": true,
+  "effective_from": "2026-11-18T14:52:11Z",
+  "review_by": "2026-11-25",
+  "reason": "High-severity incident: remittance references overwritten with an outdated format on 37 payments for one corporate client. Policy trigger severe-incident drops one level at once. The EU context is unaffected; its evidence is its own.",
+  "envelope_change": "Back to L2: flagged and 10% sampled repairs wait for a person; value cap $2,500; reversible repairs only.",
+  "policy_version": "1.4.0"
+}

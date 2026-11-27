@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy · definition v0.1</title>
+<meta name="description" content="The definition of the architecture: action classes and contexts, the Autonomy Ladder, the envelope, the Track Record Ledger, the Promotion Board, rules of motion, governance, regulation mapping, maturity model and anti-patterns.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/architecture/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy · the architecture, definition v0.1">
+<meta property="og:description" content="Ladder, envelope, ledger, board and rules of motion: slow up, fast down, version-aware trust, a sampling floor that never reaches zero.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/architecture/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/assets/og/architecture.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Proven Autonomy · the architecture, definition v0.1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proven Autonomy · the architecture, definition v0.1">
+<meta name="twitter:description" content="Ladder, envelope, ledger, board and rules of motion: slow up, fast down, version-aware trust, a sampling floor that never reaches zero.">
+<meta name="twitter:image" content="https://muthu4all.github.io/proven-autonomy/assets/og/architecture.png">
+<meta name="theme-color" content="#0A1220">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pa.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="19" width="8" height="11" rx="2" class="f-l1"/><rect x="12" y="11" width="8" height="19" rx="2" class="f-l3"/><rect x="22" y="3" width="8" height="27" rx="2" class="f-l5"/></svg>Proven Autonomy</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Overview</a></li>
+    <li><a class="link" href="../architecture/" aria-current="page">Architecture</a></li>
+    <li><a class="link" href="../spec/">Spec</a></li>
+    <li><a class="link" href="../industries/">Industries</a></li>
+    <li><a class="link" href="../explore/">Explore</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+  </ul></nav>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:20px">
+  <div class="eyebrow">Definition · version 0.1 · November 2026</div>
+  <h1>Proven Autonomy</h1>
+  <p class="lede">An architecture for deciding how far an AI agent may act on its own. Authority is granted <strong>per action class and per context</strong>, earned from a ledger of <em>verified outcomes</em>, bounded by an envelope enforced outside the agent, and withdrawn automatically when the evidence turns. Proven per task. Scoped. Revocable.</p>
+  <p class="credit">Defined by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+</section>
+
+<div class="layout">
+<article class="prose">
+
+<h2 id="principle">1. The principle</h2>
+<p><b>An AI agent's freedom is earned per task from its track record, and it can be taken back.</b> Organisations already know how to extend trust gradually. A new employee gets sign-off authority as they prove themselves. A credit limit grows with repayment history. A surgeon is credentialed for specific procedures, one at a time. Proven Autonomy applies the same habits to AI agents, with three additions that software makes possible: every action is recorded, the limits are enforced by machines, and trust can be withdrawn in milliseconds.</p>
+<p>Three consequences follow. Autonomy decisions rest on evidence instead of a launch-day opinion. Human attention goes where the record is thin or the stakes are high, instead of being spread across hundreds of identical approvals. And every grant of autonomy has an owner, a scope, a version and a reason that an auditor can replay.</p>
+
+<h2 id="terms">2. Core terms</h2>
+<ul>
+<li><b>Action class:</b> a kind of action with a defined scope and severity, such as "refund under $200 for a delivery complaint", "reschedule an outpatient follow-up" or "restart a network cell". Autonomy is never granted to an agent as a whole.</li>
+<li><b>Context:</b> the circumstances that change the risk of the same action: country, region, customer segment, value band, channel, site, network layer. Each class is split into the contexts that matter.</li>
+<li><b>Grant:</b> the level an agent holds for one action class in one context, tied to the model, prompt and tool versions that earned it.</li>
+<li><b>Verified outcome:</b> what happened after the action once its verification window closed: it held up, it was reversed, it caused a complaint, a chargeback or an incident, or the result is ambiguous.</li>
+</ul>
+
+<h2 id="parts">3. The parts</h2>
+<p>Six parts, and the rules of motion that connect them.</p>
+<figure class="figure">
+  <div class="scroll-x">
+<svg viewBox="0 0 760 560" role="img" aria-labelledby="lp-t lp-d" class="diagram wide">
+<title id="lp-t">How the parts work together</title>
+<desc id="lp-d">The agent proposes an action. The gateway checks it against the envelope for the current level and either lets it run or routes it to a person. Every step is written to the Track Record Ledger, and outcomes are added when the verification window closes. The Promotion Board reads the ledger; promotions go to named approvers, demotions apply at once. The autonomy policy sets the level the gateway enforces.</desc>
+<defs><marker id="lp-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-muted"/></marker><marker id="lp-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-down"/></marker><marker id="lp-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-l5"/></marker></defs>
+<rect x="14" y="20" width="208" height="104" rx="14" class="f-surface s-l1" stroke-width="2.5"/>
+<text x="118.0" y="60" text-anchor="middle" class="t-ink" font-size="20" font-weight="700">AI agent</text>
+<text x="118.0" y="86" text-anchor="middle" class="t-muted" font-size="16">proposes an action</text>
+<rect x="276" y="20" width="208" height="104" rx="14" class="f-surface s-l3" stroke-width="2.5"/>
+<text x="380.0" y="60" text-anchor="middle" class="t-ink" font-size="20" font-weight="700">Gateway</text>
+<text x="380.0" y="86" text-anchor="middle" class="t-muted" font-size="16">checks the envelope,</text>
+<text x="380.0" y="107" text-anchor="middle" class="t-muted" font-size="16">or routes to a person</text>
+<rect x="538" y="20" width="208" height="104" rx="14" class="f-surface s-l0" stroke-width="2.5"/>
+<text x="642.0" y="60" text-anchor="middle" class="t-ink" font-size="20" font-weight="700">Business systems</text>
+<text x="642.0" y="86" text-anchor="middle" class="t-muted" font-size="16">payments, bookings,</text>
+<text x="642.0" y="107" text-anchor="middle" class="t-muted" font-size="16">network elements</text>
+<rect x="14" y="300" width="208" height="104" rx="14" class="f-surface s-l5" stroke-width="2.5"/>
+<text x="118.0" y="340" text-anchor="middle" class="t-ink" font-size="20" font-weight="700">Autonomy policy</text>
+<text x="118.0" y="366" text-anchor="middle" class="t-muted" font-size="16">levels, envelopes,</text>
+<text x="118.0" y="387" text-anchor="middle" class="t-muted" font-size="16">triggers, ceilings</text>
+<rect x="276" y="300" width="208" height="104" rx="14" class="f-surface s-l2" stroke-width="2.5"/>
+<text x="380.0" y="340" text-anchor="middle" class="t-ink" font-size="20" font-weight="700">Track Record Ledger</text>
+<text x="380.0" y="366" text-anchor="middle" class="t-muted" font-size="16">append-only,</text>
+<text x="380.0" y="387" text-anchor="middle" class="t-muted" font-size="16">verified outcomes</text>
+<rect x="538" y="300" width="208" height="104" rx="14" class="f-surface s-l4" stroke-width="2.5"/>
+<text x="642.0" y="340" text-anchor="middle" class="t-ink" font-size="20" font-weight="700">Promotion Board</text>
+<text x="642.0" y="366" text-anchor="middle" class="t-muted" font-size="16">hold, promote or</text>
+<text x="642.0" y="387" text-anchor="middle" class="t-muted" font-size="16">demote, per context</text>
+<line x1="224" y1="72.0" x2="272" y2="72.0" class="s-muted" stroke-width="2.5" marker-end="url(#lp-a)"/>
+<line x1="486" y1="72.0" x2="534" y2="72.0" class="s-muted" stroke-width="2.5" marker-end="url(#lp-a)"/>
+<text x="511.0" y="62.0" text-anchor="middle" class="t-muted" font-size="15">runs</text>
+<line x1="380" y1="126" x2="380" y2="296" class="s-muted" stroke-width="2.5" marker-end="url(#lp-a)"/>
+<text x="390" y="182.0" text-anchor="start" class="t-muted" font-size="16">every step</text>
+<path d="M642.0,126 L642.0,216 L454,216 L454,296" fill="none" class="s-muted" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#lp-a)"/>
+<text x="630.0" y="186" text-anchor="end" class="t-muted" font-size="16">outcome, after</text>
+<text x="630.0" y="206" text-anchor="end" class="t-muted" font-size="16">the window</text>
+<path d="M118.0,298 L118.0,174 L306,174 L306,130" fill="none" class="s-l5" stroke-width="2.5" marker-end="url(#lp-g)"/>
+<text x="130.0" y="214" class="f-l5" font-size="16" font-weight="700">sets the level</text>
+<line x1="536" y1="352.0" x2="488" y2="352.0" class="s-muted" stroke-width="2.5" marker-start="url(#lp-a)"/>
+<text x="511.0" y="342.0" text-anchor="middle" class="t-muted" font-size="15">reads</text>
+<path d="M602.0,406 L602.0,438 L148.0,438 L148.0,410" fill="none" class="s-l5" stroke-width="2.5" marker-end="url(#lp-g)"/>
+<path d="M682.0,406 L682.0,488 L88.0,488 L88.0,410" fill="none" class="s-down" stroke-width="3" marker-end="url(#lp-r)"/>
+<text x="380.0" y="429" text-anchor="middle" class="f-l5" font-size="16" font-weight="700">promotion: evidence and named approvers</text>
+<text x="380.0" y="479" text-anchor="middle" class="f-down" font-size="16" font-weight="700">demotion: automatic, at once</text>
+</svg>
+  </div>
+  <figcaption><span class="swipe">Swipe sideways to see the whole diagram. </span>The loop. The agent never checks its own limits and never changes its own level.</figcaption>
+</figure>
+<h3>3.1 Action classes</h3>
+<p>The unit of trust. Each class has a description, a severity (the worst plausible harm of one wrong action), a reversibility rating, an autonomy owner, a verification window, a ceiling level and a list of contexts. A single agent usually performs several classes and holds a different level for each one, and for each context within it.</p>
+<h3>3.2 The Autonomy Ladder</h3>
+<p>Six levels per class and context, described in detail in <a href="#ladder">section 4</a>. The levels describe who decides, when a person looks, and how wide the envelope is.</p>
+<h3>3.3 The Envelope</h3>
+<p>Hard limits for each level: value caps, rate limits, allowed tools and data, time windows, segments and whether only reversible actions are allowed. A higher level widens the envelope. The envelope is enforced outside the agent, in the gateway or tool layer, and is never left to the agent's own prompt. See <a href="#envelope">section 5</a>.</p>
+<h3>3.4 The Track Record Ledger</h3>
+<p>An append-only, replayable record of every proposal and action, its decision context, the human verdict and, later, the verified outcome. See <a href="#ledger">section 6</a>.</p>
+<h3>3.5 The Promotion Board</h3>
+<p>A policy engine that reads the ledger and recommends, per class and context, whether to hold, promote or demote, plus the governance step around it. Promotions need minimum evidence and named approvers; demotions are automatic. See <a href="#board">section 7</a>.</p>
+<h3>3.6 The Oversight Desk</h3>
+<p>The human view: current levels, pending promotions, recent demotions, sampled reviews waiting for a reviewer, the evidence behind every decision, and a freeze control for any class or context. See <a href="#desk">section 9</a>.</p>
+<h3>3.7 Rules of motion</h3>
+<p>Slow up, fast down. Version-aware trust. Sampling never reaches zero. Context doesn't transfer by default. See <a href="#motion">section 8</a>.</p>
+
+<h2 id="ladder">4. The ladder in detail</h2>
+<p>Entry evidence and sampling rates are illustrative defaults for a medium-severity class. Higher-severity classes need more evidence and keep more sampling; each class can also have a ceiling below L5.</p>
+<div class="scroll-x">
+<table>
+  <thead><tr><th>Level</th><th>What it means</th><th>Entry evidence (illustrative)</th><th>Sampling floor (illustrative)</th><th>Who approves entry</th></tr></thead>
+  <tbody>
+    <tr><td><span class="lv l0">L0</span><br><b>Shadow</b></td><td>The agent proposes silently. People decide as before. Proposals are compared with what people did.</td><td>Class defined, envelope written, owner named</td><td>Every case decided by a person</td><td>Autonomy owner</td></tr>
+    <tr><td><span class="lv l1">L1</span><br><b>Draft</b></td><td>The agent drafts each action. A person approves, edits or rejects every one before it runs.</td><td>500 shadow cases over 14 days; 85% agreement with people</td><td>100% before it runs</td><td>Autonomy owner</td></tr>
+    <tr><td><span class="lv l2">L2</span><br><b>Supervised</b></td><td>The agent acts. Flagged actions and a random sample wait for a person before they run.</td><td>1,000 settled actions over 30 days; 95% approved unedited; 99% held up</td><td>10% before it runs, plus every flag</td><td>Autonomy owner</td></tr>
+    <tr><td><span class="lv l3">L3</span><br><b>Monitored</b></td><td>The agent acts within its envelope. A sample is reviewed after the fact.</td><td>2,000 settled actions over 60 days; 97% upheld; 99.5% held up; no high-severity incident</td><td>5% after it runs</td><td>Autonomy owner and risk approver, both named</td></tr>
+    <tr><td><span class="lv l4">L4</span><br><b>Exception-only</b></td><td>The agent acts and reports exceptions. Reviews are periodic.</td><td>5,000 settled actions over 90 days; 98% upheld; 99.7% held up; drift low</td><td>2% after it runs, plus a monthly review</td><td>Autonomy owner and risk approver, both named</td></tr>
+    <tr><td><span class="lv l5">L5</span><br><b>Delegated</b></td><td>Full autonomy inside a mandate. Rare; reserved for low-severity, high-volume, well-proven classes.</td><td>20,000 settled actions over 180 days; 99.9% held up; no medium-severity incident</td><td>0.5% after it runs, never zero</td><td>Autonomy owner, risk approver and an executive sponsor</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Two rules apply at every level. The agent may always hand a case to a person; handing over is never penalised, but the rate is watched (see <a href="#anti">anti-patterns</a>). And anything outside the envelope goes to a person, whatever the level.</p>
+
+<h2 id="envelope">5. The envelope</h2>
+<p>The envelope is the set of hard limits attached to a level. It is written in the autonomy policy and enforced by the component that executes actions: an agent gateway, a tool proxy or the business system's own permission layer. The agent can't widen it, can't see around it, and can't argue with it.</p>
+<div class="scroll-x">
+<table>
+  <thead><tr><th>Dimension</th><th>Example at L2</th><th>Example at L4</th></tr></thead>
+  <tbody>
+    <tr><td>Value cap</td><td>Up to $2,500 per action</td><td>Up to $10,000 per action</td></tr>
+    <tr><td>Rate</td><td>120 per hour</td><td>600 per hour</td></tr>
+    <tr><td>Tools</td><td>Repair endpoint only</td><td>Repair endpoint only</td></tr>
+    <tr><td>Data</td><td>Exception queue; customer master, read-only</td><td>Same</td></tr>
+    <tr><td>Hours</td><td>Staffed hours only</td><td>Any time</td></tr>
+    <tr><td>Segments</td><td>Retail customers</td><td>Retail and small business</td></tr>
+    <tr><td>Reversibility</td><td>Reversible actions only</td><td>Reversible or compensable</td></tr>
+    <tr><td>Pre-approval</td><td>Flagged and sampled actions</td><td>None</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Figures are illustrative. Attempts to act outside the envelope are blocked, recorded in the ledger as <code>blocked-by-envelope</code>, and counted. A run of blocked attempts is itself a demotion trigger, because an agent that keeps pushing on its limits is telling you something.</p>
+
+<h2 id="ledger">6. The Track Record Ledger</h2>
+<p>The ledger is the memory of the system. Every entry carries a sequence number and the hash of the previous entry, so it can be appended to but not edited, and any decision can be replayed from it. Corrections are new events.</p>
+<h3>6.1 Event types</h3>
+<div class="scroll-x">
+<table>
+  <thead><tr><th>Event</th><th>Written when</th><th>Carries</th></tr></thead>
+  <tbody>
+    <tr><td><code>proposed</code></td><td>The agent proposes an action (all levels; the only event at L0)</td><td>Class, context, inputs reference, agent and versions</td></tr>
+    <tr><td><code>decided</code></td><td>A person approves, edits or rejects</td><td>Verdict, reviewer role, review time, edit summary</td></tr>
+    <tr><td><code>executed</code></td><td>The action runs</td><td>Envelope check result, tools called, value</td></tr>
+    <tr><td><code>blocked-by-envelope</code></td><td>The gateway refuses an action</td><td>The rule that blocked it</td></tr>
+    <tr><td><code>sampled-review</code></td><td>A person reviews a sampled action after it ran</td><td>Upheld or overturned, with reasons</td></tr>
+    <tr><td><code>outcome-verified</code></td><td>The verification window closes, or bad news arrives early</td><td>Held, reversed, complaint, chargeback, incident or ambiguous; severity</td></tr>
+    <tr><td><code>incident</code></td><td>An action causes harm</td><td>Severity, evidence, triggers fired</td></tr>
+    <tr><td><code>version-change</code></td><td>A model, prompt or tool version changes</td><td>Old and new versions, reset applied</td></tr>
+    <tr><td><code>level-change</code>, <code>freeze</code></td><td>A promotion decision takes effect, or someone freezes a class</td><td>Decision reference</td></tr>
+  </tbody>
+</table>
+</div>
+<h3>6.2 Verification windows</h3>
+<p>Each class sets how long an outcome takes to settle. Windows are a business judgement; the values below are illustrative.</p>
+<div class="scroll-x">
+<table>
+  <thead><tr><th>Action class</th><th>Window</th><th>What counts as bad</th></tr></thead>
+  <tbody>
+    <tr><td>Repair a field on an outbound payment</td><td>30 days</td><td>Returned, recalled, or the client reports a reconciliation break</td></tr>
+    <tr><td>Refund under $200 for a delivery complaint</td><td>60 days</td><td>Chargeback, repeat complaint, refund later reversed</td></tr>
+    <tr><td>Reschedule an outpatient follow-up</td><td>14 days</td><td>No-show, complaint, clinician override, clinical incident</td></tr>
+    <tr><td>Restart a radio cell</td><td>24 hours</td><td>Alarm returns, customer-impacting outage, manual rollback</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>Bad news counts at once; good news counts when the window closes.</b> A reversal on day three is recorded on day three. An action only counts as "held up" after its full window, so a fast-growing class can't earn a promotion on outcomes that haven't settled yet.</p>
+
+<h2 id="board">7. The Promotion Board</h2>
+<p>The board runs on a schedule (weekly is typical) and after every incident. For each class and context it computes a small set of measures over a rolling window, compares them with the policy, and produces one of three recommendations: hold, promote one level, or demote.</p>
+<h3>7.1 Measures</h3>
+<ul>
+<li><b>Volume:</b> settled actions at the current level, in this context, with the current versions.</li>
+<li><b>Agreement:</b> at L0, how often the agent's proposal matched what people did; from L1, how often actions were approved or upheld without edits.</li>
+<li><b>Edit rate and review time:</b> how much people change, and how long they spend. Very short reviews at scale are treated as weak evidence.</li>
+<li><b>Verified-good rate:</b> the share of settled outcomes that held up. Ambiguous outcomes are reported separately and never counted as good.</li>
+<li><b>Severity-weighted incidents:</b> incidents per 1,000 actions, weighted (illustratively) low 1, medium 5, high 25, critical 100.</li>
+<li><b>Drift:</b> how far the current case mix and inputs have moved from the period the evidence came from.</li>
+<li><b>Review coverage:</b> the share of required sampled reviews that people actually completed.</li>
+<li><b>Hand-over rate:</b> how often the agent passes cases to people, watched for sudden changes in either direction.</li>
+</ul>
+<h3>7.2 Promotion thresholds (illustrative defaults)</h3>
+<div class="scroll-x">
+<table>
+  <thead><tr><th>Step</th><th>Settled actions</th><th>Days at level</th><th>Agreement</th><th>Held up</th><th>Weighted incidents per 1,000</th><th>Approvers</th></tr></thead>
+  <tbody>
+    <tr><td><span class="lv l0">L0</span> → <span class="lv l1">L1</span></td><td>500</td><td>14</td><td>85%</td><td>n/a</td><td>n/a</td><td>Autonomy owner</td></tr>
+    <tr><td><span class="lv l1">L1</span> → <span class="lv l2">L2</span></td><td>1,000</td><td>30</td><td>95%, edits under 5%</td><td>99%</td><td>5 or fewer</td><td>Autonomy owner</td></tr>
+    <tr><td><span class="lv l2">L2</span> → <span class="lv l3">L3</span></td><td>2,000</td><td>60</td><td>97%</td><td>99.5%</td><td>2 or fewer, none high</td><td>Owner + risk</td></tr>
+    <tr><td><span class="lv l3">L3</span> → <span class="lv l4">L4</span></td><td>5,000</td><td>90</td><td>98%</td><td>99.7%</td><td>1 or fewer, none high</td><td>Owner + risk</td></tr>
+    <tr><td><span class="lv l4">L4</span> → <span class="lv l5">L5</span></td><td>20,000</td><td>180</td><td>99%</td><td>99.9%</td><td>None medium or above</td><td>Owner + risk + executive</td></tr>
+  </tbody>
+</table>
+</div>
+<h3>7.3 Governance step</h3>
+<p>A promotion is a recommendation until named people sign it. The board attaches the evidence and a replayable ledger query, the approvers sign, and the decision takes effect at a set time. Promotions move one level at a time. Demotions need no signature: they take effect the moment a trigger fires, and people review them afterwards with a deadline.</p>
+
+<h2 id="motion">8. Rules of motion</h2>
+<figure class="figure">
+  <div class="scroll-x">
+<svg viewBox="0 0 1000 500" role="img" aria-labelledby="mt-t mt-d" class="diagram wide">
+<title id="mt-t">Rules of motion over eighteen months</title>
+<desc id="mt-d">An action class climbs from L0 to L3 over six months, drops to L2 at once after a severe incident, earns L3 back, then drops one level when a new model version arrives and runs a canary before recovering. The review sample shrinks as the level rises but never reaches zero.</desc>
+<line x1="100" y1="318" x2="975" y2="318" class="s-line" stroke-width="1"/>
+<text x="82" y="326" text-anchor="end" class="t-mono f-l0" font-size="24" font-weight="700">L0</text>
+<line x1="100" y1="270" x2="975" y2="270" class="s-line" stroke-width="1"/>
+<text x="82" y="278" text-anchor="end" class="t-mono f-l1" font-size="24" font-weight="700">L1</text>
+<line x1="100" y1="222" x2="975" y2="222" class="s-line" stroke-width="1"/>
+<text x="82" y="230" text-anchor="end" class="t-mono f-l2" font-size="24" font-weight="700">L2</text>
+<line x1="100" y1="174" x2="975" y2="174" class="s-line" stroke-width="1"/>
+<text x="82" y="182" text-anchor="end" class="t-mono f-l3" font-size="24" font-weight="700">L3</text>
+<line x1="100" y1="126" x2="975" y2="126" class="s-line" stroke-width="1"/>
+<text x="82" y="134" text-anchor="end" class="t-mono f-l4" font-size="24" font-weight="700">L4</text>
+<line x1="100" y1="78" x2="975" y2="78" class="s-line" stroke-width="1"/>
+<text x="82" y="86" text-anchor="end" class="t-mono f-l5" font-size="24" font-weight="700">L5</text>
+<rect x="780.5555555555555" y="62" width="68.05555555555554" height="272" class="f-l2 op-12"/>
+<text x="814.5833333333333" y="52" text-anchor="middle" class="f-l2" font-size="19" font-weight="700">canary</text>
+<line x1="100.0" y1="318" x2="148.61111111111111" y2="318" class="s-l0" stroke-width="9" stroke-linecap="round"/>
+<line x1="148.61111111111111" y1="270" x2="245.83333333333334" y2="270" class="s-l1" stroke-width="9" stroke-linecap="round"/>
+<line x1="245.83333333333334" y1="222" x2="391.6666666666667" y2="222" class="s-l2" stroke-width="9" stroke-linecap="round"/>
+<line x1="391.6666666666667" y1="174" x2="561.8055555555555" y2="174" class="s-l3" stroke-width="9" stroke-linecap="round"/>
+<line x1="561.8055555555555" y1="222" x2="683.3333333333334" y2="222" class="s-l2" stroke-width="9" stroke-linecap="round"/>
+<line x1="683.3333333333334" y1="174" x2="780.5555555555555" y2="174" class="s-l3" stroke-width="9" stroke-linecap="round"/>
+<line x1="780.5555555555555" y1="222" x2="848.6111111111111" y2="222" class="s-l2" stroke-width="9" stroke-linecap="round"/>
+<line x1="848.6111111111111" y1="174" x2="975.0" y2="174" class="s-l3" stroke-width="9" stroke-linecap="round"/>
+<line x1="148.61111111111111" y1="318" x2="148.61111111111111" y2="270" class="s-l5" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+<line x1="245.83333333333334" y1="270" x2="245.83333333333334" y2="222" class="s-l5" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+<line x1="391.6666666666667" y1="222" x2="391.6666666666667" y2="174" class="s-l5" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+<line x1="683.3333333333334" y1="222" x2="683.3333333333334" y2="174" class="s-l5" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+<line x1="848.6111111111111" y1="222" x2="848.6111111111111" y2="174" class="s-l5" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+<line x1="561.8055555555555" y1="174" x2="561.8055555555555" y2="222" class="s-down" stroke-width="7" stroke-linecap="round"/>
+<line x1="780.5555555555555" y1="174" x2="780.5555555555555" y2="222" class="s-down" stroke-width="7" stroke-linecap="round"/>
+<circle cx="561.8055555555555" cy="174" r="10" class="f-down"/>
+<line x1="561.8055555555555" y1="232" x2="561.8055555555555" y2="246" class="s-down" stroke-width="2"/>
+<text x="561.8055555555555" y="268" text-anchor="middle" class="f-down" font-size="20" font-weight="700">severe incident</text>
+<text x="561.8055555555555" y="292" text-anchor="middle" class="t-ink" font-size="18">down one level, at once</text>
+<circle cx="780.5555555555555" cy="174" r="10" class="f-l2"/>
+<text x="764.5555555555555" y="84" text-anchor="end" class="f-l2" font-size="20" font-weight="700">new model version</text>
+<text x="764.5555555555555" y="108" text-anchor="end" class="t-ink" font-size="18">partial reset, canary</text>
+<line x1="770.5555555555555" y1="116" x2="778.5555555555555" y2="162" class="s-l2" stroke-width="2"/>
+<text x="265.27777777777777" y="120" text-anchor="middle" class="f-l5" font-size="20" font-weight="700">slow up</text>
+<text x="265.27777777777777" y="144" text-anchor="middle" class="t-ink" font-size="18">each step needs settled evidence</text>
+<text x="82" y="416" text-anchor="end" class="t-muted" font-size="17">review</text>
+<text x="82" y="438" text-anchor="end" class="t-muted" font-size="17">sample</text>
+<rect x="100.0" y="392" width="48.611111111111114" height="58" class="f-l0 op-55"/>
+<rect x="148.61111111111111" y="392" width="97.22222222222223" height="58" class="f-l1 op-55"/>
+<rect x="245.83333333333334" y="432.6" width="145.83333333333334" height="17.4" class="f-l2 op-55"/>
+<rect x="391.6666666666667" y="443" width="170.13888888888886" height="7" class="f-l3 op-55"/>
+<rect x="561.8055555555555" y="432.6" width="121.52777777777783" height="17.4" class="f-l2 op-55"/>
+<rect x="683.3333333333334" y="443" width="97.22222222222217" height="7" class="f-l3 op-55"/>
+<rect x="780.5555555555555" y="411.72" width="68.05555555555554" height="38.28" class="f-l2 op-55"/>
+<rect x="848.6111111111111" y="443" width="126.38888888888891" height="7" class="f-l3 op-55"/>
+<line x1="100" y1="444" x2="975" y2="444" class="s-down" stroke-width="2.5" stroke-dasharray="6 6"/>
+<text x="100.0" y="480" text-anchor="middle" class="t-muted" font-size="18">month 0</text>
+<text x="391.6666666666667" y="480" text-anchor="middle" class="t-muted" font-size="18">month 6</text>
+<text x="683.3333333333334" y="480" text-anchor="middle" class="t-muted" font-size="18">month 12</text>
+<text x="975" y="480" text-anchor="end" class="f-down" font-size="18" font-weight="700">sampling floor: never zero</text>
+</svg>
+  </div>
+  <figcaption><span class="swipe">Swipe sideways to see the whole diagram. </span>One class in one context over eighteen months (illustrative).</figcaption>
+</figure>
+<h3>8.1 Slow up, fast down</h3>
+<p>Promotion needs sustained evidence; demotion needs one trigger. Typical demotion triggers, all automatic:</p>
+<div class="scroll-x">
+<table>
+  <thead><tr><th>Trigger</th><th>Illustrative threshold</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><td>Severe incident</td><td>One high-severity incident</td><td>Down one level at once</td></tr>
+    <tr><td>Critical incident</td><td>One critical incident</td><td>Down to L1 and freeze pending review</td></tr>
+    <tr><td>Bad outcomes</td><td>More than 1% verified bad over 30 days</td><td>Down one level</td></tr>
+    <tr><td>Drift</td><td>Case mix moves past the policy limit</td><td>Down one level</td></tr>
+    <tr><td>Envelope probing</td><td>20 blocked attempts in 7 days</td><td>Down one level and investigate</td></tr>
+    <tr><td>Reviews not done</td><td>Under 90% of required samples reviewed in 14 days</td><td>Down to L2</td></tr>
+    <tr><td>Regulatory or manual freeze</td><td>A person or an obligation says stop</td><td>Freeze at the stated level</td></tr>
+  </tbody>
+</table>
+</div>
+<h3>8.2 Version-aware trust</h3>
+<p>Every grant records the model, prompt and tool versions that earned it. When one changes, the grant does not simply carry over.</p>
+<ul>
+<li><b>New model, or a major model update:</b> drop one level (never below L1), run a canary on a small share of traffic, for example 5% for at least 14 days and 500 actions, with three times the usual sampling. If the canary meets the criteria of the prior level, the prior level is restored.</li>
+<li><b>Prompt change:</b> keep the level, run a canary with double sampling for about a week.</li>
+<li><b>Tool or API version change:</b> keep the level with a canary, unless the change touches what the envelope controls, in which case treat it like a new model.</li>
+</ul>
+<h3>8.3 Sampling never reaches zero</h3>
+<p>Every level above L1 has a sampling floor greater than zero, and samples are stratified so rare, high-value and new cases are over-represented. Sampling is how the system notices that a well-behaved agent has stopped behaving well before the outcomes say so. If people stop completing the reviews, the class drops to L2, where flagged and sampled actions wait for a person before they run.</p>
+<h3>8.4 Context doesn't transfer by default</h3>
+<p>Trust earned in one country, segment or value band does not carry over to another. A new context starts at L0 or L1 and climbs on its own evidence. The policy may shorten the minimum days for a context that closely resembles a proven one, but never the evidence itself.</p>
+
+<h2 id="desk">9. The Oversight Desk</h2>
+<p>The Oversight Desk is where people meet the system. It shows, per agent, class and context: the current level and since when, the envelope in force, the latest board recommendation and its evidence, demotions awaiting review, sampled actions waiting for a reviewer, canaries in progress, and the ledger behind any number. One control freezes a class or a context instantly; unfreezing goes through the normal promotion path.</p>
+
+<h2 id="roles">10. Governance and roles</h2>
+<p>Some of these job titles are new and still settling. The responsibilities are what matter.</p>
+<div class="scroll-x">
+<table>
+  <thead><tr><th>Role</th><th>Responsibility</th></tr></thead>
+  <tbody>
+    <tr><td><b>Autonomy owner</b> (one per action class)</td><td>The business leader accountable for the class: defines contexts, envelopes and the ceiling, signs promotions, reviews demotions. Usually the person who already owns the process.</td></tr>
+    <tr><td><b>Risk approver</b></td><td>Second line of defence. Co-signs every promotion to L3 and above and sets the severity scale.</td></tr>
+    <tr><td><b>AI Agent Manager</b></td><td>Manages a group of agents the way a team lead manages people: watches the Oversight Desk, makes sure sampled reviews happen, investigates demotions, proposes new classes.</td></tr>
+    <tr><td><b>AgentOps Engineer</b></td><td>Runs the machinery: the gateway and envelope enforcement, the ledger pipeline, outcome feeds, canaries and version rollouts.</td></tr>
+    <tr><td><b>Forward deployed engineer</b></td><td>Works inside the business team at the start to define action classes, contexts and verification windows from real work, then hands over.</td></tr>
+    <tr><td><b>Reviewers</b></td><td>The people who decide at L0 and L1 and review samples above. Their review time and edit rate are measured to keep the evidence honest, never to rank them.</td></tr>
+    <tr><td><b>Internal audit</b></td><td>Replays decisions from the ledger and checks that the policy was followed.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The architecture does not by itself make an organisation compliant with any law or standard. It makes the evidence easier to produce: who allowed an agent to do what, on what evidence, under which limits, and what happened next.</p>
+
+<h2 id="regulation">11. Regulation and standards</h2>
+<p>How the parts map to obligations and frameworks that organisations already work with. This is orientation, not legal advice.</p>
+<div class="scroll-x">
+<table>
+  <thead><tr><th>Instrument</th><th>What it asks</th><th>Where Proven Autonomy helps</th></tr></thead>
+  <tbody>
+    <tr><td><b>EU AI Act, Article 14</b> (human oversight)</td><td>High-risk AI systems must be designed so people can oversee them in use: understand capabilities and limits, stay aware of automation bias, interpret outputs, decide not to use or override an output, and stop the system. Under the 2026 Digital Omnibus amendments, high-risk obligations apply from 2 December 2027 for stand-alone (Annex III) systems and 2 August 2028 for systems in regulated products (Annex I).</td><td>Ceilings keep high-risk classes at L1 or L2 where a person decides. Edit rates and review times measure automation bias. The Oversight Desk freeze is the stop control. The ledger documents how oversight worked in practice.</td></tr>
+    <tr><td><b>GDPR, Article 22</b></td><td>People have the right not to be subject to a decision based solely on automated processing that has legal or similarly significant effects, with narrow exceptions. Where an exception applies, safeguards include the right to obtain human intervention, to express a view and to contest the decision.</td><td>Classes that make such decisions carry a ceiling or a built-in route to a person. Contexts record where data subjects are. The ledger links each decision to its inputs, so it can be explained and contested.</td></tr>
+    <tr><td><b>NIST AI Risk Management Framework 1.0</b> (January 2023)</td><td>Voluntary guidance organised in four functions: Govern, Map, Measure, Manage.</td><td>Govern: autonomy owners and the policy. Map: action classes, contexts and severity. Measure: the ledger and the board's measures. Manage: promotions, demotions, freezes and canaries.</td></tr>
+    <tr><td><b>ISO/IEC 42001:2023</b></td><td>A certifiable management system standard for AI, with a plan-do-check-act cycle.</td><td>The policy, ledger and decisions are the operating records such a management system needs for oversight, monitoring and improvement of agents.</td></tr>
+    <tr><td><b>Singapore, Model AI Governance Framework for Agentic AI</b> (IMDA, launched 22 January 2026)</td><td>Guidance for organisations deploying agents, in four dimensions: assess and bound risks upfront, make humans meaningfully accountable, implement technical controls, and enable end-user responsibility.</td><td>Envelopes and ceilings bound the risk. Autonomy owners and named approvers make accountability concrete. The gateway is the technical control.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">Sources: <a href="https://artificialintelligenceact.eu/article/14/" target="_blank" rel="noopener">EU AI Act Article 14</a>; <a href="https://www.loyensloeff.com/insights/news--events/news/eu-ai-act-key-amendments-adopted-under-digital-omnibus-package/" target="_blank" rel="noopener">Digital Omnibus amendments (Loyens &amp; Loeff)</a>; <a href="https://gdpr-info.eu/art-22-gdpr/" target="_blank" rel="noopener">GDPR Article 22</a>; <a href="https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf" target="_blank" rel="noopener">NIST AI 100-1</a>; <a href="https://www.iso.org/standard/81230.html" target="_blank" rel="noopener">ISO/IEC 42001:2023</a>; <a href="https://www.mddi.gov.sg/newsroom/singapore-launches-new-model-ai-governance-framework-for-agentic-ai--/" target="_blank" rel="noopener">Singapore MDDI announcement</a>. Checked November 2026.</p>
+
+<h2 id="edges">12. Honest edges</h2>
+<ul>
+<li><b>Outcome verification is slow and sometimes ambiguous.</b> Some harms surface after the window closes; some never become clear. Keep ambiguous outcomes as their own category, and lengthen windows when late harms show up.</li>
+<li><b>Small-volume classes never build enough evidence.</b> A class with forty actions a month may stay at L1 or L2 forever. That is a correct result. Grouping similar classes helps only if they really share risk.</li>
+<li><b>People rubber-stamp at L1.</b> Measure edit rates and review times; treat a long run of instant approvals as weak evidence, and redesign the review so it asks one specific question.</li>
+<li><b>Agents can game the metric.</b> An agent that hands every hard case to a person will look flawless. Watch hand-over rate and case mix next to quality, and sample from what the agent declined as well as what it did.</li>
+<li><b>Regulation may cap a class regardless of track record.</b> EU AI Act human-oversight duties for high-risk systems and GDPR Article 22 are the obvious examples. Ceilings exist for this.</li>
+<li><b>Liability stays with the organisation at every level.</b> The ladder changes who reviews and when. It never changes who is accountable.</li>
+<li><b>Severity scales are judgement calls.</b> Two teams will weight the same incident differently. Have the risk function own the scale and keep it consistent across classes.</li>
+</ul>
+
+<h2 id="maturity">13. Maturity model</h2>
+<p>Stages describe the organisation, so they are numbered differently from the ladder's levels.</p>
+<div class="levels">
+  <div class="level"><b style="color:var(--l0)">S1</b><div><h3>Fixed gates</h3><p>Each agent is either fully approved or fully trusted, decided once at launch.</p></div></div>
+  <div class="level"><b style="color:var(--l1)">S2</b><div><h3>Logged</h3><p>Agent actions are logged, but outcomes are not linked back and nothing changes levels.</p></div></div>
+  <div class="level"><b style="color:var(--l2)">S3</b><div><h3>Classes and envelopes</h3><p>Action classes are defined and envelopes are enforced in a gateway, outside the agent.</p></div></div>
+  <div class="level"><b style="color:var(--l3)">S4</b><div><h3>Earned</h3><p>The ledger holds verified outcomes; the board recommends; demotions are automatic; versions reset trust.</p></div></div>
+  <div class="level"><b style="color:var(--l5)">S5</b><div><h3>Portfolio</h3><p>Every agent in the organisation runs on one policy format; audit replays decisions from the ledger; autonomy is reported to the board of directors like any other risk.</p></div></div>
+</div>
+
+<h2 id="anti">14. Anti-patterns</h2>
+<ul>
+<li><b>Agent-level trust:</b> "the claims agent is at L3". Trust a class in a context, never an agent.</li>
+<li><b>The prompt as the envelope:</b> limits written into instructions instead of enforced in the gateway.</li>
+<li><b>Approval counted as success:</b> promoting on approval rates while outcomes are still unsettled.</li>
+<li><b>Zero sampling:</b> switching reviews off at the top levels because "it's been fine".</li>
+<li><b>Inherited trust:</b> a new model version takes over the old version's level on the day it ships.</li>
+<li><b>Copy-paste contexts:</b> launching in a new country at the level earned in the old one.</li>
+<li><b>Manual re-promotion:</b> someone restores a level after a demotion without new evidence.</li>
+<li><b>Hidden hand-overs:</b> the agent's quality looks perfect because it quietly avoids every hard case.</li>
+<li><b>Rubber-stamp evidence:</b> thousands of three-second approvals counted as agreement.</li>
+</ul>
+
+<h2 id="related">15. Related work</h2>
+<p>Others have described levels of autonomy for AI systems, and this architecture builds on that thinking.</p>
+<ul>
+<li><b>SAE J3016</b> defines six levels of driving automation, from Level 0 (no driving automation) to Level 5 (full driving automation). The levels apply to the automation feature engaged at a given moment, which is a useful analogy for granting autonomy per action class. The analogy is loose: J3016 classifies vehicle features and says nothing about AI agents. (<a href="https://saemobilus.sae.org/content/j3016_202104" target="_blank" rel="noopener">SAE</a>)</li>
+<li><b>Feng, McDonald and Zhang, "Levels of Autonomy for AI Agents"</b> (2025) defines five levels by the role a user plays (operator, collaborator, consultant, approver, observer) and proposes autonomy certificates. (<a href="https://arxiv.org/abs/2506.12469" target="_blank" rel="noopener">arXiv 2506.12469</a>)</li>
+<li><b>Cloud Security Alliance, "Agentic AI Autonomy Levels and Control Framework"</b> v2.0 (March 2026) sets out six levels from None to Full with a capability-control matrix and a governance model. (<a href="https://labs.cloudsecurityalliance.org/research/agentic-ai-autonomy-levels-control-framework-v2-csa-styled/" target="_blank" rel="noopener">CSA</a>)</li>
+<li><b>AWS Architecture Blog, "Closing the AI agent trust gap with graduated autonomy"</b> (August 2026) describes a weighted trust score that maps agents to permission tiers, expanding with sustained reliability and contracting when performance degrades. (<a href="https://aws.amazon.com/blogs/architecture/closing-the-ai-agent-trust-gap-with-graduated-autonomy/" target="_blank" rel="noopener">AWS</a>)</li>
+<li><b>NeuBird AI, Earned Autonomy Framework</b> (August 2026) sets out four levels for production operations agents, from read-and-recommend to earned autonomy within policy and blast-radius limits, published as open for adoption. (<a href="https://itbrief.co.uk/story/neubird-ai-sets-trust-model-for-production-ai-agents" target="_blank" rel="noopener">IT Brief</a>)</li>
+</ul>
+<p><b>What this architecture adds.</b> Proven Autonomy is designed to sit alongside any of these level schemes. Its contribution is the operating model around the levels: grants keyed to an action class and a context instead of an agent; outcomes verified over a window set per class, with bad news counted at once; trust tied to model, prompt and tool versions, with a partial reset and canary on change; a sampling floor that never reaches zero; promotions that need named approvers and demotions that need none; and an open specification for the policy, the ledger event and the decision, so the whole thing can be audited and replayed.</p>
+
+<h2 id="glossary">16. Glossary</h2>
+<ul>
+<li><b>Action class:</b> a kind of action with a defined scope, severity and owner; the unit of trust.</li>
+<li><b>Context:</b> a slice of an action class (country, segment, value band, channel) that earns its own level.</li>
+<li><b>Grant:</b> the level held for one class in one context, tied to versions.</li>
+<li><b>Envelope:</b> the hard limits for a level, enforced outside the agent.</li>
+<li><b>Ceiling:</b> the highest level a class may ever reach, set by law or policy.</li>
+<li><b>Verification window:</b> how long an outcome takes to settle for a class.</li>
+<li><b>Verified-good rate:</b> the share of settled outcomes that held up.</li>
+<li><b>Sampling floor:</b> the minimum share of actions a person reviews at a level; always above zero.</li>
+<li><b>Canary:</b> a small share of traffic run on a new version, with heavier sampling, before it regains its prior level.</li>
+<li><b>Freeze:</b> an instant stop for a class or context, lifted only through the promotion path.</li>
+</ul>
+
+<h2 id="cite">17. Credit, licence and citation</h2>
+<p>Proven Autonomy is a concept and architecture by Muthukumar Subramanian. This text is published under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: you may share and adapt it with attribution. The specification schemas and examples are under the MIT licence.</p>
+<p class="cite"><b>Cite as:</b> Subramanian, M. (2026). <i>Proven Autonomy: an architecture for trusting AI agents</i> (v0.1). https://muthu4all.github.io/proven-autonomy/</p>
+</article>
+
+<aside class="toc" aria-label="On this page">
+  <div class="eyebrow">On this page</div>
+  <ol>
+    <li><a href="#principle">The principle</a></li>
+    <li><a href="#terms">Core terms</a></li>
+    <li><a href="#parts">The parts</a></li>
+    <li><a href="#ladder">The ladder in detail</a></li>
+    <li><a href="#envelope">The envelope</a></li>
+    <li><a href="#ledger">The ledger</a></li>
+    <li><a href="#board">The Promotion Board</a></li>
+    <li><a href="#motion">Rules of motion</a></li>
+    <li><a href="#desk">The Oversight Desk</a></li>
+    <li><a href="#roles">Governance and roles</a></li>
+    <li><a href="#regulation">Regulation and standards</a></li>
+    <li><a href="#edges">Honest edges</a></li>
+    <li><a href="#maturity">Maturity model</a></li>
+    <li><a href="#anti">Anti-patterns</a></li>
+    <li><a href="#related">Related work</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#cite">Credit and citation</a></li>
+  </ol>
+</aside>
+</div>
+</main>
+
+<footer class="site">
+  <div><b>Proven Autonomy</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and pages: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and schemas: MIT · <a href="https://github.com/muthu4all/proven-autonomy" target="_blank" rel="noopener">Source on GitHub</a> · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a></div>
+</footer>
+</div>
+</body>
+</html>

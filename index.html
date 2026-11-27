@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy · an architecture for trusting AI agents</title>
+<meta name="description" content="An open architecture by Muthukumar Subramanian: an AI agent's freedom is earned per task from its track record, scoped by an envelope, and taken back automatically when the evidence turns.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy · Proven per task. Scoped. Revocable.">
+<meta property="og:description" content="An AI agent's freedom is earned per task from its track record, and it can be taken back. An open architecture by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/assets/og/home.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Proven Autonomy · Proven per task. Scoped. Revocable.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proven Autonomy · Proven per task. Scoped. Revocable.">
+<meta name="twitter:description" content="An AI agent's freedom is earned per task from its track record, and it can be taken back. An open architecture by Muthukumar Subramanian.">
+<meta name="twitter:image" content="https://muthu4all.github.io/proven-autonomy/assets/og/home.png">
+<meta name="theme-color" content="#0A1220">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pa.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="./"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="19" width="8" height="11" rx="2" class="f-l1"/><rect x="12" y="11" width="8" height="19" rx="2" class="f-l3"/><rect x="22" y="3" width="8" height="27" rx="2" class="f-l5"/></svg>Proven Autonomy</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="./" aria-current="page">Overview</a></li>
+    <li><a class="link" href="architecture/">Architecture</a></li>
+    <li><a class="link" href="spec/">Spec</a></li>
+    <li><a class="link" href="industries/">Industries</a></li>
+    <li><a class="link" href="explore/">Explore</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+  </ul></nav>
+</header>
+
+<main>
+<section class="hero hero-split">
+  <div>
+    <div class="eyebrow">An open architecture for the agent era · v0.1</div>
+    <h1><span class="b">Proven per task.</span><br>Scoped. <span class="dn">Revocable.</span></h1>
+    <p class="lede">An AI agent's freedom is <strong>earned per task from its track record</strong>, and it can be taken back. Proven Autonomy grants authority to one kind of action in one context at a time, checks what actually happened weeks later, and <em>pulls the authority back automatically</em> when the evidence turns.</p>
+    <p class="credit">Concept and architecture by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+    <div class="actions">
+      <a class="btn primary" href="explore/">Open the interactive explorer</a>
+      <a class="btn" href="architecture/">Read the architecture</a>
+      <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+    </div>
+  </div>
+  <figure class="hero-fig">
+<svg viewBox="0 0 540 540" role="img" aria-labelledby="hl-t hl-d" class="diagram">
+<title id="hl-t">The Autonomy Ladder for one action class</title>
+<desc id="hl-d">Six levels from L0 Shadow to L5 Delegated. Each level up widens the envelope. Promotion is slow and needs evidence; demotion is immediate.</desc>
+<defs><marker id="hl-up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-l5"/></marker><marker id="hl-dn" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-down"/></marker></defs>
+<text x="0" y="48" class="t-mono f-l5" font-size="24" font-weight="700">L5</text>
+<rect x="54" y="14" width="366" height="50" rx="11" class="f-l5 op-18"/>
+<rect x="54" y="14" width="366" height="50" rx="11" fill="none" class="s-l5" stroke-width="2"/>
+<rect x="54" y="14" width="8" height="50" rx="4" class="f-l5"/>
+<text x="78" y="46" class="t-ink" font-size="20" font-weight="650">Delegated</text>
+<text x="0" y="112" class="t-mono f-l4" font-size="24" font-weight="700">L4</text>
+<rect x="54" y="78" width="332" height="50" rx="11" class="f-l4 op-18"/>
+<rect x="54" y="78" width="332" height="50" rx="11" fill="none" class="s-l4" stroke-width="2"/>
+<rect x="54" y="78" width="8" height="50" rx="4" class="f-l4"/>
+<text x="78" y="110" class="t-ink" font-size="20" font-weight="650">Exception-only</text>
+<text x="0" y="176" class="t-mono f-l3" font-size="24" font-weight="700">L3</text>
+<rect x="54" y="142" width="298" height="50" rx="11" class="f-l3 op-18"/>
+<rect x="54" y="142" width="298" height="50" rx="11" fill="none" class="s-l3" stroke-width="2"/>
+<rect x="54" y="142" width="8" height="50" rx="4" class="f-l3"/>
+<text x="78" y="174" class="t-ink" font-size="20" font-weight="650">Monitored</text>
+<text x="0" y="240" class="t-mono f-l2" font-size="24" font-weight="700">L2</text>
+<rect x="54" y="206" width="264" height="50" rx="11" class="f-l2 op-18"/>
+<rect x="54" y="206" width="264" height="50" rx="11" fill="none" class="s-l2" stroke-width="2"/>
+<rect x="54" y="206" width="8" height="50" rx="4" class="f-l2"/>
+<text x="78" y="238" class="t-ink" font-size="20" font-weight="650">Supervised</text>
+<text x="0" y="304" class="t-mono f-l1" font-size="24" font-weight="700">L1</text>
+<rect x="54" y="270" width="230" height="50" rx="11" class="f-l1 op-18"/>
+<rect x="54" y="270" width="230" height="50" rx="11" fill="none" class="s-l1" stroke-width="2"/>
+<rect x="54" y="270" width="8" height="50" rx="4" class="f-l1"/>
+<text x="78" y="302" class="t-ink" font-size="20" font-weight="650">Draft</text>
+<text x="0" y="368" class="t-mono f-l0" font-size="24" font-weight="700">L0</text>
+<rect x="54" y="334" width="196" height="50" rx="11" class="f-l0 op-18"/>
+<rect x="54" y="334" width="196" height="50" rx="11" fill="none" class="s-l0" stroke-width="2"/>
+<rect x="54" y="334" width="8" height="50" rx="4" class="f-l0"/>
+<text x="78" y="366" class="t-ink" font-size="20" font-weight="650">Shadow</text>
+<circle cx="326" cy="167" r="10" class="f-l3"/><circle cx="326" cy="167" r="16" fill="none" class="s-l3" stroke-width="2"/>
+<line x1="448" y1="250" x2="448" y2="146" class="s-l5" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round" marker-end="url(#hl-up)"/>
+<line x1="506" y1="146" x2="506" y2="252" class="s-down" stroke-width="5" stroke-linecap="round" marker-end="url(#hl-dn)"/>
+<line x1="54" y1="418" x2="84" y2="418" class="s-l5" stroke-width="4" stroke-dasharray="3 6" stroke-linecap="round"/>
+<text x="96" y="424" class="t-ink" font-size="18"><tspan class="f-l5" font-weight="700">Slow up:</tspan> months of settled evidence</text>
+<line x1="54" y1="452" x2="84" y2="452" class="s-down" stroke-width="5" stroke-linecap="round"/>
+<text x="96" y="458" class="t-ink" font-size="18"><tspan class="f-down" font-weight="700">Fast down:</tspan> one severe incident</text>
+<text x="54" y="494" class="t-muted" font-size="16">Wider bar, wider envelope: value, rate, tools, hours.</text>
+</svg>
+    <figcaption>One action class in one context, sitting at L3 today. Each level up widens the envelope.</figcaption>
+  </figure>
+</section>
+
+<section class="block" aria-labelledby="prob-h">
+  <div class="head">
+    <h2 id="prob-h">The question every AI programme is stuck on</h2>
+    <p>How much should an AI agent be allowed to do on its own? Most organisations answer it once, on the day the agent goes live, and they answer it without evidence.</p>
+  </div>
+  <div class="grid g3">
+    <article class="card panel bad"><span class="sym" aria-hidden="true">&#10007;</span><h3>Approve everything</h3><p>A person approves every action. By the second week they approve hundreds a day without reading them. The control exists on paper and nowhere else.</p></article>
+    <article class="card panel bad"><span class="sym" aria-hidden="true">&#10007;</span><h3>Trust it on day one</h3><p>The agent gets broad permissions at launch. When a new model version starts behaving differently, nobody notices, because nothing is measuring.</p></article>
+    <article class="card panel good"><span class="sym" aria-hidden="true">&#10003;</span><h3>Let it prove itself, per task</h3><p>Authority grows with a verified track record for one kind of action in one context, the way a new hire gets more sign-off authority or a credit limit grows with repayments. It shrinks the moment the record turns.</p></article>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="diff-h">
+  <div class="head">
+    <h2 id="diff-h">Five rules that make it work</h2>
+    <p>Autonomy levels on their own are a vocabulary. These five rules are what turn them into a system you can run, audit and defend.</p>
+  </div>
+  <div class="rules">
+    <article class="rule" style="--rc:var(--l1)"><div class="n">01 · SCOPE</div><h3>Per action class, per context</h3><p>Trust attaches to "repair a payment field under $5,000 in the UK", never to "the payments agent". One agent can hold L4 for one task and L1 for the next, and trust earned in one country starts from scratch in another.</p></article>
+    <article class="rule" style="--rc:var(--l2)"><div class="n">02 · EVIDENCE</div><h3>Outcomes, verified later</h3><p>An approval only says a person agreed. The ledger waits for the result: reversed, complained about, charged back, or held up after the class's verification window. Promotions count outcomes.</p></article>
+    <article class="rule" style="--rc:var(--l5)"><div class="n">03 · MOTION</div><h3>Slow up, fast down</h3><p>A promotion needs months of settled evidence and, from L3, two named approvers. One severe incident drops the level at once, automatically, with no meeting.</p></article>
+    <article class="rule" style="--rc:var(--l3)"><div class="n">04 · VERSIONS</div><h3>New version, partial reset</h3><p>A new model, prompt or tool version doesn't inherit full trust. It steps down or runs a canary with heavier sampling until its own record catches up.</p></article>
+    <article class="rule" style="--rc:var(--down)"><div class="n">05 · FLOOR</div><h3>Sampling never reaches zero</h3><p>Even at L5 a small share of actions is reviewed by a person. Without a sample you can't tell when a well-behaved agent stops behaving.</p></article>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="parts-h">
+  <div class="head">
+    <h2 id="parts-h">Six parts</h2>
+    <p>Each part has one job. The two that matter most sit outside the agent: the gateway that enforces the envelope, and the ledger that records what happened.</p>
+  </div>
+  <div class="grid g3">
+    <article class="card"><div class="k l1">Scope</div><h3>Action classes</h3><p>Autonomy is granted per kind of action ("reschedule an outpatient follow-up", "restart a network cell"), and within it per context: country, segment, value band, channel.</p></article>
+    <article class="card"><div class="k l3">Levels</div><h3>The Autonomy Ladder</h3><p>Six levels for each class and context, from L0 Shadow, where the agent only proposes, to L5 Delegated, which is rare and reserved for low-severity, high-volume, well-proven work.</p></article>
+    <article class="card"><div class="k l2">Limits</div><h3>The Envelope</h3><p>Hard limits per level: value caps, rate limits, allowed tools and data, hours, segments, reversibility. Enforced in the gateway or tool layer, never by the agent's own prompt.</p></article>
+    <article class="card"><div class="k l0">Evidence</div><h3>Track Record Ledger</h3><p>Every proposal and action, its context, the human verdict and, when the verification window closes, the verified outcome. Append-only and replayable.</p></article>
+    <article class="card"><div class="k l4">Decisions</div><h3>Promotion Board</h3><p>A policy engine that turns the record into a recommendation per class and context. Promotions need minimum evidence and named approvers. Demotions apply automatically.</p></article>
+    <article class="card"><div class="k l5">People</div><h3>Oversight Desk</h3><p>Where people see promotions, demotions, sampled reviews and the evidence behind each, and where they can freeze any class instantly.</p></article>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="ladder-h">
+  <div class="head">
+    <h2 id="ladder-h">The ladder, in one table</h2>
+    <p>Levels describe what people do as much as what the agent does. Sampling rates are illustrative defaults; each organisation sets its own, above zero.</p>
+  </div>
+  <div class="scroll-x">
+  <table class="ladder">
+    <thead><tr><th>Level</th><th>The agent</th><th>People</th><th>Review sample (illustrative)</th></tr></thead>
+    <tbody>
+      <tr><td><span class="lv l0">L0</span> <b>Shadow</b></td><td>Proposes silently. Nothing it proposes runs.</td><td>Decide as they do today; their decisions are compared with the agent's proposals.</td><td>Every case</td></tr>
+      <tr><td><span class="lv l1">L1</span> <b>Draft</b></td><td>Drafts the action.</td><td>Approve, edit or reject every action before it runs.</td><td>100% before it runs</td></tr>
+      <tr><td><span class="lv l2">L2</span> <b>Supervised</b></td><td>Acts inside the envelope.</td><td>Approve only flagged and sampled actions before they run.</td><td>10% before it runs, plus every flag</td></tr>
+      <tr><td><span class="lv l3">L3</span> <b>Monitored</b></td><td>Acts inside a wider envelope.</td><td>Review a sample after the fact.</td><td>5% after it runs</td></tr>
+      <tr><td><span class="lv l4">L4</span> <b>Exception-only</b></td><td>Acts and reports exceptions.</td><td>Handle exceptions; review periodically.</td><td>2% after it runs</td></tr>
+      <tr><td><span class="lv l5">L5</span> <b>Delegated</b></td><td>Acts with full autonomy inside a mandate.</td><td>Own the mandate; audit the sample.</td><td>0.5% after it runs, never zero</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="motion-h">
+  <div class="head">
+    <h2 id="motion-h">Rules of motion</h2>
+    <p>Eighteen months in the life of one action class in one context. Climbing takes evidence and time. Falling takes one bad event. Everything here is illustrative.</p>
+  </div>
+  <figure class="figure">
+    <div class="scroll-x">
+<svg viewBox="0 0 1000 500" role="img" aria-labelledby="mt-t mt-d" class="diagram wide">
+<title id="mt-t">Rules of motion over eighteen months</title>
+<desc id="mt-d">An action class climbs from L0 to L3 over six months, drops to L2 at once after a severe incident, earns L3 back, then drops one level when a new model version arrives and runs a canary before recovering. The review sample shrinks as the level rises but never reaches zero.</desc>
+<line x1="100" y1="318" x2="975" y2="318" class="s-line" stroke-width="1"/>
+<text x="82" y="326" text-anchor="end" class="t-mono f-l0" font-size="24" font-weight="700">L0</text>
+<line x1="100" y1="270" x2="975" y2="270" class="s-line" stroke-width="1"/>
+<text x="82" y="278" text-anchor="end" class="t-mono f-l1" font-size="24" font-weight="700">L1</text>
+<line x1="100" y1="222" x2="975" y2="222" class="s-line" stroke-width="1"/>
+<text x="82" y="230" text-anchor="end" class="t-mono f-l2" font-size="24" font-weight="700">L2</text>
+<line x1="100" y1="174" x2="975" y2="174" class="s-line" stroke-width="1"/>
+<text x="82" y="182" text-anchor="end" class="t-mono f-l3" font-size="24" font-weight="700">L3</text>
+<line x1="100" y1="126" x2="975" y2="126" class="s-line" stroke-width="1"/>
+<text x="82" y="134" text-anchor="end" class="t-mono f-l4" font-size="24" font-weight="700">L4</text>
+<line x1="100" y1="78" x2="975" y2="78" class="s-line" stroke-width="1"/>
+<text x="82" y="86" text-anchor="end" class="t-mono f-l5" font-size="24" font-weight="700">L5</text>
+<rect x="780.5555555555555" y="62" width="68.05555555555554" height="272" class="f-l2 op-12"/>
+<text x="814.5833333333333" y="52" text-anchor="middle" class="f-l2" font-size="19" font-weight="700">canary</text>
+<line x1="100.0" y1="318" x2="148.61111111111111" y2="318" class="s-l0" stroke-width="9" stroke-linecap="round"/>
+<line x1="148.61111111111111" y1="270" x2="245.83333333333334" y2="270" class="s-l1" stroke-width="9" stroke-linecap="round"/>
+<line x1="245.83333333333334" y1="222" x2="391.6666666666667" y2="222" class="s-l2" stroke-width="9" stroke-linecap="round"/>
+<line x1="391.6666666666667" y1="174" x2="561.8055555555555" y2="174" class="s-l3" stroke-width="9" stroke-linecap="round"/>
+<line x1="561.8055555555555" y1="222" x2="683.3333333333334" y2="222" class="s-l2" stroke-width="9" stroke-linecap="round"/>
+<line x1="683.3333333333334" y1="174" x2="780.5555555555555" y2="174" class="s-l3" stroke-width="9" stroke-linecap="round"/>
+<line x1="780.5555555555555" y1="222" x2="848.6111111111111" y2="222" class="s-l2" stroke-width="9" stroke-linecap="round"/>
+<line x1="848.6111111111111" y1="174" x2="975.0" y2="174" class="s-l3" stroke-width="9" stroke-linecap="round"/>
+<line x1="148.61111111111111" y1="318" x2="148.61111111111111" y2="270" class="s-l5" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+<line x1="245.83333333333334" y1="270" x2="245.83333333333334" y2="222" class="s-l5" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+<line x1="391.6666666666667" y1="222" x2="391.6666666666667" y2="174" class="s-l5" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+<line x1="683.3333333333334" y1="222" x2="683.3333333333334" y2="174" class="s-l5" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+<line x1="848.6111111111111" y1="222" x2="848.6111111111111" y2="174" class="s-l5" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+<line x1="561.8055555555555" y1="174" x2="561.8055555555555" y2="222" class="s-down" stroke-width="7" stroke-linecap="round"/>
+<line x1="780.5555555555555" y1="174" x2="780.5555555555555" y2="222" class="s-down" stroke-width="7" stroke-linecap="round"/>
+<circle cx="561.8055555555555" cy="174" r="10" class="f-down"/>
+<line x1="561.8055555555555" y1="232" x2="561.8055555555555" y2="246" class="s-down" stroke-width="2"/>
+<text x="561.8055555555555" y="268" text-anchor="middle" class="f-down" font-size="20" font-weight="700">severe incident</text>
+<text x="561.8055555555555" y="292" text-anchor="middle" class="t-ink" font-size="18">down one level, at once</text>
+<circle cx="780.5555555555555" cy="174" r="10" class="f-l2"/>
+<text x="764.5555555555555" y="84" text-anchor="end" class="f-l2" font-size="20" font-weight="700">new model version</text>
+<text x="764.5555555555555" y="108" text-anchor="end" class="t-ink" font-size="18">partial reset, canary</text>
+<line x1="770.5555555555555" y1="116" x2="778.5555555555555" y2="162" class="s-l2" stroke-width="2"/>
+<text x="265.27777777777777" y="120" text-anchor="middle" class="f-l5" font-size="20" font-weight="700">slow up</text>
+<text x="265.27777777777777" y="144" text-anchor="middle" class="t-ink" font-size="18">each step needs settled evidence</text>
+<text x="82" y="416" text-anchor="end" class="t-muted" font-size="17">review</text>
+<text x="82" y="438" text-anchor="end" class="t-muted" font-size="17">sample</text>
+<rect x="100.0" y="392" width="48.611111111111114" height="58" class="f-l0 op-55"/>
+<rect x="148.61111111111111" y="392" width="97.22222222222223" height="58" class="f-l1 op-55"/>
+<rect x="245.83333333333334" y="432.6" width="145.83333333333334" height="17.4" class="f-l2 op-55"/>
+<rect x="391.6666666666667" y="443" width="170.13888888888886" height="7" class="f-l3 op-55"/>
+<rect x="561.8055555555555" y="432.6" width="121.52777777777783" height="17.4" class="f-l2 op-55"/>
+<rect x="683.3333333333334" y="443" width="97.22222222222217" height="7" class="f-l3 op-55"/>
+<rect x="780.5555555555555" y="411.72" width="68.05555555555554" height="38.28" class="f-l2 op-55"/>
+<rect x="848.6111111111111" y="443" width="126.38888888888891" height="7" class="f-l3 op-55"/>
+<line x1="100" y1="444" x2="975" y2="444" class="s-down" stroke-width="2.5" stroke-dasharray="6 6"/>
+<text x="100.0" y="480" text-anchor="middle" class="t-muted" font-size="18">month 0</text>
+<text x="391.6666666666667" y="480" text-anchor="middle" class="t-muted" font-size="18">month 6</text>
+<text x="683.3333333333334" y="480" text-anchor="middle" class="t-muted" font-size="18">month 12</text>
+<text x="975" y="480" text-anchor="end" class="f-down" font-size="18" font-weight="700">sampling floor: never zero</text>
+</svg>
+    </div>
+    <figcaption><span class="swipe">Swipe sideways to see the whole diagram. </span>Promotions are dotted gold steps; demotions are red drops. The strip at the bottom is the share of actions a person reviews: it shrinks as the level rises, doubles during a canary and never touches zero.</figcaption>
+  </figure>
+  <div class="grid g2">
+    <article class="card"><div class="k l5">Slow up, fast down</div><h3>Promotion is earned; demotion is automatic</h3><p>Promotions move one level at a time after a minimum number of settled actions and days at the level. A severe incident, a rising rate of bad outcomes, drift in the case mix or repeated attempts to break the envelope drop the level immediately.</p></article>
+    <article class="card"><div class="k l2">Version-aware trust</div><h3>Trust belongs to a version</h3><p>The grant records the model, prompt and tool versions that earned it. A new model steps down a level and runs a canary on a small share of traffic; a prompt or tool change keeps the level but samples more until the canary passes.</p></article>
+    <article class="card"><div class="k dn">Sampling floor</div><h3>Never zero</h3><p>Every level keeps a review sample, stratified so rare and high-value cases are covered. If the reviews stop happening, the class can't stay above L2.</p></article>
+    <article class="card"><div class="k l1">Context doesn't transfer</div><h3>New country, new record</h3><p>Trust earned for UK payments says nothing about Singapore payments. A new context starts low and climbs on its own evidence, faster if the early record is clean.</p></article>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="explore-h">
+  <div class="card feature explore-card">
+    <div>
+      <span class="tag">Interactive</span>
+      <h2 id="explore-h" style="font-size:clamp(1.6rem,3vw,2.3rem);margin-top:14px">Walk one action class up the ladder</h2>
+      <p style="margin-top:12px">Pick an action class and a context, feed it a track record, and watch the Promotion Board recommend a step up. Then inject a severe incident or a new model version and watch the level fall. Every number in the explorer is illustrative.</p>
+      <div class="actions"><a class="btn primary" href="explore/">Open the explorer</a></div>
+    </div>
+    <ol class="steps">
+      <li><div><b>Shadow and draft</b><span>The agent proposes; people decide; agreement is measured.</span></div></li>
+      <li><div><b>Earn the next level</b><span>Settled outcomes, edit rates and incidents feed the board.</span></div></li>
+      <li><div><b>Break it on purpose</b><span>An incident, drift or a version change. Watch fast down.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="spec-h">
+  <div class="head">
+    <h2 id="spec-h">An open specification</h2>
+    <p>Three small documents make the architecture concrete: an autonomy policy, a track record event and a promotion decision. Draft JSON Schemas and worked examples from a fictional bank are free to use and adapt.</p>
+  </div>
+<pre class="code" aria-label="Autonomy policy excerpt"><span class="c"># autonomy policy (excerpt) · Corvalle Bank, fictional</span>
+<span class="k">action_class</span>:      repair-payment-field
+<span class="k">context</span>:           eu-sepa                <span class="c"># trust is per context</span>
+<span class="k">current_level</span>:     <span class="s">L3 Monitored</span>
+<span class="k">granted_to</span>:        model general-llm-a · prompt repair-v12
+<span class="k">envelope.L3</span>:       under $5,000 · 300/hour · weekdays 06:00-20:00
+<span class="k">sampling_floor.L3</span>: <span class="s">5% after it runs</span>      <span class="c"># never zero</span>
+<span class="k">promote L3 to L4</span>:  <span class="a">5,000 settled · 90 days · 99.7% held · 2 approvers</span>
+<span class="k">demote</span>:            <span class="a">severe incident: down one level, automatic</span>
+<span class="k">new model</span>:         <span class="a">down one level · 5% canary · 3x sampling</span></pre>
+  <div class="actions"><a class="btn" href="spec/">Read the spec</a><a class="btn" href="industries/">See it in three industries</a></div>
+</section>
+
+<section class="block" aria-labelledby="atlas-h">
+  <div class="head">
+    <h2 id="atlas-h">Where it sits in the Atlas</h2>
+    <p>The Architecture Atlas is a set of named, specified architectures for the agent era. Each one answers one question.</p>
+  </div>
+  <div class="grid g3">
+    <article class="card"><span class="tag live">Live</span><h3 style="margin-top:12px"><a href="https://muthu4all.github.io/compile-once-enterprise/">The Compile-Once Enterprise</a></h3><p>Turns repeatable work into tested, deterministic code with zero model calls at run time. Proven Autonomy governs the work that still needs an agent's judgement.</p></article>
+    <article class="card"><span class="tag soon">Coming next</span><h3 style="margin-top:12px">Intent Ledger</h3><p>A record of why every decision was made, by a person or an agent.</p></article>
+    <article class="card"><span class="tag soon">Coming next</span><h3 style="margin-top:12px">A system-wide safety layer</h3><p>Limits that hold across every agent and every class at once.</p></article>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="edges-h">
+  <div class="head">
+    <h2 id="edges-h">Honest edges</h2>
+    <p>Where this is hard, and what it does not solve. Each point is expanded in the <a href="architecture/#edges">architecture</a>.</p>
+  </div>
+  <div class="grid g3">
+    <article class="card"><h3>Outcomes are slow</h3><p>Some results take weeks to settle and some never settle cleanly. Ambiguous outcomes are counted as their own category, never as good.</p></article>
+    <article class="card"><h3>Small classes stay small</h3><p>A class with forty actions a month may never earn L3. That's the right answer, and the board should say so.</p></article>
+    <article class="card"><h3>People rubber-stamp</h3><p>At L1 reviewers drift into clicking "Approve". Edit rates and review times are measured so a rubber stamp doesn't count as evidence.</p></article>
+    <article class="card"><h3>Agents can game the metric</h3><p>An agent that escalates every hard case looks perfect. Escalation rate and case mix are watched alongside quality.</p></article>
+    <article class="card"><h3>Law can cap a class</h3><p>Some decisions need a person whatever the record says. Each class carries a ceiling for exactly that.</p></article>
+    <article class="card"><h3>Liability doesn't move</h3><p>At every level, including L5, the organisation is accountable for what its agents do. The ladder changes who reviews, never who answers for it.</p></article>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="cta-h">
+  <div class="cta">
+    <div>
+      <div class="eyebrow">For CIOs, CROs and heads of AI</div>
+      <h2 id="cta-h">Deciding how far to trust your AI agents in 2027? <span class="b">Let's design your autonomy ladder.</span></h2>
+      <p>Start with three action classes from one agent you already run. In about eight weeks you can have a written policy, a ledger with verified outcomes and the first evidence-based promotion decision. The plan is illustrative, not a quote.</p>
+      <div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a></div>
+    </div>
+    <ol class="steps">
+      <li><div><b>Weeks 1–2</b><span>Pick three action classes; set contexts, envelopes, caps, verification windows and autonomy owners.</span></div></li>
+      <li><div><b>Weeks 3–6</b><span>Run at L0 and L1 behind a gateway; write every proposal, verdict and outcome to the ledger.</span></div></li>
+      <li><div><b>Weeks 7–8</b><span>Run the first Promotion Board; see which class has earned L2 and which never should.</span></div></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div><b>Proven Autonomy</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and pages: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and schemas: MIT · <a href="https://github.com/muthu4all/proven-autonomy" target="_blank" rel="noopener">Source on GitHub</a> · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a></div>
+</footer>
+</div>
+</body>
+</html>

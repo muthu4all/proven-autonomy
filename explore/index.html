@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy · Explore</title>
+<meta name="description" content="An interactive walk through Proven Autonomy: how an AI agent&#x27;s freedom is proven per task from verified outcomes, scoped by an envelope, and taken back automatically. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/explore/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy · Explore">
+<meta property="og:description" content="An interactive walk through Proven Autonomy: how an AI agent&#x27;s freedom is proven per task from verified outcomes, scoped by an envelope, and taken back automatically. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/explore/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/explore/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Proven Autonomy · Architecture Atlas No. 2
+   Identity: a level spectrum from cool slate (L0) through blue and teal to warm gold and amber (L5),
+   with one clear red for demotion and a lavender for model versions. Graphite base, dark first. */
+:root{
+  --bg:#0C1113; --stage:#0F1517; --surface:#141C1F; --surface-2:#1B2528; --line:#28363B; --line-2:#3A4B51;
+  --ink:#EBF0EF; --muted:#9DABAD; --faint:#677A7E;
+  --l0:#8996A3; --l1:#70A5D8; --l2:#46BACA; --l3:#3EC79D; --l4:#E3BF52; --l5:#F49C4A;
+  --down:#F3665F; --ver:#AC9FF3; --on-l:#0A0F10;
+  --go:#E3BF52; --go-ink:#16120A;
+  --f-disp:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#F2F5F4; --stage:#FAFCFB; --surface:#FFFFFF; --surface-2:#EAF0EE; --line:#D3DDDA; --line-2:#B9C8C4;
+    --ink:#0E191B; --muted:#4B5C5F; --faint:#7F9296;
+    --l0:#5B6876; --l1:#2D6BAC; --l2:#0A7F95; --l3:#0D8561; --l4:#957104; --l5:#B5560A;
+    --down:#C7312A; --ver:#6450C4; --on-l:#FFFFFF;
+    --go:#0D8561; --go-ink:#FFFFFF;
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#F2F5F4; --stage:#FAFCFB; --surface:#FFFFFF; --surface-2:#EAF0EE; --line:#D3DDDA; --line-2:#B9C8C4;
+  --ink:#0E191B; --muted:#4B5C5F; --faint:#7F9296;
+  --l0:#5B6876; --l1:#2D6BAC; --l2:#0A7F95; --l3:#0D8561; --l4:#957104; --l5:#B5560A;
+  --down:#C7312A; --ver:#6450C4; --on-l:#FFFFFF;
+  --go:#0D8561; --go-ink:#FFFFFF;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.wrap{max-width:1320px;margin:0 auto}
+a{color:var(--l2);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--l2);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;margin:0;line-height:1.05}
+p{margin:0 0 14px}
+.eyebrow{font:500 .76rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mut{color:var(--muted)}
+
+/* top line */
+.topline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-block:18px;border-bottom:1px solid var(--line);font-size:.9rem}
+.topline a{color:var(--muted);text-decoration:none}
+.topline a:hover{color:var(--ink)}
+.topline .brand{font:780 1rem var(--f-disp);font-stretch:112%;color:var(--ink)}
+
+/* hero */
+.hero{padding-block:clamp(30px,6vw,72px) clamp(22px,4vw,40px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px 56px;align-items:end;margin-top:16px}
+.hero h1{font-size:clamp(2.2rem,5.4vw,4.4rem);font-weight:800;font-stretch:112%;letter-spacing:-.012em;line-height:1}
+.fact{margin:0;border-left:3px solid var(--l1);padding:4px 0 4px 18px}
+.fact .fig{font:800 clamp(2.4rem,4.6vw,3.6rem)/1 var(--f-disp);font-stretch:116%;display:flex;align-items:baseline;gap:12px;font-variant-numeric:tabular-nums}
+.fact .fig .a{color:var(--muted)} .fact .fig .b{color:var(--down)} .fact .fig .ar{font-size:.55em;color:var(--faint)}
+.fact figcaption{margin-top:10px;font-size:.95rem;color:var(--ink);max-width:44ch}
+.fact figcaption small{display:block;color:var(--muted);font-size:.84rem;margin-top:6px}
+.idea{margin-top:clamp(30px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 56px;border-top:1px solid var(--line);padding-top:clamp(22px,3.5vw,36px)}
+.wm{font:800 clamp(2rem,4vw,3.2rem)/1 var(--f-disp);font-stretch:118%;letter-spacing:-.01em}
+.wm-bar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:14px 0 14px;max-width:340px}
+.wm-bar i{flex:1}
+.tagline{font:600 clamp(1.05rem,1.6vw,1.25rem) var(--f-disp);font-stretch:108%;color:var(--ink)}
+.one{font-size:clamp(1.05rem,1.5vw,1.2rem);margin-top:14px;color:var(--ink)}
+.credit{color:var(--muted);font-size:.95rem;margin-top:16px}
+.credit b{color:var(--ink);font-weight:600}
+.five{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.five li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.five li:first-child{padding-top:2px}
+.five li i{border-radius:3px;margin-top:5px;height:calc(100% - 6px)}
+.five b{font-family:var(--f-disp);font-weight:700;font-size:1.08rem;font-stretch:106%;display:block}
+.five span{color:var(--muted);font-size:.95rem}
+
+/* stage */
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 48px;align-items:end;margin:clamp(20px,3vw,32px) 0 16px}
+.sh h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:770;font-stretch:112%}
+.sh p{margin:0;color:var(--muted);max-width:62ch}
+.stage{border:1px solid var(--line);border-radius:16px;background:var(--stage);overflow:hidden}
+.sbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.tr{display:flex;gap:6px}
+.tb{font:600 .86rem var(--f-body);color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;min-width:40px}
+.tb:hover{border-color:var(--line-2)}
+.tb.pp{min-width:84px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chaps{display:flex;gap:2px;flex:1 1 560px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.chaps::-webkit-scrollbar{display:none}
+.chap{flex:0 0 auto;font:500 .84rem var(--f-body);color:var(--muted);background:transparent;border:0;border-radius:8px;padding:6px 10px 9px;cursor:pointer;position:relative;white-space:nowrap}
+.chap b{font:600 .72rem var(--f-mono);color:var(--faint);margin-right:6px}
+.chap:hover{color:var(--ink)}
+.chap[aria-current="true"]{color:var(--ink);background:var(--surface-2)}
+.chap[aria-current="true"] b{color:var(--l3)}
+.chap .f{position:absolute;left:10px;right:10px;bottom:3px;height:2px;background:var(--line);border-radius:1px;overflow:hidden}
+.chap .f i{display:block;height:100%;width:0;background:var(--l3)}
+.chap.x{border:1px dashed var(--line-2);padding-bottom:6px}
+.sbody{display:grid;grid-template-columns:minmax(0,1fr) 384px}
+.cvw{position:relative;min-width:0;border-right:1px solid var(--line)}
+#cv{display:block;width:100%;height:760px;cursor:default;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;font-size:.82rem;line-height:1.4;max-width:270px;box-shadow:0 10px 28px rgba(0,0,0,.28);z-index:3}
+.tip b{display:block;font:700 .95rem var(--f-disp);font-stretch:106%}
+.tip span{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.74rem}
+.pnl{padding:20px 22px 24px;min-width:0;background:var(--surface)}
+.pk{font:500 .74rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pnl h3{font-size:1.32rem;font-weight:740;font-stretch:108%;margin:8px 0 8px;line-height:1.12}
+.pn{font-size:.92rem;line-height:1.55;color:var(--ink);margin-bottom:14px}
+.inst{display:grid;gap:14px}
+.eh{font:600 .74rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.eh .mut{letter-spacing:.02em;text-transform:none;font-weight:500}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{border-left:2px solid var(--down);padding:2px 0 2px 12px;font-size:.92rem;color:var(--muted)}
+.miss li b{color:var(--ink);display:block;font-weight:600}
+.lad{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lad li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 8px;padding:6px 10px;border-radius:10px;border:1px solid transparent;opacity:.5;transition:opacity .3s,border-color .3s}
+.lad li.on{opacity:1}
+.lad li.cur{border-color:var(--line-2);background:var(--surface-2)}
+.lad .c{font:800 1.05rem var(--f-disp);color:var(--lc)}
+.lad .t{font-size:.86rem;color:var(--muted)} .lad .t b{color:var(--ink);font-weight:600}
+.lad .s{font:500 .74rem var(--f-mono);color:var(--lc);white-space:nowrap}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--stage);padding:14px 14px 12px}
+.card .rh{font:600 .74rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.card .rh.dn{color:var(--down)} .card .rh.vr{color:var(--ver)}
+.rec dl{margin:0;display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px 10px;font-size:.88rem}
+.rec dt{color:var(--muted);font-size:.8rem}
+.rec dd{margin:0;transition:opacity .3s}
+.rec dd.wait{opacity:.28}
+.pbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:5px 0 4px}
+.pbar i{display:block;height:100%;width:0;background:var(--l2)}
+.mono{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.okt{color:var(--l3);font-weight:600}
+.brd{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums}
+.brd td{padding:5px 4px;border-top:1px solid var(--line);vertical-align:top;transition:opacity .3s}
+.brd td:nth-child(2){font-family:var(--f-mono);white-space:nowrap}
+.brd td:nth-child(3){font-family:var(--f-mono);color:var(--muted);white-space:nowrap}
+.brd tr.w td{opacity:.25}
+.ck{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--l3);position:relative;vertical-align:-2px}
+.ck::after{content:"";position:absolute;left:4.5px;top:2px;width:3.5px;height:7px;border:solid var(--on-l);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.recl{margin-top:10px;font-size:.92rem;transition:opacity .3s}
+.recl b{color:var(--l3)}
+.sign{margin-top:10px;border:1.5px solid var(--l3);border-radius:8px;padding:8px 10px;font-size:.86rem;transition:opacity .35s,transform .35s}
+.sign b{display:block;font-family:var(--f-disp);font-size:1rem}
+.hide{opacity:0!important}
+.wt{opacity:.25}
+.envg{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:center;margin-top:8px}
+.envg svg{width:100%;height:auto;display:block}
+.lim{margin:0;display:grid;gap:6px;font-size:.84rem}
+.lim div{display:block;line-height:1.3}
+.lim dt{color:var(--muted);font:500 .7rem var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
+.lim dd{margin:0;font-weight:500}
+.lim dd.ch{color:var(--l3)} .lim dd.dn{color:var(--down)}
+.trc svg{width:100%;height:auto;display:block;margin-top:6px}
+.desk ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.88rem}
+.desk li{padding-left:14px;position:relative;transition:opacity .3s}
+.desk li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--down)}
+.desk li.g::before{background:var(--l3)}
+.desk .al{font-weight:600;margin:0 0 8px}
+.vt{width:100%;border-collapse:collapse;font-size:.84rem}
+.vt th{white-space:nowrap;font:500 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:4px}
+.vt td{padding:6px 4px;border-top:1px solid var(--line)}
+.lc{font:700 .8rem var(--f-mono);color:var(--lc)}
+.dist{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:118px}
+.dist div{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;text-align:center}
+.dist i{display:block;background:var(--lc);border-radius:4px 4px 0 0;transition:height .4s;min-height:2px}
+.dist b{font:700 1rem var(--f-disp);display:block;margin-bottom:4px}
+.dist span{font:600 .74rem var(--f-mono);color:var(--lc);margin-top:5px;display:block}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.88rem;color:var(--muted)}
+.rules b{color:var(--ink);font-weight:600}
+.xc{display:grid;gap:8px}
+.xc label{display:grid;gap:4px;font:500 .74rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.xc select{font:500 .92rem var(--f-body);color:var(--ink);background:var(--stage);border:1px solid var(--line-2);border-radius:8px;padding:8px 10px;width:100%}
+.xc input[type=range]{width:100%;accent-color:var(--l3)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts div{border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--stage);min-width:0}
+.facts b{display:block;font:750 1.05rem var(--f-disp);font-variant-numeric:tabular-nums}
+.facts span{font-size:.72rem;color:var(--muted);line-height:1.25;display:block}
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:.82rem;color:var(--muted)}
+.hist b{color:var(--ink);font-family:var(--f-mono);font-weight:500;font-size:.78rem;margin-right:6px}
+.hist .dn{color:var(--down)} .hist .vr{color:var(--ver)}
+@media (max-width:1080px){.sbody{grid-template-columns:minmax(0,1fr)}.cvw{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* sections */
+section.blk{padding-block:clamp(40px,6vw,76px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 48px;align-items:end;margin-bottom:28px}
+.head h2{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:770;font-stretch:112%}
+.head p{margin:0;color:var(--muted);max-width:64ch}
+.pains{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;counter-reset:pn}
+.pains li{counter-increment:pn;display:grid;grid-template-columns:54px minmax(0,1fr);gap:4px 14px;padding:20px 0;border-top:1px solid var(--line);min-width:0}
+.pains li::before{content:counter(pn,decimal-leading-zero);font:800 1.8rem/1 var(--f-disp);font-stretch:118%;color:var(--faint);grid-row:span 3}
+.pains h3{font-size:1.2rem;font-weight:730;font-stretch:108%}
+.pains p{margin:6px 0 0;font-size:.95rem}
+.pains .fx{font-size:.92rem;color:var(--muted)}
+.pains .fx b{color:var(--l3);font-weight:600}
+.diag{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:clamp(10px,2vw,22px)}
+.diag svg{display:block;width:100%;height:auto}
+.diag .tall{display:none}
+@media (max-width:700px){.diag .wide{display:none}.diag .tall{display:block}}
+.dg-box{fill:var(--stage);stroke:var(--line-2);stroke-width:1.2}
+.dg-t{font:700 17px var(--f-disp);fill:var(--ink)}
+.dg-s{font:500 13px var(--f-body);fill:var(--muted)}
+.dg-m{font:500 12px var(--f-mono);fill:var(--muted)}
+.dg-n{font:800 14px var(--f-disp);fill:var(--on-l)}
+.dg-a{fill:none;stroke:var(--line-2);stroke-width:1.6}
+.dg-al{font:500 12px var(--f-mono);fill:var(--muted)}
+.dg-lb{fill:var(--surface)}
+.partlist{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.partlist li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);min-width:0}
+.partlist .n{width:26px;height:26px;border-radius:50%;background:var(--l3);color:var(--on-l);font:800 .85rem/26px var(--f-disp);text-align:center}
+.partlist b{font:700 1.08rem var(--f-disp);font-stretch:106%;display:block}
+.partlist span{font-size:.93rem;color:var(--muted)}
+.lw{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;margin-top:44px}
+.sub{font:700 1.3rem var(--f-disp);font-stretch:108%;margin-bottom:14px}
+.stairs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end}
+.st{border-radius:10px 10px 4px 4px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--lc);padding:12px 14px 14px;min-width:0;display:flex;flex-direction:column}
+.st em{margin-top:auto!important;padding-top:8px}
+.st .c{font:800 1.3rem var(--f-disp);color:var(--lc)}
+.st b{display:block;font:700 .95rem var(--f-disp);margin-top:2px}
+.st p{font-size:.86rem;color:var(--muted);margin:6px 0 0;line-height:1.45}
+.st em{display:block;font:600 .74rem var(--f-mono);font-style:normal;color:var(--lc);margin-top:8px}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rm{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 14px}
+.rm b{font:700 1rem var(--f-disp);display:block}
+.rm span{font-size:.84rem;color:var(--muted);display:block;margin-top:4px}
+.rm svg{display:block;width:100%;height:auto;margin-top:8px}
+.vig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.vg{padding:22px 22px 20px;min-width:0;border-left:1px solid var(--line)}
+.vg:first-child{border-left:0}
+.vg .k{font:500 .72rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.vg h3{font-size:1.4rem;font-weight:760;font-stretch:110%;margin-top:6px}
+.vg .ag{font-size:.92rem;color:var(--muted);margin:6px 0 14px}
+.vg .ag b{color:var(--ink);font-weight:600}
+.acl{list-style:none;margin:0;padding:0}
+.acl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0;border-top:1px solid var(--line);align-items:center;font-size:.9rem}
+.ml{display:flex;gap:3px;align-items:center}
+.ml i{width:11px;height:14px;border-radius:2px;background:var(--line)}
+.ml i.on{background:var(--lc)}
+.ml em{font:700 .78rem var(--f-mono);font-style:normal;color:var(--lc);margin-left:6px;min-width:20px}
+.acl small{grid-column:1/-1;color:var(--muted);font-size:.8rem;margin-top:-2px}
+.vg .note{margin:14px 0 0;font-size:.88rem;color:var(--muted);border-left:2px solid var(--ver);padding-left:12px}
+.atlas{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.atlas li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.atlas .no{font:800 1.3rem var(--f-disp);color:var(--faint)}
+.atlas b{font:700 1.08rem var(--f-disp);font-stretch:106%}
+.atlas span{display:block;font-size:.9rem;color:var(--muted)}
+.tag{font:600 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
+.tag.live{color:var(--l3);border-color:var(--l3)} .tag.here{color:var(--l4);border-color:var(--l4)}
+.prose p{max-width:66ch}
+.edges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}
+.edge{border-left:2px solid var(--down);padding:2px 0 2px 16px;min-width:0}
+.edge h3{font-size:1.08rem;font-weight:720;font-stretch:106%}
+.edge p{margin:6px 0 0;font-size:.92rem;color:var(--muted)}
+.prior{margin-top:28px;font-size:.9rem;color:var(--muted);max-width:90ch;border-top:1px dashed var(--line);padding-top:16px}
+.cta{margin-top:clamp(48px,7vw,88px);border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:clamp(22px,4vw,46px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--l0),var(--l1),var(--l2),var(--l3),var(--l4),var(--l5))}
+.cta h2{font-size:clamp(1.7rem,3.3vw,2.6rem);font-weight:790;font-stretch:112%;line-height:1.04}
+.cta h2 span{color:var(--l3)}
+.cta p{color:var(--muted);max-width:54ch;margin-top:14px}
+.weeks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.weeks li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;border-top:1px dashed var(--line);padding-top:10px}
+.weeks li b{font:600 .8rem var(--f-mono);color:var(--lc);letter-spacing:.04em}
+.weeks li span{font-size:.94rem}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:var(--go);color:var(--go-ink);text-decoration:none;font:700 1.02rem var(--f-body);padding:13px 22px;border-radius:10px}
+.go:hover{filter:brightness(1.06)}
+.small{font-size:.82rem;color:var(--faint);margin-top:12px}
+.sources{margin-top:48px;font-size:.84rem;color:var(--muted)}
+.sources h2{font-size:1.2rem;font-weight:720;margin-bottom:8px}
+.sources ol{padding-left:22px;margin:0;display:grid;gap:5px}
+.sources li{break-inside:avoid}
+.sources a{color:var(--muted);word-break:break-word}
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:.88rem;color:var(--muted)}
+footer b{color:var(--ink)}
+@media (max-width:980px){
+  .hgrid,.idea,.sh,.head,.cta{grid-template-columns:minmax(0,1fr)}
+  .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pains,.partlist{grid-template-columns:minmax(0,1fr)}
+  .vig{grid-template-columns:minmax(0,1fr)} .vg{border-left:0;border-top:1px solid var(--line)} .vg:first-child{border-top:0}
+  .edges{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .stairs{grid-template-columns:minmax(0,1fr);gap:6px}
+  .st{border-radius:8px;border-top:1px solid var(--line);border-left:4px solid var(--lc);display:grid!important;grid-template-columns:48px minmax(0,1fr);gap:0 10px;padding:9px 12px}
+  .st .c{grid-row:span 3;font-size:1.2rem}
+  .st b{margin-top:0} .st p{margin-top:2px} .st em{margin-top:4px!important;padding-top:0}
+  .rgrid{grid-template-columns:minmax(0,1fr)}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .pnl{padding:18px 16px 20px}
+  .envg{grid-template-columns:118px minmax(0,1fr)}
+  .rec dl{grid-template-columns:100px minmax(0,1fr)}
+  .facts b{font-size:1rem}
+  .weeks li{grid-template-columns:78px minmax(0,1fr)}
+  .atlas li{grid-template-columns:34px minmax(0,1fr)} .atlas .tag{grid-column:2;justify-self:start}
+  .pains li{grid-template-columns:40px minmax(0,1fr)} .pains li::before{font-size:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../">&#8592; Proven Autonomy</a><span><a href="../architecture/">Architecture</a> · <a href="../spec/">Spec</a> · <a href="../industries/">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<nav class="topline" aria-label="Atlas">
+  <a class="brand" href="https://muthu4all.github.io/">Architecture Atlas</a>
+  <span><a href="https://muthu4all.github.io/compile-once-enterprise/">No. 1 · Compile-Once Enterprise</a> &nbsp;·&nbsp; <span class="mut">No. 2 · Proven Autonomy</span></span>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">Architecture Atlas · No. 2 · An architecture concept</div>
+  <div class="hgrid">
+    <h1>How much should an AI agent be allowed to do on its own?</h1>
+    <figure class="fact">
+      <div class="fig" aria-label="43 percent to 27 percent"><span class="a">43%</span><span class="ar">to</span><span class="b">27%</span></div>
+      <figcaption>Executives' trust in fully autonomous AI agents fell this far in one year.
+        <small>Survey of 1,500 executives at companies with over $1B in revenue, 14 countries. Capgemini Research Institute, July 2025.</small></figcaption>
+    </figure>
+  </div>
+  <div class="idea">
+    <div>
+      <div class="wm">Proven Autonomy</div>
+      <div class="wm-bar" aria-hidden="true"><i style="background:var(--l0)"></i><i style="background:var(--l1)"></i><i style="background:var(--l2)"></i><i style="background:var(--l3)"></i><i style="background:var(--l4)"></i><i style="background:var(--l5)"></i></div>
+      <div class="tagline">Proven per task. Scoped. Revocable.</div>
+      <p class="one">Autonomy is proven per task, from verified outcomes, and it can be taken back. An agent gets more freedom the way a new colleague gets more authority, or a credit limit grows with repayment history.</p>
+      <div class="credit">An architecture concept by <b>Muthukumar Subramanian</b> · Agentic AI Architect</div>
+    </div>
+    <ol class="five">
+      <li><i style="background:var(--l0)"></i><div><b>Per action class, per context</b><span>"Refund under $50 for a late delivery in the UK" is one grant. The same refund in Brazil proves itself separately.</span></div></li>
+      <li><i style="background:var(--l1)"></i><div><b>Outcomes, verified later</b><span>An action counts only after its verification window: 30 days without a chargeback, 24 hours without a repeat alarm.</span></div></li>
+      <li><i style="background:var(--l2)"></i><div><b>Version-aware trust</b><span>A new model, prompt or tool version starts with a partial reset and a canary before it inherits anything.</span></div></li>
+      <li><i style="background:var(--l4)"></i><div><b>A sampling floor</b><span>Human review never reaches zero, even at the top of the ladder.</span></div></li>
+      <li><i style="background:var(--down)"></i><div><b>Slow up, fast down</b><span>Promotions need sustained evidence and, from L3, a named approver. Demotions are automatic and immediate.</span></div></li>
+    </ol>
+  </div>
+</header>
+
+<div class="sh">
+  <h2>One retailer, three agents, fourteen months</h2>
+  <p>Larkmere is a fictional global retailer. Watch its nine action classes move up and down the ladder as evidence arrives, or pause and explore any row. Figures in the animation are illustrative.</p>
+</div>
+<section class="stage" id="stage" aria-label="Animated walkthrough of Proven Autonomy at a fictional retailer">
+  <div class="sbar">
+    <div class="tr">
+      <button class="tb" id="prev" aria-label="Previous chapter">&#9664;</button>
+      <button class="tb pp" id="play">Pause</button>
+      <button class="tb" id="next" aria-label="Next chapter">&#9654;</button>
+    </div>
+    <div class="chaps" id="chaps" role="tablist" aria-label="Chapters"></div>
+  </div>
+  <div class="sbody">
+    <div class="cvw" id="cvw">
+      <canvas id="cv" tabindex="0" role="img" aria-label="A wall of nine action classes belonging to three agents, each placed on an autonomy level from L0 Shadow to L5 Delegated, with a ledger of actions and verified outcomes flowing beneath."></canvas>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+    <aside class="pnl" id="pnl" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section class="blk" aria-labelledby="pain-h">
+  <div class="head">
+    <h2 id="pain-h">Why fixed permissions fail</h2>
+    <p>Most companies answer the autonomy question once, at launch, for the whole agent. These are the six ways that answer breaks, with what changes when autonomy has to be proven per class.</p>
+  </div>
+  <ol class="pains">
+    <li><h3>Approval fatigue</h3><p>When every action needs a click, people stop reading. Anthropic reported that Claude Code users accepted 93% of permission prompts and named the pattern approval fatigue (March 2026). The EU AI Act's Article 14 names the same risk: automation bias.</p><p class="fx"><b>Instead:</b> approvals go only where evidence is thin, at L1 and L2 plus a sample. Edit and rejection rates show whether reviewers are still reading.</p></li>
+    <li><h3>Over-permissioned agents</h3><p>OWASP lists Excessive Agency (too much functionality, permission or autonomy) among the top ten risks for LLM applications. IBM found that 97% of organisations reporting an AI-related breach lacked proper AI access controls (2025).</p><p class="fx"><b>Instead:</b> each action class has an envelope enforced in the gateway and sized to its level. Broad access is proven class by class.</p></li>
+    <li><h3>No evidence for promotions</h3><p>Trust in fully autonomous agents fell from 43% to 27% in a year (Capgemini, 2025). Gartner expects over 40% of agentic AI projects to be cancelled by the end of 2027, citing cost, unclear value or inadequate risk controls.</p><p class="fx"><b>Instead:</b> the Promotion Board recommends from volume, agreement with people, verified outcomes and incidents. From L3, a named person signs.</p></li>
+    <li><h3>Drift after model updates</h3><p>Behaviour shifts between versions of the same model. In one study, GPT-4's accuracy at identifying prime numbers went from 84% to 51% between its March and June 2023 versions (Chen, Zaharia and Zou).</p><p class="fx"><b>Instead:</b> a new model, prompt or tool version starts one step lower and runs as a canary until its own evidence matches.</p></li>
+    <li><h3>"Why was it allowed?"</h3><p>Auditors and boards ask for the system behind AI decisions. ISO/IEC 42001 (December 2023) defines an AI management system, and NIST's AI RMF 1.0 makes Govern one of its four functions. IBM found 63% of breached organisations had no AI governance policy or were still writing one.</p><p class="fx"><b>Instead:</b> every level points to its evidence in the ledger, the rule that applied and the person who approved it. The ledger can be replayed.</p></li>
+    <li><h3>Regulation on human oversight</h3><p>Article 14 of the EU AI Act requires that people can override, reverse or stop high-risk systems. After the AI Omnibus, those duties apply to Annex III systems from 2 December 2027. Singapore's Model AI Governance Framework for Agentic AI (January 2026) asks for checkpoints where human approval is required.</p><p class="fx"><b>Instead:</b> classes the law keeps human stay at L0 or L1, whatever their record. The ladder makes that a written, visible decision.</p></li>
+  </ol>
+</section>
+
+<section class="blk" aria-labelledby="parts-h">
+  <div class="head">
+    <h2 id="parts-h">The parts, and how they connect</h2>
+    <p>Seven parts form one loop. Agents act through a gateway that enforces the envelope. Every action and its outcome lands in the ledger. The board turns the ledger into levels, and each level resets the envelope.</p>
+  </div>
+  <div class="diag">
+    <svg class="wide" viewBox="0 0 1000 560" role="img" aria-label="Architecture diagram: agents act through a gateway that enforces the envelope; actions and verified outcomes flow into the Track Record Ledger; the Promotion Board sets levels on the Autonomy Ladder, which resets the envelope; the Oversight Desk can freeze a class.">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--line-2)"/></marker></defs>
+      <!-- desk -->
+      <rect class="dg-box" x="360" y="14" width="280" height="86" rx="12" style="stroke:var(--down)"/>
+      <circle cx="384" cy="40" r="13" style="fill:var(--down)"/><text class="dg-n" x="384" y="45" text-anchor="middle">7</text>
+      <text class="dg-t" x="406" y="46">Oversight Desk</text>
+      <text class="dg-s" x="382" y="72">promotions · demotions · samples</text>
+      <text class="dg-m" x="382" y="90" style="fill:var(--down)">freeze any class at once</text>
+      <!-- agents -->
+      <rect class="dg-box" x="20" y="160" width="260" height="132" rx="12"/>
+      <circle cx="44" cy="186" r="13" style="fill:var(--l3)"/><text class="dg-n" x="44" y="191" text-anchor="middle">1</text>
+      <text class="dg-t" x="66" y="192">Agents × action classes</text>
+      <text class="dg-s" x="40" y="222">Care · refund under $50 · UK</text>
+      <text class="dg-s" x="40" y="246">Stock · reorder, contracted supplier</text>
+      <text class="dg-s" x="40" y="270">Price · clearance markdown · US</text>
+      <!-- gateway -->
+      <rect class="dg-box" x="360" y="160" width="280" height="132" rx="12" style="stroke:var(--l2);stroke-width:2"/>
+      <circle cx="384" cy="186" r="13" style="fill:var(--l3)"/><text class="dg-n" x="384" y="191" text-anchor="middle">3</text>
+      <text class="dg-t" x="406" y="192">Envelope, in the gateway</text>
+      <text class="dg-s" x="380" y="222">value cap · rate limit</text>
+      <text class="dg-s" x="380" y="246">tools and data · time window</text>
+      <text class="dg-s" x="380" y="270">segments · reversibility</text>
+      <!-- systems -->
+      <rect class="dg-box" x="720" y="160" width="260" height="132" rx="12" style="stroke-dasharray:5 4"/>
+      <text class="dg-t" x="742" y="192">Business systems</text>
+      <text class="dg-s" x="742" y="222">orders · payments</text>
+      <text class="dg-s" x="742" y="246">stock · prices · tickets</text>
+      <text class="dg-m" x="742" y="272">unchanged, where they are</text>
+      <!-- ladder -->
+      <rect class="dg-box" x="20" y="362" width="260" height="112" rx="12"/>
+      <circle cx="44" cy="388" r="13" style="fill:var(--l3)"/><text class="dg-n" x="44" y="393" text-anchor="middle">2</text>
+      <text class="dg-t" x="66" y="394">Autonomy Ladder</text>
+      <g>
+        <rect x="40" y="444" width="32" height="14" rx="2" style="fill:var(--l0)"/><rect x="76" y="436" width="32" height="22" rx="2" style="fill:var(--l1)"/><rect x="112" y="428" width="32" height="30" rx="2" style="fill:var(--l2)"/><rect x="148" y="420" width="32" height="38" rx="2" style="fill:var(--l3)"/><rect x="184" y="412" width="32" height="46" rx="2" style="fill:var(--l4)"/><rect x="220" y="404" width="32" height="54" rx="2" style="fill:var(--l5)"/>
+      </g>
+      <!-- board -->
+      <rect class="dg-box" x="360" y="362" width="280" height="112" rx="12"/>
+      <circle cx="384" cy="388" r="13" style="fill:var(--l3)"/><text class="dg-n" x="384" y="393" text-anchor="middle">5</text>
+      <text class="dg-t" x="406" y="394">Promotion Board</text>
+      <text class="dg-s" x="380" y="424">volume · agreement · outcomes</text>
+      <text class="dg-s" x="380" y="446">incidents · drift</text>
+      <text class="dg-m" x="380" y="466" style="fill:var(--l3)">named approver from L3</text>
+      <!-- ledger -->
+      <rect class="dg-box" x="720" y="362" width="260" height="112" rx="12"/>
+      <circle cx="744" cy="388" r="13" style="fill:var(--l3)"/><text class="dg-n" x="744" y="393" text-anchor="middle">4</text>
+      <text class="dg-t" x="766" y="394">Track Record Ledger</text>
+      <text class="dg-s" x="740" y="424">action · context · verdict</text>
+      <text class="dg-s" x="740" y="446">verified outcome</text>
+      <text class="dg-m" x="740" y="466">append-only · replayable</text>
+      <!-- rules band -->
+      <rect x="20" y="502" width="960" height="44" rx="10" style="fill:var(--stage);stroke:var(--l4);stroke-width:1.2"/>
+      <circle cx="44" cy="524" r="13" style="fill:var(--l4)"/><text class="dg-n" x="44" y="529" text-anchor="middle">6</text>
+      <text class="dg-t" x="66" y="530" style="font-size:15px">Rules of motion</text>
+      <text class="dg-s" x="210" y="529">slow up, fast down · version-aware trust · sampling never reaches zero · context doesn't transfer</text>
+      <!-- arrows -->
+      <path class="dg-a" d="M280 226 H356" marker-end="url(#ah)"/>
+      <path class="dg-a" d="M640 226 H716" marker-end="url(#ah)"/>
+      <path class="dg-a" d="M500 100 V156" marker-end="url(#ah)" style="stroke:var(--down)"/>
+      <path class="dg-a" d="M600 292 C 640 330, 700 330, 760 358" marker-end="url(#ah)"/>
+      <path class="dg-a" d="M880 292 V358" marker-end="url(#ah)"/>
+      <path class="dg-a" d="M720 418 H644" marker-end="url(#ah)"/>
+      <path class="dg-a" d="M360 418 H284" marker-end="url(#ah)"/>
+      <path class="dg-a" d="M200 362 C 220 320, 340 320, 392 296" marker-end="url(#ah)" style="stroke:var(--l3)"/>
+      <rect class="dg-lb" x="286" y="200" width="68" height="18" rx="4"/><text class="dg-al" x="320" y="213" text-anchor="middle">acts</text>
+      <rect class="dg-lb" x="646" y="200" width="68" height="18" rx="4"/><text class="dg-al" x="680" y="213" text-anchor="middle">inside it</text>
+      <rect class="dg-lb" x="508" y="118" width="56" height="18" rx="4"/><text class="dg-al" x="536" y="131" text-anchor="middle" style="fill:var(--down)">freeze</text>
+      <rect class="dg-lb" x="470" y="326" width="156" height="18" rx="4"/><text class="dg-al" x="548" y="339" text-anchor="middle">every action, verdict</text>
+      <rect class="dg-lb" x="888" y="316" width="96" height="34" rx="4"/><text class="dg-al" x="892" y="329">outcome,</text><text class="dg-al" x="892" y="345">after window</text>
+      <rect class="dg-lb" x="648" y="424" width="68" height="18" rx="4"/><text class="dg-al" x="682" y="437" text-anchor="middle">record</text>
+      <rect class="dg-lb" x="283" y="424" width="74" height="34" rx="4"/><text class="dg-al" x="320" y="437" text-anchor="middle" style="font-size:11px">up: slow</text><text class="dg-al" x="320" y="453" text-anchor="middle" style="fill:var(--down);font-size:11px">down: auto</text>
+      <rect class="dg-lb" x="22" y="318" width="148" height="18" rx="4"/><text class="dg-al" x="96" y="331" text-anchor="middle" style="fill:var(--l3)">level sets envelope</text>
+    </svg>
+    <svg class="tall" viewBox="0 0 360 900" role="img" aria-label="Architecture diagram, stacked for small screens.">
+      <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--line-2)"/></marker></defs>
+      <rect class="dg-box" x="40" y="10" width="270" height="84" rx="12"/>
+      <circle cx="62" cy="34" r="12" style="fill:var(--l3)"/><text class="dg-n" x="62" y="39" text-anchor="middle">1</text>
+      <text class="dg-t" x="82" y="40">Agents × action classes</text>
+      <text class="dg-s" x="56" y="66">Care · Stock · Price agents</text>
+      <text class="dg-s" x="56" y="84">nine classes, each with a level</text>
+      <rect class="dg-box" x="40" y="130" width="270" height="96" rx="12" style="stroke:var(--l2);stroke-width:2"/>
+      <circle cx="62" cy="154" r="12" style="fill:var(--l3)"/><text class="dg-n" x="62" y="159" text-anchor="middle">3</text>
+      <text class="dg-t" x="82" y="160">Envelope, in the gateway</text>
+      <text class="dg-s" x="56" y="186">value cap · rate · tools · data</text>
+      <text class="dg-s" x="56" y="206">time window · segments</text>
+      <rect class="dg-box" x="40" y="262" width="270" height="70" rx="12" style="stroke-dasharray:5 4"/>
+      <text class="dg-t" x="58" y="292">Business systems</text>
+      <text class="dg-s" x="58" y="316">orders · payments · stock · prices</text>
+      <rect class="dg-box" x="40" y="368" width="270" height="96" rx="12"/>
+      <circle cx="62" cy="392" r="12" style="fill:var(--l3)"/><text class="dg-n" x="62" y="397" text-anchor="middle">4</text>
+      <text class="dg-t" x="82" y="398">Track Record Ledger</text>
+      <text class="dg-s" x="56" y="424">action · context · verdict</text>
+      <text class="dg-s" x="56" y="446">verified outcome · replayable</text>
+      <rect class="dg-box" x="40" y="500" width="270" height="96" rx="12"/>
+      <circle cx="62" cy="524" r="12" style="fill:var(--l3)"/><text class="dg-n" x="62" y="529" text-anchor="middle">5</text>
+      <text class="dg-t" x="82" y="530">Promotion Board</text>
+      <text class="dg-s" x="56" y="556">volume · agreement · outcomes</text>
+      <text class="dg-m" x="56" y="580" style="fill:var(--l3)">named approver from L3</text>
+      <rect class="dg-box" x="40" y="632" width="270" height="92" rx="12"/>
+      <circle cx="62" cy="656" r="12" style="fill:var(--l3)"/><text class="dg-n" x="62" y="661" text-anchor="middle">2</text>
+      <text class="dg-t" x="82" y="662">Autonomy Ladder</text>
+      <rect x="58" y="696" width="30" height="12" rx="2" style="fill:var(--l0)"/><rect x="92" y="690" width="30" height="18" rx="2" style="fill:var(--l1)"/><rect x="126" y="684" width="30" height="24" rx="2" style="fill:var(--l2)"/><rect x="160" y="678" width="30" height="30" rx="2" style="fill:var(--l3)"/><rect x="194" y="672" width="30" height="36" rx="2" style="fill:var(--l4)"/><rect x="228" y="666" width="30" height="42" rx="2" style="fill:var(--l5)"/>
+      <rect x="10" y="748" width="340" height="62" rx="10" style="fill:var(--stage);stroke:var(--l4);stroke-width:1.2"/>
+      <circle cx="32" cy="770" r="12" style="fill:var(--l4)"/><text class="dg-n" x="32" y="775" text-anchor="middle">6</text>
+      <text class="dg-t" x="52" y="776" style="font-size:15px">Rules of motion</text>
+      <text class="dg-m" x="22" y="798">slow up, fast down · version-aware · floor</text>
+      <rect class="dg-box" x="10" y="826" width="340" height="66" rx="12" style="stroke:var(--down)"/>
+      <circle cx="32" cy="850" r="12" style="fill:var(--down)"/><text class="dg-n" x="32" y="855" text-anchor="middle">7</text>
+      <text class="dg-t" x="52" y="856">Oversight Desk</text>
+      <text class="dg-m" x="22" y="880" style="fill:var(--down)">sees everything · freezes any class</text>
+      <path class="dg-a" d="M175 94 V126" marker-end="url(#ah2)"/>
+      <path class="dg-a" d="M175 226 V258" marker-end="url(#ah2)"/>
+      <path class="dg-a" d="M175 332 V364" marker-end="url(#ah2)"/>
+      <path class="dg-a" d="M40 200 C 14 240, 14 360, 38 400" marker-end="url(#ah2)"/>
+      <path class="dg-a" d="M175 464 V496" marker-end="url(#ah2)"/>
+      <path class="dg-a" d="M175 596 V628" marker-end="url(#ah2)"/>
+      <path class="dg-a" d="M310 680 C 350 600, 350 260, 314 196" marker-end="url(#ah2)" style="stroke:var(--l3)"/>
+      <rect class="dg-lb" x="184" y="338" width="86" height="18" rx="4"/><text class="dg-al" x="190" y="351">outcomes</text>
+      <rect class="dg-lb" x="184" y="602" width="110" height="18" rx="4"/><text class="dg-al" x="190" y="615">sets the level</text>
+    </svg>
+  </div>
+  <ol class="partlist">
+    <li><span class="n">1</span><div><b>Action classes</b><span>Autonomy is granted per kind of action and per context: country, customer segment, value band. One agent can sit at four levels at once.</span></div></li>
+    <li><span class="n">2</span><div><b>Autonomy Ladder</b><span>Six levels per action class, from L0 Shadow to L5 Delegated. Each level says who decides and how much is sampled.</span></div></li>
+    <li><span class="n">3</span><div><b>Envelope</b><span>Hard limits for each level: value caps, rate limits, allowed tools and data, time windows, segments, reversibility. Enforced in the gateway or tool layer, never by the agent's own prompt.</span></div></li>
+    <li><span class="n">4</span><div><b>Track Record Ledger</b><span>Every action with its decision context, the human verdict (approved, edited, rejected) and the verified outcome after a window set per class. Append-only and replayable.</span></div></li>
+    <li><span class="n">5</span><div><b>Promotion Board</b><span>A policy engine that turns the record into a recommendation per class from volume, agreement with people, outcome quality, severity-weighted incidents and drift. From L3, a named person approves. Demotions are automatic.</span></div></li>
+    <li><span class="n" style="background:var(--l4)">6</span><div><b>Rules of motion</b><span>Slow up, fast down. Version-aware trust. Sampling never reaches zero. Trust built in one context doesn't transfer to another without its own evidence.</span></div></li>
+    <li><span class="n" style="background:var(--down)">7</span><div><b>Oversight Desk</b><span>One place to see promotions, demotions, sampled reviews and the evidence behind them, and to freeze any class at once.</span></div></li>
+  </ol>
+
+  <div class="lw">
+    <div>
+      <div class="sub">The ladder, per action class</div>
+      <div class="stairs" id="stairs"></div>
+      <p class="mono" style="margin-top:12px">The numbered levels borrow an idea from SAE J3016, the six levels of driving automation. It is an analogy only. Sampling shares are illustrative defaults.</p>
+    </div>
+    <div>
+      <div class="sub">Rules of motion</div>
+      <div class="rgrid">
+        <div class="rm"><b>Slow up, fast down</b><span>Months of evidence to climb. One severe incident drops a level at once.</span>
+          <svg viewBox="0 0 260 104" aria-hidden="true"><path d="M10 92 H52 V74 H96 V56 H140 V38 H178" style="fill:none;stroke:var(--l3);stroke-width:3"/><path d="M178 38 L182 80" style="fill:none;stroke:var(--down);stroke-width:3"/><path d="M182 80 H222 V62 H250" style="fill:none;stroke:var(--l2);stroke-width:3;stroke-dasharray:5 4"/><text x="60" y="30" style="font:500 11px var(--f-mono);fill:var(--muted)">months</text><text x="188" y="30" style="font:500 11px var(--f-mono);fill:var(--down)">seconds</text></svg></div>
+        <div class="rm"><b>Version-aware trust</b><span>A new version starts lower, on a canary share, and proves itself.</span>
+          <svg viewBox="0 0 260 104" aria-hidden="true"><path d="M10 40 H112" style="fill:none;stroke:var(--l3);stroke-width:3"/><path d="M114 14 V96" style="stroke:var(--ver);stroke-width:1.5;stroke-dasharray:3 3"/><text x="120" y="24" style="font:600 11px var(--f-mono);fill:var(--ver)">v5</text><path d="M114 64 H200" style="fill:none;stroke:var(--ver);stroke-width:3;stroke-dasharray:6 4"/><path d="M200 64 V40 H250" style="fill:none;stroke:var(--l3);stroke-width:3"/><text x="124" y="86" style="font:500 11px var(--f-mono);fill:var(--muted)">canary 10%</text></svg></div>
+        <div class="rm"><b>Sampling never reaches zero</b><span>Review shrinks as evidence grows, down to a floor.</span>
+          <svg viewBox="0 0 260 104" aria-hidden="true"><g style="font:600 10px var(--f-mono)"><rect x="14" y="10" width="28" height="80" rx="3" style="fill:var(--l0)"/><rect x="54" y="10" width="28" height="80" rx="3" style="fill:var(--l1)"/><rect x="94" y="54" width="28" height="36" rx="3" style="fill:var(--l2)"/><rect x="134" y="72" width="28" height="18" rx="3" style="fill:var(--l3)"/><rect x="174" y="79" width="28" height="11" rx="3" style="fill:var(--l4)"/><rect x="214" y="84" width="28" height="6" rx="3" style="fill:var(--l5)"/><path d="M8 84 H250" style="stroke:var(--down);stroke-width:1.2;stroke-dasharray:4 3"/><text x="18" y="102" style="fill:var(--muted)">L0</text><text x="196" y="102" style="fill:var(--down)">L5 floor</text></g></svg></div>
+        <div class="rm"><b>Context doesn't transfer</b><span>The UK record says nothing yet about Brazil.</span>
+          <svg viewBox="0 0 260 104" aria-hidden="true"><path d="M10 90 H40 V72 H80 V54 H130 V36 H250" style="fill:none;stroke:var(--l3);stroke-width:3"/><path d="M110 90 H170 V72 H220 V54 H250" style="fill:none;stroke:var(--l1);stroke-width:3;stroke-dasharray:6 4"/><text x="200" y="28" style="font:600 11px var(--f-mono);fill:var(--l3)">UK</text><text x="186" y="88" style="font:600 11px var(--f-mono);fill:var(--l1)">Brazil</text></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" aria-labelledby="ind-h">
+  <div class="head">
+    <h2 id="ind-h">Three industries, three ladders</h2>
+    <p>The same architecture, with different action classes, windows and limits. All three companies are fictional. Levels shown are where each class might sit after a year (illustrative).</p>
+  </div>
+  <div class="vig" id="vig"></div>
+</section>
+
+<section class="blk" aria-labelledby="fit-h">
+  <div class="head">
+    <h2 id="fit-h">How it fits with the rest of the Atlas</h2>
+    <p>The Compile-Once Enterprise turns repeatable work into tested, deterministic code that runs with zero model calls. Proven Autonomy governs the work that still needs an agent's judgement. Use both, and the agents are left with only the decisions that need them, each one on a level it has proven.</p>
+  </div>
+  <ul class="atlas">
+    <li><span class="no">01</span><div><b><a href="https://muthu4all.github.io/compile-once-enterprise/">The Compile-Once Enterprise</a></b><span>The LLM builds. Code runs. Repeatable work becomes small, owned programs.</span></div><span class="tag live">live</span></li>
+    <li><span class="no">02</span><div><b>Proven Autonomy</b><span>How far each agent may act on its own, per action class, from verified evidence.</span></div><span class="tag here">this page</span></li>
+    <li><span class="no">03</span><div><b>Intent Ledger</b><span>A record of why every decision was made.</span></div><span class="tag">coming next</span></li>
+    <li><span class="no">04</span><div><b>A system-wide safety layer</b><span>Limits and stop controls that hold across all agents at once.</span></div><span class="tag">coming next</span></li>
+  </ul>
+</section>
+
+<section class="blk" aria-labelledby="edge-h">
+  <div class="head">
+    <h2 id="edge-h">Honest edges</h2>
+    <p>Proven Autonomy makes trust measurable. It doesn't make every decision measurable, and it doesn't move responsibility anywhere.</p>
+  </div>
+  <div class="edges">
+    <div class="edge"><h3>Outcomes are slow, and sometimes unclear</h3><p>A chargeback can arrive after 60 days. A rescheduled patient who doesn't attend may have had nothing to do with the agent. Windows must be set per class, and ambiguous outcomes counted as ambiguous.</p></div>
+    <div class="edge"><h3>Small classes never prove much</h3><p>A class with twenty actions a month may never build enough evidence to climb. That's a correct answer, and it should stay at L1 with people doing the work.</p></div>
+    <div class="edge"><h3>Rubber-stamping at L1</h3><p>If reviewers approve everything, agreement looks perfect and means nothing. Measure edit and rejection rates and time per review, and add known test cases to the queue.</p></div>
+    <div class="edge"><h3>Gaming the metric</h3><p>An agent can learn to hand hard cases to people and keep the easy ones. Watch the mix of cases each class takes, and sample at random as well as by flag.</p></div>
+    <div class="edge"><h3>Some decisions stay human by law</h3><p>EU AI Act Article 14 sets human-oversight duties for high-risk systems, and GDPR Article 22 limits decisions based solely on automated processing. For those classes the ceiling is set by law, whatever the record says.</p></div>
+    <div class="edge"><h3>Liability doesn't move</h3><p>At every level, the organisation remains responsible for what its agents do. A named approver records a decision. It doesn't transfer accountability to the agent or the vendor.</p></div>
+  </div>
+  <p class="prior">Autonomy-level frameworks already exist. Feng, McDonald and Zhang's "Levels of Autonomy for AI Agents" (2025) defines five levels by the user's role, and NeuBird AI's Earned Autonomy framework (August 2026) sets four trust levels for agents in production operations. Proven Autonomy adds the machinery around the levels: grants per action class and context, verification windows on outcomes, version-aware resets with a canary, a sampling floor, and automatic demotion.</p>
+</section>
+
+<section class="cta" aria-labelledby="cta-h">
+  <div>
+    <h2 id="cta-h">Deciding how far to trust your AI agents in 2027? <span>Let's design your autonomy ladder.</span></h2>
+    <p>Start with three action classes that carry real volume. In eight weeks you can have an evidence-backed answer for each one, in place of a fixed decision made at launch.</p>
+    <a class="go" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn</a>
+    <p class="small">An illustrative pilot. The scope and pace depend on your volumes, your systems and your regulators.</p>
+  </div>
+  <ol class="weeks">
+    <li style="--lc:var(--l0)"><b>WEEKS 1–2</b><span>Pick three action classes. Write their envelopes, verification windows and promotion thresholds. Put the envelope in the gateway.</span></li>
+    <li style="--lc:var(--l1)"><b>WEEKS 3–5</b><span>Run all three in shadow mode (L0). The ledger records every proposal next to what people actually did.</span></li>
+    <li style="--lc:var(--l2)"><b>WEEKS 6–7</b><span>Outcomes start to verify. First evidence report per class and context: agreement, edit rate, reversals, incidents.</span></li>
+    <li style="--lc:var(--l3)"><b>WEEK 8</b><span>First Promotion Board review with a named approver. Demotion rules and the Oversight Desk's freeze switched on.</span></li>
+  </ol>
+</section>
+
+<section class="sources" aria-labelledby="src-h">
+  <h2 id="src-h">Sources</h2>
+  <ol>
+    <li>Capgemini Research Institute, "Rise of agentic AI: How trust is the key to human-AI collaboration", press release, 16 July 2025. <a href="https://www.capgemini.com/news/press-releases/trust-and-human-ai-collaboration-set-to-define-the-next-era-of-agentic-ai-unlocking-450-billion-opportunity-by-2028/" target="_blank" rel="noopener">capgemini.com</a></li>
+    <li>Gartner, "Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027", 25 June 2025. <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" target="_blank" rel="noopener">gartner.com</a></li>
+    <li>Anthropic Engineering, "How we built Claude Code auto mode: a safer way to skip permissions", 25 March 2026. <a href="https://www.anthropic.com/engineering/claude-code-auto-mode" target="_blank" rel="noopener">anthropic.com</a></li>
+    <li>OWASP GenAI Security Project, "LLM06:2025 Excessive Agency". <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener">genai.owasp.org</a></li>
+    <li>IBM, "IBM Report: 13% of organizations reported breaches of AI models or applications, 97% of which reported lacking proper AI access controls", 30 July 2025. <a href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls" target="_blank" rel="noopener">newsroom.ibm.com</a></li>
+    <li>L. Chen, M. Zaharia, J. Zou, "How Is ChatGPT's Behavior Changing over Time?", arXiv:2307.09009. <a href="https://arxiv.org/abs/2307.09009" target="_blank" rel="noopener">arxiv.org</a></li>
+    <li>ISO/IEC 42001:2023, "Information technology · Artificial intelligence · Management system". <a href="https://www.iso.org/standard/42001" target="_blank" rel="noopener">iso.org</a></li>
+    <li>NIST, "AI Risk Management Framework (AI RMF 1.0)". <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">nist.gov</a></li>
+    <li>EU AI Act, Article 14: Human oversight. <a href="https://artificialintelligenceact.eu/article/14/" target="_blank" rel="noopener">artificialintelligenceact.eu</a></li>
+    <li>Lewis Silkin, "The Digital Omnibus on AI enters into force today", 27 July 2026 (Annex III high-risk obligations from 2 December 2027). <a href="https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today" target="_blank" rel="noopener">lewissilkin.com</a></li>
+    <li>Singapore MDDI and IMDA, "Singapore Launches New Model AI Governance Framework for Agentic AI", 22 January 2026. <a href="https://www.mddi.gov.sg/newsroom/singapore-launches-new-model-ai-governance-framework-for-agentic-ai--/" target="_blank" rel="noopener">mddi.gov.sg</a></li>
+    <li>Regulation (EU) 2016/679 (GDPR), Article 22: Automated individual decision-making. <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li>SAE International, J3016_202104, "Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles". <a href="https://saemobilus.sae.org/content/j3016_202104" target="_blank" rel="noopener">sae.org</a></li>
+    <li>K. J. K. Feng, D. W. McDonald, A. X. Zhang, "Levels of Autonomy for AI Agents", arXiv:2506.12469, 2025. <a href="https://arxiv.org/abs/2506.12469" target="_blank" rel="noopener">arxiv.org</a></li>
+    <li>IT Brief UK, "NeuBird AI sets trust model for production AI agents", 20 August 2026. <a href="https://itbrief.co.uk/story/neubird-ai-sets-trust-model-for-production-ai-agents" target="_blank" rel="noopener">itbrief.co.uk</a></li>
+  </ol>
+</section>
+
+<footer>
+  <span><b>Proven Autonomy</b> · concept and architecture by <b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener" style="color:inherit">linkedin.com/in/muthu4all</a></span>
+  <span>Companies on this page are fictional. Figures marked illustrative are examples, not measurements.</span>
+</footer>
+</div>
+
+<script>
+(()=>{
+"use strict";
+const NAME="Proven Autonomy";
+const $=s=>document.querySelector(s);
+const cv=$("#cv"),ctx=cv.getContext("2d"),tip=$("#tip"),pnl=$("#pnl"),cvw=$("#cvw");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DISP='"Archivo","Arial Narrow",system-ui,sans-serif',BODY='"Inter",system-ui,-apple-system,"Segoe UI",sans-serif',MONO='"IBM Plex Mono",ui-monospace,Consolas,monospace';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+
+/* ---------- the ladder ---------- */
+const LV=[["L0","Shadow","100% compared"],["L1","Draft","100% approved"],["L2","Supervised","20% before"],["L3","Monitored","5% after"],["L4","Exception-only","2% after"],["L5","Delegated","0.5% after"]];
+const LVD=["The agent proposes silently. People decide, and the proposals are compared with what they did.","The agent drafts. A person approves every action.","The agent acts. Flagged and sampled actions wait for a person first.","The agent acts inside its envelope. A sample is reviewed afterwards.","The agent acts and reports exceptions. Reviews are periodic.","Full autonomy inside a mandate. Rare, for low-severity, high-volume, well-proven work."];
+const LVS=["Proposes silently. People decide.","Drafts. A person approves every action.","Acts. Flagged and sampled actions wait for a person.","Acts inside its envelope. A sample is reviewed after.","Acts and reports exceptions. Periodic reviews.","Full autonomy inside a mandate. Rare."];
+const SAMP=[1,1,.2,.05,.02,.005];
+const TOOLS=["read only","drafts in the tool","writes, held for approval","writes","writes, in bulk","writes, in bulk, scheduled"];
+const RMUL=[0,1,2.5,6,12,20];
+const AG=[["Care agent","refunds and goodwill","Care"],["Stock agent","replenishment and transfers","Stock"],["Price agent","markdowns and price matching","Price"]];
+const OK3="H. Okafor, Head of Customer Operations, UK",ML="M. Lindqvist, Customer Operations Director",KT="K. Tanaka, Head of Supply Chain",DR="D. Reyes, Pricing Operations, US";
+const CL=[
+ {id:"A1",a:0,n:"Refund under $50, late delivery",cx:"UK",w:1,wl:"30 days",v:15,r:40,cap:"$50",seg:["UK, standard tier","UK, standard tier","UK, standard tier","UK, all tiers","UK, all tiers","UK, all tiers"],
+  k:[[0,0],[1.5,1],[3.5,2],[6,3,OK3],[11.5,2,"v5"],[13,3,OK3]]},
+ {id:"A2",a:0,n:"Refund under $50, late delivery",cx:"Brazil",w:1,wl:"30 days",v:9,r:25,cap:"$50",seg:"Brazil, standard tier",
+  k:[[4,0],[6.5,1],[9.5,2],[11.5,1,"v5"],[13,2]]},
+ {id:"A3",a:0,n:"Goodwill voucher up to $25",cx:"All markets",w:1,wl:"30 days",v:13,r:60,cap:"$25",seg:["UK, US, Germany","UK, US, Germany","UK, US, Germany","UK, US, Germany","all markets","all markets"],
+  k:[[0,1],[2,2],[4,3,ML],[7,4,ML],[11.5,3,"v5"],[13,4,ML]]},
+ {id:"B1",a:1,n:"Reorder from a contracted supplier",cx:"All markets",w:.5,wl:"14 days",v:14,r:30,cap:["none","$5,000","$10,000","$20,000","$40,000","$60,000, in mandate"],seg:"contracted suppliers, standard items",
+  k:[[0,1],[1.5,2],[3,3,KT],[5.5,4,KT],[13.5,5,"R. Mensah, Chief Operating Officer"]]},
+ {id:"B2",a:1,n:"Move stock between stores",cx:"Japan",w:.25,wl:"7 days",v:10,r:20,cap:["none","100 units","200 units","500 units","1,000 units","2,000 units"],seg:"Japan, within one region",
+  k:[[0,0],[2,1],[5,2],[9,3,KT]]},
+ {id:"B3",a:1,n:"Order from a new supplier",cx:"All markets",w:2,wl:"60 days",v:2.4,r:2,cap:["none","$2,000, each approved","$2,000","$5,000","$10,000","$20,000"],seg:"suppliers that passed onboarding",
+  k:[[0,0],[3,1]],why:"Rare: too few actions to prove much. It stays at L1."},
+ {id:"C1",a:2,n:"Clearance markdown up to 20%",cx:"US",w:.5,wl:"14 days",v:13,r:200,cap:["none","20%","20%","20%","25%","30%"],seg:"US, clearance items",fz:[8,8.6],co:[8,10.8,"10%"],
+  k:[[0,1],[2,2],[4.5,3,DR],[8,1,"auto"],[10.8,2],[13.6,3,DR]]},
+ {id:"C2",a:2,n:"Match a competitor's price",cx:"Germany",w:.5,wl:"14 days",v:8,r:50,cap:["none","within 5% of list","within 5% of list","within 8% of list","within 10% of list","within 10% of list"],seg:"Germany, online",
+  k:[[0,0],[2.5,1],[6,2],[12.5,3,"S. Weber, Head of Pricing, Germany"]]},
+ {id:"C3",a:2,n:"Change a full-price item",cx:"All markets",w:1,wl:"30 days",v:3,r:10,cap:["none","any, each approved","n/a","n/a","n/a","n/a"],seg:"all markets",
+  k:[[0,0],[5,1]],why:"Severe: a wrong full-price change hits margin and trust at once. It stays at L1."},
+];
+const byId=id=>CL.find(c=>c.id===id);
+function lvAt(c,m){
+  const k=c.k; if(m<k[0][0]) return null;
+  let j=0; for(let q=0;q<k.length;q++) if(k[q][0]<=m) j=q;
+  const cur=k[j][1], prev=j>0?k[j-1][1]:cur, since=m-k[j][0], up=cur>=prev;
+  const t=clamp(since/(up?.45:.05)); const f=prev+(cur-prev)*(up?ease(t):t);
+  return {f,i:cur,prev,since,j,up,tag:k[j][2]||""};
+}
+const isFrozen=(c,m)=>!!(c.fz&&m>=c.fz[0]&&m<c.fz[1]);
+const isCanary=(c,m)=>{const L=lvAt(c,m);return !!(L&&L.tag==="v5"&&L.since<1.5)};
+function capAt(c,l,m){ if(c.co&&m>=c.co[0]&&m<c.co[1]) return c.co[2]; if(l===0) return "none, proposals only"; return Array.isArray(c.cap)?c.cap[l]:c.cap }
+const rateAt=(c,l)=>l===0?"0, proposals only":fmt(c.r*RMUL[l])+" an hour";
+const segAt=(c,l)=>Array.isArray(c.seg)?c.seg[l]:c.seg;
+
+/* ---------- ledger ticks (deterministic) ---------- */
+const TK=[];
+CL.forEach((c,ci)=>{
+  let t=c.k[0][0]+hash(ci+1)*.05,n=0;
+  while(t<14.3){
+    const L=lvAt(c,t), l=L?L.i:0;
+    if(!isFrozen(c,t)){
+      const h1=hash(ci*1009+n*3.1),h2=hash(ci*7717+n*5.3+1),h3=hash(ci*313+n*17.7+5);
+      const rv=h1<Math.max(SAMP[l],.025);
+      const lowL=l<=1;
+      const vd=h2<(lowL?.82:.92)?0:h2<(lowL?.95:.98)?1:2;
+      let bad=h3<.014;
+      if(c.id==="C1"&&t>=7.8&&t<8) bad=h3<.85;
+      TK.push({c:ci,a:c.a,t,rv:rv||(c.id==="C1"&&t>=7.8&&t<8&&h1<.5),vd,bad});
+    }
+    n++; t+=(1/(c.v*(1+l*.35)))*(.55+.9*hash(ci*13+n*1.7));
+  }
+});
+TK.sort((x,y)=>x.t-y.t);
+const firstAt=m=>{let lo=0,hi=TK.length;while(lo<hi){const mid=(lo+hi)>>1;if(TK[mid].t<m)lo=mid+1;else hi=mid}return lo};
+
+/* ---------- chapters ---------- */
+const CH=[
+ {k:"Day one",t:"Day one: a fixed answer",d:10,m:[[0,0],[1,0]],f:[],
+  x:"Larkmere, a fictional global retailer, puts three AI agents to work: refunds, stock and prices. On day one it must choose. A person approves every action, or the agent gets broad access from the start. Both are one-time decisions. Neither uses evidence."},
+ {k:"Action classes",t:"Trust is granted per action class",d:11,m:[[0,0],[1,0]],f:[],
+  x:"Autonomy is set per kind of action, in each context. The Care agent will start Brazil refunds in shadow mode while the same refunds in the UK climb. Each agent and action class sits on its own rung of a six-level ladder."},
+ {k:"The ledger",t:"Every action waits for its outcome",d:13,m:[[0,0],[.06,0],[1,5.5]],f:["A1"],
+  x:"Every action enters the Track Record Ledger with its context and any human verdict. Then the ledger waits. A refund counts only after 30 days without a chargeback or a complaint. Hollow marks are still inside their window."},
+ {k:"Promotion",t:"The board recommends. A named person approves.",d:11,m:[[0,5.5],[.4,5.985],[.5,6],[1,6.6]],f:["A1"],
+  x:"Five months in, UK refunds under $50 have a record. The Promotion Board recommends L2 to L3, and from L3 a named person must sign. The envelope widens to more refunds an hour and all customer tiers. The $50 cap stays."},
+ {k:"Incident",t:"Fast down: one bad batch, one automatic demotion",d:14,m:[[0,6.6],[.18,7.995],[.46,8.6],[1,11]],f:["C1"],
+  x:"Month 8: a rule change lets the Price agent mark 312 US items down 40% where 4% was intended (illustrative). Samples flag it. The class drops from L3 to L1 at once and the Oversight Desk freezes it. Climbing back takes months."},
+ {k:"New model",t:"A new model version starts with partial trust",d:12,m:[[0,11],[.16,11.5],[1,13.2]],f:["A1","A2","A3"],
+  x:"Month 11: the Care agent moves from model v4 to v5. Trust doesn't carry over automatically. Each class drops one level and v5 runs as a canary on 10% of traffic, compared with v4. After six weeks of matching evidence, the levels return."},
+ {k:"The whole picture",t:"Fourteen months later",d:12,m:[[0,13.2],[.6,14],[1,14]],f:[],
+  x:"Nine action classes, three agents, five different levels. One class reached L5 under a mandate signed by the COO. Two stay at L1 because they are rare or severe. No class is sampled at zero, and every level points to evidence."},
+];
+const XP=7;
+function monthAt(k,p){const a=CH[k].m;for(let i=1;i<a.length;i++){if(p<=a[i][0]){const u=(p-a[i-1][0])/Math.max(1e-6,a[i][0]-a[i-1][0]);return lerp(a[i-1][1],a[i][1],clamp(u))}}return a[a.length-1][1]}
+
+/* ---------- state ---------- */
+let idle=0,ch=0,cT=0,playing=!RM,last=0,clock=0,xm=14,sel="A1",vis=true,hover=-1,drag=false;
+let C={},L={},W=0,H=0,dpr=1,phone=false,hits=[];
+function readColors(){
+  const cs=getComputedStyle(document.documentElement),g=k=>cs.getPropertyValue("--"+k).trim();
+  C={stage:g("stage"),surface:g("surface"),s2:g("surface-2"),line:g("line"),line2:g("line-2"),ink:g("ink"),muted:g("muted"),faint:g("faint"),down:g("down"),ver:g("ver"),onl:g("on-l"),
+     L:[g("l0"),g("l1"),g("l2"),g("l3"),g("l4"),g("l5")]};
+  C.dark=cs.getPropertyValue("color-scheme").trim()!=="light";
+}
+const pNow=()=>ch<XP?clamp(cT/CH[ch].d):1;
+const mNow=()=>ch<XP?monthAt(ch,pNow()):xm;
+const focusIds=()=>ch<XP?CH[ch].f:[sel];
+
+/* ---------- layout ---------- */
+function layout(){
+  const w=cvw.clientWidth; if(!w) return; W=w; phone=w<640;
+  const pad=phone?12:20;
+  const axisH=phone?66:64, headH=phone?44:66, grpH=phone?28:30, rowH=phone?50:46, ledH=phone?182:160;
+  const labelW=phone?0:Math.round(clamp(w*.29,236,320));
+  const tx0=phone?pad:labelW, tx1=w-pad;
+  let y=axisH; const headY=y; y+=headH;
+  const rows=[],groups=[];
+  for(let g=0;g<3;g++){groups.push({y,g});y+=grpH;CL.forEach((c,i)=>{if(c.a===g){rows[i]={y,h:rowH};y+=rowH}})}
+  const wallB=y+6; y+=22;
+  const ledY=y; y+=ledH;
+  H=y+(phone?6:8);
+  const colW=(tx1-tx0)/6;
+  L={w,pad,axisH,headY,headH,grpH,rowH,labelW,tx0,tx1,colW,rows,groups,wallB,ledY,ledH,compact:colW<100,
+     ax0:phone?pad+6:labelW+6, ax1:phone?w-pad-6:tx1-118, lx0:phone?pad+46:labelW, lx1:tx1};
+  dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(w*dpr); cv.height=Math.round(H*dpr); cv.style.height=H+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+const colX=i=>L.tx0+i*L.colW, colC=f=>L.tx0+(f+.5)*L.colW;
+const axX=m=>L.ax0+(m/14)*(L.ax1-L.ax0);
+const trackY=i=>{const r=L.rows[i];return phone?r.y+35:r.y+r.h/2};
+
+/* ---------- drawing helpers ---------- */
+function rr(x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+const F=(w,s,f)=>`${w} ${s}px ${f}`;
+function T(s,x,y,font,col,al="left",bl="alphabetic",a=1,ls="0px"){ctx.globalAlpha=a;ctx.font=font;ctx.letterSpacing=ls;ctx.fillStyle=col;ctx.textAlign=al;ctx.textBaseline=bl;ctx.fillText(s,x,y);ctx.globalAlpha=1;ctx.letterSpacing="0px"}
+function fit(s,max,font){ctx.font=font;if(ctx.measureText(s).width<=max)return s;while(s.length>3&&ctx.measureText(s+"…").width>max)s=s.slice(0,-1);return s+"…"}
+function tw(s,font){ctx.font=font;return ctx.measureText(s).width}
+
+/* ---------- axis / scrubber ---------- */
+const EV=[[4,"Brazil","l"],[6,"Promotion","p"],[8,"Incident","d"],[11.5,"New model","v"],[13.5,"L5 mandate","p5"]];
+function drawAxis(m){
+  const ph=phone, ty=ph?40:38;
+  T("LARKMERE",L.pad,ph?20:27,F(800,ph?14:16,DISP),C.ink,"left","alphabetic",1,"2px");
+  if(!ph) T("fictional global retailer",L.pad,47,F(500,12,BODY),C.muted);
+  // readout
+  const mo=Math.min(14,Math.floor(m+1e-6));
+  if(ph){T("Month "+mo,L.w-L.pad,20,F(700,14,DISP),C.ink,"right")}
+  else{T("MONTH",L.tx1,22,F(500,10.5,MONO),C.muted,"right","alphabetic",1,"1.5px");T(String(mo),L.tx1,50,F(800,28,DISP),C.ink,"right")}
+  // track
+  ctx.fillStyle=C.line; rr(L.ax0,ty-3,L.ax1-L.ax0,6,3); ctx.fill();
+  ctx.fillStyle=C.muted; ctx.globalAlpha=.75; rr(L.ax0,ty-3,Math.max(6,axX(m)-L.ax0),6,3); ctx.fill(); ctx.globalAlpha=1;
+  for(let k=0;k<=14;k+=2) T(String(k),axX(k),ty+(ph?17:18),F(500,10.5,MONO),C.faint,"center");
+  EV.forEach(e=>{
+    const x=axX(e[0]),col=e[2]==="d"?C.down:e[2]==="v"?C.ver:e[2]==="l"?C.muted:e[2]==="p5"?C.L[5]:C.L[3];
+    ctx.fillStyle=col; ctx.beginPath();
+    if(e[2]==="d"){ctx.moveTo(x,ty-6);ctx.lineTo(x+6,ty);ctx.lineTo(x,ty+6);ctx.lineTo(x-6,ty);ctx.closePath()}
+    else if(e[2]==="v"){ctx.rect(x-4.5,ty-4.5,9,9)} else ctx.arc(x,ty,4.5,0,Math.PI*2);
+    ctx.fill(); ctx.strokeStyle=C.stage; ctx.lineWidth=1.5; ctx.stroke();
+    if(!ph&&!L.compact) T(e[1],x,ty-11,F(500,10.5,MONO),col,"center");
+  });
+  const hx=axX(m); ctx.beginPath(); ctx.arc(hx,ty,7,0,Math.PI*2); ctx.fillStyle=C.ink; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.stage; ctx.stroke();
+  hits.push({k:"axis",x:L.ax0-8,y:ty-14,w:L.ax1-L.ax0+16,h:30});
+}
+
+/* ---------- day one ---------- */
+const ITEMS=["Refund $38 · late delivery · UK","Refund $12 · missing item · US","Voucher $15 · damaged box · DE","Refund $44 · late delivery · UK","Refund $9 · wrong size · JP","Refund $27 · late delivery · BR","Voucher $20 · courier no-show · US","Refund $31 · late delivery · UK"];
+const ACC=["All 41,000 items","All 12 countries","No value cap","No rate limit","Edits live prices directly","Access last reviewed: never"];
+function box(x,y,w,h,a){ctx.globalAlpha=a;rr(x,y,w,h,12);ctx.fillStyle=C.surface;ctx.fill();ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.stroke();ctx.globalAlpha=1}
+function drawDayOne(a){
+  if(a<=0) return;
+  const ph=phone,x0=L.pad,x1=L.w-L.pad,y0=L.headY+6,y1=L.wallB-2,gap=ph?12:20,capH=ph?62:48;
+  let P1,P2;
+  if(ph){const hh=(y1-y0-capH-gap)/2;P1={x:x0,y:y0,w:x1-x0,h:hh};P2={x:x0,y:y0+hh+gap,w:x1-x0,h:hh}}
+  else{const ww=(x1-x0-gap)/2;P1={x:x0,y:y0,w:ww,h:y1-y0-capH};P2={x:x0+ww+gap,y:y0,w:ww,h:y1-y0-capH}}
+  // panel 1: approve everything
+  box(P1.x,P1.y,P1.w,P1.h,a);
+  const ip=ph?14:20;
+  T("OPTION 1",P1.x+ip,P1.y+(ph?22:28),F(600,11,MONO),C.faint,"left","alphabetic",a,"1.5px");
+  T("A person approves every action",P1.x+ip,P1.y+(ph?44:54),F(700,ph?16:20,DISP),C.ink,"left","alphabetic",a);
+  const lt=P1.y+(ph?58:72), lb=P1.y+P1.h-(ph?54:78), rh=ph?30:38, rate=RM?0:.9;
+  const base=Math.floor(clock*rate), frac=(clock*rate)%1;
+  ctx.save(); ctx.beginPath(); ctx.rect(P1.x+2,lt,P1.w-4,lb-lt); ctx.clip();
+  const n=Math.ceil((lb-lt)/rh)+1;
+  for(let j=0;j<n;j++){
+    const y=lt+j*rh-frac*rh+4, it=ITEMS[(base+j)%ITEMS.length], newest=j>=n-2;
+    ctx.globalAlpha=a; rr(P1.x+ip,y,P1.w-ip*2,rh-6,7); ctx.fillStyle=C.stage; ctx.fill(); ctx.globalAlpha=1;
+    T(fit(it,P1.w-ip*2-(ph?100:120),F(500,ph?12.5:14,BODY)),P1.x+ip+12,y+(rh-6)/2+1,F(500,ph?12.5:14,BODY),C.ink,"left","middle",a);
+    const bw=ph?80:94,bx=P1.x+P1.w-ip-bw-6,by=y+5,bh=rh-16;
+    ctx.globalAlpha=a; rr(bx,by,bw,bh,6);
+    if(newest){ctx.strokeStyle=C.line2;ctx.lineWidth=1.2;ctx.stroke();ctx.globalAlpha=1;T("Approve",bx+bw/2,by+bh/2+1,F(600,ph?11.5:12.5,BODY),C.ink,"center","middle",a)}
+    else{ctx.fillStyle=C.s2;ctx.fill();ctx.globalAlpha=1;T("Approved",bx+bw/2,by+bh/2+1,F(600,ph?11.5:12.5,BODY),C.muted,"center","middle",a)}
+  }
+  ctx.restore();
+  {const g=ctx.createLinearGradient(0,lt,0,lt+rh*.9);g.addColorStop(0,C.surface);g.addColorStop(1,"rgba(0,0,0,0)");ctx.globalAlpha=a;ctx.fillStyle=g;ctx.fillRect(P1.x+2,lt,P1.w-4,rh*.9);
+   const g2=ctx.createLinearGradient(0,lb-rh*.3,0,lb);g2.addColorStop(0,"rgba(0,0,0,0)");g2.addColorStop(1,C.surface);ctx.fillStyle=g2;ctx.fillRect(P1.x+2,lb-rh*.3,P1.w-4,rh*.3);ctx.globalAlpha=1}
+  const cnt=1284+Math.floor(clock*rate);
+  T(fmt(cnt),P1.x+ip,P1.y+P1.h-(ph?20:30),F(800,ph?26:36,DISP),C.ink,"left","alphabetic",a);
+  const cw=tw(fmt(cnt),F(800,ph?26:36,DISP));
+  T(ph?"approvals today":"approvals today (illustrative)",P1.x+ip+cw+12,P1.y+P1.h-(ph?29:44),F(600,ph?12:13.5,BODY),C.ink,"left","alphabetic",a);
+  T(ph?"3 s each · illustrative":"3 s median review · 0.4% rejected",P1.x+ip+cw+12,P1.y+P1.h-(ph?14:26),F(500,ph?11:12,MONO),C.muted,"left","alphabetic",a);
+  // panel 2: broad access
+  box(P2.x,P2.y,P2.w,P2.h,a);
+  T("OPTION 2",P2.x+ip,P2.y+(ph?22:28),F(600,11,MONO),C.faint,"left","alphabetic",a,"1.5px");
+  T("Broad access from day one",P2.x+ip,P2.y+(ph?44:54),F(700,ph?16:20,DISP),C.ink,"left","alphabetic",a);
+  const top=P2.y+(ph?58:76), bot=P2.y+P2.h-(ph?30:44);
+  const nw=ph?92:132,nh=ph?40:52,nx=P2.x+ip,ny=(top+bot)/2-nh/2;
+  const tx=nx+nw+(ph?34:56), tw2=P2.x+P2.w-ip-tx, th=(bot-top)/ACC.length;
+  ACC.forEach((s,i)=>{
+    const yy=top+th*i+th/2, last=i===ACC.length-1;
+    ctx.globalAlpha=a*.9; ctx.strokeStyle=last?C.down:C.line2; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(nx+nw,ny+nh/2); ctx.bezierCurveTo(nx+nw+20,ny+nh/2,tx-20,yy,tx,yy); ctx.stroke();
+    if(!RM){const u=(clock*.55+i*.17)%1, bx=lerp(nx+nw,tx,u), by=lerp(ny+nh/2,yy,ease(u)); ctx.fillStyle=last?C.down:C.muted; ctx.beginPath(); ctx.arc(bx,by,2.6,0,7); ctx.fill()}
+    ctx.globalAlpha=a; rr(tx,yy-th/2+3,tw2,th-6,7); ctx.fillStyle=C.stage; ctx.fill(); ctx.strokeStyle=last?C.down:C.line; ctx.lineWidth=1; ctx.stroke(); ctx.globalAlpha=1;
+    T(fit(ph&&last?"Last reviewed: never":s,tw2-20,F(500,ph?12:13.5,BODY)),tx+10,yy+1,F(last?600:500,ph?12:13.5,BODY),last?C.down:C.ink,"left","middle",a);
+  });
+  ctx.globalAlpha=a; rr(nx,ny,nw,nh,10); ctx.fillStyle=C.s2; ctx.fill(); ctx.strokeStyle=C.L[5]; ctx.lineWidth=1.6; ctx.stroke(); ctx.globalAlpha=1;
+  T("Price agent",nx+nw/2,ny+nh/2+1,F(700,ph?13:15,DISP),C.ink,"center","middle",a);
+  T("Behaviour since launch: not measured",P2.x+ip,P2.y+P2.h-(ph?12:18),F(600,ph?11.5:13,MONO),C.down,"left","alphabetic",a);
+  // caption
+  const s1="Two one-time decisions.",fnt=F(750,ph?16:20,DISP);
+  if(ph){T(s1,x0,y1-30,fnt,C.ink,"left","alphabetic",a);T("Neither is based on evidence.",x0,y1-8,fnt,C.down,"left","alphabetic",a)}
+  else{T(s1,x0,y1-14,fnt,C.ink,"left","alphabetic",a);T(" Neither is based on evidence.",x0+tw(s1,fnt),y1-14,fnt,C.down,"left","alphabetic",a)}
+}
+
+/* ---------- wall ---------- */
+function drawHead(a,grow,hl){
+  if(a<=0) return;
+  const y0=L.headY,yb=L.wallB,ph=phone,cp=L.compact;
+  for(let i=0;i<6;i++){
+    const x=colX(i),bh=(yb-y0)*grow;
+    ctx.globalAlpha=a*(hl===i?(C.dark?.16:.13):(C.dark?.06:.055)); ctx.fillStyle=C.L[i]; rr(x+2,y0,L.colW-4,bh,8); ctx.fill(); ctx.globalAlpha=1;
+    ctx.globalAlpha=a; ctx.fillStyle=C.L[i]; ctx.fillRect(x+2,y0,L.colW-4,3); ctx.globalAlpha=1;
+    if(cp){
+      T(LV[i][0],x+L.colW/2,y0+(ph?22:24),F(800,ph?15:17,DISP),C.L[i],"center","alphabetic",a);
+      T(LV[i][2].split(" ")[0],x+L.colW/2,y0+(ph?37:42),F(500,ph?10.5:11,MONO),C.muted,"center","alphabetic",a);
+    }else{
+      T(LV[i][0],x+10,y0+26,F(800,20,DISP),C.L[i],"left","alphabetic",a);
+      T(fit(LV[i][1],L.colW-14,F(600,12,BODY)),x+10,y0+44,F(600,12,BODY),C.ink,"left","alphabetic",a);
+      T(LV[i][2],x+10,y0+59,F(500,11,MONO),C.muted,"left","alphabetic",a);
+    }
+  }
+  if(!ph){
+    T("ACTION CLASS · CONTEXT",L.pad,y0+44,F(600,11,MONO),C.faint,"left","alphabetic",a,"1px");
+    T(cp?"share reviewed":"share reviewed by people",L.pad,y0+(cp?42:59),F(500,11,MONO),C.faint,"left","alphabetic",a*(cp?0:1));
+  }
+}
+function pill(x,y,w,h,fill,stroke,lw){rr(x-w/2,y-h/2,w,h,h/2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.stroke()}}
+function drawRows(m,o){
+  const ph=phone,foc=o.focus||[],a=o.a;
+  L.groups.forEach(g=>{
+    const y=g.y+(ph?19:20);
+    T(AG[g.g][0],L.pad,y,F(750,ph?13.5:14.5,DISP),C.ink,"left","alphabetic",a);
+    const w0=tw(AG[g.g][0],F(750,ph?13.5:14.5,DISP));
+    T("· "+AG[g.g][1],L.pad+w0+8,y,F(400,ph?12:12.5,BODY),C.muted,"left","alphabetic",a);
+  });
+  CL.forEach((c,i)=>{
+    const r=L.rows[i],isF=foc.includes(c.id),dim=foc.length&&!isF?.4:1,al=a*dim,ty=trackY(i);
+    const dropT=o.drop===undefined?1:clamp(o.drop*1.7-i*.08),de=ease(dropT);
+    if(isF||hover===i){ctx.globalAlpha=a*(isF?1:.6);rr(4,r.y+2,L.w-8,r.h-4,9);ctx.fillStyle=C.s2;ctx.fill();ctx.globalAlpha=1}
+    // labels
+    if(ph){
+      const nf=F(600,12.5,BODY), nm=fit(c.n,L.w-L.pad*2-80,nf);
+      T(nm,L.pad,r.y+15,nf,C.ink,"left","alphabetic",al);
+      T("· "+c.cx,L.pad+tw(nm,nf)+6,r.y+15,F(500,11.5,MONO),C.muted,"left","alphabetic",al);
+    }else{
+      T(fit(c.n,L.labelW-L.pad-14,F(600,14,BODY)),L.pad,r.y+r.h/2-2,F(600,14,BODY),C.ink,"left","alphabetic",al);
+      T(c.cx+" · outcome window "+c.wl,L.pad,r.y+r.h/2+14,F(500,11.5,MONO),C.muted,"left","alphabetic",al);
+    }
+    // track
+    ctx.globalAlpha=al; ctx.strokeStyle=C.line; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(colC(0),ty); ctx.lineTo(colC(5),ty); ctx.stroke();
+    for(let q=0;q<6;q++){ctx.fillStyle=C.line2;ctx.beginPath();ctx.arc(colC(q),ty,2.4,0,7);ctx.fill()}
+    ctx.globalAlpha=1;
+    const Lv=lvAt(c,m);
+    hits.push({k:"row",i,x:0,y:r.y,w:L.w,h:r.h});
+    if(!Lv){
+      ctx.globalAlpha=al; ctx.setLineDash([4,4]); ctx.strokeStyle=C.faint; rr(colC(0)-18,ty-11,colC(5)-colC(0)+36,22,11); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
+      const lbl="launches in month "+c.k[0][0]; const fw=tw(lbl,F(500,11.5,MONO))+16;
+      ctx.globalAlpha=al; rr(colC(2.5)-fw/2,ty-10,fw,20,10); ctx.fillStyle=C.stage; ctx.fill(); ctx.globalAlpha=1;
+      T(lbl,colC(2.5),ty+1,F(500,11.5,MONO),C.faint,"center","middle",al);
+      return;
+    }
+    const fr=isFrozen(c,m),can=isCanary(c,m),x=colC(Lv.f),li=Math.round(Lv.f);
+    const mw=ph?36:Math.min(50,L.colW*.56),mh=ph?20:24,yy=ty-(1-de)*26,ma=al*de;
+    // envelope reach bar
+    if(!fr){
+      const g=ctx.createLinearGradient(colX(0),0,colX(6),0); C.L.forEach((cc,q)=>g.addColorStop(q/5,cc));
+      ctx.globalAlpha=ma*(C.dark?.32:.26); rr(colC(0)-12,yy-5,x-colC(0)+12,10,5); ctx.fillStyle=g; ctx.fill(); ctx.globalAlpha=1;
+    }else{
+      ctx.save(); rr(colC(0)-16,ty-12,colC(5)-colC(0)+32,24,12); ctx.clip();
+      ctx.globalAlpha=ma*.55; ctx.strokeStyle=C.down; ctx.lineWidth=1.4;
+      for(let hx=colC(0)-40;hx<colC(5)+40;hx+=9){ctx.beginPath();ctx.moveTo(hx,ty+14);ctx.lineTo(hx+14,ty-14);ctx.stroke()}
+      ctx.restore(); ctx.globalAlpha=1;
+      ctx.globalAlpha=ma; rr(colC(0)-16,ty-12,colC(5)-colC(0)+32,24,12); ctx.strokeStyle=C.down; ctx.lineWidth=1.2; ctx.stroke(); ctx.globalAlpha=1;
+      const lab=ph?"FROZEN":"FROZEN BY OVERSIGHT DESK", lw=tw(lab,F(600,11,MONO))+18, lx=colC(3.3);
+      ctx.globalAlpha=ma; rr(lx-lw/2,ty-10,lw,20,10); ctx.fillStyle=C.stage; ctx.fill(); ctx.strokeStyle=C.down; ctx.stroke(); ctx.globalAlpha=1;
+      T(lab,lx,ty+1,F(600,11,MONO),C.down,"center","middle",ma);
+    }
+    // trail
+    if(Lv.prev!==Lv.i&&Lv.since<1.3){
+      const ta=(1-Lv.since/1.3)*ma; ctx.globalAlpha=ta*.7; ctx.strokeStyle=Lv.up?C.L[Lv.i]:C.down; ctx.lineWidth=3; ctx.lineCap="round";
+      ctx.beginPath(); ctx.moveTo(colC(Lv.prev),yy); ctx.lineTo(x,yy); ctx.stroke(); ctx.lineCap="butt"; ctx.globalAlpha=1;
+      if(!Lv.up&&Lv.tag!=="v5"&&Lv.since<.9){const u=Lv.since/.9;ctx.globalAlpha=(1-u)*ma;ctx.strokeStyle=C.down;ctx.lineWidth=2.5;pill(x,yy,mw+10+u*26,mh+10+u*18,null,C.down,2.5);ctx.globalAlpha=1}
+      if(Lv.up&&Lv.since<.7){const u=Lv.since/.7;ctx.globalAlpha=(1-u)*ma*.9;pill(x,yy,mw+8+u*22,mh+8+u*14,null,C.L[Lv.i],2);ctx.globalAlpha=1}
+    }
+    // canary ghost
+    if(can){
+      ctx.globalAlpha=ma*.9; ctx.setLineDash([3,3]); pill(colC(Lv.prev),yy,mw,mh,C.stage,C.muted,1.4); ctx.setLineDash([]); ctx.globalAlpha=1;
+      T("v4",colC(Lv.prev),yy+1,F(600,11.5,MONO),C.muted,"center","middle",ma);
+    }
+    // marker
+    ctx.globalAlpha=ma;
+    if(fr) pill(x,yy,mw,mh,C.stage,C.down,2); else pill(x,yy,mw,mh,C.L[li],can?C.ver:null,can?2.5:0);
+    ctx.globalAlpha=1;
+    T(LV[li][0],x,yy+1,F(750,ph?11.5:13,DISP),fr?C.down:C.onl,"center","middle",ma);
+    if(can) T(ph?"v5":"v5 canary",x-mw/2-7,yy+1,F(600,11,MONO),C.ver,"right","middle",ma);
+    hits.push({k:"mk",i,x:x-mw/2-4,y:yy-mh/2-4,w:mw+8,h:mh+8});
+  });
+}
+
+/* ---------- ledger strip ---------- */
+const WIN=[1,.5,.5];
+function counts(m){let a=0,v=0,o=0;for(let q=0;q<TK.length;q++){const t=TK[q];if(t.t>m)break;a++;if(t.rv)v++;if(m-t.t>=CL[t.c].w)o++}return [a*120,v*120,o*120]}
+function drawLedger(m,empty,msg){
+  const ph=phone,y0=L.ledY,lx0=L.lx0,lx1=L.lx1;
+  ctx.strokeStyle=C.line; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,y0-12); ctx.lineTo(L.w,y0-12); ctx.stroke();
+  T("TRACK RECORD LEDGER",L.pad,y0+12,F(600,11.5,MONO),C.ink,"left","alphabetic",1,"1.5px");
+  const tl=tw("TRACK RECORD LEDGER",F(600,11.5,MONO))+19*1.5;
+  T("append-only · replayable",L.pad+tl+10,y0+12,F(500,11.5,MONO),C.muted);
+  const [na,nv,no]=empty?[0,0,0]:counts(m);
+  const cs=`${fmt(na)} actions · ${fmt(nv)} verdicts · ${fmt(no)} verified · illustrative`;
+  if(ph) T(fit(cs,L.w-L.pad*2,F(500,11,MONO)),L.pad,y0+30,F(500,11,MONO),C.muted);
+  else T(fit(cs,lx1-L.pad-tl-200,F(500,11.5,MONO)),lx1,y0+12,F(500,11.5,MONO),C.muted,"right");
+  const ly0=y0+(ph?44:30),lh=ph?26:26,Wn=ph?2.5:3,t0=m-Wn,xo=t=>lx0+(t-t0)/Wn*(lx1-lx0);
+  for(let g=0;g<3;g++){
+    const ly=ly0+g*lh;
+    ctx.fillStyle=C.surface; rr(lx0,ly+2,lx1-lx0,lh-4,5); ctx.fill();
+    T(ph?AG[g][2]:AG[g][0],L.pad,ly+lh/2+1,F(600,ph?11.5:12.5,BODY),C.muted,"left","middle");
+    if(!empty){
+      const xs=Math.max(lx0,xo(m-WIN[g]));
+      ctx.globalAlpha=C.dark?.5:.6; ctx.fillStyle=C.line; rr(xs,ly+2,lx1-xs,lh-4,5); ctx.fill(); ctx.globalAlpha=1;
+    }
+  }
+  if(empty){
+    if(msg) T(fit(msg,lx1-lx0-16,F(600,ph?12.5:14,BODY)),(lx0+lx1)/2,ly0+lh*1.5+1,F(600,ph?12.5:14,BODY),C.muted,"center","middle");
+  }else{
+    for(let k=Math.ceil(Math.max(0,t0));k<=m;k++){const x=xo(k);if(x<lx0+2)continue;ctx.strokeStyle=C.line2;ctx.globalAlpha=.6;ctx.beginPath();ctx.moveTo(x,ly0);ctx.lineTo(x,ly0+3*lh);ctx.stroke();ctx.globalAlpha=1;T("M"+k,x,ly0+3*lh+12,F(500,10.5,MONO),C.faint,"center")}
+    for(let q=firstAt(t0);q<TK.length;q++){
+      const t=TK[q]; if(t.t>m) break;
+      const x=xo(t.t),ly=ly0+t.a*lh,age=m-t.t,ver=age>=CL[t.c].w||(t.bad&&age>=.03);
+      const fa=clamp((x-lx0)/40)*clamp((m-t.t)/.02+.3);
+      const th=lh-12,ty=ly+7;
+      ctx.globalAlpha=fa;
+      if(ver){ctx.fillStyle=t.bad?C.down:C.muted;ctx.fillRect(x-1.1,ty,t.bad?3:2.2,th)}
+      else{ctx.strokeStyle=C.faint;ctx.lineWidth=1;ctx.strokeRect(x-1.5,ty+.5,3,th-1)}
+      if(t.rv){ctx.fillStyle=t.vd===0?C.ink:t.vd===1?C.L[4]:C.down;ctx.beginPath();ctx.arc(x,ly+4.2,1.7,0,7);ctx.fill()}
+      ctx.globalAlpha=1;
+    }
+    if(!ph){const xs=xo(m-1);ctx.strokeStyle=C.muted;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(xs,ly0-3);ctx.lineTo(xs,ly0-7);ctx.lineTo(lx1,ly0-7);ctx.lineTo(lx1,ly0-3);ctx.stroke()}
+  }
+  // legend
+  const lgY=ly0+3*lh+(ph?32:34);
+  const items=[["solid","held up"],["bad","reversed or complained"],["hollow",ph||empty?"awaiting outcome":"awaiting outcome (bracket: 30 days)"],["dot","human verdict"]];
+  let x=lx0,y=lgY;
+  if(ph){x=L.pad}
+  items.forEach((it,ix)=>{
+    if(ph&&ix===2){x=L.pad;y=lgY+18}
+    if(it[0]==="solid"){ctx.fillStyle=C.muted;ctx.fillRect(x,y-10,2.5,12)} else if(it[0]==="bad"){ctx.fillStyle=C.down;ctx.fillRect(x,y-10,3,12)}
+    else if(it[0]==="hollow"){ctx.strokeStyle=C.faint;ctx.lineWidth=1;ctx.strokeRect(x-.5,y-10,3,12)} else {ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(x+1.5,y-4,2.2,0,7);ctx.fill()}
+    T(it[1],x+10,y,F(500,11.5,MONO),C.muted); x+=tw(it[1],F(500,11.5,MONO))+30;
+  });
+}
+
+/* ---------- main draw ---------- */
+function draw(){
+  hits=[];
+  ctx.clearRect(0,0,W,H); ctx.fillStyle=C.stage; ctx.fillRect(0,0,W,H);
+  const p=pNow(),m=mNow();
+  drawAxis(m);
+  if(ch===0){drawDayOne(1);drawLedger(m,true,phone?"No track record kept.":"No track record kept. Nothing to base a promotion on.");return}
+  let a=1,grow=1,drop,hl=-1;
+  if(ch===1){
+    const f=clamp(p/.16); if(f<1) drawDayOne(1-f);
+    grow=ease(clamp((p-.08)/.28)); a=clamp((p-.06)/.2); drop=clamp((p-.3)/.38);
+    if(p>.3) hl=Math.min(5,Math.floor((p-.3)/.62*6));
+  }
+  drawHead(a,grow,hl);
+  if(a>0) drawRows(m,{a,drop,focus:focusIds()});
+  drawLedger(m,ch===1,ch===1?"Recording starts with the first action.":"");
+}
+
+/* ---------- panel ---------- */
+function headHTML(k){
+  const c=CH[k];
+  return `<div class="pk">${k<XP?`Chapter ${String(k+1).padStart(2,"0")} of 07`:"Explore"} · <span id="pm"></span></div><h3>${k<XP?c.t:"Explore the wall"}</h3><p class="pn">${k<XP?c.x:"Click any row on the wall, or pick a class here. Drag the slider to replay its history."}</p>`;
+}
+function envHTML(){return `<div class="card envc"><div class="eh"><span>Envelope · <span id="e-n"></span></span><span class="mut" id="e-l"></span></div><div class="envg"><svg viewBox="0 0 170 124" id="e-svg" aria-hidden="true"></svg><dl class="lim"><div><dt>Value cap</dt><dd id="e-cap"></dd></div><div><dt>Rate</dt><dd id="e-rate"></dd></div><div><dt>Tools</dt><dd id="e-tool"></dd></div><div><dt>Segments</dt><dd id="e-seg"></dd></div></dl></div></div>`}
+function traceHTML(t){return `<div class="card trc"><div class="eh"><span>${t||"Level over 14 months"}</span><span class="mut">slow up, fast down</span></div><svg viewBox="0 0 320 140" id="t-svg" aria-hidden="true"></svg></div>`}
+let envKey="",trKey="",prevEnv=null;
+function envTick(c,m){
+  const S=$("#e-svg"); if(!S) return;
+  const Lv=lvAt(c,m),fr=isFrozen(c,m),f=Lv?Lv.f:0,li=Lv?Lv.i:0;
+  const key=c.id+"|"+f.toFixed(3)+"|"+fr+"|"+capAt(c,li,m);
+  if(key===envKey) return; envKey=key;
+  let s=`<defs><pattern id="hz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.5" height="6" style="fill:var(--down)"/></pattern></defs>`;
+  for(let i=5;i>=0;i--){const w=44+i*24,h=w*.68;s+=`<rect x="${85-w/2}" y="${62-h/2}" width="${w}" height="${h}" rx="7" style="fill:none;stroke:var(--l${i});stroke-opacity:.6;stroke-dasharray:3 3"/>`}
+  if(Lv){
+    const w=44+f*24,h=w*.68,rl=Math.round(f);
+    if(fr) s+=`<rect x="${85-w/2}" y="${62-h/2}" width="${w}" height="${h}" rx="7" style="fill:url(#hz);fill-opacity:.5;stroke:var(--down);stroke-width:2"/><text x="85" y="66" text-anchor="middle" style="font:700 11px var(--f-mono);fill:var(--down)">FROZEN</text>`;
+    else s+=`<rect x="${85-w/2}" y="${62-h/2}" width="${w}" height="${h}" rx="7" style="fill:var(--l${rl});fill-opacity:.26;stroke:var(--l${rl});stroke-width:2.2"/><text x="85" y="67" text-anchor="middle" style="font:800 15px var(--f-disp);fill:var(--l${rl})">L${rl}</text>`;
+  }
+  S.innerHTML=s;
+  const vals=fr?["frozen","0 an hour","none","none"]:[capAt(c,li,m),rateAt(c,li),TOOLS[li],segAt(c,li)];
+  const ids=["e-cap","e-rate","e-tool","e-seg"];
+  ids.forEach((id,q)=>{const el=$("#"+id); if(!el) return; if(el.textContent!==vals[q]){const was=el.textContent;el.textContent=vals[q];el.className=fr?"dn":(was&&prevEnv===c.id?"ch":"")}});
+  prevEnv=c.id;
+  const n=$("#e-n"); if(n) n.textContent=c.id+" · "+c.cx; const el=$("#e-l"); if(el) el.textContent=Lv?(fr?"frozen":LV[li][0]+" "+LV[li][1]):"not launched";
+}
+function traceTick(c,m){
+  const S=$("#t-svg"); if(!S) return;
+  const key=c.id+"|"+m.toFixed(2); if(key===trKey) return; trKey=key;
+  const X=v=>30+v/14*282,Y=l=>12+(5-l)*20;
+  let s="";
+  for(let l=0;l<6;l++) s+=`<line x1="30" x2="312" y1="${Y(l)}" y2="${Y(l)}" style="stroke:var(--line)"/><text x="4" y="${Y(l)+3.5}" style="font:700 9.5px var(--f-mono);fill:var(--l${l})">L${l}</text>`;
+  for(let v=0;v<=14;v+=2) s+=`<text x="${X(v)}" y="136" text-anchor="middle" style="font:500 9px var(--f-mono);fill:var(--faint)">${v}</text>`;
+  if(c.fz&&m>c.fz[0]) s+=`<rect x="${X(c.fz[0])}" y="8" width="${Math.max(1,X(Math.min(m,c.fz[1]))-X(c.fz[0]))}" height="108" style="fill:var(--down);fill-opacity:.15"/>`;
+  c.k.forEach((k,j)=>{if(k[2]==="v5"&&m>k[0]) s+=`<rect x="${X(k[0])}" y="8" width="${Math.max(1,X(Math.min(m,k[0]+1.5))-X(k[0]))}" height="108" style="fill:var(--ver);fill-opacity:.15"/>`});
+  const s0=c.k[0][0],pts=[];
+  for(let v=s0;v<=Math.min(m,14)+1e-6;v+=.04){const Lv=lvAt(c,v);pts.push([v,Lv.f])}
+  if(pts.length){const Lv=lvAt(c,Math.min(m,14));pts.push([Math.min(m,14),Lv.f])}
+  let seg=[],key0=null;
+  const flush=()=>{if(seg.length>1) s+=`<polyline points="${seg.map(q=>X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join(" ")}" style="fill:none;stroke:var(--${key0});stroke-width:${key0==="down"?2.6:2.6};stroke-linejoin:round"/>`};
+  for(let q=0;q<pts.length;q++){
+    const kk=q>0&&pts[q][1]<pts[q-1][1]-.01?"down":"l"+Math.round(pts[q][1]);
+    if(kk!==key0){flush();seg=q>0?[pts[q-1]]:[];key0=kk}
+    seg.push(pts[q]);
+  }
+  flush();
+  if(m<14) s+=`<line x1="${X(m)}" x2="${X(m)}" y1="6" y2="118" style="stroke:var(--ink);stroke-opacity:.45;stroke-dasharray:2 3"/>`;
+  if(pts.length){const lp=pts[pts.length-1];s+=`<circle cx="${X(lp[0])}" cy="${Y(lp[1])}" r="4" style="fill:var(--l${Math.round(lp[1])});stroke:var(--surface);stroke-width:1.5"/>`}
+  S.innerHTML=s;
+}
+function renderPanel(){
+  envKey="";trKey="";prevEnv=null;
+  let h=headHTML(ch),inst="";
+  if(ch===0) inst=`<ul class="miss"><li><b>No unit smaller than the agent</b>It is trusted for everything it can reach, or for nothing.</li><li><b>No record of outcomes</b>Nobody learns whether approved actions held up a month later.</li><li><b>No automatic way back</b>Taking access away needs someone to notice, and a meeting.</li></ul>`;
+  if(ch===1) inst=`<ol class="lad" id="lad">${LV.map((l,i)=>`<li style="--lc:var(--l${i})"><span class="c">${l[0]}</span><span class="t"><b>${l[1]}.</b> ${LVS[i]} <span class="s">${l[2]}</span></span></li>`).join("")}</ol>`;
+  if(ch===2) inst=`<div class="card rec"><div class="rh">Ledger record · A1-004213</div><dl>
+    <dt>Action</dt><dd>Refund $38 on order 7741, late delivery</dd>
+    <dt>Context</dt><dd class="mono">UK · carrier scan 3 days late · policy v12 · agent v4 · level L1</dd>
+    <dt>Human verdict</dt><dd id="r-v" class="wait">Approved by C. Mwangi in 41 s</dd>
+    <dt>Verification</dt><dd id="r-w" class="wait"><div class="pbar"><i id="r-b"></i></div><span class="mono" id="r-d">day 0 of 30</span></dd>
+    <dt>Outcome</dt><dd id="r-o" class="wait">awaiting</dd></dl></div>
+    <p class="mono" style="margin:0">Only verified outcomes count toward a promotion.</p>`;
+  if(ch===3) inst=`<div class="card"><div class="rh">Promotion Board · A1 · illustrative</div><table class="brd" id="brd"><tbody>
+    ${[["Verified actions","4,812","≥ 2,000"],["Agreement with people","97.8%","≥ 95%"],["Edited by people","3.1%","≤ 5%"],["Reversed or complained","0.6%","≤ 1%"],["Severe incidents","0","0"]].map(r=>`<tr class="w"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="ck"></span></td></tr>`).join("")}
+    </tbody></table><div class="recl hide" id="b-r">Recommendation: <b>L2 → L3 Monitored</b></div>
+    <div class="sign hide" id="b-s"><b>Approved · H. Okafor</b>Head of Customer Operations, UK · month 6</div></div>${envHTML()}`;
+  if(ch===4) inst=`<div class="card desk"><div class="rh dn">Oversight Desk · alert</div><p class="al">Price agent · clearance markdown up to 20% · US</p><ul>
+    <li id="d1" class="hide">312 items marked down 40% in 47 minutes</li><li id="d2" class="hide">Automatic demotion: L3 to L1, at once</li>
+    <li id="d3" class="hide">Envelope: cap 20% to 10%, rate 1,200 to 200 an hour</li><li id="d4" class="hide">Class frozen by D. Reyes, Pricing Operations, US</li>
+    <li id="d5" class="hide g">Other Price agent classes keep their levels</li></ul><p class="mono" style="margin:10px 0 0">Illustrative incident.</p></div>${traceHTML("C1 · level over 14 months")}`;
+  if(ch===5) inst=`<div class="card"><div class="rh vr">Model change · Care agent · v4 to v5</div><table class="vt"><thead><tr><th>Class</th><th>v4</th><th>v5 start</th><th>Restored</th></tr></thead><tbody>
+    <tr><td>A1 · UK refunds</td><td class="lc" style="--lc:var(--l3)">L3</td><td class="lc" style="--lc:var(--l2)">L2</td><td class="lc wt rs" style="--lc:var(--l3)">L3</td></tr>
+    <tr><td>A2 · Brazil refunds</td><td class="lc" style="--lc:var(--l2)">L2</td><td class="lc" style="--lc:var(--l1)">L1</td><td class="lc wt rs" style="--lc:var(--l2)">L2</td></tr>
+    <tr><td>A3 · vouchers</td><td class="lc" style="--lc:var(--l4)">L4</td><td class="lc" style="--lc:var(--l3)">L3</td><td class="lc wt rs" style="--lc:var(--l4)">L4</td></tr></tbody></table>
+    <div style="margin-top:12px"><div class="eh"><span>Canary · v5 on 10% of traffic</span><span class="mut" id="c-w">week 0 of 6</span></div><div class="pbar"><i id="c-b" style="background:var(--ver)"></i></div><span class="mono" id="c-a">agreement with v4: measuring</span></div>
+    <p class="mono hide" id="c-r" style="margin:10px 0 0;color:var(--l3)">Evidence matched for six weeks. Levels restored, v4 retired.</p></div>`;
+  if(ch===6){
+    let ups=0,dn=0; CL.forEach(c=>c.k.forEach((k,j)=>{if(j>0){if(k[1]>c.k[j-1][1])ups++;else if(k[2]!=="v5")dn++}}));
+    inst=`<div class="card"><div class="eh"><span>Classes per level, now</span><span class="mut">month 14</span></div><div class="dist" id="dist" style="margin-top:10px"></div></div>
+    <ul class="rules"><li><b>Slow up, fast down.</b> ${ups} promotions in 14 months, each after weeks of evidence. ${dn} incident demotion, applied at once.</li>
+    <li><b>Version-aware.</b> Model v5 started a level lower on 10% of traffic and proved itself in six weeks.</li>
+    <li><b>Sampling never zero.</b> Even the L5 reorder class keeps a 0.5% audit sample.</li>
+    <li><b>Context doesn't transfer.</b> Brazil refunds started at L0 while the same refunds in the UK were at L2.</li></ul>`;
+  }
+  if(ch===XP) inst=`<div class="xc"><label>Action class<select id="xs">${CL.map(c=>`<option value="${c.id}"${c.id===sel?" selected":""}>${c.id} · ${c.n} · ${c.cx}</option>`).join("")}</select></label>
+    <label>Month <span id="xmv"></span><input type="range" id="xr" min="0" max="14" step="0.1" value="${xm}"></label></div>
+    <div class="facts" id="xf"></div>${envHTML()}${traceHTML()}<ul class="hist" id="xh"></ul>`;
+  pnl.innerHTML=h+`<div class="inst">${inst}</div>`;
+  if(ch===XP){
+    $("#xs").addEventListener("change",e=>{sel=e.target.value;envKey="";trKey="";prevEnv=null;histKey=""});
+    $("#xr").addEventListener("input",e=>{xm=+e.target.value});
+  }
+}
+let histKey="",distKey="";
+function panelTick(){
+  const p=pNow(),m=mNow(),pm=$("#pm");
+  if(pm) pm.textContent="Month "+Math.min(14,Math.floor(m+1e-6));
+  const show=(id,on)=>{const e=$("#"+id);if(e) e.classList.toggle(e.classList.contains("wait")||e.dataset.w?"wait":"hide",!on)};
+  if(ch===1){const lis=pnl.querySelectorAll(".lad li"),hl=p>.3?Math.min(5,Math.floor((p-.3)/.62*6)):-1;lis.forEach((li,i)=>{li.classList.toggle("on",i<=hl||hl<0&&false);li.classList.toggle("cur",i===hl)});if(hl<0)lis.forEach(li=>li.classList.add("on"))}
+  if(ch===2){
+    const v=$("#r-v"),w=$("#r-w"),o=$("#r-o"); if(!v) return;
+    v.classList.toggle("wait",p<.14); w.classList.toggle("wait",p<.2);
+    const d=Math.round(clamp((p-.22)/.56)*30); $("#r-b").style.width=(d/30*100)+"%"; $("#r-d").textContent="day "+d+" of 30";
+    const done=p>.8; o.classList.toggle("wait",!done); o.innerHTML=done?'<span class="okt">Held up.</span> No chargeback, no complaint.':"awaiting";
+  }
+  if(ch===3){
+    pnl.querySelectorAll("#brd tr").forEach((tr,i)=>tr.classList.toggle("w",p<.04+i*.055));
+    $("#b-r").classList.toggle("hide",p<.38); $("#b-s").classList.toggle("hide",p<.47);
+    envTick(byId("A1"),m);
+  }
+  if(ch===4){
+    [.17,.2,.24,.28,.52].forEach((t,i)=>{const e=$("#d"+(i+1));if(e) e.classList.toggle("hide",p<t)});
+    const d4=$("#d4"); if(d4) d4.textContent=m>=8.6?"Frozen for six days by D. Reyes. Resumed at L1, with the smaller envelope":"Class frozen by D. Reyes, Pricing Operations, US";
+    traceTick(byId("C1"),m);
+  }
+  if(ch===5){
+    const pr=clamp((m-11.5)/1.5),b=$("#c-b"); if(!b) return;
+    b.style.width=(pr*100)+"%"; $("#c-w").textContent="week "+Math.round(pr*6)+" of 6";
+    $("#c-a").textContent=m<11.5?"agreement with v4: not started":"agreement with v4 on the same cases: "+(91+7.4*ease(pr)).toFixed(1)+"%";
+    const done=m>=13; pnl.querySelectorAll(".rs").forEach(e=>e.classList.toggle("wt",!done)); $("#c-r").classList.toggle("hide",!done);
+  }
+  if(ch===6){
+    const cnt=[0,0,0,0,0,0]; CL.forEach(c=>{const Lv=lvAt(c,m);if(Lv)cnt[Lv.i]++});
+    const k=cnt.join(","); if(k!==distKey){distKey=k;$("#dist").innerHTML=cnt.map((n,i)=>`<div style="--lc:var(--l${i})"><b>${n}</b><i style="height:${n?n*18:0}px"></i><span>L${i}</span></div>`).join("")}
+  }
+  if(ch===XP){
+    const c=byId(sel),xr=$("#xr"); if(!xr) return;
+    if(document.activeElement!==xr) xr.value=xm; $("#xmv").textContent=xm.toFixed(1);
+    if($("#xs").value!==sel) $("#xs").value=sel;
+    envTick(c,m); traceTick(c,m);
+    const hk=sel+"|"+m.toFixed(1); if(hk!==histKey){histKey=hk;
+      const ci=CL.indexOf(c); let a=0,rv=0,ok=0,ver=0,bad=0;
+      for(const t of TK){if(t.t>m)break;if(t.c!==ci)continue;a++;if(t.rv){rv++;if(t.vd===0)ok++}if(m-t.t>=c.w){ver++;if(t.bad)bad++}}
+      const Lv=lvAt(c,m);
+      $("#xf").innerHTML=`<div><b>${fmt(a*120)}</b><span>actions</span></div><div><b>${rv?(ok/rv*100).toFixed(1)+"%":"n/a"}</b><span>approved as is</span></div><div><b>${ver?(bad/ver*100).toFixed(1)+"%":"n/a"}</b><span>reversed</span></div>`;
+      let hs=""; c.k.forEach((k,j)=>{if(k[0]>m)return; if(j===0){hs+=`<li><b>M${k[0]}</b>starts at ${LV[k[1]][0]} ${LV[k[1]][1]}</li>`;return}
+        const pv=c.k[j-1][1];
+        if(k[2]==="v5") hs+=`<li class="vr"><b>M${k[0]}</b>${LV[pv][0]} to ${LV[k[1]][0]} · model v5, canary on 10%</li>`;
+        else if(k[1]<pv) hs+=`<li class="dn"><b>M${k[0]}</b>${LV[pv][0]} to ${LV[k[1]][0]} · automatic demotion, class frozen</li>`;
+        else hs+=`<li><b>M${k[0]}</b>${LV[pv][0]} to ${LV[k[1]][0]} · ${k[1]>=3&&k[2]?"approved by "+k[2].split(",")[0]:"board, evidence met"}</li>`});
+      {const arr=hs.split("</li>").filter(Boolean);hs=arr.slice(-4).map(x=>x+"</li>").join("")}
+      if(c.why) hs+=`<li><b>Note</b>${c.why}</li>`;
+      if(!Lv) hs=`<li><b>M${c.k[0][0]}</b>this class launches in month ${c.k[0][0]}</li>`;
+      $("#xh").innerHTML=hs;
+    }
+  }
+}
+
+/* ---------- controls ---------- */
+const chaps=$("#chaps"),playBtn=$("#play");
+const chapEls=CH.map((c,i)=>{const b=document.createElement("button");b.className="chap";b.setAttribute("role","tab");b.innerHTML=`<b>${String(i+1).padStart(2,"0")}</b>${c.k}<span class="f"><i></i></span>`;b.addEventListener("click",()=>{go(i);setPlay(!RM)});chaps.appendChild(b);return b});
+const xb=document.createElement("button");xb.className="chap x";xb.setAttribute("role","tab");xb.textContent="Explore";xb.addEventListener("click",()=>{xm=ch<XP?mNow():xm;if(ch<XP&&mNow()<1)xm=14;go(XP)});chaps.appendChild(xb);
+function setPlay(v){playing=v;playBtn.textContent=v?"Pause":(ch===6&&cT>=CH[6].d-.01?"Replay":"Play")}
+function go(k){
+  ch=k;cT=RM&&k<XP?CH[k].d*.9999:0;
+  [...chapEls,xb].forEach((b,i)=>b.setAttribute("aria-current",i===k?"true":"false"));
+  if(k===XP) setPlay(false);
+  renderPanel(); panelTick();
+  const el=k<XP?chapEls[k]:xb; if(el.scrollIntoView&&vis) {const r=el.getBoundingClientRect(),pr=chaps.getBoundingClientRect(); if(r.left<pr.left||r.right>pr.right) chaps.scrollLeft+= (r.left-pr.left)-20}
+}
+playBtn.addEventListener("click",()=>{
+  if(ch===XP){go(0);setPlay(true);return}
+  if(!playing&&ch===6&&cT>=CH[6].d-.01){go(0);setPlay(true);return}
+  setPlay(!playing);
+});
+$("#prev").addEventListener("click",()=>{go(ch===XP?6:Math.max(0,ch-1))});
+$("#next").addEventListener("click",()=>{go(ch>=6?XP:ch+1)});
+function updateFill(){chapEls.forEach((b,i)=>{b.querySelector(".f i").style.width=(ch===XP||i<ch?100:i===ch?pNow()*100:0)+"%"})}
+
+/* ---------- pointer ---------- */
+function pt(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+function hitAt(x,y){for(let q=hits.length-1;q>=0;q--){const h=hits[q];if(x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h)return h}return null}
+function scrubTo(x){xm=Math.round(clamp((x-L.ax0)/(L.ax1-L.ax0))*140)/10;if(ch!==XP)go(XP)}
+cv.addEventListener("pointerdown",e=>{const [x,y]=pt(e),h=hitAt(x,y);if(!h)return;if(h.k==="axis"){drag=true;cv.setPointerCapture(e.pointerId);scrubTo(x)}else if(ch>0&&(h.k==="row"||h.k==="mk")){const m=mNow();sel=CL[h.i].id;xm=Math.max(m,lvAt(CL[h.i],m)?0:CL[h.i].k[0][0]);if(ch===1&&m<1)xm=14;if(ch===XP){envKey="";trKey="";prevEnv=null;histKey=""}go(XP)}});
+cv.addEventListener("pointermove",e=>{const [x,y]=pt(e);if(drag){scrubTo(x);return}const h=hitAt(x,y);hover=-1;
+  if(h&&(h.k==="row"||h.k==="mk")&&ch>0&&e.pointerType==="mouse"){hover=h.i;const c=CL[h.i],m=mNow(),Lv=lvAt(c,m);
+    tip.innerHTML=`<b>${c.n}</b><span>${c.id} · ${AG[c.a][0]} · ${c.cx}</span>`+(Lv?`<span>${isFrozen(c,m)?"frozen by the Oversight Desk":LV[Lv.i][0]+" "+LV[Lv.i][1]+" · sampled "+LV[Lv.i][2]}</span><span>cap ${capAt(c,Lv.i,m)} · ${rateAt(c,Lv.i)}</span>`:`<span>launches in month ${c.k[0][0]}</span>`)+`<span>click to explore</span>`;
+    tip.hidden=false;const tw0=tip.offsetWidth,th0=tip.offsetHeight;tip.style.left=Math.min(W-tw0-8,x+16)+"px";tip.style.top=Math.max(4,Math.min(H-th0-4,y+14))+"px";cv.style.cursor="pointer"}
+  else{tip.hidden=true;cv.style.cursor=h&&h.k==="axis"?"ew-resize":"default"}});
+cv.addEventListener("pointerup",()=>{drag=false});
+cv.addEventListener("pointerleave",()=>{tip.hidden=true;hover=-1});
+cv.addEventListener("keydown",e=>{
+  if(e.key===" "){e.preventDefault();playBtn.click()}
+  else if(e.key==="ArrowRight"){e.preventDefault();if(ch===XP)xm=Math.min(14,xm+.25);else $("#next").click()}
+  else if(e.key==="ArrowLeft"){e.preventDefault();if(ch===XP)xm=Math.max(0,xm-.25);else $("#prev").click()}
+});
+
+/* ---------- static figures ---------- */
+$("#stairs").innerHTML=LV.map((l,i)=>`<div class="st" style="--lc:var(--l${i});min-height:${phoneStairs()?0:150+i*30}px"><span class="c">${l[0]}</span><b>${l[1]}</b><p>${LVD[i]}</p><em>sampled: ${l[2]}</em></div>`).join("");
+function phoneStairs(){return matchMedia("(max-width:640px)").matches}
+matchMedia("(max-width:640px)").addEventListener("change",()=>{document.querySelectorAll(".st").forEach((s,i)=>s.style.minHeight=phoneStairs()?"0px":(150+i*30)+"px")});
+const VIG=[
+ {k:"Banking · fictional",n:"Corvalle Bank",p:"Cross-border payments, with hubs in London, Singapore and Dubai",ag:"Payments-exceptions agent",
+  r:[["Repair a beneficiary field from the customer's own records",3,"window 30 days: recalls and returns"],["Re-route a payment rejected by a closed correspondent route",2,""],["Return a payment that can't be applied",2,""],["Any payment above $250,000",1,"a person approves every one"],["Release a payment held by a sanctions alert",0,"stays with people; the agent's proposal is only compared"]],
+  note:"A newly added payment corridor starts at L0 for repairs, even though the same class is at L3 in Singapore."},
+ {k:"Healthcare · fictional",n:"Ashwick Health Network",p:"A hospital network in Toronto, Manchester and Perth",ag:"Appointment-rescheduling agent",
+  r:[["Move a routine follow-up within the same clinician's list, up to 7 days",3,"window 14 days: did the patient attend?"],["Offer a freed slot to the next patient on the waiting list",3,""],["Move an appointment to another site",2,""],["Reschedule an oncology or urgent-referral appointment",1,"clinical priority stays with a person"],["Cancel an appointment",0,""]],
+  note:"A missed urgent appointment counts as a severe incident: the class drops a level at once and the desk is alerted."},
+ {k:"Telecom · fictional",n:"Norrvik Telecom",p:"A mobile operator in Nigeria, Brazil and Indonesia",ag:"Network auto-remediation agent",
+  r:[["Restart a radio unit at night, when traffic is low",4,"window 24 hours: alarm cleared, no repeat"],["Roll back a configuration change made in the last 24 hours",3,""],["Re-route traffic between neighbouring cells",2,""],["Change a core network element",1,""],["Act during a declared major incident",0,"people lead; the agent proposes"]],
+  note:"A new vendor software release counts as a version change: the restart class drops to L3 with a canary on 5% of sites."},
+];
+$("#vig").innerHTML=VIG.map(v=>`<article class="vg"><div class="k">${v.k}</div><h3>${v.n}</h3><p class="ag">${v.p}. <b>${v.ag}.</b></p><ul class="acl">${v.r.map(r=>`<li style="--lc:var(--l${r[1]})"><span>${r[0]}</span><span class="ml" aria-label="level L${r[1]}">${[0,1,2,3,4,5].map(i=>`<i class="${i===r[1]?"on":""}"></i>`).join("")}<em>L${r[1]}</em></span>${r[2]?`<small>${r[2]}</small>`:""}</li>`).join("")}</ul><p class="note">${v.note}</p></article>`).join("");
+
+/* ---------- loop ---------- */
+function frame(ts){
+  const dt=Math.min(.05,last?(ts-last)/1000:0); last=ts;
+  idle++;
+  if(vis){
+    if(!RM) clock+=dt;
+    if(playing&&ch<XP){cT+=dt;if(cT>=CH[ch].d){if(ch<6)go(ch+1);else{cT=CH[6].d;setPlay(false)}}}
+  }
+  if(vis||idle%30===0){draw(); updateFill(); panelTick()}
+  requestAnimationFrame(frame);
+}
+function boot(){
+  readColors(); layout();
+  if(RM){go(6);setPlay(false)} else go(0);
+  requestAnimationFrame(frame);
+}
+new ResizeObserver(()=>{layout();if(C.L)draw()}).observe(cvw);
+const io=new IntersectionObserver(es=>{es.forEach(e=>{vis=e.isIntersecting})},{rootMargin:"120px"}); io.observe($("#stage"));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{readColors();envKey="";trKey=""});
+new MutationObserver(()=>{readColors();envKey="";trKey=""}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{readColors()});
+window.__pa={go:(k,p)=>{go(k);cT=CH[k]?CH[k].d*p:0;setPlay(false)},explore:(id,m)=>{sel=id;xm=m;go(XP)},state:()=>({ch,cT,m:mNow()}),name:NAME};
+boot();
+})();
+</script>
+
+</body>
+</html>

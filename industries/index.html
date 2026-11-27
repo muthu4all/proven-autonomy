@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy · industry illustrations</title>
+<meta name="description" content="Three illustrations with fictional companies: a bank's payments exceptions agent, a hospital network's appointment rescheduling agent and a telecom operator's network remediation agent.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/industries/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy · a bank, a hospital network, a telecom operator">
+<meta property="og:description" content="Action classes, levels, envelopes, a promotion and a demotion in three industries. Fictional companies, illustrative numbers.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/industries/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/assets/og/industries.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Proven Autonomy · a bank, a hospital network, a telecom operator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proven Autonomy · a bank, a hospital network, a telecom operator">
+<meta name="twitter:description" content="Action classes, levels, envelopes, a promotion and a demotion in three industries. Fictional companies, illustrative numbers.">
+<meta name="twitter:image" content="https://muthu4all.github.io/proven-autonomy/assets/og/industries.png">
+<meta name="theme-color" content="#0A1220">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pa.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="19" width="8" height="11" rx="2" class="f-l1"/><rect x="12" y="11" width="8" height="19" rx="2" class="f-l3"/><rect x="22" y="3" width="8" height="27" rx="2" class="f-l5"/></svg>Proven Autonomy</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Overview</a></li>
+    <li><a class="link" href="../architecture/">Architecture</a></li>
+    <li><a class="link" href="../spec/">Spec</a></li>
+    <li><a class="link" href="../industries/" aria-current="page">Industries</a></li>
+    <li><a class="link" href="../explore/">Explore</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+  </ul></nav>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:20px">
+  <div class="eyebrow">Industry illustrations</div>
+  <h1>One agent,<br>many levels</h1>
+  <p class="lede">Three <strong>fictional companies</strong>, each running one AI agent that holds a different level for each kind of action and each place it works. Read across a row and you see the point of the architecture: <em>the same agent is trusted to act alone on one task and only to draft on the next</em>.</p>
+  <p><span class="illus">Illustrative · fictional companies · figures invented</span></p>
+  <div class="jump">
+    <a class="btn" href="#bank">Bank · payments exceptions</a>
+    <a class="btn" href="#hospital">Hospital network · rescheduling</a>
+    <a class="btn" href="#telecom">Telecom · network remediation</a>
+  </div>
+</section>
+
+<section class="block" id="bank" aria-labelledby="bank-h">
+  <div class="head">
+    <h2 id="bank-h">Corvalle Bank</h2>
+    <p>A fictional retail and commercial bank operating in the UK, the EU and Singapore. Its payments exceptions agent works the queue of outbound and incoming payments that failed automated processing. Thousands of exceptions a day, most of them dull, a few of them dangerous.</p>
+  </div>
+  <div class="co">
+    <figure class="figure">
+      <div class="scroll-x">
+<svg viewBox="0 0 966 418" role="img" aria-labelledby="bk-t bk-d" class="diagram wide">
+<title id="bk-t">Corvalle Bank: autonomy by action class and context</title>
+<desc id="bk-d">Five columns. Repair a payment field: UK at L2 after an automatic demotion from L3, EU promoted from L2 to L3, Singapore at L1 because trust does not transfer. Return an unapplied payment: UK at L2 with a cap at L3. Release a sanctions hold: L1, capped at L1.</desc>
+<defs><marker id="bk-u" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-l5"/></marker><marker id="bk-dn" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-down"/></marker></defs>
+<text x="58" y="319" text-anchor="end" class="t-mono f-l0" font-size="19" font-weight="700">L0</text>
+<text x="58" y="267" text-anchor="end" class="t-mono f-l1" font-size="19" font-weight="700">L1</text>
+<text x="58" y="215" text-anchor="end" class="t-mono f-l2" font-size="19" font-weight="700">L2</text>
+<text x="58" y="163" text-anchor="end" class="t-mono f-l3" font-size="19" font-weight="700">L3</text>
+<text x="58" y="111" text-anchor="end" class="t-mono f-l4" font-size="19" font-weight="700">L4</text>
+<text x="58" y="59" text-anchor="end" class="t-mono f-l5" font-size="19" font-weight="700">L5</text>
+<rect x="86" y="290" width="96" height="44" rx="8" class="f-l0 op-25"/>
+<rect x="86" y="238" width="96" height="44" rx="8" class="f-l1 op-25"/>
+<rect x="86" y="186" width="96" height="44" rx="8" class="f-l2"/>
+<text x="134.0" y="215" text-anchor="middle" class="t-onfill" font-size="17" font-weight="800">now</text>
+<rect x="86" y="134" width="96" height="44" rx="8" fill="none" class="s-l3" stroke-width="1.5"/>
+<rect x="86" y="82" width="96" height="44" rx="8" fill="none" class="s-l4" stroke-width="1.5"/>
+<rect x="86" y="30" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="80" y1="78" x2="188" y2="78" class="s-ink" stroke-width="3"/>
+<text x="134.0" y="68" text-anchor="middle" class="t-ink" font-size="14" font-weight="700">cap</text>
+<line x1="204" y1="156.0" x2="204" y2="202.0" class="s-down" stroke-width="5" stroke-linecap="round" marker-end="url(#bk-dn)"/>
+<text x="134.0" y="364" text-anchor="middle" class="t-ink" font-size="16" font-weight="700">Repair a field</text>
+<text x="134.0" y="385" text-anchor="middle" class="t-muted" font-size="16">UK</text>
+<rect x="256" y="290" width="96" height="44" rx="8" class="f-l0 op-25"/>
+<rect x="256" y="238" width="96" height="44" rx="8" class="f-l1 op-25"/>
+<rect x="256" y="186" width="96" height="44" rx="8" class="f-l2 op-25"/>
+<rect x="256" y="134" width="96" height="44" rx="8" class="f-l3"/>
+<text x="304.0" y="163" text-anchor="middle" class="t-onfill" font-size="17" font-weight="800">now</text>
+<rect x="256" y="82" width="96" height="44" rx="8" fill="none" class="s-l4" stroke-width="1.5"/>
+<rect x="256" y="30" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="250" y1="78" x2="358" y2="78" class="s-ink" stroke-width="3"/>
+<text x="304.0" y="68" text-anchor="middle" class="t-ink" font-size="14" font-weight="700">cap</text>
+<line x1="374" y1="208.0" x2="374" y2="162.0" class="s-l5" stroke-width="4" stroke-dasharray="2 6" stroke-linecap="round" marker-end="url(#bk-u)"/>
+<text x="304.0" y="364" text-anchor="middle" class="t-ink" font-size="16" font-weight="700">Repair a field</text>
+<text x="304.0" y="385" text-anchor="middle" class="t-muted" font-size="16">EU</text>
+<rect x="426" y="290" width="96" height="44" rx="8" class="f-l0 op-25"/>
+<rect x="426" y="238" width="96" height="44" rx="8" class="f-l1"/>
+<text x="474.0" y="267" text-anchor="middle" class="t-onfill" font-size="17" font-weight="800">now</text>
+<rect x="426" y="186" width="96" height="44" rx="8" fill="none" class="s-l2" stroke-width="1.5"/>
+<rect x="426" y="134" width="96" height="44" rx="8" fill="none" class="s-l3" stroke-width="1.5"/>
+<rect x="426" y="82" width="96" height="44" rx="8" fill="none" class="s-l4" stroke-width="1.5"/>
+<rect x="426" y="30" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="420" y1="78" x2="528" y2="78" class="s-ink" stroke-width="3"/>
+<text x="474.0" y="68" text-anchor="middle" class="t-ink" font-size="14" font-weight="700">cap</text>
+<text x="474.0" y="364" text-anchor="middle" class="t-ink" font-size="16" font-weight="700">Repair a field</text>
+<text x="474.0" y="385" text-anchor="middle" class="t-muted" font-size="16">Singapore</text>
+<rect x="596" y="290" width="96" height="44" rx="8" class="f-l0 op-25"/>
+<rect x="596" y="238" width="96" height="44" rx="8" class="f-l1 op-25"/>
+<rect x="596" y="186" width="96" height="44" rx="8" class="f-l2"/>
+<text x="644.0" y="215" text-anchor="middle" class="t-onfill" font-size="17" font-weight="800">now</text>
+<rect x="596" y="134" width="96" height="44" rx="8" fill="none" class="s-l3" stroke-width="1.5"/>
+<rect x="596" y="82" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<rect x="596" y="30" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="590" y1="130" x2="698" y2="130" class="s-ink" stroke-width="3"/>
+<text x="644.0" y="120" text-anchor="middle" class="t-ink" font-size="14" font-weight="700">cap</text>
+<text x="644.0" y="364" text-anchor="middle" class="t-ink" font-size="16" font-weight="700">Return unapplied</text>
+<text x="644.0" y="385" text-anchor="middle" class="t-muted" font-size="16">UK</text>
+<rect x="766" y="290" width="96" height="44" rx="8" class="f-l0 op-25"/>
+<rect x="766" y="238" width="96" height="44" rx="8" class="f-l1"/>
+<text x="814.0" y="267" text-anchor="middle" class="t-onfill" font-size="17" font-weight="800">now</text>
+<rect x="766" y="186" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<rect x="766" y="134" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<rect x="766" y="82" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<rect x="766" y="30" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="760" y1="234" x2="868" y2="234" class="s-ink" stroke-width="3"/>
+<text x="814.0" y="224" text-anchor="middle" class="t-ink" font-size="14" font-weight="700">cap</text>
+<text x="814.0" y="364" text-anchor="middle" class="t-ink" font-size="16" font-weight="700">Release sanctions</text>
+<text x="814.0" y="385" text-anchor="middle" class="t-muted" font-size="16">hold · all regions</text>
+</svg>
+      </div>
+      <figcaption><span class="swipe">Swipe sideways to see the whole diagram. </span>Filled cell: today's level. Dashed cells sit above the class's ceiling. Gold arrow: the latest promotion. Red arrow: the latest demotion.</figcaption>
+    </figure>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>Action class · context</th><th>Level</th><th>Envelope today</th></tr></thead>
+      <tbody>
+        <tr><td>Repair a payment field · UK</td><td><span class="lv l2">L2</span></td><td>Up to $2,500; flagged and 10% of repairs wait for a person; reversible only</td></tr>
+        <tr><td>Repair a payment field · EU</td><td><span class="lv l3">L3</span></td><td>Up to $5,000; weekdays 06:00 to 20:00; 5% reviewed after</td></tr>
+        <tr><td>Repair a payment field · Singapore</td><td><span class="lv l1">L1</span></td><td>Drafts only; every repair approved</td></tr>
+        <tr><td>Return an unapplied incoming payment · UK</td><td><span class="lv l2">L2</span></td><td>Up to $5,000; 400 a day; 15% wait for a person; ceiling L3</td></tr>
+        <tr><td>Release a sanctions hold · all regions</td><td><span class="lv l1">L1</span></td><td>Prepares the case; a qualified person decides every release; ceiling L1</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="story"><b class="h">Promotion · EU repairs, L2 to L3</b><p>After 68 days at L2 and 2,640 settled repairs, 99.7% held up through the 30-day window. Reviewers edited 1.2% of drafts and spent a median 41 seconds on each, so the agreement was real. The board recommended L3; the Head of Payments Operations and the Operational Risk Lead signed. The value cap rose from $2,500 to $5,000.</p></div>
+    <div class="story down"><b class="h">Demotion · UK repairs, L3 to L2, automatic</b><p>The agent replaced remittance references on 37 supplier payments for one corporate client with a format the client had retired a week earlier. The post-execution sample caught it within two hours. One high-severity incident fired the trigger: UK repairs dropped to L2 at once. The EU context kept its level, because its evidence is its own.</p></div>
+    <div class="story reset"><b class="h">New context · Singapore starts at L1</b><p>The same agent, model and prompt repair Singapore payments, but the schemes, formats and customers differ. Trust earned in London and Frankfurt doesn't transfer. Singapore climbs on its own record. Sanctions releases stay at L1 whatever the record shows, by bank policy.</p></div>
+  </div>
+</section>
+
+<section class="block" id="hospital" aria-labelledby="hosp-h">
+  <div class="head">
+    <h2 id="hosp-h">Ashwick Health Network</h2>
+    <p>A fictional network of hospitals and outpatient clinics in the UK, the UAE and Kenya. Its appointment agent handles rescheduling when clinics are cancelled or slots open up. Get it right and waiting lists move; get it wrong and a patient misses care.</p>
+  </div>
+  <div class="co">
+    <figure class="figure">
+      <div class="scroll-x">
+<svg viewBox="0 0 966 418" role="img" aria-labelledby="hp-t hp-d" class="diagram wide">
+<title id="hp-t">Ashwick Health Network: autonomy by action class and context</title>
+<desc id="hp-d">Offering an earlier slot from the cancellation list reached L4 in UK clinics. Rescheduling a routine follow-up is L3 in the UK, L2 in the UAE after a demotion, and L1 in Kenya where the context is new. Moving time-critical appointments is capped at L1.</desc>
+<defs><marker id="hp-u" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-l5"/></marker><marker id="hp-dn" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-down"/></marker></defs>
+<text x="58" y="319" text-anchor="end" class="t-mono f-l0" font-size="19" font-weight="700">L0</text>
+<text x="58" y="267" text-anchor="end" class="t-mono f-l1" font-size="19" font-weight="700">L1</text>
+<text x="58" y="215" text-anchor="end" class="t-mono f-l2" font-size="19" font-weight="700">L2</text>
+<text x="58" y="163" text-anchor="end" class="t-mono f-l3" font-size="19" font-weight="700">L3</text>
+<text x="58" y="111" text-anchor="end" class="t-mono f-l4" font-size="19" font-weight="700">L4</text>
+<text x="58" y="59" text-anchor="end" class="t-mono f-l5" font-size="19" font-weight="700">L5</text>
+<rect x="86" y="290" width="96" height="44" rx="8" class="f-l0 op-25"/>
+<rect x="86" y="238" width="96" height="44" rx="8" class="f-l1 op-25"/>
+<rect x="86" y="186" width="96" height="44" rx="8" class="f-l2 op-25"/>
+<rect x="86" y="134" width="96" height="44" rx="8" class="f-l3 op-25"/>
+<rect x="86" y="82" width="96" height="44" rx="8" class="f-l4"/>
+<text x="134.0" y="111" text-anchor="middle" class="t-onfill" font-size="17" font-weight="800">now</text>
+<rect x="86" y="30" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="80" y1="78" x2="188" y2="78" class="s-ink" stroke-width="3"/>
+<text x="134.0" y="68" text-anchor="middle" class="t-ink" font-size="14" font-weight="700">cap</text>
+<line x1="204" y1="156.0" x2="204" y2="110.0" class="s-l5" stroke-width="4" stroke-dasharray="2 6" stroke-linecap="round" marker-end="url(#hp-u)"/>
+<text x="134.0" y="364" text-anchor="middle" class="t-ink" font-size="16" font-weight="700">Earlier slot</text>
+<text x="134.0" y="385" text-anchor="middle" class="t-muted" font-size="16">UK clinics</text>
+<rect x="256" y="290" width="96" height="44" rx="8" class="f-l0 op-25"/>
+<rect x="256" y="238" width="96" height="44" rx="8" class="f-l1 op-25"/>
+<rect x="256" y="186" width="96" height="44" rx="8" class="f-l2 op-25"/>
+<rect x="256" y="134" width="96" height="44" rx="8" class="f-l3"/>
+<text x="304.0" y="163" text-anchor="middle" class="t-onfill" font-size="17" font-weight="800">now</text>
+<rect x="256" y="82" width="96" height="44" rx="8" fill="none" class="s-l4" stroke-width="1.5"/>
+<rect x="256" y="30" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="250" y1="78" x2="358" y2="78" class="s-ink" stroke-width="3"/>
+<text x="304.0" y="68" text-anchor="middle" class="t-ink" font-size="14" font-weight="700">cap</text>
+<text x="304.0" y="364" text-anchor="middle" class="t-ink" font-size="16" font-weight="700">Follow-up</text>
+<text x="304.0" y="385" text-anchor="middle" class="t-muted" font-size="16">UK clinics</text>
+<rect x="426" y="290" width="96" height="44" rx="8" class="f-l0 op-25"/>
+<rect x="426" y="238" width="96" height="44" rx="8" class="f-l1 op-25"/>
+<rect x="426" y="186" width="96" height="44" rx="8" class="f-l2"/>
+<text x="474.0" y="215" text-anchor="middle" class="t-onfill" font-size="17" font-weight="800">now</text>
+<rect x="426" y="134" width="96" height="44" rx="8" fill="none" class="s-l3" stroke-width="1.5"/>
+<rect x="426" y="82" width="96" height="44" rx="8" fill="none" class="s-l4" stroke-width="1.5"/>
+<rect x="426" y="30" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="420" y1="78" x2="528" y2="78" class="s-ink" stroke-width="3"/>
+<text x="474.0" y="68" text-anchor="middle" class="t-ink" font-size="14" font-weight="700">cap</text>
+<line x1="544" y1="156.0" x2="544" y2="202.0" class="s-down" stroke-width="5" stroke-linecap="round" marker-end="url(#hp-dn)"/>
+<text x="474.0" y="364" text-anchor="middle" class="t-ink" font-size="16" font-weight="700">Follow-up</text>
+<text x="474.0" y="385" text-anchor="middle" class="t-muted" font-size="16">UAE clinics</text>
+<rect x="596" y="290" width="96" height="44" rx="8" class="f-l0 op-25"/>
+<rect x="596" y="238" width="96" height="44" rx="8" class="f-l1"/>
+<text x="644.0" y="267" text-anchor="middle" class="t-onfill" font-size="17" font-weight="800">now</text>
+<rect x="596" y="186" width="96" height="44" rx="8" fill="none" class="s-l2" stroke-width="1.5"/>
+<rect x="596" y="134" width="96" height="44" rx="8" fill="none" class="s-l3" stroke-width="1.5"/>
+<rect x="596" y="82" width="96" height="44" rx="8" fill="none" class="s-l4" stroke-width="1.5"/>
+<rect x="596" y="30" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="590" y1="78" x2="698" y2="78" class="s-ink" stroke-width="3"/>
+<text x="644.0" y="68" text-anchor="middle" class="t-ink" font-size="14" font-weight="700">cap</text>
+<text x="644.0" y="364" text-anchor="middle" class="t-ink" font-size="16" font-weight="700">Follow-up</text>
+<text x="644.0" y="385" text-anchor="middle" class="t-muted" font-size="16">Kenya clinics</text>
+<rect x="766" y="290" width="96" height="44" rx="8" class="f-l0 op-25"/>
+<rect x="766" y="238" width="96" height="44" rx="8" class="f-l1"/>
+<text x="814.0" y="267" text-anchor="middle" class="t-onfill" font-size="17" font-weight="800">now</text>
+<rect x="766" y="186" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<rect x="766" y="134" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<rect x="766" y="82" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<rect x="766" y="30" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="760" y1="234" x2="868" y2="234" class="s-ink" stroke-width="3"/>
+<text x="814.0" y="224" text-anchor="middle" class="t-ink" font-size="14" font-weight="700">cap</text>
+<text x="814.0" y="364" text-anchor="middle" class="t-ink" font-size="16" font-weight="700">Time-critical</text>
+<text x="814.0" y="385" text-anchor="middle" class="t-muted" font-size="16">all clinics</text>
+</svg>
+      </div>
+      <figcaption><span class="swipe">Swipe sideways to see the whole diagram. </span>Time-critical appointments (oncology, antenatal, post-surgical checks) are capped at L1 by the network's clinical safety policy: the agent prepares, a coordinator decides.</figcaption>
+    </figure>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>Action class · context</th><th>Level</th><th>Envelope today</th></tr></thead>
+      <tbody>
+        <tr><td>Offer an earlier slot from the cancellation list · UK</td><td><span class="lv l4">L4</span></td><td>Same specialty and clinician grade; patient confirms; exceptions to the booking team</td></tr>
+        <tr><td>Reschedule a routine follow-up · UK</td><td><span class="lv l3">L3</span></td><td>Within 14 days of the original date; same clinician; 5% reviewed after</td></tr>
+        <tr><td>Reschedule a routine follow-up · UAE</td><td><span class="lv l2">L2</span></td><td>As UK, plus clinic-hours window; flagged and 10% wait for a coordinator</td></tr>
+        <tr><td>Reschedule a routine follow-up · Kenya</td><td><span class="lv l1">L1</span></td><td>Drafts only; coordinator approves each</td></tr>
+        <tr><td>Move a time-critical appointment · all</td><td><span class="lv l1">L1</span></td><td>Drafts only; ceiling L1</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="story"><b class="h">Promotion · earlier slots, UK, L3 to L4</b><p>Over 95 days the agent offered 6,200 earlier slots. Verified over a 14-day window, attendance for accepted slots matched booked appointments and there were no complaints above low severity. The Director of Outpatient Services and the Clinical Safety Officer signed L4. The sample dropped to 2%, plus a monthly review.</p></div>
+    <div class="story down"><b class="h">Demotion · follow-ups, UAE, L3 to L2, automatic</b><p>When clinic hours changed for the season, the agent kept offering slots in the old pattern. No-shows on rescheduled follow-ups rose past the policy limit within two weeks and the bad-outcome trigger dropped the UAE context to L2. A clinic-hours window was added to the envelope; the context is earning L3 back on fresh evidence.</p></div>
+    <div class="story reset"><b class="h">Why Kenya is at L1</b><p>Clinics opened in Nairobi this year. Different booking habits, more appointments confirmed by phone call, a different no-show pattern. The agent drafts and coordinators approve, and the board will have enough settled outcomes to consider L2 in about two months.</p></div>
+  </div>
+</section>
+
+<section class="block" id="telecom" aria-labelledby="tel-h">
+  <div class="head">
+    <h2 id="tel-h">Norrvik Telecom</h2>
+    <p>A fictional mobile and fibre operator in the Nordics and East Africa. Its network remediation agent watches alarms and fixes common faults before customers notice. Speed matters here, so does blast radius, and outcomes settle within a day.</p>
+  </div>
+  <div class="co">
+    <figure class="figure">
+      <div class="scroll-x">
+<svg viewBox="0 0 966 418" role="img" aria-labelledby="tc-t tc-d" class="diagram wide">
+<title id="tc-t">Norrvik Telecom: autonomy by action class and context</title>
+<desc id="tc-d">Restarting a radio cell off-peak is L4 in the Nordics and L3 in East Africa after an automatic demotion. Rerouting around a failed link was promoted to L2. Rolling back a core configuration change is L1, capped at L2. A new model version for Nordic cell restarts runs a canary one level down, at L3.</desc>
+<defs><marker id="tc-u" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-l5"/></marker><marker id="tc-dn" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-down"/></marker></defs>
+<text x="58" y="319" text-anchor="end" class="t-mono f-l0" font-size="19" font-weight="700">L0</text>
+<text x="58" y="267" text-anchor="end" class="t-mono f-l1" font-size="19" font-weight="700">L1</text>
+<text x="58" y="215" text-anchor="end" class="t-mono f-l2" font-size="19" font-weight="700">L2</text>
+<text x="58" y="163" text-anchor="end" class="t-mono f-l3" font-size="19" font-weight="700">L3</text>
+<text x="58" y="111" text-anchor="end" class="t-mono f-l4" font-size="19" font-weight="700">L4</text>
+<text x="58" y="59" text-anchor="end" class="t-mono f-l5" font-size="19" font-weight="700">L5</text>
+<rect x="86" y="290" width="96" height="44" rx="8" class="f-l0 op-25"/>
+<rect x="86" y="238" width="96" height="44" rx="8" class="f-l1 op-25"/>
+<rect x="86" y="186" width="96" height="44" rx="8" class="f-l2 op-25"/>
+<rect x="86" y="134" width="96" height="44" rx="8" class="f-l3 op-25"/>
+<rect x="86" y="82" width="96" height="44" rx="8" class="f-l4"/>
+<text x="134.0" y="111" text-anchor="middle" class="t-onfill" font-size="17" font-weight="800">now</text>
+<rect x="86" y="30" width="96" height="44" rx="8" fill="none" class="s-l5" stroke-width="1.5"/>
+<text x="134.0" y="364" text-anchor="middle" class="t-ink" font-size="16" font-weight="700">Restart a cell</text>
+<text x="134.0" y="385" text-anchor="middle" class="t-muted" font-size="16">Nordics, off-peak</text>
+<rect x="256" y="290" width="96" height="44" rx="8" class="f-l0 op-25"/>
+<rect x="256" y="238" width="96" height="44" rx="8" class="f-l1 op-25"/>
+<rect x="256" y="186" width="96" height="44" rx="8" class="f-l2 op-25"/>
+<rect x="256" y="134" width="96" height="44" rx="8" class="f-l3"/>
+<text x="304.0" y="163" text-anchor="middle" class="t-onfill" font-size="17" font-weight="800">now</text>
+<rect x="256" y="82" width="96" height="44" rx="8" fill="none" class="s-l4" stroke-width="1.5"/>
+<rect x="256" y="30" width="96" height="44" rx="8" fill="none" class="s-l5" stroke-width="1.5"/>
+<line x1="374" y1="104.0" x2="374" y2="150.0" class="s-down" stroke-width="5" stroke-linecap="round" marker-end="url(#tc-dn)"/>
+<text x="304.0" y="364" text-anchor="middle" class="t-ink" font-size="16" font-weight="700">Restart a cell</text>
+<text x="304.0" y="385" text-anchor="middle" class="t-muted" font-size="16">East Africa</text>
+<rect x="426" y="290" width="96" height="44" rx="8" class="f-l0 op-25"/>
+<rect x="426" y="238" width="96" height="44" rx="8" class="f-l1 op-25"/>
+<rect x="426" y="186" width="96" height="44" rx="8" class="f-l2"/>
+<text x="474.0" y="215" text-anchor="middle" class="t-onfill" font-size="17" font-weight="800">now</text>
+<rect x="426" y="134" width="96" height="44" rx="8" fill="none" class="s-l3" stroke-width="1.5"/>
+<rect x="426" y="82" width="96" height="44" rx="8" fill="none" class="s-l4" stroke-width="1.5"/>
+<rect x="426" y="30" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="420" y1="78" x2="528" y2="78" class="s-ink" stroke-width="3"/>
+<text x="474.0" y="68" text-anchor="middle" class="t-ink" font-size="14" font-weight="700">cap</text>
+<line x1="544" y1="260.0" x2="544" y2="214.0" class="s-l5" stroke-width="4" stroke-dasharray="2 6" stroke-linecap="round" marker-end="url(#tc-u)"/>
+<text x="474.0" y="364" text-anchor="middle" class="t-ink" font-size="16" font-weight="700">Reroute around</text>
+<text x="474.0" y="385" text-anchor="middle" class="t-muted" font-size="16">a failed link</text>
+<rect x="596" y="290" width="96" height="44" rx="8" class="f-l0 op-25"/>
+<rect x="596" y="238" width="96" height="44" rx="8" class="f-l1"/>
+<text x="644.0" y="267" text-anchor="middle" class="t-onfill" font-size="17" font-weight="800">now</text>
+<rect x="596" y="186" width="96" height="44" rx="8" fill="none" class="s-l2" stroke-width="1.5"/>
+<rect x="596" y="134" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<rect x="596" y="82" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<rect x="596" y="30" width="96" height="44" rx="8" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="590" y1="182" x2="698" y2="182" class="s-ink" stroke-width="3"/>
+<text x="644.0" y="172" text-anchor="middle" class="t-ink" font-size="14" font-weight="700">cap</text>
+<text x="644.0" y="364" text-anchor="middle" class="t-ink" font-size="16" font-weight="700">Roll back a core</text>
+<text x="644.0" y="385" text-anchor="middle" class="t-muted" font-size="16">config change</text>
+<rect x="766" y="290" width="96" height="44" rx="8" class="f-l0 op-25"/>
+<rect x="766" y="238" width="96" height="44" rx="8" class="f-l1 op-25"/>
+<rect x="766" y="186" width="96" height="44" rx="8" class="f-l2 op-25"/>
+<rect x="766" y="134" width="96" height="44" rx="8" class="f-l3"/>
+<text x="814.0" y="163" text-anchor="middle" class="t-onfill" font-size="17" font-weight="800">now</text>
+<rect x="766" y="82" width="96" height="44" rx="8" fill="none" class="s-l4" stroke-width="1.5"/>
+<rect x="766" y="30" width="96" height="44" rx="8" fill="none" class="s-l5" stroke-width="1.5"/>
+<line x1="884" y1="104.0" x2="884" y2="150.0" class="s-down" stroke-width="5" stroke-linecap="round" marker-end="url(#tc-dn)"/>
+<text x="814.0" y="364" text-anchor="middle" class="t-ink" font-size="16" font-weight="700">Restart a cell</text>
+<text x="814.0" y="385" text-anchor="middle" class="t-muted" font-size="16">Nordics, new model</text>
+</svg>
+      </div>
+      <figcaption><span class="swipe">Swipe sideways to see the whole diagram. </span>Restarting a cell can reach L5 in principle; rolling back a core configuration is capped at L2 because one wrong rollback can take down a region.</figcaption>
+    </figure>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>Action class · context</th><th>Level</th><th>Envelope today</th></tr></thead>
+      <tbody>
+        <tr><td>Restart a radio cell · Nordics</td><td><span class="lv l4">L4</span></td><td>One cell at a time; 01:00 to 05:00 local; not hospitals or emergency-service sites; 2% reviewed after</td></tr>
+        <tr><td>Restart a radio cell · East Africa</td><td><span class="lv l3">L3</span></td><td>As Nordics, plus no sites on battery power; 5% reviewed after</td></tr>
+        <tr><td>Reroute traffic around a failed link</td><td><span class="lv l2">L2</span></td><td>Pre-approved backup paths only; flagged and 10% wait for the network operations centre</td></tr>
+        <tr><td>Roll back a core configuration change</td><td><span class="lv l1">L1</span></td><td>Drafts the rollback; an engineer runs it; ceiling L2</td></tr>
+        <tr><td>Restart a radio cell · Nordics, new model</td><td><span class="lv l3">L3</span></td><td>Canary on 5% of restarts for 14 days, sampling tripled</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="story"><b class="h">Promotion · rerouting, L1 to L2</b><p>After 45 days and 1,150 settled reroutes, engineers had approved 96% of the agent's drafts unedited and none caused a customer-impacting incident within 24 hours. The head of the network operations centre signed L2: the agent now acts on pre-approved backup paths, and anything unusual still waits for an engineer.</p></div>
+    <div class="story down"><b class="h">Demotion · East Africa restarts, L4 to L3, automatic</b><p>During a spell of grid instability the agent restarted a cell at a site running on battery. It didn't come back; about 40,000 subscribers lost service for three hours. One high-severity incident dropped East African restarts to L3 within seconds. Sites on battery power are now outside the envelope. The Nordic context was unaffected.</p></div>
+    <div class="story reset"><b class="h">Version reset · a new model for restarts</b><p>When the agent moved to a newer model version, Nordic restarts stepped down from L4 to L3 and the new version took 5% of restarts as a canary, with triple sampling. After 14 days its record met the L4 criteria and the prior level was restored. The old version's track record was never handed over by default.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="cta">
+    <div><h2>Which of your agents should be at L3 by next year?</h2><p>Bring one agent you already run. Together we can split it into action classes and contexts, set ceilings and envelopes, and see what evidence each step would need.</p></div>
+    <div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a><a class="btn" href="../architecture/">Read the architecture</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div><b>Proven Autonomy</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and pages: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and schemas: MIT · <a href="https://github.com/muthu4all/proven-autonomy" target="_blank" rel="noopener">Source on GitHub</a> · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a></div>
+</footer>
+</div>
+</body>
+</html>

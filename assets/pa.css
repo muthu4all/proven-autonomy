@@ -1,0 +1,115 @@
+/* Proven Autonomy · components added on top of the shared Atlas site.css.
+   Colours come only from the tokens in site.css, so both themes follow automatically. */
+
+/* brand */
+.nav .brand{display:inline-flex;align-items:center;gap:10px}
+.nav .brand .mark{width:26px;height:26px;flex:none}
+
+/* text accents */
+.dn{color:var(--down)}
+.gold{color:var(--l5)} .teal{color:var(--l3)}
+.note{color:var(--muted);font-size:.9rem}
+
+/* hero with a figure */
+.hero-split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px 56px;align-items:center}
+.hero-split .hero-fig{margin:0}
+.hero-split h1{font-size:clamp(2.3rem,5.2vw,4.2rem)}
+.hero-fig figcaption{color:var(--muted);font-size:.88rem;margin-top:8px}
+
+/* grids */
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* level chips */
+.lv{display:inline-block;font:700 .8rem var(--f-mono);letter-spacing:.04em;border-radius:6px;padding:2px 8px;color:var(--bg);white-space:nowrap}
+.lv.l0{background:var(--l0)} .lv.l1{background:var(--l1)} .lv.l2{background:var(--l2)}
+.lv.l3{background:var(--l3)} .lv.l4{background:var(--l4)} .lv.l5{background:var(--l5)}
+.lv.down{background:var(--down)}
+.k.l0{color:var(--l0)} .k.l1{color:var(--l1)} .k.l2{color:var(--l2)} .k.l3{color:var(--l3)} .k.l4{color:var(--l4)} .k.l5{color:var(--l5)} .k.dn{color:var(--down)}
+
+/* problem panels */
+.panel{position:relative;padding-top:22px}
+.panel .sym{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;font:800 1.05rem var(--f-body);color:var(--bg)}
+.panel.bad{border-color:color-mix(in srgb,var(--down) 55%,var(--line))}
+.panel.bad .sym{background:var(--down)}
+.panel.good{border-color:color-mix(in srgb,var(--l3) 60%,var(--line))}
+.panel.good .sym{background:var(--l3)}
+.panel h3{font-size:1.3rem!important}
+.panel p{font-size:1rem!important;color:var(--ink)!important;opacity:.86}
+
+/* the five distinctive rules */
+.rules{display:grid;gap:12px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;border-top:4px solid var(--rc,var(--l3))}
+.rule .n{font:700 .78rem var(--f-mono);letter-spacing:.1em;color:var(--rc,var(--l3))}
+.rule h3{font-size:1.14rem;font-weight:740;font-stretch:106%;margin:8px 0 8px;line-height:1.15}
+.rule p{color:var(--muted);font-size:.93rem;margin:0}
+
+/* diagrams */
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 18px}
+.figure figcaption{color:var(--muted);font-size:.88rem;margin-top:10px}
+.swipe{display:none;font-weight:600;color:var(--ink)}
+.figure .scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+svg.diagram{display:block;width:100%;height:auto;font-family:var(--f-body)}
+svg.diagram .t-mono{font-family:var(--f-mono)}
+.t-ink{fill:var(--ink)} .t-muted{fill:var(--muted)} .f-muted{fill:var(--muted)} .s-muted{stroke:var(--muted)}
+.f-surface{fill:var(--surface-2)} .s-line{stroke:var(--line)} .s-ink{stroke:var(--ink)}
+.t-onfill{fill:var(--bg)}
+.f-l0{fill:var(--l0)} .f-l1{fill:var(--l1)} .f-l2{fill:var(--l2)} .f-l3{fill:var(--l3)} .f-l4{fill:var(--l4)} .f-l5{fill:var(--l5)} .f-down{fill:var(--down)}
+.s-l0{stroke:var(--l0)} .s-l1{stroke:var(--l1)} .s-l2{stroke:var(--l2)} .s-l3{stroke:var(--l3)} .s-l4{stroke:var(--l4)} .s-l5{stroke:var(--l5)} .s-down{stroke:var(--down)}
+.op-12{fill-opacity:.12} .op-18{fill-opacity:.18} .op-25{fill-opacity:.28} .op-55{fill-opacity:.55}
+
+/* ladder table */
+.ladder td:first-child{white-space:nowrap}
+.ladder td b{font-family:var(--f-disp);font-size:1.02rem}
+
+/* explorer feature */
+.explore-card{border:2px solid var(--l3);background:linear-gradient(135deg,color-mix(in srgb,var(--l3) 12%,var(--surface)),var(--surface) 60%)}
+.explore-card .tag{color:var(--l3);border-color:var(--l3)}
+
+/* stories */
+.story{border-left:4px solid var(--l5);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 18px;margin:0 0 12px}
+.story.down{border-left-color:var(--down)}
+.story.reset{border-left-color:var(--l2)}
+.story b.h{display:block;font-family:var(--f-disp);font-size:1.05rem;margin-bottom:4px}
+.story p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* architecture layout with sticky table of contents */
+.toc{position:sticky;top:16px;align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:.92rem;max-height:calc(100vh - 32px);overflow:auto}
+.toc ol{margin:8px 0 0;padding-left:20px}
+.toc li{margin-bottom:3px}
+.toc a{color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:48px;align-items:start}
+.prose .scroll-x{margin:0 0 18px}
+.prose table{font-size:.9rem}
+.prose h2{scroll-margin-top:16px}
+.levels{display:grid;gap:10px;margin:0 0 18px}
+.level{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.level b{font:780 1.4rem var(--f-disp)}
+.level h3{margin:0 0 4px!important;font-size:1.05rem!important}
+.level p{margin:0;color:var(--muted);font-size:.94rem}
+.cite{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+
+/* industry sections */
+.co{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.co .figure svg.diagram{max-width:1000px;margin:0 auto}
+.illus{display:inline-block;font:600 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border:1px dashed var(--muted);color:var(--muted);border-radius:999px;padding:3px 10px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero .illus{margin-top:6px}
+.cta .eyebrow{margin-bottom:12px}
+.cta h2 + p{margin-top:14px}
+
+@media (max-width:1100px){.rules{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:960px){
+  .hero-split{grid-template-columns:minmax(0,1fr)}
+  .hero-split .hero-fig{max-width:520px}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .toc{position:static;order:-1;max-height:none}
+}
+@media (max-width:700px){
+  .rules{grid-template-columns:minmax(0,1fr)}
+  .figure{padding:12px}
+  .figure .scroll-x svg.wide{min-width:640px}
+  .swipe{display:inline}
+}
+@media (max-width:600px){.g4{grid-template-columns:minmax(0,1fr)}.scroll-x>table{min-width:640px}}

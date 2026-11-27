@@ -1,0 +1,37 @@
+{
+  "spec": "proven-autonomy/promotion-decision/v0.1",
+  "decision_id": "pd-2026-1103-eu-repair",
+  "kind": "promotion",
+  "action_class": "repair-payment-field",
+  "context": "eu-sepa",
+  "agent": {
+    "id": "payments-exceptions-agent",
+    "model_version": "2026-08",
+    "prompt_version": "repair-v12",
+    "tool_versions": { "payments-api": "4.2", "customer-master": "2.9" }
+  },
+  "from_level": "L2",
+  "to_level": "L3",
+  "evidence": {
+    "window": { "from": "2026-08-25", "to": "2026-10-31" },
+    "actions_settled": 2640,
+    "agreement_rate": 0.981,
+    "edit_rate": 0.012,
+    "verified_good_rate": 0.997,
+    "severity_weighted_incidents": 0.8,
+    "drift": 0.04,
+    "review_coverage": 0.99,
+    "median_review_seconds": 41,
+    "ledger_query_ref": "board-runs/2026-11-01/repair-payment-field/eu-sepa.sql"
+  },
+  "recommended_by": { "kind": "promotion-board", "board_run": "board-2026-11-01" },
+  "automatic": false,
+  "approved_by": [
+    { "name": "Mara Lindqvist", "role": "Head of Payments Operations (autonomy owner)", "at": "2026-11-02T09:15:00Z" },
+    { "name": "Tomas Achterberg", "role": "Operational Risk Lead", "at": "2026-11-02T16:40:00Z" }
+  ],
+  "effective_from": "2026-11-03T06:00:00Z",
+  "reason": "Sixty-eight days at L2 with 2,640 settled repairs. 99.7% held up after the 30-day window; two medium incidents, both caught by the pre-execution sample. Case mix close to the baseline. Edit rate and review times show reviewers were reading.",
+  "envelope_change": "Pre-approval of sampled actions ends; 5% post-execution sample instead. Value cap rises from $2,500 to $5,000. Weekday window 06:00 to 20:00 local.",
+  "policy_version": "1.4.0"
+}
