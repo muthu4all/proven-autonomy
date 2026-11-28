@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy Insurance Group</title>
+<meta name="description" content="A whole insurance group&#x27;s AI agents on Proven Autonomy: claims triage, small-claims settlement, subrogation, underwriting referrals, servicing, fraud signals, complaints and reinsurance, each licensed per task and per country like a driver, and suspended when the record turns. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/industries/insurance-group/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy Insurance Group">
+<meta property="og:description" content="A whole insurance group&#x27;s AI agents on Proven Autonomy: claims triage, small-claims settlement, subrogation, underwriting referrals, servicing, fraud signals, complaints and reinsurance, each licensed per task and per country like a driver, and suspended when the record turns. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/industries/insurance-group/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/industries/insurance-group/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Commissioner:wght@400;500;600;700&family=Reddit+Mono:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#E8EBF0; --bg2:#DDE2EA; --surface:#F6F7F9; --surface2:#EDF0F4; --stage:#DCE1E9;
+  --ink:#141A2C; --muted:#485269; --faint:#6B7489; --line:#C5CCD8; --line2:#AAB3C3;
+  --card:#F6DCE1; --card2:#EBC8D1; --card-ink:#2B1B2C; --card-muted:#6A4C5C; --card-line:rgba(150,70,100,.17);
+  --plate:#FFFFFF; --plate-ink:#FFFFFF; --l1-on:#C4213A; --l2-on:#12804A;
+  --l0:#7E8697; --l1:#C4213A; --l2:#12804A; --l3:#26398C; --l4:#0A787E; --l5:#B98410; --l5-ink:#1E1606;
+  --down:#DD4A1E; --ver:#6A4BCB; --sign:#1D3FB0; --stamp:#C4213A; --ok:#12804A;
+  --hi:#FFDB5C; --hi-ink:#141A2C; --btn:#141A2C; --btn-ink:#F6F7F9; --focus:#1D3FB0;
+  --f-d:"Familjen Grotesk","Arial Narrow",system-ui,sans-serif;
+  --f-b:"Commissioner",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-m:"Reddit Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1216; --bg2:#151920; --surface:#191E26; --surface2:#20262F; --stage:#13171D;
+    --ink:#EDF0F5; --muted:#A9B1C1; --faint:#848DA3; --line:#2B323E; --line2:#3D4656;
+    --card:#2D2129; --card2:#382830; --card-ink:#F5E8EC; --card-muted:#CDAEBB; --card-line:rgba(255,170,195,.09);
+    --plate:#F1F1EE; --plate-ink:#FFFFFF;
+    --l0:#8D95A7; --l1:#E8475E; --l2:#2BAA66; --l3:#5A72D6; --l4:#17A2A6; --l5:#E0AD2E; --l5-ink:#1E1606;
+    --down:#FF6B3D; --ver:#A28CF2; --sign:#9AB6FF; --stamp:#FF5A6E; --ok:#3CBF78;
+    --hi:#E9C247; --hi-ink:#111111; --btn:#EDF0F5; --btn-ink:#0F1216; --focus:#9AB6FF;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1216; --bg2:#151920; --surface:#191E26; --surface2:#20262F; --stage:#13171D;
+  --ink:#EDF0F5; --muted:#A9B1C1; --faint:#848DA3; --line:#2B323E; --line2:#3D4656;
+  --card:#2D2129; --card2:#382830; --card-ink:#F5E8EC; --card-muted:#CDAEBB; --card-line:rgba(255,170,195,.09);
+  --plate:#F1F1EE; --plate-ink:#FFFFFF;
+  --l0:#8D95A7; --l1:#E8475E; --l2:#2BAA66; --l3:#5A72D6; --l4:#17A2A6; --l5:#E0AD2E; --l5-ink:#1E1606;
+  --down:#FF6B3D; --ver:#A28CF2; --sign:#9AB6FF; --stamp:#FF5A6E; --ok:#3CBF78;
+  --hi:#E9C247; --hi-ink:#111111; --btn:#EDF0F5; --btn-ink:#0F1216; --focus:#9AB6FF;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.62 var(--f-b);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 32px}
+.w{max-width:1240px;margin:0 auto}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--f-d);letter-spacing:-.012em;margin:0;font-weight:700}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;max-width:22ch}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 14px}
+sup{font:600 .62em/0 var(--f-m);vertical-align:.5em;margin-left:1px}
+sup a{text-decoration:none;color:var(--muted)}
+.mono{font-family:var(--f-m)}
+.kick{font:500 12.5px/1.4 var(--f-m);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.kick b{font-weight:600;color:var(--ink);border:1.5px solid var(--ink);border-radius:5px;padding:1px 7px;letter-spacing:.04em}
+section{padding-block:clamp(52px,7vw,92px) 0}
+.lead{font-size:18.5px;color:var(--muted);max-width:68ch}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px;border-bottom:1px solid var(--line)}
+.brand{font:600 15px/1.3 var(--f-d);letter-spacing:.01em}
+.brand span{color:var(--muted);font-weight:500}
+.tbtn{white-space:nowrap;flex:none;font:500 13.5px/1 var(--f-m);background:transparent;color:var(--ink);border:1.5px solid var(--line2);border-radius:999px;padding:9px 14px;cursor:pointer}
+.tbtn:hover{border-color:var(--ink)}
+
+/* hero */
+.hero{padding-block:clamp(40px,6vw,80px) 0}
+.hero h1{font-size:clamp(36px,5vw,68px);line-height:1.02;font-weight:700;letter-spacing:-.022em;max-width:19ch}
+.hero h1 .hl{background:linear-gradient(transparent 10%,var(--hi) 10%,var(--hi) 94%,transparent 94%);padding:0 .08em;margin:0 -.04em;color:var(--hi-ink);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero h1 .h1b{display:block;font-weight:500;color:var(--muted);margin-top:.28em;font-size:.62em;line-height:1.1;letter-spacing:-.012em}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:8px}
+.hero-row>*{min-width:0}
+.deck{font-size:18.5px;color:var(--ink);margin:26px 0 0;max-width:62ch}
+.answer{margin-top:22px;padding:18px 0 0;border-top:2px solid var(--ink);max-width:62ch}
+.answer p{font-size:19px;font-weight:500;margin:0}
+.answer .tag{display:block;font:700 22px/1.2 var(--f-d);margin-top:10px;letter-spacing:-.01em}
+.credit{margin-top:18px;font:500 15px/1.5 var(--f-b)}
+.note{font-size:14px;color:var(--muted);margin-top:6px}
+.lic{margin:6px 0 0}
+.lic-card{position:relative;aspect-ratio:1.586;max-width:460px;border-radius:18px;padding:22px 24px;color:var(--card-ink);overflow:hidden;
+  background:repeating-radial-gradient(ellipse at 120% -20%,transparent 0 13px,var(--card-line) 13px 14px),linear-gradient(135deg,var(--card),var(--card2));
+  box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -22px rgba(40,10,30,.45);transform:rotate(-1.6deg);display:flex;flex-direction:column}
+.lic-top{display:flex;justify-content:space-between;gap:10px;font:600 11.5px/1.3 var(--f-m);letter-spacing:.04em;color:var(--card-muted)}
+.lic-name{font:700 clamp(22px,2.4vw,28px)/1.1 var(--f-d);margin-top:12px}
+.lic-f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:14px 0 0;font-size:15px}
+.lic-f dt{font:500 13px/1.5 var(--f-m);color:var(--card-muted)}
+.lic-f dd{margin:0;font-weight:600;line-height:1.5}
+.lic-f dd.all{display:inline-block;justify-self:start;border:2px dashed var(--card-muted);border-radius:6px;padding:0 8px;font-family:var(--f-m)}
+.lic-sig{margin-top:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:end}
+.lic-sig span{font:500 13px/1.4 var(--f-m);color:var(--card-muted)}
+.lic-sig i{display:block;border-bottom:2px dashed var(--stamp);height:20px}
+.lic-sig em{grid-column:2;font:600 13px/1.3 var(--f-m);font-style:normal;color:var(--stamp)}
+.lic figcaption{font-size:14.5px;color:var(--muted);margin-top:18px;max-width:46ch}
+.readings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(36px,5vw,56px);border-block:2px solid var(--ink)}
+.rd{padding:16px 18px 16px 0;min-width:0}
+.rd+.rd{border-left:1px solid var(--line2);padding-left:18px}
+.rd b{display:block;font:600 clamp(24px,2.4vw,32px)/1.05 var(--f-m);letter-spacing:-.03em;white-space:nowrap}
+.rd span{display:block;font-size:14px;color:var(--muted);line-height:1.4;margin-top:8px}
+
+/* workforce map */
+.wf{margin-top:30px;border-top:2px solid var(--ink)}
+.wf-h,.wf-r{display:grid;grid-template-columns:minmax(0,2.3fr) repeat(8,minmax(0,.62fr)) minmax(0,1.5fr);align-items:center;gap:0 6px}
+.wf-h{padding:12px 0;border-bottom:1px solid var(--line2);font:500 12.5px/1.25 var(--f-m);color:var(--muted)}
+.wf-h div{text-align:center}
+.wf-h div:first-child,.wf-h div:last-child{text-align:left}
+.wf-r{padding:14px 0;border-bottom:1px solid var(--line);position:relative}
+.wf-r>*{min-width:0}
+.wf-n b{display:block;font:600 17px/1.25 var(--f-d)}
+.wf-n span{display:block;font-size:14.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+.wf-c{display:flex;justify-content:center;align-items:center;height:40px;position:relative}
+.wf-c i{display:block;width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);background:transparent}
+.wf-c.on i{background:var(--ink);border-color:var(--ink);width:20px;height:20px}
+.wf-c.tw.on i{background:transparent;border:3px solid var(--ink)}
+.wf-c small{display:none}
+.wf-x{font:500 13px/1.6 var(--f-m);color:var(--ink)}
+.wf-x em{font-style:normal;display:inline-block;border:1px solid var(--line2);border-radius:4px;padding:0 5px;margin:2px 3px 2px 0}
+.wf-x em.t{border-style:dashed}
+.wf-foot{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:14.5px;color:var(--muted);padding-top:14px}
+.wf-foot span{display:inline-flex;gap:8px;align-items:center}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.dot.t{background:transparent;border:3px solid var(--ink)}
+.wf-am{font-size:14.5px;color:var(--muted);margin-top:4px}
+
+/* stage */
+.stage-sec h2{max-width:26ch}
+.why{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;margin-top:20px}
+.why>*{min-width:0}
+.why p{color:var(--muted);font-size:16px;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:7px;font:500 13px/1.2 var(--f-b);color:var(--muted)}
+.pl{display:inline-grid;place-items:center;min-width:38px;height:28px;border-radius:5px;font:600 13px/1 var(--f-m);border:2px solid transparent;padding:0 5px}
+.pl.l0{border:2px dashed var(--l0);color:var(--l0)}
+.pl.l1{background:var(--plate);border-color:var(--l1-on);color:var(--l1-on)}
+.pl.l2{background:var(--plate);border-color:var(--l2-on);color:var(--l2-on)}
+.pl.l3{background:var(--l3);color:var(--plate-ink)}
+.pl.l4{background:var(--l4);color:var(--plate-ink)}
+.pl.l5{background:var(--l5);color:var(--l5-ink)}
+.stage{margin-top:26px;background:var(--stage);border-radius:14px;padding:18px;position:relative}
+.stage canvas{display:block;width:100%;touch-action:manipulation}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:16px}
+.ctl .b{font:600 14px/1 var(--f-b);border-radius:8px;padding:11px 16px;cursor:pointer;border:1.5px solid var(--line2);background:var(--surface);color:var(--ink)}
+.ctl .b.pri{background:var(--btn);color:var(--btn-ink);border-color:var(--btn);min-width:92px}
+.ctl .b:hover{border-color:var(--ink)}
+.beats{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.beats button{font:500 13px/1 var(--f-m);border-radius:6px;padding:9px 10px;border:1.5px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;position:relative;overflow:hidden}
+.beats button[aria-current="step"]{color:var(--ink);border-color:var(--ink);background:var(--surface)}
+.beats button .pg{position:absolute;left:0;bottom:0;height:3px;background:var(--ink);width:0}
+.stage-low{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:16px}
+.stage-low>*{min-width:0}
+.cap{background:var(--surface);border-radius:12px;padding:18px 20px;border-left:5px solid var(--ink)}
+.cap h3{font-size:20px;margin-bottom:6px}
+.cap p{margin:0;font-size:16.5px}
+.insp{background:var(--surface);border-radius:12px;padding:18px 20px;border:1.5px dashed var(--line2)}
+.insp h3{font-size:18.5px;margin-bottom:6px}
+.insp .k{font:500 12px/1.4 var(--f-m);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.insp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;margin:10px 0 0;font-size:15px}
+.insp dt{color:var(--muted)}
+.insp dd{margin:0}
+.insp p{font-size:15.5px;margin:6px 0 0}
+.insp .rows{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.insp .rows button{font:500 13.5px/1.2 var(--f-b);border:1.5px solid var(--line2);border-radius:6px;background:transparent;color:var(--ink);padding:7px 9px;cursor:pointer;text-align:left}
+.agents{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:14.5px;color:var(--muted)}
+.agents button{font:500 13.5px/1 var(--f-b);border:1.5px solid var(--line2);border-radius:999px;background:transparent;color:var(--ink);padding:8px 12px;cursor:pointer}
+.agents button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+
+/* pains */
+.pains{margin-top:30px;border-top:2px solid var(--ink)}
+.pn{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2.4fr);gap:10px 34px;padding:24px 0;border-bottom:1px solid var(--line)}
+.pn>*{min-width:0}
+.pn .fig b{display:block;font:600 clamp(28px,3.2vw,40px)/1 var(--f-m);letter-spacing:-.045em}
+.pn .fig span{display:block;font-size:14px;color:var(--muted);margin-top:8px;line-height:1.4;max-width:30ch}
+.pn h3{font-size:22px;margin-bottom:6px}
+.pn p{margin:0 0 10px;font-size:16.5px}
+.wpa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border-radius:8px;padding:12px 14px;font-size:15.5px;margin:0}
+.wpa>*{min-width:0}
+.wpa strong{font-weight:600}
+.tg{font:600 12px/1 var(--f-m);font-style:normal;border:1.5px solid var(--ink);border-radius:5px;padding:5px 7px;white-space:nowrap;margin-top:2px;display:inline-block}
+
+/* autonomy map */
+.amap{margin-top:28px}
+.am-h,.am-r{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,2.4fr) 64px minmax(0,2.2fr);gap:8px 18px;align-items:center}
+.am-h{font:500 12.5px/1.3 var(--f-m);color:var(--muted);padding:10px 0;border-bottom:2px solid var(--ink)}
+.am-g{font:600 15.5px/1.3 var(--f-d);padding:18px 0 6px;border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.am-g span{font:500 12.5px/1.5 var(--f-m);color:var(--muted)}
+.am-r{padding:10px 0;border-bottom:1px solid var(--line)}
+.am-r>*{min-width:0}
+.am-c{font-size:15.5px;font-weight:500;line-height:1.35}
+.am-c small{display:block;font:500 12.5px/1.4 var(--f-m);color:var(--muted);font-weight:400;margin-top:2px}
+.am-l{display:flex;flex-wrap:wrap;gap:6px}
+.ctxp{display:inline-flex;align-items:stretch;border:1px solid var(--line2);border-radius:6px;overflow:hidden;font:500 12.5px/1 var(--f-m)}
+.ctxp i{font-style:normal;padding:7px 6px;color:var(--muted);background:var(--surface)}
+.ctxp .pl{border-radius:0;height:auto;min-width:32px;font-size:12.5px;border-width:0 0 0 0}
+.ctxp .pl.l0{border:0;border-left:1px dashed var(--l0)}
+.ctxp.mk{border-color:var(--ink);border-width:1.5px}
+.am-cap{font:600 13px/1 var(--f-m)}
+.am-e{font-size:14.5px;color:var(--muted);line-height:1.4}
+.am-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:var(--muted)}
+
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.st{background:var(--surface);border-radius:12px;padding:22px 22px 18px;border-top:6px solid var(--ink)}
+.st.dn{border-top-color:var(--down)}
+.st.nw{border-top-color:var(--l1)}
+.st .kk{font:500 12.5px/1.4 var(--f-m);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.st h3{margin:8px 0 6px}
+.st .mv{flex-wrap:wrap;display:flex;align-items:center;gap:8px;margin:10px 0 14px;font:500 14px/1 var(--f-m);color:var(--muted)}
+.st ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.st li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.st li::before{content:counter(s);font:600 13px/1 var(--f-m);width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;margin-top:1px}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.ev div{background:var(--surface2);border-radius:8px;padding:9px 10px}
+.ev b{display:block;font:600 17px/1.1 var(--f-m);letter-spacing:-.03em}
+.ev span{font-size:13px;color:var(--muted);line-height:1.3;display:block;margin-top:3px}
+.sig{font-size:14.5px;color:var(--muted);margin-top:10px}
+.sig b{color:var(--ink);font-weight:600}
+
+/* people */
+.ppl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;margin-top:28px;border-top:2px solid var(--ink)}
+.pp{padding:20px 0;border-bottom:1px solid var(--line)}
+.pp .t{font:500 12.5px/1.4 var(--f-m);color:var(--muted);margin-top:2px}
+.pp h3{font-size:19px}
+.pp p{font-size:15.5px;margin:8px 0 0}
+
+/* edges */
+.edges{margin-top:28px;counter-reset:e;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.ed{counter-increment:e;padding:18px 0 18px 52px;border-top:1px solid var(--line2);position:relative}
+.ed::before{content:counter(e,decimal-leading-zero);position:absolute;left:0;top:20px;font:600 20px/1 var(--f-m);color:var(--muted)}
+.ed h3{font-size:19.5px;margin-bottom:6px}
+.ed p{font-size:16px;margin:0}
+
+.related{margin-top:clamp(48px,6vw,80px);padding:16px 0;border-block:1px solid var(--line2);font-size:16.5px}
+
+/* cta */
+.cta{margin-top:clamp(48px,6vw,80px);background:var(--btn);color:var(--btn-ink);border-radius:16px;padding:clamp(26px,4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px)}
+.cta>*{min-width:0}
+.cta h2{color:var(--btn-ink);font-size:clamp(30px,3.8vw,48px)}
+.cta p{font-size:17px;opacity:.86;margin-top:14px}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:var(--hi);color:var(--hi-ink);font:700 17px/1 var(--f-d);padding:16px 22px;border-radius:10px;text-decoration:none}
+.go:hover{filter:brightness(1.05);text-decoration:none}
+.wk{list-style:none;margin:0;padding:0}
+.wk li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid color-mix(in srgb,var(--btn-ink) 22%,transparent)}
+.wk b{font:600 13px/1.5 var(--f-m);letter-spacing:.03em}
+.wk span{font-size:15.5px;line-height:1.5}
+.wk strong{display:block;font:600 16.5px/1.3 var(--f-d);margin-bottom:2px}
+.cta small{display:block;font-size:13.5px;opacity:.75;margin-top:10px}
+
+/* sources & footer */
+.src ol{margin:20px 0 0;padding-left:26px;columns:2;column-gap:40px;font-size:14px;color:var(--muted)}
+.src li{break-inside:avoid;margin:0 0 9px;line-height:1.45}
+.src li a{color:var(--ink);word-break:break-word}
+footer{margin-top:56px;padding-top:20px;border-top:2px solid var(--ink);font-size:14.5px;color:var(--muted)}
+footer p{margin:0 0 6px}
+footer b{color:var(--ink);font-weight:600}
+
+@media (max-width:1000px){
+  .hero-row{grid-template-columns:minmax(0,1fr)}
+  .readings{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rd:nth-child(4){border-left:0;padding-left:0}
+  .rd:nth-child(n+4){border-top:1px solid var(--line2)}
+  .stage-low{grid-template-columns:minmax(0,1fr)}
+  .stories{grid-template-columns:minmax(0,1fr)}
+  .ppl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta{grid-template-columns:minmax(0,1fr)}
+  .am-h{display:none}
+  .am-r{grid-template-columns:minmax(0,1fr) 64px;gap:8px 12px}
+  .am-c{grid-column:1/2}
+  .am-cap{grid-column:2/3;grid-row:1;justify-self:end}
+  .am-l,.am-e{grid-column:1/-1}
+  .why{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:820px){
+  .wf-h{display:none}
+  .wf-r{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px 2px}
+  .wf-n{grid-column:1/-1}
+  .wf-x{grid-column:1/-1}
+  .wf-c{height:auto;flex-direction:column;gap:5px}
+  .wf-c small{display:block;font:500 11.5px/1 var(--f-m);color:var(--muted)}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .pn{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px 0}
+  .ppl{grid-template-columns:minmax(0,1fr)}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .src ol{columns:1}
+  .stage{padding:10px;border-radius:12px;margin-inline:-6px}
+  .wk li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .readings{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rd:nth-child(n){border-left:0;padding-left:0;border-top:1px solid var(--line2)}
+  .rd:nth-child(even){border-left:1px solid var(--line2);padding-left:14px}
+  .rd:nth-child(-n+2){border-top:0}
+  .rd b{font-size:24px}
+  .lic-card{padding:16px 18px;aspect-ratio:auto;min-height:210px;transform:rotate(-1deg)}
+  .lic-sig{margin-top:16px}
+  .lic-f{font-size:14px;gap:4px 10px}
+  .hero h1 .h1b{font-size:.7em}
+  .wpa{grid-template-columns:minmax(0,1fr);gap:8px}
+  .wpa .tg{justify-self:start}
+  .go{font-size:15.5px;padding:14px 16px;white-space:nowrap}
+  .brand span{display:none}
+}
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important;transition:none!important} }
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Proven Autonomy</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../../explore/">Explore</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+<div class="w">
+<header class="top">
+  <div class="brand">Proven Autonomy <span>· Insurance groups</span></div>
+  <button class="tbtn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+</header>
+
+<section class="hero" aria-labelledby="h1">
+  <p class="kick"><b>PA</b> Architecture concept · Whole insurance group · Planning for 2027</p>
+  <div class="hero-row">
+    <div class="hero-txt">
+    <h1 id="h1"><span class="hl">Nearly 1 in 4</span> claims adjusters retire by the end of 2027. <span class="h1b">Who licensed the AI agents taking over their claims?</span></h1>
+      <p class="deck">Sedgwick's 2026 Loss Adjusting Insights Report expects nearly a quarter of claims adjusters to retire by the end of 2027.<sup><a href="#s1">1</a></sup> Insurers are moving that work to AI agents just as 25 US jurisdictions adopt the NAIC bulletin on insurers' use of AI,<sup><a href="#s2">2</a></sup> the EU puts life and health pricing under high-risk rules from 2 December 2027,<sup><a href="#s6">6</a></sup> and courts hear cases over algorithm-driven claim denials.<sup><a href="#s9">9</a></sup> A yes given once at launch is weak evidence when a supervisor asks who allowed the agent to pay. So is a reviewer who clicks approve four hundred times a day.</p>
+      <div class="answer">
+        <p>Proven Autonomy licenses an agent the way many countries license a new driver: one category at a time, country by country, earned from claims that have settled, and suspended automatically when the record turns.</p>
+        <span class="tag">Proven per task. Scoped. Revocable.</span>
+      </div>
+      <p class="credit">An architecture concept by Muthukumar Subramanian · Agentic AI Architect</p>
+      <p class="note">Aranthe Insurance Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+    </div>
+    <figure class="lic" aria-label="The licence most AI agents carry today">
+      <div class="lic-card">
+        <div class="lic-top"><span>ARANTHE INSURANCE GROUP · AGENT LICENCE</span><span>no. ????</span></div>
+        <div class="lic-name">1. Claims agent</div>
+        <dl class="lic-f">
+          <dt>4a. Issued</dt><dd>launch day, once</dd>
+          <dt>4b. Evidence</dt><dd>none on file</dd>
+          <dt>9. Categories</dt><dd class="all">ALL · 15 countries</dd>
+          <dt>12. Restrictions</dt><dd>none written down</dd>
+        </dl>
+        <div class="lic-sig"><span>7. Signed by</span><i></i><em>nobody named</em></div>
+      </div>
+      <figcaption>The licence most agents carry today: one approval at launch, every category, no record and no named signature. Illustrative.</figcaption>
+    </figure>
+  </div>
+  <div class="readings" role="list" aria-label="Sourced figures, 2025 to 2027">
+    <div class="rd" role="listitem"><b>~25%</b><span>of claims adjusters expected to retire by the end of 2027<sup><a href="#s1">1</a></sup></span></div>
+    <div class="rd" role="listitem"><b>25</b><span>US jurisdictions had adopted the NAIC AI bulletin by March 2026<sup><a href="#s2">2</a></sup></span></div>
+    <div class="rd" role="listitem"><b>2 Dec 2027</b><span>EU high-risk duties start for life and health pricing<sup><a href="#s6">6</a>,<a href="#s7">7</a></sup></span></div>
+    <div class="rd" role="listitem"><b>£1.34bn</b><span>fraudulent claims detected by UK insurers in 2025<sup><a href="#s13">13</a></sup></span></div>
+    <div class="rd" role="listitem"><b>$107bn</b><span>insured catastrophe losses in 2025, a sixth year above $100bn<sup><a href="#s15">15</a></sup></span></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-wf">
+  <p class="kick"><b>01</b> The group's agent workforce</p>
+  <h2 id="h-wf">Eight AI agents, six business lines, fifteen countries and one acquisition</h2>
+  <p class="lead" style="margin-top:16px">Aranthe writes life and savings, health, motor, home and property, and commercial lines, and runs asset management for its balance sheet and clients. Last year it bought Tidewell, a digital motor and home insurer in the UK, Spain and Australia. These are the agents it runs today, named by the job they do. Each one holds a different level for every kind of action and every place it works.</p>
+  <div class="wf" role="table" aria-label="Which business lines and countries each agent works in">
+    <div class="wf-h" role="row">
+      <div role="columnheader">Agent</div>
+      <div role="columnheader">Life &amp; Savings</div><div role="columnheader">Health</div><div role="columnheader">Motor</div><div role="columnheader">Home &amp; Property</div><div role="columnheader">Commercial</div><div role="columnheader">Asset Mgmt</div><div role="columnheader">Group functions</div><div role="columnheader">Tidewell</div>
+      <div role="columnheader">Contexts</div>
+    </div>
+    <div class="wf-r" role="row"><div class="wf-n" role="cell"><b>Claims intake and triage agent</b><span>Opens claims from first notice, routes them and asks for what&#x27;s missing. 4 action classes.</span></div><div class="wf-c" role="cell" aria-label="Life &amp; Savings: no"><i></i><small>LS</small></div><div class="wf-c" role="cell" aria-label="Health: no"><i></i><small>HE</small></div><div class="wf-c on" role="cell" aria-label="Motor: yes"><i></i><small>MO</small></div><div class="wf-c on" role="cell" aria-label="Home &amp; Property: yes"><i></i><small>HP</small></div><div class="wf-c on" role="cell" aria-label="Commercial: yes"><i></i><small>CO</small></div><div class="wf-c" role="cell" aria-label="Asset Mgmt: no"><i></i><small>AM</small></div><div class="wf-c" role="cell" aria-label="Group functions: no"><i></i><small>GF</small></div><div class="wf-c on tw" role="cell" aria-label="Tidewell: yes"><i></i><small>TW</small></div><div class="wf-x" role="cell"><em class="">UK</em><em class="">ES</em><em class="">US</em><em class="t">Tidewell UK</em></div></div>
+<div class="wf-r" role="row"><div class="wf-n" role="cell"><b>Small-claims settlement agent</b><span>Pays motor glass and small home claims inside tight limits. 5 action classes.</span></div><div class="wf-c" role="cell" aria-label="Life &amp; Savings: no"><i></i><small>LS</small></div><div class="wf-c" role="cell" aria-label="Health: no"><i></i><small>HE</small></div><div class="wf-c on" role="cell" aria-label="Motor: yes"><i></i><small>MO</small></div><div class="wf-c on" role="cell" aria-label="Home &amp; Property: yes"><i></i><small>HP</small></div><div class="wf-c" role="cell" aria-label="Commercial: no"><i></i><small>CO</small></div><div class="wf-c" role="cell" aria-label="Asset Mgmt: no"><i></i><small>AM</small></div><div class="wf-c" role="cell" aria-label="Group functions: no"><i></i><small>GF</small></div><div class="wf-c on tw" role="cell" aria-label="Tidewell: yes"><i></i><small>TW</small></div><div class="wf-x" role="cell"><em class="">UK</em><em class="">ES</em><em class="">CA</em><em class="">AU</em><em class="t">Tidewell AU</em></div></div>
+<div class="wf-r" role="row"><div class="wf-n" role="cell"><b>Subrogation recovery agent</b><span>Recovers what Aranthe paid when someone else was at fault. 3 action classes.</span></div><div class="wf-c" role="cell" aria-label="Life &amp; Savings: no"><i></i><small>LS</small></div><div class="wf-c" role="cell" aria-label="Health: no"><i></i><small>HE</small></div><div class="wf-c on" role="cell" aria-label="Motor: yes"><i></i><small>MO</small></div><div class="wf-c on" role="cell" aria-label="Home &amp; Property: yes"><i></i><small>HP</small></div><div class="wf-c on" role="cell" aria-label="Commercial: yes"><i></i><small>CO</small></div><div class="wf-c" role="cell" aria-label="Asset Mgmt: no"><i></i><small>AM</small></div><div class="wf-c" role="cell" aria-label="Group functions: no"><i></i><small>GF</small></div><div class="wf-c tw" role="cell" aria-label="Tidewell: no"><i></i><small>TW</small></div><div class="wf-x" role="cell"><em class="">UK</em><em class="">DE</em><em class="">US</em></div></div>
+<div class="wf-r" role="row"><div class="wf-n" role="cell"><b>Underwriting referral agent</b><span>Builds referral packs and handles routine renewals for underwriters. 4 action classes.</span></div><div class="wf-c on" role="cell" aria-label="Life &amp; Savings: yes"><i></i><small>LS</small></div><div class="wf-c on" role="cell" aria-label="Health: yes"><i></i><small>HE</small></div><div class="wf-c" role="cell" aria-label="Motor: no"><i></i><small>MO</small></div><div class="wf-c" role="cell" aria-label="Home &amp; Property: no"><i></i><small>HP</small></div><div class="wf-c on" role="cell" aria-label="Commercial: yes"><i></i><small>CO</small></div><div class="wf-c" role="cell" aria-label="Asset Mgmt: no"><i></i><small>AM</small></div><div class="wf-c" role="cell" aria-label="Group functions: no"><i></i><small>GF</small></div><div class="wf-c tw" role="cell" aria-label="Tidewell: no"><i></i><small>TW</small></div><div class="wf-x" role="cell"><em class="">UK</em><em class="">FR</em><em class="">IT</em><em class="">SG</em></div></div>
+<div class="wf-r" role="row"><div class="wf-n" role="cell"><b>Policy servicing agent</b><span>Handles changes customers ask for during the life of a policy. 4 action classes.</span></div><div class="wf-c on" role="cell" aria-label="Life &amp; Savings: yes"><i></i><small>LS</small></div><div class="wf-c" role="cell" aria-label="Health: no"><i></i><small>HE</small></div><div class="wf-c on" role="cell" aria-label="Motor: yes"><i></i><small>MO</small></div><div class="wf-c on" role="cell" aria-label="Home &amp; Property: yes"><i></i><small>HP</small></div><div class="wf-c" role="cell" aria-label="Commercial: no"><i></i><small>CO</small></div><div class="wf-c" role="cell" aria-label="Asset Mgmt: no"><i></i><small>AM</small></div><div class="wf-c" role="cell" aria-label="Group functions: no"><i></i><small>GF</small></div><div class="wf-c on tw" role="cell" aria-label="Tidewell: yes"><i></i><small>TW</small></div><div class="wf-x" role="cell"><em class="">UK</em><em class="">IE</em><em class="">PL</em><em class="">MX</em><em class="t">Tidewell ES</em></div></div>
+<div class="wf-r" role="row"><div class="wf-n" role="cell"><b>Fraud signals agent</b><span>Scores claims for red flags and refers them. It never refuses one. 4 action classes.</span></div><div class="wf-c" role="cell" aria-label="Life &amp; Savings: no"><i></i><small>LS</small></div><div class="wf-c on" role="cell" aria-label="Health: yes"><i></i><small>HE</small></div><div class="wf-c on" role="cell" aria-label="Motor: yes"><i></i><small>MO</small></div><div class="wf-c on" role="cell" aria-label="Home &amp; Property: yes"><i></i><small>HP</small></div><div class="wf-c on" role="cell" aria-label="Commercial: yes"><i></i><small>CO</small></div><div class="wf-c" role="cell" aria-label="Asset Mgmt: no"><i></i><small>AM</small></div><div class="wf-c" role="cell" aria-label="Group functions: no"><i></i><small>GF</small></div><div class="wf-c tw" role="cell" aria-label="Tidewell: no"><i></i><small>TW</small></div><div class="wf-x" role="cell"><em class="">UK</em><em class="">US</em><em class="">BR</em><em class="">ZA</em></div></div>
+<div class="wf-r" role="row"><div class="wf-n" role="cell"><b>Complaints drafting agent</b><span>Acknowledges complaints on time and drafts responses for handlers. 3 action classes.</span></div><div class="wf-c on" role="cell" aria-label="Life &amp; Savings: yes"><i></i><small>LS</small></div><div class="wf-c on" role="cell" aria-label="Health: yes"><i></i><small>HE</small></div><div class="wf-c on" role="cell" aria-label="Motor: yes"><i></i><small>MO</small></div><div class="wf-c on" role="cell" aria-label="Home &amp; Property: yes"><i></i><small>HP</small></div><div class="wf-c on" role="cell" aria-label="Commercial: yes"><i></i><small>CO</small></div><div class="wf-c" role="cell" aria-label="Asset Mgmt: no"><i></i><small>AM</small></div><div class="wf-c on" role="cell" aria-label="Group functions: yes"><i></i><small>GF</small></div><div class="wf-c tw" role="cell" aria-label="Tidewell: no"><i></i><small>TW</small></div><div class="wf-x" role="cell"><em class="">UK</em><em class="">IE</em><em class="">AE</em><em class="">AU</em></div></div>
+<div class="wf-r" role="row"><div class="wf-n" role="cell"><b>Reinsurance bordereaux agent</b><span>Reconciles claims to treaties and prepares bordereaux for reinsurers. 3 action classes.</span></div><div class="wf-c" role="cell" aria-label="Life &amp; Savings: no"><i></i><small>LS</small></div><div class="wf-c" role="cell" aria-label="Health: no"><i></i><small>HE</small></div><div class="wf-c" role="cell" aria-label="Motor: no"><i></i><small>MO</small></div><div class="wf-c" role="cell" aria-label="Home &amp; Property: no"><i></i><small>HP</small></div><div class="wf-c" role="cell" aria-label="Commercial: no"><i></i><small>CO</small></div><div class="wf-c" role="cell" aria-label="Asset Mgmt: no"><i></i><small>AM</small></div><div class="wf-c on" role="cell" aria-label="Group functions: yes"><i></i><small>GF</small></div><div class="wf-c on tw" role="cell" aria-label="Tidewell: yes"><i></i><small>TW</small></div><div class="wf-x" role="cell"><em class="">Group</em><em class="t">Tidewell</em></div></div>
+  </div>
+  <div class="wf-foot"><span><i class="dot"></i> works in this line</span><span><i class="dot t"></i> works on Tidewell's systems, as a separate context</span><span>Dashed codes are Tidewell contexts</span></div>
+  <p class="wf-am">No agent acts in asset management yet: investment decisions stay with portfolio managers, and the group has not defined action classes there.</p>
+</section>
+
+<section class="stage-sec" aria-labelledby="h-st">
+  <p class="kick"><b>02</b> The signature view · the licence</p>
+  <h2 id="h-st">Every agent carries a licence: categories by country, restriction codes, points and re-tests</h2>
+  <div class="why">
+    <p>Many countries already license new drivers in stages: a learner with a supervisor beside them, a probationary period, then a full licence that can collect penalty points and be suspended. Proven Autonomy's ladder also echoes the six levels of SAE J3016 for driving automation.<sup><a href="#s18">18</a></sup> Both are analogies only. Here the licence is held per action class and per country, earned from outcomes that have settled, and suspended by a trigger the moment the record turns. Follow the settlement agent through nine beats, or open any agent's licence and click a plate, a category, a country or a ledger line.</p>
+    <div>
+      <div class="legend" aria-label="Level plates">
+        <span class="lg"><i class="pl l0">L0</i>Shadow · passenger</span>
+        <span class="lg"><i class="pl l1">L1</i>Draft · learner</span>
+        <span class="lg"><i class="pl l2">L2</i>Supervised · provisional</span>
+        <span class="lg"><i class="pl l3">L3</i>Monitored · full</span>
+        <span class="lg"><i class="pl l4">L4</i>Exception-only · advanced</span>
+        <span class="lg"><i class="pl l5">L5</i>Delegated · mandate</span>
+      </div>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="lic" role="img" aria-label="An agent licence for Aranthe's small-claims settlement agent. Rows are action classes such as paying a windscreen replacement or settling a small home water claim; columns are countries and the acquired Tidewell business; each cell is a level plate from L0 to L5. A side panel follows the story beat by beat."></canvas>
+  </div>
+  <div class="ctl" aria-label="Animation controls">
+    <button class="b" id="bPrev" type="button">Back</button>
+    <button class="b pri" id="bPlay" type="button">Play</button>
+    <button class="b" id="bNext" type="button">Next</button>
+    <ol class="beats" id="beats"></ol>
+  </div>
+  <div class="agents" id="agents"><span>Open a licence:</span></div>
+  <div class="stage-low">
+    <div class="cap" aria-live="polite"><h3 id="capT"></h3><p id="capP"></p></div>
+    <div class="insp" id="insp" aria-live="polite"></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-pn">
+  <p class="kick"><b>03</b> Where agents are being held back</p>
+  <h2 id="h-pn">Where agents are being held back in insurance right now</h2>
+  <p class="lead" style="margin-top:16px">Ten pressures across the whole group: regulation, the courts, customers, people, fraud and the weather. Each one names the action class, envelope, ceiling or rule that answers it, or says plainly where a person must always decide.</p>
+  <div class="pains">
+    <article class="pn"><div class="fig"><b>~25%</b><span>of claims adjusters expected to retire by the end of 2027</span></div><div>
+      <h3>Claims talent leaving</h3>
+      <p>Sedgwick's 2026 Loss Adjusting Insights Report expects nearly a quarter of claims adjusters to retire by the end of 2027, taking decades of judgement with them.<sup><a href="#s1">1</a></sup> Agents will pick up the routine volume either way. The question is which volume, and on whose say-so.</p>
+      <p class="wpa"><i class="tg">levels</i><span><strong>With Proven Autonomy:</strong> high-volume, low-severity classes such as windscreen repairs climb on settled evidence and free experienced adjusters for injury, liability and storm claims. The Oversight Desk shows how much reviewer time each level still needs, so falling headcount shows up as a capacity limit before it becomes a quality problem.</span></p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>25</b><span>US jurisdictions had adopted the NAIC AI bulletin by 9 March 2026</span></div><div>
+      <h3>The NAIC model bulletin</h3>
+      <p>The NAIC adopted its model bulletin on insurers' use of AI systems in December 2023. It expects a written AI program covering governance, risk controls, internal audit and third-party systems, and 25 jurisdictions had adopted it by March 2026.<sup><a href="#s2">2</a>,<a href="#s3">3</a></sup></p>
+      <p class="wpa"><i class="tg">ledger</i><span><strong>With Proven Autonomy:</strong> the autonomy policy, the named owner of every action class and the replayable Track Record Ledger are the operating records such a program needs. Each US state can be its own context, with its own level and envelope.</span></p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>1 Jul 2026</b><span>Colorado auto and health insurers' AI governance evidence due on request</span></div><div>
+      <h3>Colorado Regulation 10-1-1</h3>
+      <p>Colorado's governance and risk-management rule for insurers' use of external consumer data and predictive models covered life insurers from November 2023. An amendment effective 15 October 2025 extended it to private passenger auto and health benefit plan insurers, with evidence of compliance due on request from 1 July 2026.<sup><a href="#s4">4</a>,<a href="#s5">5</a></sup></p>
+      <p class="wpa"><i class="tg">context</i><span><strong>With Proven Autonomy:</strong> Colorado is a context of its own, starting low. Its envelope's data scope leaves out external consumer data until the governance tests are done, and the ledger can show the Division every decision and the evidence behind it.</span></p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>2 Dec 2027</b><span>EU high-risk duties for life and health pricing, after the Digital Omnibus</span></div><div>
+      <h3>EU AI Act: life and health underwriting</h3>
+      <p>The AI Act lists risk assessment and pricing in life and health insurance as high-risk (Annex III, point 5(c)). Article 14 requires people who can understand, override and stop such systems and who stay aware of automation bias. The Digital Omnibus, in force since 27 July 2026, set the start date at 2 December 2027.<sup><a href="#s6">6</a>,<a href="#s7">7</a>,<a href="#s8">8</a></sup></p>
+      <p class="wpa"><i class="tg">cap L1</i><span><strong>With Proven Autonomy:</strong> "Rate a life or health application" is capped at L1 in every context. The agent prepares the evidence and an underwriter decides. Edit rates and review times show whether the underwriters are still reading, and the Oversight Desk freeze is the stop control.</span></p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>6 Aug 2025</b><span>EIOPA's Opinion on AI governance and risk management</span></div><div>
+      <h3>Supervisors' expectations in Europe</h3>
+      <p>EIOPA's Opinion tells national supervisors how Solvency II and the Insurance Distribution Directive apply to AI that the AI Act does not class as high-risk: proportionate, risk-based governance covering data, record-keeping, fairness, cyber security, explainability and human oversight.<sup><a href="#s10">10</a></sup></p>
+      <p class="wpa"><i class="tg">severity</i><span><strong>With Proven Autonomy:</strong> severity and reversibility are set per action class, so oversight is proportionate by design: a reversible $400 glass repair can reach L4, a decline never leaves L1. The ledger is the record-keeping.</span></p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>108–0</b><span>Florida House vote for human review of claim denials, 2026</span></div><div>
+      <h3>A person decides the denial</h3>
+      <p>Since 1 January 2025, California has required that health plan and disability insurer decisions to deny, delay or modify care for medical necessity are made by licensed physicians or competent health professionals.<sup><a href="#s11">11</a></sup> In 2026 Florida's House voted 108 to 0 for a bill requiring qualified human professionals to decide claim denials; it died in the Senate.<sup><a href="#s12">12</a></sup></p>
+      <p class="wpa"><i class="tg">cap L1</i><span><strong>With Proven Autonomy:</strong> "Decline a claim" is capped at L1 across the group, whatever the record shows. The agent prepares the file and the reasons; a handler decides every decline, and for medical necessity in California the decider is a clinician.</span></p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>31 Mar 2025</b><span>a federal court lets an algorithm-denial class action proceed in part</span></div><div>
+      <h3>Litigation over algorithm-driven denials</h3>
+      <p>A US federal court let part of a class action go forward that alleged a national health plan used an automated algorithm to make medical necessity decisions without individual review. Similar cases have been filed in other districts.<sup><a href="#s9">9</a></sup> The questions are always the same: who decided, and did they look?</p>
+      <p class="wpa"><i class="tg">ledger</i><span><strong>With Proven Autonomy:</strong> for every decline the ledger records the person who decided, how long they spent and what they changed. "A person decided" becomes something the insurer can prove, and a long run of instant approvals is flagged as weak evidence.</span></p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>6</b><span>insurance Consumer Duty investigations opened by the FCA</span></div><div>
+      <h3>Consumer Duty and claims handling</h3>
+      <p>A joint FCA and Financial Ombudsman report in November 2026 found 79% of claimants satisfied with claims handling, asked insurers to keep claims moving and to own problems caused by third parties, and said the FCA has opened six insurance Consumer Duty investigations, three into potential poor claims handling and fair value in home and travel.<sup><a href="#s14">14</a></sup></p>
+      <p class="wpa"><i class="tg">window</i><span><strong>With Proven Autonomy:</strong> customer outcomes sit inside the verification windows. A settlement only counts as held up after 30 or 90 days without a reopen, a complaint or a disputed invoice, so every level rests on customer outcomes. Goodwill payments stay away from vulnerable customers by envelope.</span></p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>£1.34bn</b><span>fraudulent claims detected by UK insurers in 2025, 93,900 cases</span></div><div>
+      <h3>Fraud, and fraud aimed at automation</h3>
+      <p>UK insurers detected £1.34 billion of fraudulent claims in 2025, up 14%, with the average case at £14,300 and motor making up 55% of cases.<sup><a href="#s13">13</a></sup> Fast automated settlement is exactly what organised fraud probes for.</p>
+      <p class="wpa"><i class="tg">cap L0</i><span><strong>With Proven Autonomy:</strong> the fraud agent scores and refers; "Refuse a claim for fraud" is capped at L0, so investigators decide without an agent's draft anchoring them. Settlement envelopes cap value and rate, and a run of blocked-by-envelope attempts is itself a demotion trigger.</span></p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>$107bn</b><span>insured catastrophe losses in 2025; 92% from secondary perils</span></div><div>
+      <h3>Catastrophe surge</h3>
+      <p>2025 was the sixth year above $100 billion of insured natural catastrophe losses, and a record 92% came from wildfires, storms and floods.<sup><a href="#s15">15</a>,<a href="#s16">16</a></sup> Claims arrive in days that normally arrive in months, while adjusters are deployed to the field.</p>
+      <p class="wpa"><i class="tg">context</i><span><strong>With Proven Autonomy:</strong> a declared catastrophe is a context of its own. Storm-week claims get their own envelope and level instead of inheriting calm-weather trust, rate limits stop volume outrunning reviewers, and if sampled reviews fall below 90% the class drops to L2 automatically.</span></p>
+    </div></article>
+  </div>
+</section>
+
+<section aria-labelledby="h-am">
+  <p class="kick"><b>04</b> The autonomy map</p>
+  <h2 id="h-am">Thirty action classes, 102 grants, one register</h2>
+  <p class="lead" style="margin-top:16px">Every agent, every action class, every context, with today's level, the ceiling and the envelope in force. Read a row and the point is plain: the same agent acts alone on one task and only drafts on the next. Levels and limits are illustrative.</p>
+  <div class="amap" role="table" aria-label="Autonomy map: agents, action classes, contexts, levels, ceilings and envelopes">
+    <div class="am-h" role="row"><div role="columnheader">Action class · window</div><div role="columnheader">Level by context</div><div role="columnheader">Ceiling</div><div role="columnheader">Envelope today (main context)</div></div>
+    <div class="am-g" role="row"><div role="cell">Claims intake and triage agent</div><span role="cell">ARN-IT-0104 · 14 grants</span></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Open a claim from first notice<small>window 14 d · severity low</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l4">L4</b></span><span class="ctxp"><i>ES</i><b class="pl l3">L3</b></span><span class="ctxp"><i>US</i><b class="pl l3">L3</b></span><span class="ctxp"><i>Tidewell UK</i><b class="pl l1">L1</b></span></div><div class="am-cap" role="cell">max L5</div><div class="am-e" role="cell">Matched policy in force; no injury reported; 600/h</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Route a claim to a handler queue<small>window 14 d · severity low</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l4">L4</b></span><span class="ctxp"><i>ES</i><b class="pl l4">L4</b></span><span class="ctxp"><i>US</i><b class="pl l3">L3</b></span><span class="ctxp"><i>Tidewell UK</i><b class="pl l2">L2</b></span></div><div class="am-cap" role="cell">max L5</div><div class="am-e" role="cell">Standard queues only; complex and injury queues by rule</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Ask the customer for missing documents<small>window 14 d · severity low</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l3">L3</b></span><span class="ctxp"><i>ES</i><b class="pl l3">L3</b></span><span class="ctxp"><i>US</i><b class="pl l2">L2</b></span></div><div class="am-cap" role="cell">max L4</div><div class="am-e" role="cell">Approved templates; no more than two requests per claim</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Set an initial reserve within the line&#x27;s band<small>window 90 d · severity medium</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l2">L2</b></span><span class="ctxp"><i>ES</i><b class="pl l2">L2</b></span><span class="ctxp"><i>US</i><b class="pl l1">L1</b></span></div><div class="am-cap" role="cell">max L3</div><div class="am-e" role="cell">Inside the actuarial band; flagged and 10% wait for a handler</div></div>
+<div class="am-g" role="row"><div role="cell">Small-claims settlement agent</div><span role="cell">ARN-SC-0217 · 24 grants</span></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Pay a windscreen repair<small>window 30 d · severity low</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l4">L4</b></span><span class="ctxp"><i>ES</i><b class="pl l3">L3</b></span><span class="ctxp"><i>CA</i><b class="pl l3">L3</b></span><span class="ctxp"><i>AU</i><b class="pl l3">L3</b></span><span class="ctxp mk" title="new"><i>Tidewell AU</i><b class="pl l1">L1</b></span></div><div class="am-cap" role="cell">max L4</div><div class="am-e" role="cell">Up to $400; panel repairers only; 300/h; 2% reviewed after</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Pay a windscreen replacement<small>window 30 d · severity low</small></div><div class="am-l" role="cell"><span class="ctxp mk" title="promoted"><i>UK</i><b class="pl l3">L3</b></span><span class="ctxp"><i>ES</i><b class="pl l2">L2</b></span><span class="ctxp"><i>CA</i><b class="pl l2">L2</b></span><span class="ctxp"><i>AU</i><b class="pl l2">L2</b></span><span class="ctxp mk" title="new"><i>Tidewell AU</i><b class="pl l0">L0</b></span></div><div class="am-cap" role="cell">max L4</div><div class="am-e" role="cell">Up to $1,500; panel repairers only; 5% reviewed after</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Settle a small home water claim<small>window 90 d · severity medium</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l3">L3</b></span><span class="ctxp"><i>ES</i><b class="pl l2">L2</b></span><span class="ctxp mk" title="demoted"><i>CA</i><b class="pl l2">L2</b></span><span class="ctxp"><i>AU</i><b class="pl l1">L1</b></span><span class="ctxp mk" title="new"><i>Tidewell AU</i><b class="pl l0">L0</b></span></div><div class="am-cap" role="cell">max L3</div><div class="am-e" role="cell">Up to $2,500; panel contractor invoices; no structural damage</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Pay emergency accommodation<small>window 30 d · severity medium</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l2">L2</b></span><span class="ctxp"><i>ES</i><b class="pl l1">L1</b></span><span class="ctxp"><i>CA</i><b class="pl l2">L2</b></span><span class="ctxp"><i>AU</i><b class="pl l2">L2</b></span></div><div class="am-cap" role="cell">max L3</div><div class="am-e" role="cell">Up to 3 nights at $180; displaced households; 10% pre-check</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Decline a claim<small>a person decides · severity high</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l1">L1</b></span><span class="ctxp"><i>ES</i><b class="pl l1">L1</b></span><span class="ctxp"><i>CA</i><b class="pl l1">L1</b></span><span class="ctxp"><i>AU</i><b class="pl l1">L1</b></span><span class="ctxp mk" title="new"><i>Tidewell AU</i><b class="pl l1">L1</b></span></div><div class="am-cap" role="cell">max L1</div><div class="am-e" role="cell">Prepares the file and reasons; a handler decides every decline</div></div>
+<div class="am-g" role="row"><div role="cell">Subrogation recovery agent</div><span role="cell">ARN-SR-0311 · 9 grants</span></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Send a recovery demand to a third party&#x27;s insurer<small>window 60 d · severity low</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l3">L3</b></span><span class="ctxp"><i>DE</i><b class="pl l2">L2</b></span><span class="ctxp"><i>US</i><b class="pl l2">L2</b></span></div><div class="am-cap" role="cell">max L4</div><div class="am-e" role="cell">Liability accepted in the file; amount equals paid to date</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Accept an inter-insurer offer<small>window 120 d · severity medium</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l2">L2</b></span><span class="ctxp"><i>DE</i><b class="pl l1">L1</b></span><span class="ctxp"><i>US</i><b class="pl l2">L2</b></span></div><div class="am-cap" role="cell">max L3</div><div class="am-e" role="cell">Up to $5,000 and within 10% of the demand; 10% pre-check</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Start arbitration or litigation<small>a person decides · severity high</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l1">L1</b></span><span class="ctxp"><i>DE</i><b class="pl l1">L1</b></span><span class="ctxp"><i>US</i><b class="pl l1">L1</b></span></div><div class="am-cap" role="cell">max L1</div><div class="am-e" role="cell">Drafts the case; recovery counsel decides</div></div>
+<div class="am-g" role="row"><div role="cell">Underwriting referral agent</div><span role="cell">ARN-UW-0408 · 13 grants</span></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Assemble a referral pack for an underwriter<small>window 30 d · severity low</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l4">L4</b></span><span class="ctxp"><i>FR</i><b class="pl l3">L3</b></span><span class="ctxp"><i>IT</i><b class="pl l2">L2</b></span><span class="ctxp"><i>SG</i><b class="pl l3">L3</b></span></div><div class="am-cap" role="cell">max L5</div><div class="am-e" role="cell">Read-only access to broker submissions and loss runs</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Ask the broker for missing information<small>window 14 d · severity low</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l3">L3</b></span><span class="ctxp"><i>FR</i><b class="pl l3">L3</b></span><span class="ctxp"><i>SG</i><b class="pl l2">L2</b></span></div><div class="am-cap" role="cell">max L4</div><div class="am-e" role="cell">Approved question set; copies the underwriter</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Renew an SME property policy within appetite<small>window 180 d · severity medium</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l2">L2</b></span><span class="ctxp"><i>FR</i><b class="pl l1">L1</b></span></div><div class="am-cap" role="cell">max L3</div><div class="am-e" role="cell">No material change; premium move under 7%; flagged and 10% pre-check</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Rate a life or health application<small>a person decides · severity high</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l1">L1</b></span><span class="ctxp"><i>FR</i><b class="pl l1">L1</b></span><span class="ctxp"><i>IT</i><b class="pl l1">L1</b></span><span class="ctxp"><i>SG</i><b class="pl l1">L1</b></span></div><div class="am-cap" role="cell">max L1</div><div class="am-e" role="cell">Prepares the evidence; an underwriter decides (EU AI Act high-risk)</div></div>
+<div class="am-g" role="row"><div role="cell">Policy servicing agent</div><span role="cell">ARN-PS-0522 · 11 grants</span></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Change an address or vehicle detail<small>window 30 d · severity low</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l5">L5</b></span><span class="ctxp"><i>IE</i><b class="pl l4">L4</b></span><span class="ctxp"><i>PL</i><b class="pl l3">L3</b></span><span class="ctxp"><i>MX</i><b class="pl l3">L3</b></span><span class="ctxp"><i>Tidewell ES</i><b class="pl l1">L1</b></span></div><div class="am-cap" role="cell">max L5</div><div class="am-e" role="cell">Premium change under $40; customer confirms in app; 0.5% reviewed</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Refund a mid-term cancellation<small>window 60 d · severity medium</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l3">L3</b></span><span class="ctxp"><i>IE</i><b class="pl l2">L2</b></span><span class="ctxp"><i>MX</i><b class="pl l2">L2</b></span></div><div class="am-cap" role="cell">max L4</div><div class="am-e" role="cell">Up to $300; pro-rata rule only; to the paying account</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Issue a UK renewal quote checked against ENBP<small>window 60 d · severity medium</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l2">L2</b></span></div><div class="am-cap" role="cell">max L2</div><div class="am-e" role="cell">Quote never above the new-business price; 10% pre-check</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Surrender or transfer a life policy<small>a person decides · severity high</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l1">L1</b></span><span class="ctxp"><i>IE</i><b class="pl l1">L1</b></span></div><div class="am-cap" role="cell">max L1</div><div class="am-e" role="cell">Prepares the quote and checks; a person decides</div></div>
+<div class="am-g" role="row"><div role="cell">Fraud signals agent</div><span role="cell">ARN-FS-0613 · 14 grants</span></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Score a claim for red flags<small>window 90 d · severity low</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l4">L4</b></span><span class="ctxp"><i>US</i><b class="pl l4">L4</b></span><span class="ctxp"><i>BR</i><b class="pl l3">L3</b></span><span class="ctxp"><i>ZA</i><b class="pl l2">L2</b></span></div><div class="am-cap" role="cell">max L5</div><div class="am-e" role="cell">Writes a score and reasons; no customer contact</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Hold a payment pending review<small>window 14 d · severity medium</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l2">L2</b></span><span class="ctxp"><i>US</i><b class="pl l2">L2</b></span><span class="ctxp"><i>BR</i><b class="pl l1">L1</b></span><span class="ctxp"><i>ZA</i><b class="pl l1">L1</b></span></div><div class="am-cap" role="cell">max L2</div><div class="am-e" role="cell">Up to 48 hours; an investigator sees every hold</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Refer a claim to the investigations unit<small>window 30 d · severity low</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l3">L3</b></span><span class="ctxp"><i>US</i><b class="pl l2">L2</b></span></div><div class="am-cap" role="cell">max L3</div><div class="am-e" role="cell">Referral with evidence pack; investigators accept or return</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Refuse a claim for fraud<small>a person decides · severity critical</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l0">L0</b></span><span class="ctxp"><i>US</i><b class="pl l0">L0</b></span><span class="ctxp"><i>BR</i><b class="pl l0">L0</b></span><span class="ctxp"><i>ZA</i><b class="pl l0">L0</b></span></div><div class="am-cap" role="cell">max L0</div><div class="am-e" role="cell">Shadow only; investigators decide without the agent&#x27;s draft</div></div>
+<div class="am-g" role="row"><div role="cell">Complaints drafting agent</div><span role="cell">ARN-CD-0719 · 11 grants</span></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Acknowledge a complaint within the deadline<small>window 14 d · severity low</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l4">L4</b></span><span class="ctxp"><i>IE</i><b class="pl l4">L4</b></span><span class="ctxp"><i>AE</i><b class="pl l2">L2</b></span><span class="ctxp"><i>AU</i><b class="pl l3">L3</b></span></div><div class="am-cap" role="cell">max L5</div><div class="am-e" role="cell">Approved wording; names the handler; any hour</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Offer a goodwill payment<small>window 60 d · severity medium</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l2">L2</b></span><span class="ctxp"><i>IE</i><b class="pl l1">L1</b></span><span class="ctxp"><i>AU</i><b class="pl l1">L1</b></span></div><div class="am-cap" role="cell">max L3</div><div class="am-e" role="cell">Up to $100; not for vulnerable customers; 10% pre-check</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Draft a final response letter<small>a person decides · severity high</small></div><div class="am-l" role="cell"><span class="ctxp"><i>UK</i><b class="pl l1">L1</b></span><span class="ctxp"><i>IE</i><b class="pl l1">L1</b></span><span class="ctxp"><i>AE</i><b class="pl l1">L1</b></span><span class="ctxp"><i>AU</i><b class="pl l1">L1</b></span></div><div class="am-cap" role="cell">max L1</div><div class="am-e" role="cell">Draft only; a handler edits and signs</div></div>
+<div class="am-g" role="row"><div role="cell">Reinsurance bordereaux agent</div><span role="cell">ARN-RB-0805 · 6 grants</span></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Match a claim to its treaty and layer<small>window 90 d · severity medium</small></div><div class="am-l" role="cell"><span class="ctxp"><i>Group</i><b class="pl l3">L3</b></span><span class="ctxp"><i>Tidewell</i><b class="pl l1">L1</b></span></div><div class="am-cap" role="cell">max L4</div><div class="am-e" role="cell">Read-only claims and treaty data; 5% reviewed after</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Correct a bordereau field from the source system<small>window 90 d · severity medium</small></div><div class="am-l" role="cell"><span class="ctxp"><i>Group</i><b class="pl l2">L2</b></span><span class="ctxp"><i>Tidewell</i><b class="pl l1">L1</b></span></div><div class="am-cap" role="cell">max L3</div><div class="am-e" role="cell">Source value must match the claims system; 10% pre-check</div></div>
+<div class="am-r" role="row"><div class="am-c" role="cell">Send a bordereau to a reinsurer<small>window 90 d · severity high</small></div><div class="am-l" role="cell"><span class="ctxp"><i>Group</i><b class="pl l2">L2</b></span><span class="ctxp"><i>Tidewell</i><b class="pl l1">L1</b></span></div><div class="am-cap" role="cell">max L2</div><div class="am-e" role="cell">Quarter-end only; every send waits for a reinsurance analyst</div></div>
+  </div>
+  <div class="am-key"><span><i class="ctxp mk" style="vertical-align:middle"><i>UK</i></i> outlined: changed in the stories below</span><span>Window: days until an outcome counts as held up</span><span>"A person decides": no verification window, because the agent never acts alone</span></div>
+</section>
+
+<section aria-labelledby="h-sto">
+  <p class="kick"><b>05</b> Three stories</p>
+  <h2 id="h-sto">A promotion, a suspension and a licence that doesn't transfer</h2>
+  <div class="stories">
+    <article class="st">
+      <div class="kk">Promotion · windscreen replacement · UK</div>
+      <h3>From provisional to full</h3>
+      <div class="mv"><i class="pl l2">L2</i> → <i class="pl l3">L3</i> signed 14 July</div>
+      <ol>
+        <li>The agent paid windscreen replacements at L2 for 64 days: flagged payments and a 10% sample waited for a handler before money moved.</li>
+        <li>Each payment counted as held up only after 30 days without a reopen, a complaint or a disputed invoice.</li>
+        <li>The Promotion Board compared the record with the L3 thresholds and recommended one level up, with a replayable ledger query attached.</li>
+        <li>Two named people signed. From Monday 09:00 the review moved from 10% before payment to 5% after it. The $1,500 cap stayed.</li>
+      </ol>
+      <div class="ev"><div><b>2,310</b><span>settled payments (needed 2,000)</span></div><div><b>99.7%</b><span>held up (needed 99.5%)</span></div><div><b>1.1%</b><span>of drafts edited by reviewers</span></div><div><b>46 s</b><span>median review, so the approvals were read</span></div></div>
+      <p class="sig">Signed by <b>Group Head of Motor Claims</b> (autonomy owner) and <b>Claims Risk Lead</b> (risk approver). Illustrative.</p>
+    </article>
+    <article class="st dn">
+      <div class="kk">Automatic demotion · home water claims · Canada</div>
+      <h3>Points over the limit</h3>
+      <div class="mv"><i class="pl l3">L3</i> → <i class="pl l2">L2</i> at 14:20, 12 November</div>
+      <ol>
+        <li>After a winter storm, contractors billed call-out fees above the agreed panel rate. The agent paid them, inside its $2,500 cap.</li>
+        <li>Post-payment samples and a supplier audit found overpayments. Bad news counts the day it's known, even with the window still open.</li>
+        <li>Verified bad outcomes passed 1% over 30 days. The trigger fired and Canadian water claims dropped to L2 at once. No one had to sign.</li>
+        <li>UK water claims kept L3 and Spain kept L2: their records are their own. Storm-week call-out fees above panel rate now sit outside the envelope and go to a handler.</li>
+      </ol>
+      <div class="ev"><div><b>1.6%</b><span>verified bad over 30 days (limit 1%)</span></div><div><b>61</b><span>overpaid claims of 3,800</span></div><div><b>$410</b><span>average overpayment</span></div><div><b>19 Nov</b><span>review deadline for people</span></div></div>
+      <p class="sig">Reviewed afterwards by <b>Group Head of Property Claims</b> and <b>Claims Risk Lead</b>. L3 comes back only on fresh evidence. Illustrative.</p>
+    </article>
+    <article class="st nw">
+      <div class="kk">New context · windscreen repair · Tidewell Australia</div>
+      <h3>A licence from another issuer</h3>
+      <div class="mv"><i class="pl l3">L3</i> Aranthe AU · <i class="pl l1">L1</i> Tidewell AU</div>
+      <ol>
+        <li>Tidewell's Australian motor book moved onto the group's settlement agent in January: same agent, same model version.</li>
+        <li>Its repairer panel, its cloud claims system and its app-first customers are new. Aranthe Australia's L3 for glass repairs doesn't carry over.</li>
+        <li>Tidewell AU starts at L1: the agent drafts each payment and a Tidewell handler approves it. A forward deployed engineer sits with the Sydney team to set the windows.</li>
+        <li>After five weeks the board holds: drafts look good, but only 610 payments have settled. Good news waits for its window.</li>
+      </ol>
+      <div class="ev"><div><b>1,240</b><span>drafts approved so far</span></div><div><b>96.4%</b><span>approved without edits</span></div><div><b>610</b><span>settled (L2 needs 1,000 over 30 days)</span></div><div><b>~4 wks</b><span>until the board can consider L2</span></div></div>
+      <p class="sig">Owner: <b>Group Head of Motor Claims</b>, with Tidewell's <b>Head of Claims</b> as reviewer lead. Illustrative.</p>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="h-pp">
+  <p class="kick"><b>06</b> The people side</p>
+  <h2 id="h-pp">Who signs, who reviews, who runs the machinery</h2>
+  <p class="lead" style="margin-top:16px">Liability stays with Aranthe at every level. The ladder changes who reviews and when; it never changes who is accountable. Some of these titles are new and still settling. The responsibilities are what matter.</p>
+  <div class="ppl">
+    <div class="pp"><h3>Autonomy owners</h3><div class="t">one per action class</div><p>The business leader who already owns the process: the Group Head of Motor Claims for glass, the Group Head of Property Claims for water and accommodation, the Head of Group Reinsurance for bordereaux. They define contexts, envelopes and ceilings and sign promotions.</p></div>
+    <div class="pp"><h3>Risk approvers</h3><div class="t">second line</div><p>Claims, underwriting and conduct risk leads co-sign every promotion to L3 and above and own the severity scale, so a medium incident in Madrid weighs the same as one in Toronto.</p></div>
+    <div class="pp"><h3>Promotion Board</h3><div class="t">weekly, and after every incident</div><p>The policy engine recommends; the board meeting adds the actuarial function for reserve classes, the data protection officer for any change of data scope and compliance for customer-facing classes. Only the Group COO can sponsor an L5.</p></div>
+    <div class="pp"><h3>Oversight Desk reviewers</h3><div class="t">senior handlers in Leeds, Madrid, Toronto and Sydney</div><p>They decide at L0 and L1 and review samples above. Their edit rate and review time are measured to keep the evidence honest, never to rank them. In a catastrophe, review capacity is planned like field capacity.</p></div>
+    <div class="pp"><h3>AI Agent Manager</h3><div class="t">a title still settling</div><p>Manages the claims agents the way a team lead manages handlers: watches the Desk, makes sure sampled reviews happen, investigates every demotion before its deadline, proposes new action classes.</p></div>
+    <div class="pp"><h3>AgentOps engineers</h3><div class="t">run the machinery</div><p>They run the gateway that enforces envelopes, the hash-chained ledger, the outcome feeds from claims, payment and complaints systems, and the canaries for every model, prompt and tool version.</p></div>
+    <div class="pp"><h3>Forward deployed engineer</h3><div class="t">an engineer who works inside the business team</div><p>For Tidewell's first months one sits with the claims team in Sydney, turning real work into action classes, contexts and verification windows, then hands over to the AgentOps team.</p></div>
+    <div class="pp"><h3>Investigators and underwriters</h3><div class="t">the owners of judgement</div><p>Fraud refusals, life and health ratings and every decline stay with them by ceiling. The agents bring them the file faster; they decide.</p></div>
+    <div class="pp"><h3>Internal audit</h3><div class="t">third line</div><p>Replays any decision from the ledger: who allowed the agent to do what, on what evidence, under which limits, and what happened next.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ed">
+  <p class="kick"><b>07</b> Edges, honestly</p>
+  <h2 id="h-ed">Where this gets hard in insurance</h2>
+  <div class="edges">
+    <div class="ed"><h3>Long windows, late harm</h3><p>A water claim can show secondary damage months later, and a bodily injury claim takes years to settle. Long-tail classes earn evidence slowly or never, which is a correct result. Injury and liability decisions stay outside the agents' classes.</p></div>
+    <div class="ed"><h3>Rare but severe</h3><p>Catastrophes and fraud rings are few and costly. A storm can create more evidence in a week than a quiet year, so storm-week evidence belongs to the catastrophe context and never inflates the calm-weather record.</p></div>
+    <div class="ed"><h3>Some ceilings never move</h3><p>Denials, life and health ratings and fraud refusals sit under ceilings set by law, regulators' expectations or group policy. No track record lifts them, and the licence shows the lock in plain sight.</p></div>
+    <div class="ed"><h3>Reviewers vanish in a surge</h3><p>When adjusters go to the field, sampled reviews fall behind, coverage drops below 90% and classes fall to L2 just as volume peaks. That is the rule working. It needs surge reviewer capacity planned in advance.</p></div>
+    <div class="ed"><h3>Outsourced claims</h3><p>Repair networks and third-party administrators handle much of the work on a claim. A repair network or a third-party administrator acting on an agent's instruction is still Aranthe's responsibility, so their outcomes have to flow back into the ledger, which takes contracts as well as code.</p></div>
+  </div>
+</section>
+
+<p class="related">Same company, the other architecture: <a href="https://muthu4all.github.io/compile-once-enterprise/industries/insurance-group/">how Compile-Once builds the capsules these agents call</a>.</p>
+
+<section class="cta" aria-labelledby="h-cta">
+  <div>
+    <h2 id="h-cta">Which of your agents should be at L3 by next year?</h2>
+    <p>Bring one agent you already run, or plan to. In eight weeks we can split it into action classes and contexts, put its limits in a gateway, and start a record that a Promotion Board, a supervisor and an auditor can all read.</p>
+    <a class="go" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn →</a>
+  </div>
+  <div>
+    <ol class="wk">
+      <li><b>WEEKS 1–2</b><span><strong>One agent, one context</strong>For example small-claims settlement in one country. Define 3 to 5 action classes, their verification windows, severities and ceilings, and name each owner.</span></li>
+      <li><b>WEEKS 3–4</b><span><strong>Envelopes outside the agent</strong>Value caps, rates, hours, data scope and reversibility in the gateway. Start the hash-chained ledger and run at L0 in shadow.</span></li>
+      <li><b>WEEKS 5–6</b><span><strong>Drafts and a sampling floor</strong>Move to L1 drafts. Outcome feeds from claims, payments and complaints systems close each window.</span></li>
+      <li><b>WEEKS 7–8</b><span><strong>The first Promotion Board</strong>Measure approval time, edit rates, settled outcomes and blocked attempts. Hold, promote or demote, with named approvers.</span></li>
+    </ol>
+    <small>An illustrative pilot shape, adjusted to your systems and supervisors. Proven Autonomy is an architecture concept, not a product or a standard.</small>
+  </div>
+</section>
+
+<section class="src" aria-labelledby="h-src">
+  <p class="kick"><b>08</b> Sources</p>
+  <h2 id="h-src" style="font-size:28px;max-width:none">Sources, checked November 2026</h2>
+  <ol>
+    <li id="s1">Risk &amp; Insurance, "Property Claims Face Mounting Pressure From Talent Loss, AI Gaps And Climate Volatility" (15 Sep 2026), citing Sedgwick's 2026 Loss Adjusting Insights Report. <a href="https://riskandinsurance.com/property-claims-face-mounting-pressure-from-talent-loss-ai-gaps-and-climate-volatility/">riskandinsurance.com</a></li>
+    <li id="s2">NAIC, State Implementation Report of NAIC-Adopted Model Laws and Regulations, as of 9 Mar 2026 (AI bulletin: 25 jurisdictions). <a href="https://content.naic.org/sites/default/files/national_meeting/Att%2011%20StateImplementationReport_FINAL.pdf">content.naic.org</a></li>
+    <li id="s3">NAIC, "NAIC members approve model bulletin on use of AI by insurers" (Dec 2023). <a href="https://content.naic.org/article/naic-members-approve-model-bulletin-use-ai-insurers">content.naic.org</a></li>
+    <li id="s4">Faegre Drinker, "Colorado Division of Insurance expands AI-related governance and risk management obligations for insurers" (2 Sep 2025). <a href="https://www.faegredrinker.com/en/insights/publications/2025/9/colorado-division-of-insurance-expands-ai-related-governance-and-risk-management-obligations-for-insurers">faegredrinker.com</a></li>
+    <li id="s5">Colorado Division of Insurance, "Notice of adoption: amended Regulation 10-1-1, governance and risk management framework". <a href="https://doi.colorado.gov/announcements/notice-of-adoption-amended-regulation-10-1-1-governance-and-risk-management-framework">doi.colorado.gov</a></li>
+    <li id="s6">European Commission AI Act Service Desk, Annex III (point 5(c), life and health insurance). <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3">ai-act-service-desk.ec.europa.eu</a></li>
+    <li id="s7">Lewis Silkin, "The Digital Omnibus on AI enters into force today" (27 Jul 2026). <a href="https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today">lewissilkin.com</a></li>
+    <li id="s8">EU AI Act, Article 14: Human oversight. <a href="https://artificialintelligenceact.eu/article/14/">artificialintelligenceact.eu</a></li>
+    <li id="s9">Reed Smith, "Developments in MCO litigation involving AI-based claims determinations" (17 Apr 2025). <a href="https://www.reedsmith.com/en/perspectives/2025/04/developments-in-mco-litigation-involving-ai-based-claims-determinations">reedsmith.com</a></li>
+    <li id="s10">EIOPA, "EIOPA publishes Opinion on AI governance and risk management" (6 Aug 2025). <a href="https://www.eiopa.europa.eu/eiopa-publishes-opinion-ai-governance-and-risk-management-2025-08-06_en">eiopa.europa.eu</a></li>
+    <li id="s11">Fenwick, "California's SB 1120 regulates AI in health plan utilization review and management activities starting in January" (7 Nov 2024). <a href="https://www.fenwick.com/insights/publications/californias-sb-1120-regulates-ai-in-health-plan-utilization-review-and-management-activities-starting-in-january">fenwick.com</a></li>
+    <li id="s12">The Florida Senate, CS/HB 527 (2026), Mandatory Human Reviews of Insurance Claim Denials: bill history. <a href="https://flsenate.gov/Session/Bill/2026/527">flsenate.gov</a></li>
+    <li id="s13">Insurance Times, "Fraudsters target bigger payouts as false claims hit £1.3bn" (6 Oct 2026), on ABI figures for 2025. <a href="https://www.insurancetimes.co.uk/news/fraudsters-target-bigger-payouts-as-false-claims-hit-13bn/1459863.article">insurancetimes.co.uk</a></li>
+    <li id="s14">Financial Conduct Authority, "Insurance firms called on to improve claims handling" (19 Nov 2026). <a href="https://www.fca.org.uk/news/news-stories/insurance-firms-called-improve-claims-handling">fca.org.uk</a></li>
+    <li id="s15">Swiss Re Institute, "2025 marks sixth year insured natural catastrophe losses exceed USD 100 billion" (Dec 2025). <a href="https://www.swissre.com/press-release/2025-marks-sixth-year-insured-natural-catastrophe-losses-exceed-usd-100-billion-finds-swiss-re-institute/f710c271-58c8-4c48-9004-05203634d1e0">swissre.com</a></li>
+    <li id="s16">Swiss Re Institute, "Wildfires, storms, floods contribute to record 92% of global insured losses in 2025" (sigma 1/2026). <a href="https://www.swissre.com/press-release/Wildfires-storms-floods-contribute-to-record-92-of-global-insured-losses-in-2025-says-Swiss-Re-Institute/7b39b1a5-b878-4a55-a5ff-bf5aa561a675">swissre.com</a></li>
+    <li id="s17">Anthropic Engineering, "Claude Code auto mode" (Mar 2026): users accepted 93% of permission prompts. <a href="https://www.anthropic.com/engineering/claude-code-auto-mode">anthropic.com</a></li>
+    <li id="s18">SAE International, J3016: Taxonomy and definitions for terms related to driving automation systems. <a href="https://saemobilus.sae.org/content/j3016_202104">saemobilus.sae.org</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p><b>Proven Autonomy</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all">linkedin.com/in/muthu4all</a></p>
+  <p>Aranthe Insurance Group and Tidewell are fictional composites. Industry facts are sourced; company figures are illustrative. Figures marked illustrative are examples, not measurements.</p>
+  <p><a href="https://muthu4all.github.io/proven-autonomy/architecture/">Read the architecture</a> · <a href="https://muthu4all.github.io/proven-autonomy/spec/">The specification</a> · <a href="https://muthu4all.github.io/">Architecture Atlas</a></p>
+</footer>
+</div>
+
+<script>
+(()=>{
+'use strict';
+const D={"agents":[{"id":"intake","name":"Claims intake and triage agent","short":"Intake","no":"ARN-IT-0104","job":"Opens claims from first notice, routes them and asks for what's missing.","lines":["MO","HP","CO","TW"],"ctx":["UK","ES","US","TW-UK"],"classes":[{"name":"Open a claim from first notice","short":"Open a claim","win":14,"sev":"low","cap":5,"owner":"Group Head of Claims Operations","lv":{"UK":4,"ES":3,"US":3,"TW-UK":1},"env":"Matched policy in force; no injury reported; 600/h","envs":"Policy in force · no injury"},{"name":"Route a claim to a handler queue","short":"Route to a queue","win":14,"sev":"low","cap":5,"owner":"Group Head of Claims Operations","lv":{"UK":4,"ES":4,"US":3,"TW-UK":2},"env":"Standard queues only; complex and injury queues by rule","envs":"Standard queues only"},{"name":"Ask the customer for missing documents","short":"Ask for documents","win":14,"sev":"low","cap":4,"owner":"Group Head of Claims Operations","lv":{"UK":3,"ES":3,"US":2},"env":"Approved templates; no more than two requests per claim","envs":"Templates · max 2 asks"},{"name":"Set an initial reserve within the line's band","short":"Initial reserve","win":90,"sev":"medium","cap":3,"owner":"Group Chief Actuary's delegate","lv":{"UK":2,"ES":2,"US":1},"env":"Inside the actuarial band; flagged and 10% wait for a handler","envs":"In band · 10% pre-check"}]},{"id":"settle","name":"Small-claims settlement agent","short":"Settlement","no":"ARN-SC-0217","job":"Pays motor glass and small home claims inside tight limits.","lines":["MO","HP","TW"],"ctx":["UK","ES","CA","AU","TW-AU"],"classes":[{"name":"Pay a windscreen repair","short":"Windscreen repair","win":30,"sev":"low","cap":4,"owner":"Group Head of Motor Claims","lv":{"UK":4,"ES":3,"CA":3,"AU":3,"TW-AU":1},"env":"Up to $400; panel repairers only; 300/h; 2% reviewed after","envs":"≤$400 · panel only"},{"name":"Pay a windscreen replacement","short":"Windscreen replacement","win":30,"sev":"low","cap":4,"owner":"Group Head of Motor Claims","lv":{"UK":3,"ES":2,"CA":2,"AU":2,"TW-AU":0},"env":"Up to $1,500; panel repairers only; 5% reviewed after","envs":"≤$1,500 · panel only"},{"name":"Settle a small home water claim","short":"Home water claim","win":90,"sev":"medium","cap":3,"owner":"Group Head of Property Claims","lv":{"UK":3,"ES":2,"CA":2,"AU":1,"TW-AU":0},"env":"Up to $2,500; panel contractor invoices; no structural damage","envs":"≤$2,500 · no structural"},{"name":"Pay emergency accommodation","short":"Emergency accommodation","win":30,"sev":"medium","cap":3,"owner":"Group Head of Property Claims","lv":{"UK":2,"ES":1,"CA":2,"AU":2},"env":"Up to 3 nights at $180; displaced households; 10% pre-check","envs":"3 nights · ≤$180"},{"name":"Decline a claim","short":"Decline a claim","win":null,"sev":"high","cap":1,"owner":"Group Claims Director","lv":{"UK":1,"ES":1,"CA":1,"AU":1,"TW-AU":1},"env":"Prepares the file and reasons; a handler decides every decline","envs":"A handler decides"}]},{"id":"recover","name":"Subrogation recovery agent","short":"Recovery","no":"ARN-SR-0311","job":"Recovers what Aranthe paid when someone else was at fault.","lines":["MO","HP","CO"],"ctx":["UK","DE","US"],"classes":[{"name":"Send a recovery demand to a third party's insurer","short":"Send a demand","win":60,"sev":"low","cap":4,"owner":"Head of Recoveries","lv":{"UK":3,"DE":2,"US":2},"env":"Liability accepted in the file; amount equals paid to date","envs":"Liability accepted"},{"name":"Accept an inter-insurer offer","short":"Accept an offer","win":120,"sev":"medium","cap":3,"owner":"Head of Recoveries","lv":{"UK":2,"DE":1,"US":2},"env":"Up to $5,000 and within 10% of the demand; 10% pre-check","envs":"≤$5,000 · within 10%"},{"name":"Start arbitration or litigation","short":"Start arbitration","win":null,"sev":"high","cap":1,"owner":"Group General Counsel's delegate","lv":{"UK":1,"DE":1,"US":1},"env":"Drafts the case; recovery counsel decides","envs":"Counsel decides"}]},{"id":"uw","name":"Underwriting referral agent","short":"Underwriting","no":"ARN-UW-0408","job":"Builds referral packs and handles routine renewals for underwriters.","lines":["LS","HE","CO"],"ctx":["UK","FR","IT","SG"],"classes":[{"name":"Assemble a referral pack for an underwriter","short":"Referral pack","win":30,"sev":"low","cap":5,"owner":"Head of Commercial Underwriting","lv":{"UK":4,"FR":3,"IT":2,"SG":3},"env":"Read-only access to broker submissions and loss runs","envs":"Read-only · submissions"},{"name":"Ask the broker for missing information","short":"Ask the broker","win":14,"sev":"low","cap":4,"owner":"Head of Commercial Underwriting","lv":{"UK":3,"FR":3,"SG":2},"env":"Approved question set; copies the underwriter","envs":"Approved questions"},{"name":"Renew an SME property policy within appetite","short":"SME renewal","win":180,"sev":"medium","cap":3,"owner":"Head of Commercial Underwriting","lv":{"UK":2,"FR":1},"env":"No material change; premium move under 7%; flagged and 10% pre-check","envs":"No change · <7% move"},{"name":"Rate a life or health application","short":"Life or health rating","win":null,"sev":"high","cap":1,"owner":"Chief Underwriter, Life and Health","lv":{"UK":1,"FR":1,"IT":1,"SG":1},"env":"Prepares the evidence; an underwriter decides (EU AI Act high-risk)","envs":"Underwriter decides"}]},{"id":"service","name":"Policy servicing agent","short":"Servicing","no":"ARN-PS-0522","job":"Handles changes customers ask for during the life of a policy.","lines":["LS","MO","HP","TW"],"ctx":["UK","IE","PL","MX","TW-ES"],"classes":[{"name":"Change an address or vehicle detail","short":"Address or vehicle","win":30,"sev":"low","cap":5,"owner":"Head of Customer Operations","lv":{"UK":5,"IE":4,"PL":3,"MX":3,"TW-ES":1},"env":"Premium change under $40; customer confirms in app; 0.5% reviewed","envs":"<$40 change · confirmed"},{"name":"Refund a mid-term cancellation","short":"Cancellation refund","win":60,"sev":"medium","cap":4,"owner":"Head of Customer Operations","lv":{"UK":3,"IE":2,"MX":2},"env":"Up to $300; pro-rata rule only; to the paying account","envs":"≤$300 · pro-rata"},{"name":"Issue a UK renewal quote checked against ENBP","short":"UK renewal quote","win":60,"sev":"medium","cap":2,"owner":"Head of Pricing Conduct, UK","lv":{"UK":2},"env":"Quote never above the new-business price; 10% pre-check","envs":"Never above ENBP"},{"name":"Surrender or transfer a life policy","short":"Life surrender","win":null,"sev":"high","cap":1,"owner":"Head of Life Operations","lv":{"UK":1,"IE":1},"env":"Prepares the quote and checks; a person decides","envs":"A person decides"}]},{"id":"fraud","name":"Fraud signals agent","short":"Fraud","no":"ARN-FS-0613","job":"Scores claims for red flags and refers them. It never refuses one.","lines":["HE","MO","HP","CO"],"ctx":["UK","US","BR","ZA"],"classes":[{"name":"Score a claim for red flags","short":"Score red flags","win":90,"sev":"low","cap":5,"owner":"Head of Counter-Fraud","lv":{"UK":4,"US":4,"BR":3,"ZA":2},"env":"Writes a score and reasons; no customer contact","envs":"Score only"},{"name":"Hold a payment pending review","short":"Hold a payment","win":14,"sev":"medium","cap":2,"owner":"Head of Counter-Fraud","lv":{"UK":2,"US":2,"BR":1,"ZA":1},"env":"Up to 48 hours; an investigator sees every hold","envs":"≤48 h · reviewed"},{"name":"Refer a claim to the investigations unit","short":"Refer to investigators","win":30,"sev":"low","cap":3,"owner":"Head of Counter-Fraud","lv":{"UK":3,"US":2},"env":"Referral with evidence pack; investigators accept or return","envs":"With evidence pack"},{"name":"Refuse a claim for fraud","short":"Refuse for fraud","win":null,"sev":"critical","cap":0,"owner":"Group Claims Director","lv":{"UK":0,"US":0,"BR":0,"ZA":0},"env":"Shadow only; investigators decide without the agent's draft","envs":"Investigators decide"}]},{"id":"complaints","name":"Complaints drafting agent","short":"Complaints","no":"ARN-CD-0719","job":"Acknowledges complaints on time and drafts responses for handlers.","lines":["LS","HE","MO","HP","CO","GF"],"ctx":["UK","IE","AE","AU"],"classes":[{"name":"Acknowledge a complaint within the deadline","short":"Acknowledge","win":14,"sev":"low","cap":5,"owner":"Head of Customer Relations","lv":{"UK":4,"IE":4,"AE":2,"AU":3},"env":"Approved wording; names the handler; any hour","envs":"Approved wording"},{"name":"Offer a goodwill payment","short":"Goodwill payment","win":60,"sev":"medium","cap":3,"owner":"Head of Customer Relations","lv":{"UK":2,"IE":1,"AU":1},"env":"Up to $100; not for vulnerable customers; 10% pre-check","envs":"≤$100 · not vulnerable"},{"name":"Draft a final response letter","short":"Final response","win":null,"sev":"high","cap":1,"owner":"Head of Customer Relations","lv":{"UK":1,"IE":1,"AE":1,"AU":1},"env":"Draft only; a handler edits and signs","envs":"A handler signs"}]},{"id":"bdx","name":"Reinsurance bordereaux agent","short":"Bordereaux","no":"ARN-RB-0805","job":"Reconciles claims to treaties and prepares bordereaux for reinsurers.","lines":["GF","TW"],"ctx":["GRP","TW"],"classes":[{"name":"Match a claim to its treaty and layer","short":"Match to treaty","win":90,"sev":"medium","cap":4,"owner":"Head of Group Reinsurance","lv":{"GRP":3,"TW":1},"env":"Read-only claims and treaty data; 5% reviewed after","envs":"Read-only · 5% after"},{"name":"Correct a bordereau field from the source system","short":"Correct a field","win":90,"sev":"medium","cap":3,"owner":"Head of Group Reinsurance","lv":{"GRP":2,"TW":1},"env":"Source value must match the claims system; 10% pre-check","envs":"Matches source"},{"name":"Send a bordereau to a reinsurer","short":"Send a bordereau","win":90,"sev":"high","cap":2,"owner":"Head of Group Reinsurance","lv":{"GRP":2,"TW":1},"env":"Quarter-end only; every send waits for a reinsurance analyst","envs":"Analyst approves"}]}],"story":1,"lineName":{"LS":"Life & Savings","HE":"Health","MO":"Motor","HP":"Home & Property","CO":"Commercial","AM":"Asset Mgmt","GF":"Group functions","TW":"Tidewell"},"ctxLabel":{"TW-UK":"Tidewell UK","TW-ES":"Tidewell ES","TW-AU":"Tidewell AU","GRP":"Group","TW":"Tidewell"},"ctxNotes":{"UK":"United Kingdom. Group head office in London; FCA Consumer Duty applies to every customer-facing class.","IE":"Ireland. Servicing and complaints run from the Dublin office.","FR":"France. EU AI Act and GDPR contexts; commercial and life underwriting.","DE":"Germany. Motor and home recoveries; EU rules apply.","ES":"Spain. Madrid regional hub for claims; EU AI Act and GDPR apply.","IT":"Italy. Commercial and life underwriting referrals.","PL":"Poland. Motor and home policy servicing.","US":"United States. Each state can be its own context; 25 jurisdictions have adopted the NAIC AI bulletin.","CA":"Canada. Toronto regional hub for motor and home claims.","MX":"Mexico. Motor and home policy servicing.","BR":"Brazil. Motor and home claims; fraud signals.","AE":"United Arab Emirates. Health and motor complaints.","ZA":"South Africa. Motor and home claims; fraud signals.","SG":"Singapore. Singapore regional hub; commercial and life underwriting.","AU":"Australia. Motor and home claims from Sydney.","TW-UK":"Tidewell UK. The acquired digital insurer: its own cloud policy and claims stack, its own repairer panel. Trust earned at Aranthe UK does not transfer.","TW-ES":"Tidewell Spain. The acquired insurer's Spanish book, on Tidewell's own systems. Starts on its own evidence.","TW-AU":"Tidewell Australia. The acquired insurer's app-first motor and home book. Same agent and model as Aranthe AU; new panel, new system, new customers.","GRP":"Group Reinsurance, London. Treaties with the reinsurance panel for the whole group.","TW":"Tidewell's own reinsurance programme, being folded into group treaties."},"marks":{"settle|1|UK":"promoted","settle|2|CA":"demoted","settle|0|TW-AU":"new","settle|1|TW-AU":"new","settle|2|TW-AU":"new","settle|4|TW-AU":"new"}};
+const AG=D.agents, STORY=D.story, S=AG[STORY];
+const LV=[['L0','Shadow','passenger'],['L1','Draft','learner'],['L2','Supervised','provisional'],['L3','Monitored','full licence'],['L4','Exception-only','advanced'],['L5','Delegated','mandate']];
+const FLOOR=['every case decided by a person','100% before it runs','10% before it runs, plus every flag','5% after it runs','2% after it runs, plus a monthly review','0.5% after it runs, never zero'];
+const FLOORS=['all','100%','10%','5%','2%','0.5%'];
+const RISK={intake:'Claims Risk Lead',settle:'Claims Risk Lead',recover:'Claims Risk Lead',fraud:'Claims Risk Lead',uw:'Underwriting Risk Lead',service:'Conduct Risk Lead',complaints:'Conduct Risk Lead',bdx:'Group Risk Lead'};
+const BEATS=[
+ {s:'Today',t:'Today: one yes at launch',d:7600,p:'The settlement agent went live on one decision: approved. Either every payment waits for a click and reviewers stop reading, or the agent holds one broad permission for everything. In one published case, users accepted 93% of permission prompts.',src:17},
+ {s:'Classes',t:'Categories and restriction codes',d:7800,p:'The licence is split into categories: one action class in one country per plate. Each carries restriction codes for value, rate, hours, reversibility, data and repairers. The gateway enforces them outside the agent, so a $2,900 windscreen payment is blocked and counted.'},
+ {s:'Record',t:'The driving record fills',d:8600,p:'Every action lands in the Track Record Ledger. A windscreen replacement counts as held up only after 30 days without a reopen, a complaint or a disputed invoice. Bad news counts the day it arrives.'},
+ {s:'Promotion',t:'Promotion: provisional to full',d:9400,p:'UK windscreen replacements meet the L3 thresholds. The Promotion Board attaches the evidence; the Group Head of Motor Claims and the Claims Risk Lead sign. One level only, effective Monday.'},
+ {s:'Demotion',t:'Automatic suspension in one country',d:9000,p:'After a winter storm in Canada, contractors billed call-out fees above panel rate and the agent paid them inside its cap. Verified bad outcomes passed 1% in 30 days, so Canadian water claims drop to L2 at once with no signature. UK keeps L3.'},
+ {s:'Version',t:'A new model means a re-test',d:9000,p:'The agent moves to model v5. Every grant steps down one level, never below L1, while a 5% canary runs with triple sampling. After 14 days and 500 actions it meets the prior levels’ criteria and the levels return.'},
+ {s:'New context',t:'Tidewell: a licence from another issuer',d:8200,p:'Tidewell’s Australian motor book joins. Same agent, same model, but a new repairer panel, a new claims system and new customers. Aranthe Australia’s glass repairs are at L3; Tidewell Australia starts at L1.'},
+ {s:'Desk',t:'The Oversight Desk: are people still reading?',d:9000,p:'Sampling never reaches zero. The Desk shows each team’s edit rate and review time. When Toronto’s median review falls to 4 seconds with no edits, those approvals count as weak evidence and the review is redesigned to ask one question.'},
+ {s:'Outcome',t:'Twelve months across the group',d:9000,p:'Illustrative: 102 grants across eight agents. 63 still sit at L1 or L2, where people see drafts or samples before anything runs; 33 have earned L3 or above. Every decline and every fraud refusal is still decided by a person.'},
+];
+const cv=document.getElementById('lic'), cx=cv.getContext('2d');
+const rmq=matchMedia('(prefers-reduced-motion: reduce)');
+let beat=0,t=0,playing=false,last=0,raf=0,inView=false,userPaused=false;
+let sel=STORY, browse=false, hits=[], hover=null, W=0,H=0,DPR=1, Lyt=null;
+let C={};
+const TOK=['stage','surface','surface2','ink','muted','faint','line','line2','card','card2','card-ink','card-muted','card-line','plate','plate-ink','l1-on','l2-on','l0','l1','l2','l3','l4','l5','l5-ink','down','ver','sign','stamp','ok','hi','hi-ink','btn','btn-ink'];
+function readTok(){const cs=getComputedStyle(document.documentElement);TOK.forEach(k=>C[k]=cs.getPropertyValue('--'+k).trim()||'#888');}
+const FD='"Familjen Grotesk","Arial Narrow",sans-serif',FB='Commissioner,system-ui,sans-serif',FM='"Reddit Mono",ui-monospace,monospace';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=v=>{v=clamp(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;};
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+function prog(){return rmq.matches?1:clamp(t/BEATS[beat].d);}
+
+/* ---------- drawing helpers ---------- */
+function F(sz,w,f){cx.font=`${w} ${sz}px ${f}`;}
+function T(s,x,y,sz,w,f,col,al='left',bl='alphabetic'){F(sz,w,f);cx.fillStyle=col;cx.textAlign=al;cx.textBaseline=bl;cx.fillText(s,x,y);}
+function tw(s,sz,w,f){F(sz,w,f);return cx.measureText(s).width;}
+function wrap(s,maxW,sz,w,f){F(sz,w,f);const words=String(s).split(' ');const out=[];let ln='';for(const wd of words){const tst=ln?ln+' '+wd:wd;if(cx.measureText(tst).width>maxW&&ln){out.push(ln);ln=wd;}else ln=tst;}if(ln)out.push(ln);return out;}
+function para(s,x,y,maxW,sz,lh,w,f,col){const ls=wrap(s,maxW,sz,w,f);cx.fillStyle=col;cx.textAlign='left';cx.textBaseline='alphabetic';ls.forEach((l,i)=>cx.fillText(l,x,y+i*lh));return y+ls.length*lh;}
+function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();}
+function fillR(x,y,w,h,r,c){rr(x,y,w,h,r);cx.fillStyle=c;cx.fill();}
+function strokeR(x,y,w,h,r,c,lw=1,dash){rr(x,y,w,h,r);cx.strokeStyle=c;cx.lineWidth=lw;cx.setLineDash(dash||[]);cx.stroke();cx.setLineDash([]);}
+function line(x1,y1,x2,y2,c,lw=1,dash){cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.strokeStyle=c;cx.lineWidth=lw;cx.setLineDash(dash||[]);cx.stroke();cx.setLineDash([]);}
+function alpha(a,fn){cx.save();cx.globalAlpha*=a;fn();cx.restore();}
+function hit(x,y,w,h,o){hits.push(Object.assign({x,y,w,h},o));}
+function lock(x,y,s,c){cx.save();cx.strokeStyle=c;cx.fillStyle=c;cx.lineWidth=Math.max(1.4,s*.16);cx.beginPath();cx.arc(x+s/2,y+s*.42,s*.27,Math.PI,0);cx.stroke();fillR(x+s*.12,y+s*.42,s*.76,s*.58,2,c);cx.restore();}
+function tick(x,y,s,c,lw=2.2){cx.beginPath();cx.moveTo(x,y+s*.55);cx.lineTo(x+s*.38,y+s*.9);cx.lineTo(x+s,y+s*.1);cx.strokeStyle=c;cx.lineWidth=lw;cx.lineCap='round';cx.lineJoin='round';cx.stroke();cx.lineCap='butt';}
+function cross(x,y,s,c,lw=2.2){line(x,y,x+s,y+s,c,lw);line(x+s,y,x,y+s,c,lw);}
+
+function plate(x,y,w,h,lv,o={}){
+  const sx=o.sx==null?1:o.sx; if(sx<=.02)return;
+  cx.save(); cx.translate(x+w/2,y+h/2); cx.scale(sx,1); cx.translate(-w/2,-h/2);
+  const r=Math.min(7,h*.18), fz=o.fz||Math.round(Math.min(h*.44,w*.34));
+  if(o.ghost){strokeR(0,0,w,h,r,C['card-muted'],1.5,[4,3]);T(o.ghost,w/2,h/2+1,Math.round(fz*.78),600,FM,C['card-muted'],'center','middle');cx.restore();return;}
+  let bg=null,fg,bd=null,dash=null;
+  if(lv===0){fg=C.l0;bd=C.l0;dash=[4,3];}
+  else if(lv===1){bg=C.plate;fg=C['l1-on'];bd=C['l1-on'];}
+  else if(lv===2){bg=C.plate;fg=C['l2-on'];bd=C['l2-on'];}
+  else if(lv===3){bg=C.l3;fg=C['plate-ink'];}
+  else if(lv===4){bg=C.l4;fg=C['plate-ink'];}
+  else {bg=C.l5;fg=C['l5-ink'];}
+  if(o.glow){cx.save();cx.shadowColor=o.glow;cx.shadowBlur=16;fillR(0,0,w,h,r,o.glow);cx.restore();}
+  if(bg)fillR(0,0,w,h,r,bg);
+  if(bd)strokeR(lv===0?1:1.25,lv===0?1:1.25,w-(lv===0?2:2.5),h-(lv===0?2:2.5),r,bd,lv===0?1.6:2.5,dash);
+  T('L'+lv,w/2,h/2+1,fz,600,FM,fg,'center','middle');
+  if(o.canary){cx.beginPath();cx.moveTo(w-14,0);cx.lineTo(w-r,0);cx.arcTo(w,0,w,r,r);cx.lineTo(w,14);cx.closePath();cx.fillStyle=C.ver;cx.fill();strokeR(-2,-2,w+4,h+4,r+2,C.ver,2,[3,3]);}
+  if(o.susp){cx.save();rr(0,0,w,h,r);cx.clip();cx.strokeStyle=C.down;cx.globalAlpha=.55;cx.lineWidth=3;for(let i=-h;i<w;i+=9){cx.beginPath();cx.moveTo(i,h);cx.lineTo(i+h,0);cx.stroke();}cx.restore();strokeR(-2,-2,w+4,h+4,r+2,C.down,2.5);}
+  if(o.ring!=null){cx.beginPath();cx.arc(w/2,h/2,Math.max(w,h)/2+7,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(o.ring));cx.strokeStyle=C.sign;cx.lineWidth=3;cx.stroke();}
+  cx.restore();
+}
+
+/* ---------- story state ---------- */
+function ctxList(a,b,p){ if(a!==STORY) return AG[a].ctx; return S.ctx; }
+function colShow(a,ci,b,p){ if(a!==STORY||browse) return 1; if(S.ctx[ci]!=='TW-AU') return 1; if(b<6) return 0; if(b===6) return ease(seg(p,.06,.36)); return 1; }
+function lvl(a,r,ctx,b,p){
+  const c=AG[a].classes[r]; let v=c.lv[ctx]; if(v==null) return null;
+  if(a!==STORY) return v;
+  if(browse) return v;
+  if(r===1&&ctx==='UK') v=(b<3||(b===3&&p<.74))?2:3;
+  if(r===2&&ctx==='CA') v=(b<4||(b===4&&p<.58))?3:2;
+  if(b===5&&p>=.16&&p<.8&&ctx!=='TW-AU'&&v>=2) v-=1;
+  return v;
+}
+function storyMods(r,ctx,b,p){
+  const o={};
+  if(browse) return o;
+  if(b===1){}
+  if(b===2&&r===1&&ctx==='UK') o.ring=.25+.7*ease(seg(p,.1,.95));
+  if(b===3&&r===1&&ctx==='UK'){ o.glow=C.sign; if(p<.74) o.ring=.95+.05*seg(p,0,.4); }
+  if(b===4&&r===2&&ctx==='CA'&&p>=.58) o.susp=1;
+  if(b===4&&r===2&&ctx==='CA'&&p<.58&&p>.3) o.glow=C.down;
+  if(b===5&&p>=.16&&p<.8&&ctx!=='TW-AU') o.canary=1;
+  return o;
+}
+
+/* ---------- layout ---------- */
+function layout(){
+  const w=cv.clientWidth||cv.parentNode.clientWidth; W=w;
+  const wide=w>=1060;
+  const L={wide,phone:w<560};
+  Lyt=L;
+  DPR=Math.min(2,window.devicePixelRatio||1);
+  if(wide){
+    L.wal={x:0,y:0,w:Math.round(Math.min(196,w*.16))};
+    L.pan={w:Math.round(Math.min(350,w*.28))}; L.pan.x=w-L.pan.w; L.pan.y=0;
+    L.card={x:L.wal.w+16,y:0,w:w-L.wal.w-16-L.pan.w-16};
+    const need=Math.max(cardHeight(L),measurePanel(L.pan,false),8*80+30);
+    L.H=need; L.card.h=need; L.pan.h=need; L.wal.h=need;
+  } else {
+    const cols=w<620?4:8, gap=6, rows=Math.ceil(8/cols), chH=w<560?38:40;
+    L.chips={cols,gap,chH,rows,h:rows*chH+(rows-1)*gap};
+    L.card={x:0,y:L.chips.h+14,w:w};
+    L.card.h=cardHeight(L);
+    L.pan={x:0,y:L.card.y+L.card.h+14,w:w};
+    L.pan.h=measurePanel(L.pan,L.phone);
+    L.H=L.pan.y+L.pan.h;
+  }
+  H=L.H;
+  cv.style.height=H+'px'; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+}
+function rowH(){return Lyt.phone?100:80;}
+function cardHeight(L){
+  const n=5;
+  if(L.phone) return 112+38+n*100+30;
+  return 136+38+n*80+40;
+}
+/* ---------- main draw ---------- */
+function draw(){
+  if(!Lyt) layout();
+  const b=beat,p=prog(); hits=[];
+  cx.setTransform(DPR,0,0,DPR,0,0); cx.clearRect(0,0,W,H);
+  const L=Lyt;
+  if(L.wide) drawWallet(L.wal,b,p); else drawChips(L,b);
+  const a=browse?sel:STORY;
+  if(!browse&&b===8) drawRegister(L.card,p); else drawCard(L.card,a,b,p);
+  drawPanel(L.pan,a,b,p);
+  if(hover){ cv.style.cursor='pointer'; } else cv.style.cursor='default';
+}
+
+function miniLevels(a,b,p){const out=[];const ag=AG[a];ag.classes.forEach((c,r)=>ag.ctx.forEach((cn,ci)=>{if(a===STORY&&!browse&&colShow(a,ci,b,p)<.5)return;const v=lvl(a,r,cn,b,p);if(v!=null)out.push(v);}));return out;}
+
+function drawWallet(R,b,p){
+  T('THE WALLET · 8 LICENCES',R.x,R.y+14,11.5,500,FM,C.muted);
+  const th=Math.min(74,Math.floor((R.h-30)/8)-8);
+  AG.forEach((ag,i)=>{
+    const y=R.y+28+i*(th+8), on=(browse?sel:STORY)===i;
+    fillR(R.x,y,R.w,th,10,on?C.card:C.surface);
+    if(on) strokeR(R.x+1,y+1,R.w-2,th-2,10,C['card-ink'],2);
+    T(ag.short,R.x+14,y+24,16,700,FD,on?C['card-ink']:C.ink);
+    if(tw(ag.short,16,700,FD)+tw(ag.no,10.5,500,FM)+36<R.w) T(ag.no,R.x+R.w-12,y+23,10.5,500,FM,on?C['card-muted']:C.faint,'right');
+    T(ag.classes.length+' classes · '+ag.ctx.length+' contexts',R.x+14,y+43,12.5,500,FB,on?C['card-muted']:C.muted);
+    const lv=miniLevels(i,b,p), sq=Math.min(7,Math.floor((R.w-28)/lv.length)-2);
+    lv.forEach((v,k)=>{const xx=R.x+14+k*(sq+2), yy=y+th-18; const col=[C.l0,C['l1-on'],C['l2-on'],C.l3,C.l4,C.l5][v]; if(v===0){cx.strokeStyle=col;cx.lineWidth=1;cx.strokeRect(xx+.5,yy+.5,sq-1,sq-1);} else {cx.fillStyle=col;cx.fillRect(xx,yy,sq,sq);} });
+    hit(R.x,y,R.w,th,{k:'agent',a:i});
+  });
+}
+function drawChips(L,b){
+  const ch=L.chips, cw=(W-(ch.cols-1)*ch.gap)/ch.cols;
+  AG.forEach((ag,i)=>{
+    const col=i%ch.cols,row=Math.floor(i/ch.cols), x=col*(cw+ch.gap), y=row*(ch.chH+ch.gap), on=(browse?sel:STORY)===i;
+    fillR(x,y,cw,ch.chH,8,on?C.card:C.surface); if(on) strokeR(x+1,y+1,cw-2,ch.chH-2,8,C['card-ink'],2);
+    let s=ag.short, fz=L.phone?13:14; while(tw(s,fz,700,FD)>cw-10&&fz>11) fz-=.5;
+    T(s,x+cw/2,y+ch.chH/2+1,fz,700,FD,on?C['card-ink']:C.ink,'center','middle');
+    hit(x,y,cw,ch.chH,{k:'agent',a:i});
+  });
+}
+
+function guilloche(x,y,w,h){
+  cx.save(); rr(x,y,w,h,16); cx.clip();
+  const g=cx.createLinearGradient(x,y,x+w,y+h); g.addColorStop(0,C.card); g.addColorStop(1,C.card2); cx.fillStyle=g; cx.fillRect(x,y,w,h);
+  cx.strokeStyle=C['card-line']; cx.lineWidth=1;
+  for(let i=0;i<22;i++){cx.beginPath();for(let xx=0;xx<=w;xx+=8){const yy=y+18+i*(h/21)+Math.sin(xx*.018+i*.7)*9+Math.sin(xx*.006+i)*5; xx===0?cx.moveTo(x+xx,yy):cx.lineTo(x+xx,yy);}cx.stroke();}
+  cx.restore();
+}
+
+function drawCard(R,a,b,p){
+  const ag=AG[a], ph=Lyt.phone, X=R.x, Y=R.y, Wc=R.w;
+  guilloche(X,Y,Wc,R.h);
+  const pad=ph?14:22;
+  // header
+  T('ARANTHE INSURANCE GROUP · AGENT LICENCE',X+pad,Y+(ph?24:30),ph?10.5:11.5,600,FM,C['card-muted']);
+  if(!ph) T('3. '+ag.no,X+Wc-pad,Y+30,12,600,FM,C['card-ink'],'right');
+  let nameSz=ph?20:26; while(tw(ag.name,nameSz,700,FD)>Wc-pad*2&&nameSz>15) nameSz-=1;
+  T('1. '+ag.name,X+pad,Y+(ph?52:66),nameSz,700,FD,C['card-ink']);
+  // versions
+  let ver='4a. model v4 · prompt 2026.09 · tools 3.1';
+  let verCol=C['card-muted'];
+  if(a===STORY&&!browse&&(b>5||(b===5&&p>=.16))){ver='4a. model v5 · prompt 2026.09 · tools 3.1'; if(b===5) verCol=C.ver;}
+  if(a!==STORY||browse) ver='4a. model v5 · prompt 2026.11 · tools 3.2';
+  T(ver,X+pad,Y+(ph?74:92),ph?11:12.5,500,FM,verCol);
+  const lines=ag.lines.map(k=>D.lineName[k]).join(' · ');
+  const l2=(ph?'':'4b. ')+(ph?ag.no+' · ':'')+'Lines: '+lines;
+  let l2sz=ph?11.5:13; while(tw(l2,l2sz,500,FB)>Wc-pad*2&&l2sz>10) l2sz-=.5;
+  T(l2,X+pad,Y+(ph?94:114),l2sz,500,FB,C['card-muted']);
+  // stamp area / grid
+  const gy=Y+(ph?112:136);
+  const ctxs=ag.ctx;
+  // column geometry
+  const shows=ctxs.map((c,ci)=>colShow(a,ci,b,p));
+  const nEff=shows.reduce((s,v)=>s+v,0);
+  let labW, capW=ph?0:62, gx0, colW;
+  if(ph){labW=0; gx0=X+pad; colW=(Wc-pad*2-44)/Math.max(4,nEff);}
+  else {labW=Math.min(280,Math.max(200,Wc*.37)); gx0=X+pad+labW+8; colW=(Wc-pad*2-labW-8-capW)/Math.max(4,nEff);}
+  const pw=Math.min(ph?52:60,colW-10), phh=ph?40:44;
+  // column x positions
+  const colX=[]; let acc=gx0; ctxs.forEach((c,ci)=>{colX.push(acc+(colW*shows[ci]-pw)/2); acc+=colW*shows[ci];});
+  // headers
+  if(!ph) T('9. Category',X+pad,gy+16,12,600,FM,C['card-muted']);
+  ctxs.forEach((cn,ci)=>{ if(shows[ci]<.05)return; alpha(shows[ci],()=>{
+    const lab=D.ctxLabel[cn]||cn, cxm=colX[ci]+pw/2;
+    const tw2=cn.startsWith('TW')&&cn.length>2;
+    const isTW=cn.startsWith('TW');
+    const hc=(a===STORY&&!browse&&b===6&&cn==='TW-AU')?C.l1:C['card-ink'];
+    if(tw2){T('Tidewell',cxm,gy+(ph?8:6),ph?10.5:11.5,600,FB,hc,'center');T(cn.slice(3),cxm,gy+(ph?22:22),ph?13:15,700,FD,hc,'center');}
+    else T(lab,cxm,gy+18,ph?(lab.length>3?12:14):(lab.length>3?13:16),700,FD,hc,'center');
+    if(isTW) line(colX[ci]-4,gy+28,colX[ci]+pw+4,gy+28,hc,1.5,[3,3]);
+    hit(colX[ci]-4,gy-6,pw+8,34,{k:'ctx',a,ctx:cn});
+  });});
+  if(!ph) T('Ceiling',X+Wc-pad,gy+16,12,600,FM,C['card-muted'],'right');
+  line(X+pad,gy+30,X+Wc-pad,gy+30,C['card-muted'],1);
+  // rows
+  const RH=rowH(), ry0=gy+38;
+  const showAll=(a===STORY&&!browse&&b===0);
+  ag.classes.forEach((c,r)=>{
+    const ry=ry0+r*RH;
+    if(r>0) line(X+pad,ry-8,X+Wc-pad,ry-8,C['card-line'].replace(/[\d.]+\)$/,'.35)'),1);
+    // label
+    let lx=X+pad, ly=ry+16;
+    const nm=ph?c.short:c.name;
+    let nsz=ph?14:15; const maxLW=ph?Wc-pad*2-70:labW;
+    let nl=wrap(nm,maxLW,nsz,600,FB); if(nl.length>2){nsz=14;nl=wrap(nm,maxLW,nsz,600,FB);}
+    nl.slice(0,2).forEach((s,i)=>T(s,lx,ly+i*17,nsz,600,FB,C['card-ink']));
+    const win=c.win?('window '+c.win+' days'):'no window';
+    const ey=ly+(ph?17:(nl.length>1?34:18));
+    if(ph){const envT=c.envs+' · '+(c.win?c.win+' d':'person');let esz=12;while(tw(envT,esz,500,FM)>maxLW&&esz>9.5)esz-=.25;T(envT,lx,ey,esz,500,FM,C['card-muted']);}
+    else{let esz=12.5;while(tw(c.envs,esz,500,FM)>maxLW&&esz>10)esz-=.25;T(c.envs,lx,ey,esz,500,FM,C['card-muted']);T(win,lx,ey+15,12.5,500,FM,C['card-muted']);}
+    hit(lx,ry,maxLW,ph?36:RH-12,{k:'class',a,r});
+    // ceiling
+    const capTxt='max L'+c.cap;
+    if(ph){ T(capTxt,X+Wc-pad,ry+16,11.5,600,FM,C['card-ink'],'right'); if(c.cap<=1) lock(X+Wc-pad-tw(capTxt,11.5,600,FM)-17,ry+4,13,C['card-ink']); }
+    else { T(capTxt,X+Wc-pad,ry+30,12.5,600,FM,C['card-ink'],'right'); if(c.cap<=1) lock(X+Wc-pad-20,ry+38,15,C['card-ink']); }
+    // plates
+    const py=ph?ry+40:ry+4;
+    ctxs.forEach((cn,ci)=>{
+      if(shows[ci]<.05) return;
+      const v=lvl(a,r,cn,b,p);
+      const x=colX[ci];
+      if(v==null){alpha(shows[ci],()=>{line(x+pw*.3,py+phh/2,x+pw*.7,py+phh/2,C['card-muted'],1.5);});return;}
+      if(showAll){plate(x,py,pw,phh,0,{ghost:'ALL'});return;}
+      let sx=1;
+      if(a===STORY&&!browse&&b===1){const i=r*ctxs.length+ci; const k=seg(p,.04+i*.022,.1+i*.022); sx=Math.abs(Math.cos(k*Math.PI)); if(k<.5){plate(x,py,pw,phh,0,{ghost:'ALL',sx});return;}}
+      const o=a===STORY?storyMods(r,cn,b,p):{}; o.sx=sx;
+      alpha(shows[ci],()=>plate(x,py,pw,phh,v,o));
+      if(a===STORY&&!browse&&b===7&&!ph) T(FLOORS[v],x+pw/2,py+phh+13,11,600,FM,C['card-ink'],'center');
+      if(a===STORY&&!browse&&b===7&&ph) T(FLOORS[v],x+pw/2,py+phh+12,10.5,600,FM,C['card-ink'],'center');
+      if(a===STORY&&!browse&&b===4&&r===2&&p>=.62&&cn!=='CA'&&cn!=='TW-AU'){tick(x+pw/2-6,py+phh+4,12,C.ok,2.4);}
+      hit(x-3,py-3,pw+6,phh+6,{k:'cell',a,r,ctx:cn});
+    });
+    if(a===STORY&&!browse&&b===3&&r===1&&p>=.74){const x=colX[0]; const e=rmq.matches?1:ease(seg(p,.74,.82)); alpha(e,()=>{const s='PROMOTED'; const sw=tw(s,10.5,700,FM)+12; const sy=py+phh+12; fillR(x+pw/2-sw/2,sy-9,sw,18,4,C.sign); T(s,x+pw/2,sy+1,10.5,700,FM,C.surface,'center','middle');});}
+    if(a===STORY&&!browse&&b===4&&r===2&&p>=.58){const ci=ctxs.indexOf('CA');const x=colX[ci]; const e=rmq.matches?1:ease(seg(p,.58,.66)); alpha(e,()=>{const s='SUSPENDED'; const sw=tw(s,10.5,700,FM)+12; const sy=py+phh+12; fillR(x+pw/2-sw/2,sy-9,sw,18,4,C.down); T(s,x+pw/2,sy+1,10.5,700,FM,'#fff','center','middle');});}
+  });
+  if(a===STORY&&!browse&&b===6){ const ti=ctxs.indexOf('TW-AU'); const e=rmq.matches?1:ease(seg(p,.36,.5)); if(shows[ti]>.5) alpha(e,()=>{ if(ph){ for(let r=0;r<ag.classes.length;r++){ if(ag.classes[r].lv['TW-AU']==null) continue; strokeR(colX[ti]-5,ry0+r*RH+40-5,pw+10,phh+10,9,C.l1,2,[5,4]); } } else strokeR(colX[ti]-6,gy-10,pw+12,ry0+4*RH+4+phh+8-(gy-10),10,C.l1,2,[6,4]);}); }
+  // footer legend in card
+  const fy=Y+R.h-(ph?18:20);
+  const leg='L1 learner · L2 provisional · L3 full · L4 advanced';
+  T(leg,X+pad,fy,ph?10.5:12,500,FB,C['card-muted']);
+  const rt=browse&&a!==STORY?'Licence as it stands today':'Amended only by the Promotion Board';
+  if(!ph&&tw(leg,12,500,FB)+tw(rt,12,500,FB)+30<Wc-pad*2) T(rt,X+Wc-pad,fy,12,500,FB,C['card-muted'],'right');
+  // launch-day stamp
+  if(showAll){
+    const e=1;
+    alpha(e,()=>{cx.save();cx.translate(X+Wc*(ph?.5:.56),ry0+RH*2.3);cx.rotate(-.13);const s1='APPROVED',s2='ALL CLAIMS · ALL COUNTRIES · LAUNCH DAY';const fz1=ph?40:58,fz2=ph?11:14;const w1=Math.max(tw(s1,fz1,700,FD),tw(s2,fz2,700,FM))+40;
+      cx.globalAlpha*=.92;fillR(-w1/2,-fz1*.95,w1,fz1*1.75,8,C.card);strokeR(-w1/2,-fz1*.95,w1,fz1*1.75,8,C.stamp,4);strokeR(-w1/2+6,-fz1*.95+6,w1-12,fz1*1.75-12,5,C.stamp,1.5);
+      T(s1,0,fz1*.18,fz1,700,FD,C.stamp,'center');T(s2,0,fz1*.58,fz2,700,FM,C.stamp,'center');cx.restore();});
+  }
+}
+
+/* ---------- register (beat 8) ---------- */
+function drawRegister(R,p){
+  const ph=Lyt.phone,X=R.x,Y=R.y,Wc=R.w,pad=ph?14:22;
+  fillR(X,Y,Wc,R.h,16,C.surface);
+  T('GROUP REGISTER · ALL LICENCES',X+pad,Y+(ph?24:30),ph?10.5:11.5,600,FM,C.muted);
+  T('Every grant in the group',X+pad,Y+(ph?50:64),ph?20:26,700,FD,C.ink);
+  T('Illustrative · one square per action class in one context',X+pad,Y+(ph?70:88),ph?11.5:13,500,FB,C.muted);
+  const all=[0,0,0,0,0,0]; const per=AG.map(ag=>{const c=[0,0,0,0,0,0];ag.classes.forEach(cl=>Object.values(cl.lv).forEach(v=>{c[v]++;all[v]++;}));return c;});
+  const tot=all.reduce((s,v)=>s+v,0);
+  const cols=[C.l0,C['l1-on'],C['l2-on'],C.l3,C.l4,C.l5];
+  const e=rmq.matches?1:ease(seg(p,.02,.4));
+  const bx=X+pad,bw=Wc-pad*2,by=Y+(ph?86:108),bh=ph?30:36;
+  let acc=0; all.forEach((n,v)=>{const w=bw*n/tot*e; if(w<=0)return; const x=bx+acc; if(v===0) strokeR(x+1,by+1,w-2,bh-2,4,cols[0],1.5,[4,3]); else if(v<=2){fillR(x,by,w-2,bh,4,C.plate);strokeR(x+1,by+1,w-4,bh-2,4,cols[v],2);} else fillR(x,by,w-2,bh,4,cols[v]); const lab='L'+v+' · '+n; if(w>tw(lab,12.5,600,FM)+12) T(lab,x+w/2,by+bh/2+1,ph?11.5:12.5,600,FM,v===0?C.l0:v<=2?cols[v]:(v===5?C['l5-ink']:C['plate-ink']),'center','middle'); acc+=w;});
+  let lx=bx; const ly=by+bh+(ph?18:20);
+  all.forEach((n,v)=>{const s='L'+v+' '+n; T(s,lx,ly,ph?11:12,600,FM,v===0?C.muted:(v<=2?cols[v]:cols[v])); lx+=tw(s,ph?11:12,600,FM)+(ph?10:16);});
+  const ry0=ly+(ph?16:22), rh=(R.h-(ry0-Y)-(ph?14:18))/8;
+  AG.forEach((ag,i)=>{
+    const y=ry0+i*rh, n=per[i].reduce((s,v)=>s+v,0);
+    T(ag.short,X+pad,y+14,ph?13.5:15,700,FD,C.ink);
+    T(n+' grants',X+pad+tw(ag.short,ph?13.5:15,700,FD)+10,y+14,ph?11:12,500,FM,C.muted);
+    const sx=X+pad, sy=y+22, gap=3, pr2=ph?12:24, nr=Math.ceil(n/pr2), sq=Math.max(8,Math.min(ph?18:22,(bw+gap)/pr2-gap,(rh-28)/nr-gap));
+    let k=0; const k2=Math.ceil(n*e);
+    ag.classes.forEach(cl=>{ag.ctx.forEach(cn=>{const v=cl.lv[cn]; if(v==null)return; if(k>=k2){k++;return;} const xx=sx+(k%pr2)*(sq+gap), yq=sy+Math.floor(k/pr2)*(sq+gap); if(v===0){cx.strokeStyle=cols[0];cx.lineWidth=1.4;cx.setLineDash([3,2]);cx.strokeRect(xx+.7,yq+.7,sq-1.4,sq-1.4);cx.setLineDash([]);} else if(v<=2){fillR(xx,yq,sq,sq,3,C.plate);strokeR(xx+1,yq+1,sq-2,sq-2,3,cols[v],2);} else fillR(xx,yq,sq,sq,3,cols[v]); k++;});});
+    hit(X+pad,y,bw,rh,{k:'agent',a:i});
+  });
+}
+/* ---------- side panel ---------- */
+function panelBox(R,title,sub,ph){
+  fillR(R.x,R.y,R.w,R.h,14,C.surface);
+  const pad=ph?14:20;
+  T(sub,R.x+pad,R.y+(ph?24:30),ph?10.5:11.5,600,FM,C.muted);
+  let sz=ph?17:20; const ls=wrap(title,R.w-pad*2,sz,700,FD);
+  ls.forEach((l,i)=>T(l,R.x+pad,R.y+(ph?48:58)+i*(sz+4),sz,700,FD,C.ink));
+  return {x:R.x+pad,y:R.y+(ph?48:58)+ls.length*(sz+4)+(ph?6:10),w:R.w-pad*2};
+}
+function bar(x,y,w,h,f,col,bg){fillR(x,y,w,h,h/2,bg||C.surface2);if(f>0)fillR(x,y,Math.max(h,w*clamp(f)),h,h/2,col);}
+function num(n){return Math.round(n).toLocaleString('en-US');}
+function box(x,y,w,lines,bg,fg){
+  let h=14; const ws=lines.map(l=>wrap(l[0],w-24,l[1],l[2],l[3])); ws.forEach((ls,i)=>h+=ls.length*(lines[i][1]+6)); h+=6;
+  fillR(x,y,w,h,8,bg); let yy=y+10; ws.forEach((ls,i)=>ls.forEach(s=>{yy+=lines[i][1]+2;T(s,x+12,yy,lines[i][1],lines[i][2],lines[i][3],fg);yy+=4;})); return y+h;
+}
+function ghostBox(x,y,w,y2,label){fillR(x,y,w,y2-y,8,C.surface);strokeR(x+.5,y+.5,w-1,y2-y-1,8,C.line2,1.2,[4,4]);T(label,x+12,y+22,12,600,FM,C.muted);}
+function drawPanel(R,a,b,p){
+  const ph=Lyt.phone;
+  if(browse&&a!==STORY){ return panelAgent(R,a,ph); }
+  return PANS[b](R,p,ph);
+}
+function panelAgent(R,a,ph){
+  const ag=AG[a]; const B=panelBox(R,ag.name,'LICENCE SUMMARY',ph); let y=B.y+6;
+  y=para(ag.job,B.x,y+10,B.w,ph?14:15,ph?20:22,400,FB,C.ink)+8;
+  const cnt=[0,0,0,0,0,0]; ag.classes.forEach(c=>Object.values(c.lv).forEach(v=>cnt[v]++));
+  T('Grants by level',B.x,y+8,12,600,FM,C.muted); y+=18;
+  cnt.forEach((n,v)=>{ if(!n)return; plate(B.x,y,40,26,v,{fz:12}); T(n+(n===1?' grant':' grants')+' · '+LV[v][1].toLowerCase(),B.x+50,y+18,14,500,FB,C.ink); y+=32; });
+  y=para('Contexts: '+ag.ctx.map(c=>D.ctxLabel[c]||c).join(', ')+'.',B.x,y+16,B.w,ph?13:14,ph?19:20,500,FB,C.ink);
+  y=para('Click a plate, a category or a country on the licence for details. Press Play to return to the story.',B.x,y+8,B.w,ph?13:14,ph?19:20,400,FB,C.muted);
+  return y;
+}
+function pan0(R,p,ph){
+  const B=panelBox(R,'Launch day: one decision for the whole agent','TODAY',ph); let y=B.y+2;
+  T('Approve everything',B.x,y+14,ph?15:16,700,FD,C.ink); y+=24;
+  const n=Math.floor(180+1060*ease(seg(p,0,.9)));
+  T(num(n),B.x,y+30,ph?28:32,600,FM,C.ink); T('approvals this week',B.x+tw(num(n),ph?28:32,600,FM)+10,y+28,13,500,FB,C.muted); y+=44;
+  const q=[['windscreen $640','2 s'],['water claim $2,310','3 s'],['accommodation $540','2 s'],['windscreen $1,120','1 s'],['decline: wear and tear','3 s'],['water claim $1,980','2 s']];
+  const k=Math.floor(p*14), rh=ph?25:27;
+  for(let i=0;i<5;i++){const r=q[(i+k)%q.length],yy=y+i*rh; fillR(B.x,yy,B.w,rh-5,5,C.surface2); T(r[0],B.x+10,yy+(rh-5)/2+1,ph?12:12.5,500,FB,C.ink,'left','middle'); T('approved · '+r[1],B.x+B.w-10,yy+(rh-5)/2+1,ph?11:11.5,600,FM,C.ok,'right','middle');}
+  y+=5*rh+4;
+  T('median review 3 s · edits 0.2%',B.x,y+12,ph?12:12.5,600,FM,C.stamp); y+=30;
+  line(B.x,y,B.x+B.w,y,C.line2,1); y+=10;
+  T('Or one key for everything',B.x,y+16,ph?15:16,700,FD,C.ink); y+=28;
+  const tags=['payments: any type','up to $25,000','all 15 countries','24 hours','no value bands'];
+  let tx=B.x, ty=y; tags.forEach(s=>{const w=tw(s,ph?11.5:12,600,FM)+16; if(tx+w>B.x+B.w){tx=B.x;ty+=30;} fillR(tx,ty,w,24,5,C.surface2); strokeR(tx+.5,ty+.5,w-1,23,5,C.stamp,1); T(s,tx+8,ty+13,ph?11.5:12,600,FM,C.stamp,'left','middle'); tx+=w+6;});
+  y=ty+30;
+  return para('Nobody wrote down which tasks the agent had earned, or where.',B.x,y+12,B.w,ph?13:14,ph?19:20,500,FB,C.muted);
+}
+function pan1(R,p,ph){
+  const B=panelBox(R,'Restriction codes, enforced at the gateway','CATEGORIES AND ENVELOPES',ph); let y=B.y+2;
+  const codes=[['E1','Value cap per payment'],['E2','Rate per hour'],['E3','Hours: staffed only at L2'],['E4','Reversible or compensable only'],['E5','Data: claim file, panel rates, read-only'],['E6','Approved repairer panel only']];
+  const lh=ph?24:26;
+  codes.forEach((c,i)=>{const e=rmq.matches?1:ease(seg(p,.04+i*.05,.14+i*.05)); alpha(Math.max(.15,e),()=>{fillR(B.x,y+i*lh,34,lh-6,4,C.ink);T(c[0],B.x+17,y+i*lh+(lh-6)/2+1,11.5,600,FM,C.surface,'center','middle');T(c[1],B.x+44,y+i*lh+(lh-6)/2+1,ph?13:14,500,FB,C.ink,'left','middle');});});
+  y+=codes.length*lh+(ph?10:12);
+  const bh=40, bw3=(B.w-40)/3;
+  const xs=[B.x,B.x+bw3+20,B.x+2*(bw3+20)];
+  ['Agent','Gateway','Payments'].forEach((s,i)=>{fillR(xs[i],y,bw3,bh,8,i===1?C.ink:C.surface2);T(s,xs[i]+bw3/2,y+bh/2+1,ph?13:14,700,FD,i===1?C.surface:C.ink,'center','middle');});
+  line(xs[0]+bw3,y+bh/2,xs[1],y+bh/2,C.line2,2); line(xs[1]+bw3,y+bh/2,xs[2],y+bh/2,C.line2,2);
+  const t1=seg(p,.32,.56), t2=seg(p,.6,.86);
+  const tok=(x,yy,s,col)=>{const w=tw(s,12,600,FM)+14;fillR(x-w/2,yy-11,w,22,11,col);T(s,x,yy+1,12,600,FM,'#fff','center','middle');};
+  if(t1>0&&t1<1){const x=xs[0]+bw3/2+(xs[2]-xs[0])*ease(t1);tok(x,y+bh+18,'$640',C.ok);}
+  if(t2>0&&t2<1){const g=t2<.5?ease(t2*2):1-ease((t2-.5)*2)*.5; const x=xs[0]+bw3/2+(xs[1]-xs[0]-10)*g; tok(x,y+bh+18,'$2,900',C.down);}
+  y+=bh+8;
+  if(p>=.56&&p<.6) T('$640 replacement · passed',B.x,y+24,ph?12:12.5,600,FM,C.ok);
+  else if(p>=.72) alpha(rmq.matches?1:ease(seg(p,.72,.8)),()=>{T('$2,900 · blocked-by-envelope',B.x,y+24,ph?12:12.5,600,FM,C.down);});
+  y+=34;
+  T('Windscreen replacement by level',B.x,y+12,ph?11:11.5,600,FM,C.muted); y+=20;
+  const env=[[2,'≤$1,500 · staffed hours · 10% before'],[3,'≤$1,500 · any hour · 5% after'],[4,'≤$2,000 · any hour · 2% after']];
+  env.forEach((e,i)=>{const yy=y+i*(ph?30:32); plate(B.x,yy,38,24,e[0],{fz:12}); let fz=ph?11.5:12.5; while(tw(e[1],fz,500,FM)>B.w-48&&fz>9.5)fz-=.25; T(e[1],B.x+48,yy+16,fz,500,FM,C.ink);});
+  y+=env.length*(ph?30:32);
+  return para('The agent can’t widen its envelope, see around it or argue with it. Twenty blocked attempts in 7 days is a demotion trigger.',B.x,y+12,B.w,ph?13:14,ph?19:20,500,FB,C.ink);
+}
+const LED2=[['48211','$640','2 Jun','held'],['48236','$1,120','2 Jun','held'],['48290','$880','3 Jun','bad'],['48317','$710','4 Jun','held'],['48342','$1,390','5 Jun','pend'],['48370','$560','6 Jun','pend']];
+const LED4=[['77102','$2,180','held'],['77118','$1,940','bad'],['77124','$860','held'],['77131','$2,410','bad'],['77150','$1,320','held'],['77160','$2,050','bad']];
+function pan2(R,p,ph){
+  const B=panelBox(R,'Track Record Ledger: windscreen replacement · UK','THE DRIVING RECORD',ph); let y=B.y+4;
+  const e=ease(seg(p,0,.95));
+  const st=[['settled at L2',num(1340+800*e)],['held up','99.7%'],['in window',num(430-60*e)]];
+  const cw=(B.w-16)/3;
+  st.forEach((s,i)=>{fillR(B.x+i*(cw+8),y,cw,ph?50:56,8,C.surface2);T(s[1],B.x+i*(cw+8)+10,y+(ph?24:27),ph?16:19,600,FM,C.ink);T(s[0],B.x+i*(cw+8)+10,y+(ph?41:46),ph?11:12,500,FB,C.muted);});
+  y+=(ph?62:70);
+  const rh=ph?36:40;
+  LED2.forEach((r,i)=>{
+    const yy=y+i*rh; const f=clamp(p*1.5-i*.1); const isBad=r[3]==='bad';
+    let status, col;
+    if(isBad&&f>.1){status='complaint, day 3';col=C.down;}
+    else if(r[3]==='pend'||f<1){status='in window';col=C.muted;}
+    else {status='held up';col=C.ok;}
+    T('ev-'+r[0],B.x,yy+14,ph?11.5:12.5,600,FM,C.ink);
+    T(r[1],B.x+(ph?84:96),yy+14,ph?11.5:12.5,500,FM,C.ink);
+    T(status,B.x+B.w,yy+14,ph?11.5:12.5,600,FM,col,'right');
+    const ff=r[3]==='pend'?Math.min(f,.55):f;
+    bar(B.x,yy+21,B.w,6,isBad&&f>.1?.1:ff,isBad&&f>.1?C.down:(ff>=1?C.ok:C.line2),C.surface2);
+    hit(B.x,yy,B.w,rh-4,{k:'led',i,set:2});
+  });
+  y+=LED2.length*rh;
+  return para('Good news counts when the 30-day window closes. Bad news counts the day it’s known. Click a line for the event.',B.x,y+12,B.w,ph?13:14,ph?19:20,500,FB,C.ink);
+}
+function pan3(R,p,ph){
+  const B=panelBox(R,'Promotion Board: L2 to L3','WINDSCREEN REPLACEMENT · UK',ph); let y=B.y;
+  const rows=[['Settled actions','2,310','2,000'],['Days at L2','64','60'],['Upheld unedited','97.9%','97%'],['Held up','99.7%','99.5%'],['Weighted incidents','0.9','≤2'],['Median review','46 s','read']];
+  const rh=ph?25:27, cE=B.x+B.w-(ph?84:92), cN=B.x+B.w-22;
+  T('measure',B.x,y+10,11,500,FM,C.muted);T('evidence',cE,y+10,11,500,FM,C.muted,'right');T('needed',cN,y+10,11,500,FM,C.muted,'right');
+  y+=18;
+  rows.forEach((r,i)=>{const e=rmq.matches?1:seg(p,.06+i*.06,.12+i*.06); const yy=y+i*rh;
+    T(r[0],B.x,yy+16,ph?13:14,500,FB,C.ink);
+    alpha(Math.max(.25,e),()=>{T(r[1],cE,yy+16,ph?12.5:14,600,FM,C.ink,'right');});
+    T(r[2],cN,yy+16,ph?11.5:12.5,500,FM,C.muted,'right');
+    if(e>=1) tick(B.x+B.w-14,yy+5,13,C.ok,2.4);
+    line(B.x,yy+rh-2,B.x+B.w,yy+rh-2,C.line,1);
+  });
+  y+=rows.length*rh+(ph?12:14);
+  const sigs=[['Group Head of Motor Claims','autonomy owner',.46,.58],['Claims Risk Lead','risk approver',.58,.7]];
+  sigs.forEach((s,i)=>{const yy=y+i*(ph?48:52); const e=rmq.matches?1:seg(p,s[2],s[3]);
+    line(B.x,yy+30,B.x+B.w,yy+30,C.line2,1);
+    if(e>0){cx.save();cx.beginPath();const sw=Math.min(170,B.w*.55);for(let k=0;k<=60*e;k++){const u=k/60;const xx=B.x+8+u*sw;const yy2=yy+20+Math.sin(u*Math.PI*5+i)*7*(1-u*.4)+Math.sin(u*Math.PI*11)*2.5; k===0?cx.moveTo(xx,yy2):cx.lineTo(xx,yy2);}cx.strokeStyle=C.sign;cx.lineWidth=2.2;cx.lineCap='round';cx.stroke();cx.restore();}
+    T(s[0],B.x+B.w,yy+46,ph?12:13,600,FB,C.ink,'right');
+    T(s[1],B.x,yy+46,ph?11:12,500,FM,C.muted);
+  });
+  y+=2*(ph?48:52)+10;
+  const yb=y;
+  const out=box(B.x,y,B.w,[['L3 from Monday 09:00',ph?13:14,700,FD],['Review moves from 10% before payment to 5% after it. One level only.',ph?12:13,500,FB]],C.l3,C['plate-ink']);
+  if(p<.74) ghostBox(B.x,yb,B.w,out,'awaiting signatures');
+  return out;
+}
+function pan4(R,p,ph){
+  const B=panelBox(R,'Penalty points: home water claims · Canada','AUTOMATIC DEMOTION',ph); let y=B.y+2;
+  const v=.4+1.2*ease(seg(p,.04,.52));
+  T('Verified bad over 30 days',B.x,y+14,ph?13:14,600,FB,C.ink);
+  T(v.toFixed(1)+'%',B.x+B.w,y+14,ph?16:18,600,FM,v>1?C.down:C.ink,'right');
+  y+=24; bar(B.x,y,B.w,14,v/2,v>1?C.down:C.ink,C.surface2);
+  const tx=B.x+B.w*.5; line(tx,y-6,tx,y+20,C.ink,2); T('limit 1%',tx+6,y+32,11.5,600,FM,C.ink);
+  y+=46;
+  const rh=ph?29:31;
+  LED4.forEach((r,i)=>{const yy=y+i*rh; const e=rmq.matches?1:seg(p,.08+i*.06,.14+i*.06); const bad=r[2]==='bad'&&e>=1;
+    alpha(Math.max(.3,e),()=>{T('ev-'+r[0],B.x,yy+14,ph?11.5:12.5,600,FM,C.ink);T(r[1],B.x+(ph?84:96),yy+14,ph?11.5:12.5,500,FM,C.ink);T(bad?'overpaid':(e>=1?'held up':'in window'),B.x+B.w,yy+14,ph?11.5:12.5,600,FM,bad?C.down:(e>=1?C.ok:C.muted),'right');});
+    line(B.x,yy+rh-7,B.x+B.w,yy+rh-7,C.line,1);
+    hit(B.x,yy,B.w,rh-4,{k:'led',i,set:4});
+  });
+  y+=LED4.length*rh+2;
+  const yb=y;
+  const out=box(B.x,y,B.w,[['Trigger fired at 14:20: L3 down to L2',ph?13:14,700,FD],['Automatic, no signature. People review it by 19 Nov.',ph?12:13,500,FB]],C.down,'#fff');
+  if(p<.58) ghostBox(B.x,yb,B.w,out,'watching the trigger');
+  let y3=out+22+2*(ph?19:20);
+  alpha(rmq.matches?1:ease(seg(p,.66,.76)),()=>{y3=para('UK keeps L3, Spain L2, Australia L1. Their records are their own.',B.x,out+22,B.w,ph?13:14,ph?19:20,500,FB,C.ink);});
+  return y3;
+}
+function pan5(R,p,ph){
+  const B=panelBox(R,'Re-test: model v4 to v5','VERSION-AWARE TRUST',ph); let y=B.y+4;
+  const steps=[['1','Every grant records the versions that earned it. v5 inherits nothing on day one.',.0],['2','Each grant drops one level, never below L1. 5% of traffic runs as a canary with triple sampling.',.16],['3','At 14 days and 500 actions the canary meets the prior levels’ criteria. Levels return.',.8]];
+  steps.forEach(s=>{const on=p>=s[2]; const yy=y; let ny=y; alpha(on?1:.35,()=>{fillR(B.x,yy,24,24,12,on?C.ver:C.line2);T(s[0],B.x+12,yy+13,12,700,FM,'#fff','center','middle');ny=para(s[1],B.x+34,yy+16,B.w-34,ph?13:14,ph?19:20,500,FB,C.ink);}); y=ny+10;});
+  y+=4;
+  const dd=14*ease(seg(p,.18,.8)), aa=500*ease(seg(p,.18,.8));
+  T('canary days',B.x,y+12,12,500,FM,C.muted);T(Math.floor(dd)+' / 14',B.x+B.w,y+12,12.5,600,FM,C.ink,'right');bar(B.x,y+20,B.w,10,dd/14,C.ver);y+=42;
+  T('canary actions',B.x,y+12,12,500,FM,C.muted);T(Math.floor(aa)+' / 500',B.x+B.w,y+12,12.5,600,FM,C.ink,'right');bar(B.x,y+20,B.w,10,aa/500,C.ver);y+=42;
+  const can=p>=.16&&p<.8;
+  T('sampling',B.x,y+12,12,500,FM,C.muted);T(can?'×3 during canary':'back to normal',B.x+B.w,y+12,12.5,600,FM,can?C.ver:C.ink,'right'); y+=24;
+  return para('A prompt change keeps the level and runs a canary with double sampling. A tool change that touches the envelope is treated like a new model.',B.x,y+12,B.w,ph?13:14,ph?19:20,400,FB,C.muted);
+}
+function pan6(R,p,ph){
+  const B=panelBox(R,'Tidewell AU: a licence from another issuer','CONTEXT DOESN’T TRANSFER',ph); let y=B.y+4;
+  const rows=[['Agent, model','same','same'],['Repairer panel','Aranthe','Tidewell'],['Claims system','group','own cloud'],['Customers','mixed','app-first']];
+  const c1=B.x+B.w*.68,c2=B.x+B.w, fz=ph?11:12;
+  T('Aranthe AU',c1,y+10,11,600,FM,C.muted,'right');T('Tidewell AU',c2,y+10,11,600,FM,C.l1,'right'); y+=16;
+  const rh=ph?26:28;
+  rows.forEach((r,i)=>{const yy=y+i*rh;T(r[0],B.x,yy+16,ph?12.5:13.5,500,FB,C.ink);T(r[1],c1,yy+16,fz,500,FM,C.ink,'right');T(r[2],c2,yy+16,fz,600,FM,C.ink,'right');line(B.x,yy+rh-3,B.x+B.w,yy+rh-3,C.line,1);});
+  y+=rows.length*rh+14;
+  T('Windscreen repair',B.x,y+14,ph?13:14,600,FB,C.ink); y+=24;
+  plate(B.x,y,52,36,3,{}); T('Aranthe AU',B.x+60,y+22,13,500,FB,C.muted);
+  plate(B.x+B.w/2+4,y,52,36,1,{}); T('Tidewell AU',B.x+B.w/2+64,y+22,13,500,FB,C.muted);
+  y+=50;
+  const s=ease(seg(p,.3,.95)); T('settled toward L2',B.x,y+12,12,500,FM,C.muted);T(num(610*s)+' / 1,000',B.x+B.w,y+12,12.5,600,FM,C.ink,'right');bar(B.x,y+20,B.w,10,.61*s,C.l1); y+=40;
+  return para('The policy may shorten the minimum days for a near-identical context. It never shortens the evidence.',B.x,y+10,B.w,ph?13:14,ph?19:20,500,FB,C.ink);
+}
+function pan7(R,p,ph){
+  const B=panelBox(R,'Oversight Desk: are people still reading?','SAMPLING FLOOR · REVIEW QUALITY',ph); let y=B.y+2;
+  T('Sampling floor by level',B.x,y+12,12,600,FM,C.muted); y+=20;
+  const fl=[[1,1,'100% before'],[2,.3,'10% + flags'],[3,.2,'5% after'],[4,.12,'2% after'],[5,.06,'0.5% after']];
+  const lh=ph?24:26, bx=B.x+44, bw=B.w-44-(ph?104:112);
+  fl.forEach((f,i)=>{const yy=y+i*lh; plate(B.x,yy,34,lh-5,f[0],{fz:11}); bar(bx,yy+(lh-5)/2-4,bw,8,f[1]*(rmq.matches?1:ease(seg(p,.02+i*.04,.2+i*.04))),C.ink); T(f[2],B.x+B.w,yy+(lh-5)/2+4,ph?11.5:12.5,600,FM,C.ink,'right');});
+  y+=fl.length*lh;
+  T('the floor never reaches zero',bx,y+12,11.5,600,FM,C.down); y+=26;
+  T('Median review time (s), 10 weeks',B.x,y+12,ph?11:12,600,FM,C.muted); y+=20;
+  const ch=ph?84:92, cw=B.w;
+  fillR(B.x,y,cw,ch,8,C.surface2);
+  const teams=[['Leeds',[44,46,41,47,45,43,46,44,47,45],C.l3],['Madrid',[36,35,37,34,36,35,33,36,35,34],C.l4],['Toronto',[38,36,30,24,16,9,6,4,4,4],C.down]];
+  const k=rmq.matches?1:ease(seg(p,.1,.7));
+  teams.forEach(tm=>{cx.beginPath();const n=Math.max(2,Math.ceil(10*k));for(let i=0;i<n;i++){const xx=B.x+12+i*(cw-24)/9, yy=y+ch-10-(tm[1][i]/50)*(ch-20); i===0?cx.moveTo(xx,yy):cx.lineTo(xx,yy);}cx.strokeStyle=tm[2];cx.lineWidth=2.5;cx.stroke();});
+  y+=ch+8; let lx=B.x;
+  teams.forEach(tm=>{fillR(lx,y+4,14,4,2,tm[2]);T(tm[0],lx+19,y+10,12,600,FB,C.ink);lx+=tw(tm[0],12,600,FB)+38;});
+  y+=20;
+  let y2=y+12+3*(ph?18:19);
+  alpha(rmq.matches?1:ease(seg(p,.55,.65)),()=>{y2=para('Toronto: 4 s median and no edits for three weeks. Those approvals are weak evidence; the review now asks one specific question.',B.x,y+12,B.w,ph?12.5:13.5,ph?18:19,600,FB,C.down);});
+  return y2;
+}
+function pan8(R,p,ph){
+  const B=panelBox(R,'The group, twelve months in','OUTCOME · ILLUSTRATIVE',ph); let y=B.y+2;
+  const items=[['38,600 → 7,900','approvals a week that need a click'],['31% → 78%','of glass claims paid the same day'],['9','automatic demotions; 1 reversed on review'],['1,420','blocked-by-envelope attempts, all in the ledger'],['6','classes capped at L0 or L1, whatever the record']];
+  const lh=ph?52:58;
+  items.forEach((it,i)=>{const e=rmq.matches?1:ease(seg(p,.05+i*.08,.18+i*.08)); alpha(e,()=>{const yy=y+i*lh; T(it[0],B.x,yy+(ph?22:26),ph?19:22,600,FM,C.ink); T(it[1],B.x,yy+(ph?40:45),ph?12.5:13.5,500,FB,C.muted); line(B.x,yy+lh-4,B.x+B.w,yy+lh-4,C.line,1);});});
+  return y+items.length*lh;
+}
+const PANS=[pan0,pan1,pan2,pan3,pan4,pan5,pan6,pan7,pan8];
+function measurePanel(R,ph){
+  const sv=[beat,t,browse,sel,hits]; let mx=0; const RR={x:R.x,y:R.y,w:R.w,h:4000};
+  for(let b=0;b<9;b++){beat=b;t=BEATS[b].d;browse=false;mx=Math.max(mx,PANS[b](RR,1,ph)-R.y);}
+  for(let a=0;a<AG.length;a++){if(a===STORY)continue;browse=true;sel=a;mx=Math.max(mx,panelAgent(RR,a,ph)-R.y);}
+  [beat,t,browse,sel,hits]=sv; return Math.ceil(mx+(ph?18:24));
+}
+
+/* ---------- inspect panel ---------- */
+const insp=document.getElementById('insp');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function plHTML(v){return `<i class="pl l${v}">L${v}</i>`;}
+function inspDefault(){insp.innerHTML=`<div class="k">Explore</div><h3>Click anything on the licence</h3><p>A plate shows one grant: one action class in one context. Click a plate, a category name, a country header, an agent in the wallet or a line in the ledger. Or open any licence with the buttons above.</p>`;}
+function inspAgent(a){const ag=AG[a];insp.innerHTML=`<div class="k">Agent · ${esc(ag.no)}</div><h3>${esc(ag.name)}</h3><p>${esc(ag.job)}</p><dl><dt>Lines</dt><dd>${ag.lines.map(k=>esc(D.lineName[k])).join(', ')}</dd><dt>Contexts</dt><dd>${ag.ctx.map(c=>esc(D.ctxLabel[c]||c)).join(', ')}</dd></dl><div class="rows">${ag.classes.map((c,r)=>`<button type="button" data-a="${a}" data-r="${r}">${esc(c.name)}</button>`).join('')}</div>`;}
+function inspClass(a,r){const ag=AG[a],c=ag.classes[r];const b=beat,p=prog();insp.innerHTML=`<div class="k">Action class · ${esc(ag.short)}</div><h3>${esc(c.name)}</h3><dl><dt>Owner</dt><dd>${esc(c.owner)}</dd><dt>Risk approver</dt><dd>${esc(RISK[ag.id])}, from L3</dd><dt>Severity</dt><dd>${esc(c.sev)}</dd><dt>Window</dt><dd>${c.win?c.win+' days until an outcome counts as held up':'none: a person decides every case'}</dd><dt>Ceiling</dt><dd>L${c.cap} · ${LV[c.cap][1]}</dd><dt>Levels</dt><dd>${ag.ctx.filter(cn=>c.lv[cn]!=null).map(cn=>esc(D.ctxLabel[cn]||cn)+' '+plHTML(lvl(a,r,cn,b,p))).join(' &nbsp;')}</dd></dl>`;}
+function inspCtx(a,cn){const ag=AG[a];const b=beat,p=prog();insp.innerHTML=`<div class="k">Context · ${esc(ag.short)}</div><h3>${esc(D.ctxLabel[cn]||cn)}</h3><p>${esc(D.ctxNotes[cn]||'')}</p><dl>${ag.classes.map((c,r)=>c.lv[cn]==null?'':`<dt>${plHTML(lvl(a,r,cn,b,p))}</dt><dd>${esc(c.name)}</dd>`).join('')}</dl>`;}
+function inspCell(a,r,cn){const ag=AG[a],c=ag.classes[r];const v=lvl(a,r,cn,beat,prog());const mk=D.marks[ag.id+'|'+r+'|'+cn];
+  const note=mk==='promoted'?'Promoted from L2 on 14 July after 2,310 settled payments; signed by the Group Head of Motor Claims and the Claims Risk Lead.':mk==='demoted'?'Demoted automatically from L3 on 12 November: verified bad outcomes passed 1% over 30 days after storm-week overpayments.':mk==='new'?'New context: Tidewell’s book joined in January. Trust earned at Aranthe does not transfer.':'';
+  insp.innerHTML=`<div class="k">Grant · ${esc(ag.short)} · ${esc(D.ctxLabel[cn]||cn)}</div><h3>${esc(c.name)}</h3><p>${plHTML(v)} &nbsp;<b>${LV[v][1]}</b> · ${LV[v][2]}</p><dl><dt>Envelope</dt><dd>${esc(c.env)}</dd><dt>Sampling</dt><dd>${FLOOR[v]}</dd><dt>Window</dt><dd>${c.win?c.win+' days':'a person decides'}</dd><dt>Ceiling</dt><dd>L${c.cap}${c.cap<=1?' by policy':''}</dd><dt>Signs</dt><dd>${esc(c.owner)}${v>=3?' and '+esc(RISK[ag.id]):''}</dd></dl>${note?`<p>${esc(note)}</p>`:''}`;}
+function inspLed(set,i){
+  if(set===2){const r=LED2[i];const bad=r[3]==='bad';insp.innerHTML=`<div class="k">Ledger event · ev-2026-${r[0]}</div><h3>Windscreen replacement · UK · ${r[1]}</h3><dl><dt>Events</dt><dd>proposed → sampled → executed${bad?' → outcome-verified (complaint)':r[3]==='pend'?' · window open':' → outcome-verified (held)'}</dd><dt>Executed</dt><dd>${r[2]} · envelope check passed at the gateway</dd><dt>Versions</dt><dd>model v4 · prompt 2026.09 · tools 3.1</dd><dt>Window</dt><dd>30 days</dd><dt>Chain</dt><dd class="mono">prev_hash 9f3c…${r[0].slice(-2)}a1</dd></dl><p>${bad?'The customer complained on day 3 about a wrong glass type. Bad news counts at once, so it is in the record before the window closes.':r[3]==='pend'?'Still inside its window. It does not count as held up yet.':'Thirty days without a reopen, complaint or disputed invoice: counted as held up.'}</p>`;}
+  else {const r=LED4[i];const bad=r[2]==='bad';insp.innerHTML=`<div class="k">Ledger event · ev-2026-${r[0]}</div><h3>Home water claim · Canada · ${r[1]}</h3><dl><dt>Outcome</dt><dd>${bad?'outcome-verified: reversed in part (overpaid)':'outcome-verified: held'}</dd><dt>Found by</dt><dd>${bad?'post-payment sample and supplier audit':'window closed'}</dd><dt>Severity</dt><dd>${bad?'medium':'n/a'}</dd><dt>Versions</dt><dd>model v4 · prompt 2026.09 · tools 3.1</dd></dl><p>${bad?'A storm-week call-out fee above the panel rate, paid inside the $2,500 cap. Counted the day the audit confirmed it.':'Ninety days with no reopen or dispute.'}</p>`;}
+}
+function onHit(h){
+  if(h.k==='agent'){ if(h.a===STORY){browse=false;sel=STORY;} else {browse=true;sel=h.a;pause(true);} inspAgent(h.a); syncAgents(); }
+  else if(h.k==='cell') inspCell(h.a,h.r,h.ctx);
+  else if(h.k==='class') inspClass(h.a,h.r);
+  else if(h.k==='ctx') inspCtx(h.a,h.ctx);
+  else if(h.k==='led') inspLed(h.set,h.i);
+  draw();
+}
+insp.addEventListener('click',e=>{const bt=e.target.closest('button[data-r]');if(bt)inspClass(+bt.dataset.a,+bt.dataset.r);});
+function pt(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+function find(x,y){for(let i=hits.length-1;i>=0;i--){const h=hits[i];if(x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h)return h;}return null;}
+cv.addEventListener('click',e=>{const [x,y]=pt(e);const h=find(x,y);if(h)onHit(h);});
+cv.addEventListener('mousemove',e=>{const [x,y]=pt(e);const h=find(x,y);if(!!h!==!!hover){hover=h;cv.style.cursor=h?'pointer':'default';}hover=h;});
+
+/* ---------- controls ---------- */
+const bPlay=document.getElementById('bPlay'), beatsEl=document.getElementById('beats'), capT=document.getElementById('capT'), capP=document.getElementById('capP');
+BEATS.forEach((B,i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button" data-b="${i}">${i+1} ${B.s}<span class="pg"></span></button>`;beatsEl.appendChild(li);});
+const agBox=document.getElementById('agents');
+AG.forEach((ag,i)=>{const bt=document.createElement('button');bt.type='button';bt.textContent=ag.short;bt.dataset.a=i;bt.addEventListener('click',()=>onHit({k:'agent',a:i}));agBox.appendChild(bt);});
+function syncAgents(){agBox.querySelectorAll('button').forEach(bt=>bt.setAttribute('aria-pressed',String(+bt.dataset.a===(browse?sel:STORY))));}
+function setCap(){const B=BEATS[beat];capT.textContent=(beat+1)+' · '+B.t;capP.innerHTML=esc(B.p)+(B.src?`<sup><a href="#s${B.src}">${B.src}</a></sup>`:'');
+  beatsEl.querySelectorAll('button').forEach((bt,i)=>{if(i===beat)bt.setAttribute('aria-current','step');else bt.removeAttribute('aria-current');const pg=bt.querySelector('.pg');pg.style.width=i<beat?'100%':i===beat?(prog()*100)+'%':'0';});}
+function go(i){beat=(i+BEATS.length)%BEATS.length;t=0;browse=false;sel=STORY;syncAgents();setCap();draw();}
+function pause(u){playing=false;if(u)userPaused=true;bPlay.textContent='Play';cancelAnimationFrame(raf);}
+function play(){if(rmq.matches){go(beat+1);return;}if(browse){browse=false;sel=STORY;syncAgents();}playing=true;userPaused=false;bPlay.textContent='Pause';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
+function loop(now){if(!playing)return;const dt=Math.min(64,now-last);last=now;t+=dt;const B=BEATS[beat];if(t>=B.d+(beat===8?2200:900)){beat=(beat+1)%BEATS.length;t=0;}draw();setCap();raf=requestAnimationFrame(loop);}
+bPlay.addEventListener('click',()=>{playing?pause(true):play();});
+document.getElementById('bNext').addEventListener('click',()=>{pause(true);go(beat+1);if(!rmq.matches){t=BEATS[beat].d*.0;play();}});
+document.getElementById('bPrev').addEventListener('click',()=>{pause(true);go(beat-1);if(!rmq.matches)play();});
+beatsEl.addEventListener('click',e=>{const bt=e.target.closest('button[data-b]');if(!bt)return;pause(true);go(+bt.dataset.b);if(!rmq.matches)play();});
+
+/* ---------- lifecycle ---------- */
+function reTheme(){readTok();draw();}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',reTheme);
+new MutationObserver(reTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+document.getElementById('themeBtn').addEventListener('click',()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';});
+let rzT=0; new ResizeObserver(()=>{clearTimeout(rzT);rzT=setTimeout(()=>{const w=cv.clientWidth;if(w&&w!==W){layout();draw();}},60);}).observe(cv.parentNode);
+const io=new IntersectionObserver(es=>{es.forEach(en=>{inView=en.isIntersecting;if(inView&&!playing&&!userPaused&&!rmq.matches)play();else if(!inView&&playing){playing=false;bPlay.textContent='Play';cancelAnimationFrame(raf);}});},{threshold:.25});
+function init(){readTok();layout();if(rmq.matches){beat=3;t=0;}setCap();draw();inspDefault();syncAgents();io.observe(cv);}
+rmq.addEventListener('change',()=>{if(rmq.matches){pause();}setCap();draw();});
+init();
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{layout();draw();});
+})();
+</script>
+
+</body>
+</html>

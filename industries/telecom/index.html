@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy Telecom</title>
+<meta name="description" content="A whole telecom group&#x27;s AI agents on Proven Autonomy: network remediation, care credits, SIM-swap checks, field dispatch, wholesale billing, mobile-money holds and IT, each earning its level per task and per market, drawn as a signal-box lever frame. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/industries/telecom/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy Telecom">
+<meta property="og:description" content="A whole telecom group&#x27;s AI agents on Proven Autonomy: network remediation, care credits, SIM-swap checks, field dispatch, wholesale billing, mobile-money holds and IT, each earning its level per task and per market, drawn as a signal-box lever frame. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/industries/telecom/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/industries/telecom/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@500;600;700;800&family=Mulish:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Telecom edition of Proven Autonomy. Visual world: a signal box lever frame with mechanical interlocking.
+   Each lever is one action class in one context; how far it can be pulled is its level (L0 to L5);
+   the interlocking tray under the frame is the envelope, enforced outside the agent; the register on the shelf
+   is the Track Record Ledger. Brass marks promotions, signal red marks demotions, amber marks a canary. */
+:root{
+  --bg:#E8EBEE; --paper:#F3F5F6; --surface:#FFFFFF; --surface-2:#DFE3E7; --line:#CBD1D7; --line-2:#A7AFB8;
+  --ink:#12161B; --muted:#4A535D; --faint:#6E7883;
+  --stage:#DCE1E5; --wall:#D3D9DE;
+  --iron:#2A3037; --iron-2:#39414A; --iron-hi:#56606B; --slot:#101317; --notch:#7F8A95;
+  --steel:#CBD2D9; --steel-2:#8F99A3; --steel-hi:#F4F6F8;
+  --plate:#D9B866; --plate-2:#B8923F; --plate-ink:#2F2108; --brass:#86601A;
+  --tray:#6C7580; --tray-2:#545D66; --tray-ink:#F6F8F9; --tappet:#848E98;
+  --book:#F8F7F2; --book-line:#DCD8CB; --book-ink:#1C2126; --book-rule:#C9A9A2;
+  --red:#B3261E; --amber:#9A6200; --green:#1B7044; --blue:#21558E;
+  --lampG:#27B567; --lampR:#F0483C; --lampA:#F5A623; --lampB:#E9C665; --lampOff:#4C555E;
+  --ag-n:#2F6CAE; --ag-c:#8C4A7E; --ag-s:#1C7D78; --ag-f:#767420; --ag-m:#5B60A9; --ag-w:#8C5A2C; --ag-it:#5D6671; --spare:#EEF1F3;
+  --hatch:rgba(179,38,30,.55);
+  --shadow:0 10px 30px rgba(20,30,40,.10);
+  --f-disp:"Encode Sans Expanded","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-body:"Mulish",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"Space Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C0E11; --paper:#121519; --surface:#181C21; --surface-2:#1F242A; --line:#292F36; --line-2:#3C444D;
+    --ink:#E7EAED; --muted:#A3ABB4; --faint:#737C86;
+    --stage:#111418; --wall:#161A1F;
+    --iron:#222830; --iron-2:#2E353D; --iron-hi:#4B5560; --slot:#050607; --notch:#6B7682;
+    --steel:#C3CBD3; --steel-2:#7F8994; --steel-hi:#EEF2F5;
+    --plate:#C7A453; --plate-2:#9E7C33; --plate-ink:#231803; --brass:#E2BC69;
+    --tray:#3C444D; --tray-2:#2F363E; --tray-ink:#E8ECEF; --tappet:#56606A;
+    --book:#1C2025; --book-line:#30363D; --book-ink:#E2E6E9; --book-rule:#6A3E39;
+    --red:#FF6A5E; --amber:#F3AE3B; --green:#5BCF93; --blue:#7EB1EE;
+    --lampG:#3DDC84; --lampR:#FF5A4E; --lampA:#FFB534; --lampB:#F0D27E; --lampOff:#3A424B;
+    --ag-n:#6FA5E6; --ag-c:#D08CC0; --ag-s:#4EC3BA; --ag-f:#C6C266; --ag-m:#A0A5EE; --ag-w:#D39C6A; --ag-it:#9CA6B1; --spare:#D9DEE3;
+    --hatch:rgba(255,106,94,.5);
+    --shadow:0 14px 36px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C0E11; --paper:#121519; --surface:#181C21; --surface-2:#1F242A; --line:#292F36; --line-2:#3C444D;
+  --ink:#E7EAED; --muted:#A3ABB4; --faint:#737C86;
+  --stage:#111418; --wall:#161A1F;
+  --iron:#222830; --iron-2:#2E353D; --iron-hi:#4B5560; --slot:#050607; --notch:#6B7682;
+  --steel:#C3CBD3; --steel-2:#7F8994; --steel-hi:#EEF2F5;
+  --plate:#C7A453; --plate-2:#9E7C33; --plate-ink:#231803; --brass:#E2BC69;
+  --tray:#3C444D; --tray-2:#2F363E; --tray-ink:#E8ECEF; --tappet:#56606A;
+  --book:#1C2025; --book-line:#30363D; --book-ink:#E2E6E9; --book-rule:#6A3E39;
+  --red:#FF6A5E; --amber:#F3AE3B; --green:#5BCF93; --blue:#7EB1EE;
+  --lampG:#3DDC84; --lampR:#FF5A4E; --lampA:#FFB534; --lampB:#F0D27E; --lampOff:#3A424B;
+  --ag-n:#6FA5E6; --ag-c:#D08CC0; --ag-s:#4EC3BA; --ag-f:#C6C266; --ag-m:#A0A5EE; --ag-w:#D39C6A; --ag-it:#9CA6B1; --spare:#D9DEE3;
+  --hatch:rgba(255,106,94,.5);
+  --shadow:0 14px 36px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17.5px;line-height:1.58;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.wrap{max-width:1400px;margin:0 auto}
+a{color:var(--blue);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{margin:0;font-family:var(--f-disp);text-wrap:balance;font-weight:700}
+p{margin:0}
+.mono{font-family:var(--f-mono)}
+sup.r{font:500 .58em var(--f-mono);margin-left:2px}
+sup.r a{color:var(--muted);text-decoration:none}
+sup.r a:hover{color:var(--ink)}
+.kick{font:600 .74rem/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lvl{display:inline-block;font:600 .72em/1 var(--f-mono);padding:.28em .45em;border-radius:4px;background:var(--iron);color:var(--steel-hi);letter-spacing:.02em;white-space:nowrap}
+
+/* top strip */
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-block:18px 14px;border-bottom:1px solid var(--line)}
+.topbar .brand{font:700 .86rem var(--f-disp);letter-spacing:.01em}
+.topbar .brand span{color:var(--muted);font-weight:500}
+.topbar .note{font-size:.86rem;color:var(--muted)}
+
+/* hero: built as a lever frame. Headline above; the four facts as numbered lever plates in an iron frame;
+   the answer written as a register entry on ruled paper */
+.hero{padding-block:clamp(28px,5vw,58px) 0}
+.hero h1{font-size:clamp(1.9rem,4.1vw,3.6rem);line-height:1.07;letter-spacing:-.012em;margin-top:14px;max-width:24ch}
+.hero h1 .hl{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--plate) 70%,transparent) 58%);padding:0 .06em}
+.hframe{margin-top:30px;background:var(--iron);border-radius:12px;padding:0 14px 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px;box-shadow:var(--shadow)}
+.hlev{display:flex;flex-direction:column;align-items:center;min-width:0}
+.hlev i{display:block}
+.hlev .lamp{width:13px;height:13px;border-radius:50%;background:var(--lampG);margin-top:14px;box-shadow:0 0 0 3px var(--iron-2),0 0 0 4px var(--iron-hi)}
+.hlev .slot{position:relative;width:12px;height:64px;border-radius:6px;background:var(--slot);margin-top:10px}
+.hlev .slot::after{content:"";position:absolute;left:50%;bottom:6px;width:38px;height:14px;margin-left:-19px;border-radius:4px;background:linear-gradient(var(--steel-hi),var(--steel) 55%,var(--steel-2));box-shadow:inset 0 0 0 1px var(--steel-2)}
+.hlev .shaft{width:6px;height:12px;background:var(--steel-2)}
+.eplate{align-self:stretch;flex:1;display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px;border-radius:6px;background:var(--plate);color:var(--plate-ink);
+  box-shadow:inset 0 0 0 2px var(--plate-2),inset 0 0 0 5px var(--plate),inset 0 0 0 6px color-mix(in srgb,var(--plate-2) 60%,transparent)}
+.eplate .no{font:700 .76rem var(--f-mono);opacity:.85}
+.eplate .big{font:700 clamp(1.45rem,2.3vw,2.05rem)/1.02 var(--f-disp);letter-spacing:-.01em}
+.eplate .what{font-size:.94rem;line-height:1.35}
+.eplate .what sup.r a{color:var(--plate-ink);opacity:.8}
+.hlow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;margin-top:28px;align-items:start}
+.hlow > *{min-width:0}
+.lede{font-size:clamp(1.04rem,1.3vw,1.16rem);max-width:62ch;color:var(--ink)}
+.regcard{background:var(--book);color:var(--book-ink);border:1px solid var(--book-line);border-radius:8px;overflow:hidden}
+.regcard .rc-h{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--surface-2);border-bottom:1px solid var(--book-line);font:700 .72rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.regcard .rc-b{margin:10px 18px 14px;font-size:1.02rem;line-height:26px;background:repeating-linear-gradient(transparent 0 25px,var(--book-line) 25px 26px)}
+.regcard .tag{display:block;margin-top:0;font:700 1rem/26px var(--f-disp)}
+.credit{margin-top:16px;font-size:.94rem;color:var(--muted)}
+.credit b{color:var(--ink);font-weight:700}
+
+/* two ladders note */
+.ladders{margin-top:34px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:20px 40px;padding:22px 24px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.ladders > *{min-width:0}
+.ladders h2{font-size:1.18rem;line-height:1.25}
+.ladders p{font-size:1rem;color:var(--ink)}
+.ladders p + p{margin-top:10px}
+
+/* section scaffolding */
+section{margin-top:clamp(56px,7vw,92px)}
+.sh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:start;margin-bottom:22px}
+.sh .no{grid-row:span 2;font:700 .9rem/1 var(--f-mono);color:var(--plate-ink);background:var(--plate);box-shadow:inset 0 0 0 2px var(--plate-2);padding:10px 9px;border-radius:4px;min-width:44px;text-align:center;margin-top:2px}
+.sh h2{font-size:clamp(1.45rem,2.5vw,2.15rem);line-height:1.15;max-width:34ch}
+.sh .kick{grid-column:2}
+.intro{max-width:70ch;font-size:1.04rem;color:var(--ink);margin:-6px 0 22px}
+
+/* workforce map (illuminated diagram) */
+.diagram{background:var(--iron);color:var(--steel-hi);border-radius:12px;padding:18px 18px 10px;box-shadow:var(--shadow);overflow:hidden}
+.dg-head,.dg-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,2fr);gap:0 22px;align-items:center}
+.dg-head{padding:2px 0 12px;border-bottom:1px solid var(--iron-hi)}
+.dg-head .lbl{font:600 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--steel)}
+.dg-cols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));text-align:center}
+.dg-cols span{font:600 .78rem/1.15 var(--f-body);color:var(--steel)}
+.dg-cols span b{display:block;font:600 .7rem var(--f-mono);color:var(--steel-hi);letter-spacing:.04em}
+.dg-row{padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--iron-hi) 60%,transparent);cursor:pointer}
+.dg-row:last-child{border-bottom:0}
+.dg-row:hover .dg-name{text-decoration:underline;text-underline-offset:3px}
+.dg-name{font:700 1.02rem/1.25 var(--f-disp);color:#fff;display:flex;gap:10px;align-items:center}
+:root[data-theme="dark"] .dg-name{color:var(--ink)}
+.dg-name i{display:inline-block;width:14px;height:14px;border-radius:3px;flex:none}
+.dg-sub{font-size:.86rem;color:var(--steel);margin-top:3px}
+.dg-cls{display:flex;flex-wrap:wrap;gap:5px 6px;margin-top:8px}
+.dg-cls span{font-size:.82rem;line-height:1.25;padding:3px 8px;border-radius:4px;background:var(--iron-2);color:var(--steel-hi);border:1px solid var(--iron-hi)}
+.track{position:relative;height:34px}
+.track .rail{position:absolute;top:50%;height:4px;margin-top:-2px;border-radius:2px}
+.track .lamp{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid var(--iron-hi);background:var(--iron)}
+.track .lamp.on{border-color:transparent}
+.track .lamp.new{background:var(--iron);border:3px solid var(--lampA)}
+.track .lamp.plan{background:transparent;border:2px dashed var(--steel-2)}
+.track .note{position:absolute;top:50%;transform:translateY(-50%);font:600 .76rem var(--f-mono);color:var(--steel-hi);background:var(--iron);padding:0 6px;white-space:nowrap}
+.dg-key{display:flex;flex-wrap:wrap;gap:8px 22px;padding:12px 0 6px;border-top:1px solid var(--iron-hi);margin-top:4px;font-size:.84rem;color:var(--steel)}
+.dg-key span{display:inline-flex;align-items:center;gap:8px}
+.dg-key i{display:inline-block;width:13px;height:13px;border-radius:50%}
+.dg-detail{margin-top:14px;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:.98rem;min-height:56px}
+.dg-detail b{font-family:var(--f-disp);font-weight:700}
+.dg-alt{display:none}
+
+/* signature stage */
+.frame-sec .intro{max-width:76ch}
+.stage{background:var(--stage);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
+.ctrl button{font:600 .9rem var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.ctrl button:hover{border-color:var(--ink)}
+.ctrl #lf-play{background:var(--iron);color:var(--steel-hi);border-color:var(--iron);min-width:94px}
+.beats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;flex:1 1 420px;min-width:0;padding-bottom:2px}
+.beats button{flex:none;font:600 .82rem var(--f-body);padding:7px 10px;min-height:36px;border-radius:6px;background:var(--surface);white-space:nowrap}
+.beats button .bn{font:600 .72rem var(--f-mono);color:var(--muted);margin-right:6px}
+.beats button[aria-current="step"]{background:var(--plate);color:var(--plate-ink);border-color:var(--plate-2)}
+.beats button[aria-current="step"] .bn{color:var(--plate-ink)}
+.prog{height:3px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--brass)}
+#lf{display:block;width:100%;height:auto;touch-action:manipulation}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 16px;border-top:1px solid var(--line);background:var(--paper);font-size:.84rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;flex:none}
+.lg-lamp{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px var(--iron-2)}
+.lg-cap{width:22px;height:12px;border-radius:2px;background:repeating-linear-gradient(135deg,var(--hatch) 0 2px,transparent 2px 6px);border-bottom:4px solid var(--red)}
+.lg-tray{width:22px;height:12px;border-radius:3px;background:var(--tray-2);box-shadow:inset 0 0 0 1px var(--tappet)}
+.cap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border-top:1px solid var(--line);background:var(--paper)}
+.cap > *{min-width:0;padding:16px 20px 18px}
+.cap .story{border-right:1px solid var(--line);min-height:206px}
+.cap h3{font-size:1.12rem;line-height:1.25;margin-top:4px}
+.cap .story p{margin-top:8px;font-size:1rem}
+.cap .notice{margin-top:10px;font-size:.9rem;color:var(--muted)}
+.insp h4{font-size:.98rem;line-height:1.3;margin-top:4px}
+.insp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0 0;font-size:.9rem}
+.insp dt{color:var(--muted);font-weight:600}
+.insp dd{margin:0}
+.insp .hint{font-size:.94rem;color:var(--muted);margin-top:8px}
+
+/* svg classes */
+.t{font-family:var(--f-body)}
+.tm{font-family:var(--f-mono)}
+.td{font-family:var(--f-disp)}
+.hit{cursor:pointer;outline:none}
+.hit rect{fill:transparent;stroke:none}
+.hit:focus-visible rect{stroke:var(--blue);stroke-width:3;stroke-dasharray:5 4}
+
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pain{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px 18px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.pain .top{display:flex;gap:12px;align-items:baseline}
+.pain .top .n{font:700 .8rem var(--f-mono);color:var(--muted)}
+.pain h3{font-size:1.08rem;line-height:1.28}
+.pain .x{font-size:.98rem}
+.pain .pa{margin-top:auto;padding:11px 13px;border-radius:6px;background:var(--surface-2);font-size:.95rem;border-left:4px solid var(--plate-2)}
+.pain .pa b{font-family:var(--f-disp);font-size:.84rem;letter-spacing:.01em;display:block;margin-bottom:2px}
+
+/* autonomy map */
+.amap{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.am-row{display:grid;grid-template-columns:44px minmax(0,1.5fr) 150px 56px minmax(0,2fr) 84px;gap:0 14px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);font-size:.93rem}
+.am-row > *{min-width:0}
+.am-row.hd{border-top:0;background:var(--paper);font:600 .7rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-block:12px}
+.am-ag{display:flex;gap:10px;align-items:center;padding:14px 16px 8px;border-top:1px solid var(--line-2);background:var(--paper);font:700 .98rem var(--f-disp)}
+.am-ag i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.am-ag span{font:500 .84rem var(--f-body);color:var(--muted)}
+.am-no{font:600 .78rem var(--f-mono);color:var(--muted)}
+.am-no b{display:inline-block;background:var(--plate);color:var(--plate-ink);padding:2px 5px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--plate-2)}
+.am-cls b{font-weight:600}
+.am-cls .c{display:block;color:var(--muted);font-size:.86rem}
+.notches{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.notches i{height:20px;border-radius:3px;background:var(--surface-2);border:1px solid var(--line);position:relative;font:600 .62rem/18px var(--f-mono);font-style:normal;text-align:center;color:var(--faint)}
+.notches i.on{background:var(--plate);border-color:var(--plate-2);color:var(--plate-ink)}
+.notches i.capd{background:repeating-linear-gradient(135deg,var(--hatch) 0 2px,transparent 2px 6px);border-color:var(--line)}
+.am-cap{font:600 .82rem var(--f-mono)}
+.am-env{color:var(--ink);font-size:.9rem}
+.am-win{font:500 .78rem var(--f-mono);color:var(--muted)}
+.am-row.hd .am-env{font:inherit;color:inherit}
+.am-mv{display:inline-block;font:600 .68rem var(--f-mono);padding:1px 5px;border-radius:3px;margin-left:6px;vertical-align:1px}
+.am-mv.up{background:color-mix(in srgb,var(--plate) 55%,transparent);color:var(--ink)}
+.am-mv.dn{background:color-mix(in srgb,var(--red) 22%,transparent);color:var(--red)}
+.am-mv.nw{background:color-mix(in srgb,var(--amber) 22%,transparent);color:var(--amber)}
+.am-foot{padding:12px 16px;font-size:.86rem;color:var(--muted);border-top:1px solid var(--line);background:var(--paper)}
+
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.story-c{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.story-c header{padding:16px 18px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
+.story-c header .k{font:600 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.story-c.up header .k{color:var(--brass)} .story-c.dn header .k{color:var(--red)} .story-c.nw header .k{color:var(--amber)}
+.story-c h3{font-size:1.1rem;line-height:1.25;margin-top:6px}
+.story-c .move{display:flex;gap:8px;align-items:center;margin-top:10px;font:600 .86rem var(--f-mono)}
+.story-c ol{list-style:none;margin:0;padding:6px 18px 8px;counter-reset:s}
+.story-c li{position:relative;padding:11px 0 11px 34px;border-top:1px dashed var(--line);font-size:.95rem}
+.story-c li:first-child{border-top:0}
+.story-c li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:11px;width:22px;height:22px;border-radius:50%;background:var(--iron);color:var(--steel-hi);font:600 .7rem/22px var(--f-mono);text-align:center}
+.story-c li b{font-weight:650}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:8px 0 2px}
+.ev span{font-size:.84rem;color:var(--muted);line-height:1.25}
+.ev span b{display:block;font:700 1rem var(--f-disp);color:var(--ink)}
+.sign{margin:auto 18px 16px;padding:12px 14px;border-radius:8px;border:1px solid var(--line);font-size:.9rem;background:var(--paper)}
+.sign b{display:block;font:600 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.person{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.person h3{font-size:1rem;line-height:1.3}
+.person .w{font:600 .7rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.person p{font-size:.95rem;margin-top:8px}
+.people-note{margin-top:12px;font-size:.92rem;color:var(--muted)}
+
+/* edges */
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.edge{border-top:4px solid var(--iron);padding:14px 2px 0;min-width:0}
+.edge h3{font-size:1rem;line-height:1.3}
+.edge p{font-size:.94rem;margin-top:8px;color:var(--ink)}
+
+/* related */
+.related{margin-top:56px;padding:16px 20px;border:1px dashed var(--line-2);border-radius:10px;font-size:1rem}
+
+/* cta */
+.cta{margin-top:56px;background:var(--iron);color:var(--steel-hi);border-radius:16px;padding:clamp(24px,4vw,46px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 48px}
+.cta > *{min-width:0}
+.cta .kick{color:var(--steel)}
+.cta h2{font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.12;margin-top:10px;color:#fff}
+:root[data-theme="dark"] .cta h2{color:var(--ink)}
+.cta p{margin-top:14px;color:var(--steel-hi);font-size:1.04rem}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--plate);color:var(--plate-ink);font:700 1rem var(--f-disp);padding:14px 22px;border-radius:8px;text-decoration:none;box-shadow:inset 0 0 0 2px var(--plate-2)}
+.btn:hover{filter:brightness(1.06)}
+.btn:focus-visible{outline-color:var(--plate)}
+.cta .small{font-size:.86rem;color:var(--steel);margin-top:12px}
+.pilot{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pilot li{display:block;padding:14px 16px;border-radius:10px;background:var(--iron-2);border:1px solid var(--iron-hi)}
+.pilot .wk{display:block;font:600 .78rem var(--f-mono);color:var(--plate);margin-bottom:4px}
+.pilot b{display:block;font-family:var(--f-disp);font-size:.98rem;color:#fff;margin-bottom:4px}
+:root[data-theme="dark"] .pilot b{color:var(--ink)}
+.pilot span{display:block;font-size:.94rem;color:var(--steel-hi)}
+.pilot-h{font:600 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--steel);margin-bottom:10px}
+
+/* sources and footer */
+.sources ol{margin:0;padding-left:1.6em;columns:2;column-gap:40px;font-size:.88rem;color:var(--muted)}
+.sources li{break-inside:avoid;margin-bottom:8px;padding-left:4px}
+.sources li a{word-break:break-word}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted);display:grid;gap:6px}
+footer b{color:var(--ink);font-weight:600}
+
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .dg-name, :root:not([data-theme="light"]) .cta h2, :root:not([data-theme="light"]) .pilot b{color:var(--ink)}
+}
+
+/* responsive */
+@media (max-width:1180px){
+  .edges{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stories{grid-template-columns:minmax(0,1fr)}
+  .story-c ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+  .story-c li:nth-child(2){border-top:0}
+}
+@media (max-width:980px){
+  .hframe{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:4px}
+  .hlow{grid-template-columns:minmax(0,1fr)}
+  .ladders{grid-template-columns:minmax(0,1fr)}
+  .pains{grid-template-columns:minmax(0,1fr)}
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta{grid-template-columns:minmax(0,1fr)}
+  .cap{grid-template-columns:minmax(0,1fr)}
+  .cap .story{border-right:0;border-bottom:1px solid var(--line)}
+  .am-row{grid-template-columns:40px minmax(0,1.4fr) 140px 50px minmax(0,1.6fr)}
+  .am-win{display:none}
+  .am-row.hd .am-win{display:none}
+  .sources ol{columns:1}
+}
+@media (max-width:760px){
+  .dg-head{display:none}
+  .dg-row{grid-template-columns:minmax(0,1fr);gap:8px}
+  .dg-alt{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));text-align:center;font:600 .66rem var(--f-mono);color:var(--steel);margin-bottom:-2px}
+  .am-row{grid-template-columns:36px minmax(0,1fr);gap:7px 10px;padding:12px 14px}
+  .am-row .am-capw{display:none}
+  .am-row .notches{grid-column:2;max-width:250px}
+  .am-row .am-env{grid-column:2}
+  .am-ag{flex-wrap:wrap;gap:4px 10px}
+  .am-ag span{flex-basis:100%;padding-left:22px}
+  .am-row.hd{display:none}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .story-c ol{grid-template-columns:minmax(0,1fr)}
+  .story-c li:nth-child(2){border-top:1px dashed var(--line)}
+}
+@media (max-width:620px){
+  body{font-size:16.5px}
+  .hlev .slot{height:40px}
+  .people{grid-template-columns:minmax(0,1fr)}
+  .person{border-right:0}
+  .ctrl{padding:10px}
+  .beats{flex-basis:100%;order:3}
+  .cap > *{padding:14px 14px 16px}
+  .sh{grid-template-columns:minmax(0,1fr)}
+  .sh .no{grid-row:auto;justify-self:start;padding:7px 9px}
+  .sh .kick{grid-column:1}
+}
+@media (prefers-reduced-motion: reduce){
+  *{scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Proven Autonomy</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../../explore/">Explore</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+<div class="wrap">
+
+<header class="topbar">
+  <div class="brand">Proven Autonomy <span>· Telecom operator groups</span></div>
+  <div class="note">Norrvik Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</div>
+</header>
+
+<div class="hero">
+  <div class="kick">Telecom · letting AI agents act on a live network</div>
+  <h1>One configuration change blocked <span class="hl">92&nbsp;million calls.</span> Now operators want AI agents making the changes.</h1>
+  <div class="hframe" role="list" aria-label="Four facts behind the headline">
+    <div class="hlev" role="listitem"><i class="lamp" aria-hidden="true"></i><i class="slot" aria-hidden="true"></i><i class="shaft" aria-hidden="true"></i><div class="eplate"><span class="no">No. 1 · FCC</span><span class="big">92M</span><span class="what">calls blocked in one US outage that began with a network change, February 2024<sup class="r"><a href="#s1">1</a></sup></span></div></div>
+    <div class="hlev" role="listitem"><i class="lamp" aria-hidden="true"></i><i class="slot" aria-hidden="true"></i><i class="shaft" aria-hidden="true"></i><div class="eplate"><span class="no">No. 2 · TM Forum</span><span class="big">81%</span><span class="what">of 80 operators surveyed aim for Level 4 network autonomy by 2030<sup class="r"><a href="#s2">2</a></sup></span></div></div>
+    <div class="hlev" role="listitem"><i class="lamp" aria-hidden="true"></i><i class="slot" aria-hidden="true"></i><i class="shaft" aria-hidden="true"></i><div class="eplate"><span class="no">No. 3 · Ofcom</span><span class="big">£17.5M</span><span class="what">UK fine for a 999 outage that began with a configuration error, July 2024<sup class="r"><a href="#s3">3</a></sup></span></div></div>
+    <div class="hlev" role="listitem"><i class="lamp" aria-hidden="true"></i><i class="slot" aria-hidden="true"></i><i class="shaft" aria-hidden="true"></i><div class="eplate"><span class="no">No. 4 · Federal Register</span><span class="big">17 Dec 2026</span><span class="what">US compliance date for the FCC's SIM-change protections; port-out rules follow a day later<sup class="r"><a href="#s4">4</a></sup></span></div></div>
+  </div>
+  <div class="hlow">
+    <p class="lede">That was a US carrier in February 2024: a network change with an equipment configuration error, at least 12 hours without service and more than 25,000 calls to 911 that never connected, the FCC found.<sup class="r"><a href="#s1">1</a></sup> Meanwhile 81% of operators in a 2026 TM Forum survey have set a goal of Level 4 autonomous networks by 2030.<sup class="r"><a href="#s2">2</a></sup> Operator groups already run agents that restart cells, credit bills, hold SIM changes and dispatch crews. A launch-day approval can't tell you how far each one may act alone, in which market, on what evidence.</p>
+    <div>
+      <div class="regcard"><div class="rc-h"><span>Register entry · the answer</span><span>append-only</span></div>
+        <div class="rc-b"><b>Proven Autonomy</b> answers that per task. An agent's freedom is earned per action class and per context (a market, a network layer, an acquired business), from outcomes that have settled, inside an envelope enforced outside the agent, and taken back automatically when the evidence turns.
+        <span class="tag">Proven per task. Scoped. Revocable.</span></div></div>
+      <p class="credit"><b>An architecture concept by Muthukumar Subramanian · Agentic AI Architect</b></p>
+    </div>
+  </div>
+</div>
+
+<div class="ladders">
+  <h2>Two ladders that both run from L0 to L5</h2>
+  <div>
+    <p>TM Forum's Autonomous Network levels run from Level 0 (manual) to Level 5 (fully autonomous) and assess how far a network domain or operations process runs itself; most operators sit between Levels 2 and 3 today.<sup class="r"><a href="#s5">5</a></sup> 3GPP's intent-driven management (TS 28.312) lets an operator state what the network should achieve.<sup class="r"><a href="#s6">6</a></sup></p>
+    <p>Proven Autonomy grades something smaller and works alongside both: one action class in one context, held by one agent at one model version, earned from verified outcomes and revocable in seconds. A radio domain can be assessed at AN Level 3 while East African cell restarts sit at L3, core rollbacks at L1 and the acquired ISP's port resets at L1. The intent says where the network should go. The envelope says what an agent may touch on the way.</p>
+  </div>
+</div>
+
+<section id="workforce" aria-labelledby="h-wf">
+  <div class="sh"><span class="no">01</span><div class="kick">The agent workforce</div><h2 id="h-wf">Seven agents, 24 action classes, eight contexts</h2></div>
+  <p class="intro">Norrvik Group is the operator group drawn on its Compile-Once page: consumer mobile, home fibre, enterprise and wholesale, TowerCo, mobile money and digital services, across seven markets, plus a Southern European fibre ISP bought in 2025 and still on its own systems. Read it like the lit diagram above a lever frame. Each line is one agent, named by its job; each lamp is a context where it acts. Click a line for its owner and classes.</p>
+  <div class="diagram" id="dg" role="list"></div>
+  <div class="dg-detail" id="dg-detail" aria-live="polite"><b>Network remediation</b> works in every market and has just started in the acquired ISP. Click any agent for details.</div>
+</section>
+
+<section id="frame" class="frame-sec" aria-labelledby="h-fr">
+  <div class="sh"><span class="no">02</span><div class="kick">The lever frame · nine beats</div><h2 id="h-fr">Every grant is a lever. The interlocking decides how far it moves.</h2></div>
+  <p class="intro">In a railway signal box the signaller pulls levers, and a mechanical interlocking beneath the frame physically stops any lever that would set up a conflict. Here each lever is one action class in one context, and how far it can be pulled is its level, L0 to L5. The interlocking is the envelope, enforced in the gateway, outside the agent. The book on the shelf is the Track Record Ledger, kept the way signallers keep a train register. Press play, step through the beats, or click a lever, a register line or an agent's name.</p>
+  <div class="stage" id="stage">
+    <div class="ctrl">
+      <button id="lf-play" type="button" aria-label="Play the animation">Play</button>
+      <button id="lf-prev" type="button" aria-label="Previous beat">&#9664;</button>
+      <button id="lf-next" type="button" aria-label="Next beat">&#9654;</button>
+      <div class="beats" id="lf-beats" role="group" aria-label="Beats"></div>
+    </div>
+    <div class="prog"><i id="lf-prog"></i></div>
+    <svg id="lf" role="img" aria-labelledby="lf-title lf-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="lf-title">Norrvik Telecom's lever frame</title>
+      <desc id="lf-desc">Sixteen levers, each an action class in one context, at levels L0 to L5 below their caps, with envelope limits in the interlocking tray, a register of settled outcomes, the Promotion Board and the Oversight Desk.</desc>
+    </svg>
+    <div class="legend" aria-label="Legend">
+      <span><i class="lg-lamp" style="background:var(--lampG)"></i>Lamp: lever at its level</span>
+      <span><i class="lg-lamp" style="background:var(--lampB)"></i>promoted</span>
+      <span><i class="lg-lamp" style="background:var(--lampR)"></i>demoted</span>
+      <span><i class="lg-lamp" style="background:var(--lampA)"></i>canary, new or weak evidence</span>
+      <span><i class="lg-cap"></i>Red collar and hatching: the cap</span>
+      <span><i class="lg-tray"></i>Tray: the envelope, enforced outside the agent</span>
+    </div>
+    <div class="cap">
+      <div class="story" aria-live="polite"><div class="kick" id="lf-k">Overview</div><h3 id="lf-h"></h3><p id="lf-p"></p><p class="notice">All Norrvik figures in the frame are illustrative.</p></div>
+      <div class="insp" id="lf-insp" aria-live="polite"><div class="kick">Inspector</div><p class="hint">Click a lever, a register line or an agent's name to see its envelope, verification window, owner and evidence.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pains" aria-labelledby="h-pa">
+  <div class="sh"><span class="no">03</span><div class="kick">Industry context, 2024 to 2026</div><h2 id="h-pa">Where agents are being held back in telecom right now</h2></div>
+  <p class="intro">Ten pressures on operator groups going into 2027, from the network core to the care queue, the field, the wallet and the regulator. Each one says which lever, envelope or cap answers it, or where a person must always decide.</p>
+  <div class="pains">
+    <article class="pain"><div class="top"><span class="n">01</span><span class="kick">Network · change risk</span></div><h3>Configuration changes that take a network down</h3>
+      <p class="x">The FCC traced the February 2024 US outage to a network change with an equipment configuration error: more than 92 million calls blocked and over 25,000 calls to 911 lost.<sup class="r"><a href="#s1">1</a></sup> In Australia a firewall upgrade in September 2025 cut emergency calls for about 13 hours; the regulator took the operator to court in July 2026, after a A$12 million penalty for an earlier outage.<sup class="r"><a href="#s7">7</a></sup></p>
+      <p class="pa"><b>With Proven Autonomy</b>Change classes are split by blast radius. Restarting one cell off-peak can climb to L4; rolling back a core configuration is capped at L2 by policy, so the agent drafts the rollback and an engineer runs it.</p></article>
+    <article class="pain"><div class="top"><span class="n">02</span><span class="kick">Emergency calls · outage clocks</span></div><h3>Emergency-call duties and the fines behind them</h3>
+      <p class="x">Ofcom fined a UK provider £17.5 million in July 2024 after a configuration error in its 999 call-handling system left nearly 14,000 call attempts unconnected.<sup class="r"><a href="#s3">3</a></sup> US providers must notify a reportable outage through NORS within 120 minutes of discovering it.<sup class="r"><a href="#s8">8</a></sup></p>
+      <p class="pa"><b>With Proven Autonomy</b>Sites serving hospitals and emergency services, and anything on the emergency-call path, sit outside every envelope. Regulator notifications are capped at L1: the agent drafts the report with the ledger entries attached and a person files it.</p></article>
+    <article class="pain"><div class="top"><span class="n">03</span><span class="kick">Cyber · security law</span></div><h3>NIS2 and national telecom security rules</h3>
+      <p class="x">Public electronic communications networks and services are in NIS2's Annex I whatever their size; essential entities face fines of at least €10 million or 2% of worldwide turnover, with an early warning due within 24 hours of a significant incident and a notification within 72.<sup class="r"><a href="#s9">9</a></sup> Under the UK Telecommunications Security Act, Ofcom can fine up to 10% of turnover.<sup class="r"><a href="#s10">10</a></sup> In November 2024 US agencies confirmed a broad espionage campaign inside telecom networks.<sup class="r"><a href="#s11">11</a></sup></p>
+      <p class="pa"><b>With Proven Autonomy</b>The IT operations agent restarts failed services at L4, but granting privileged access is capped at L1. Every attempt outside the envelope is written to the ledger as blocked-by-envelope; twenty in a week demotes the class and opens an investigation.</p></article>
+    <article class="pain"><div class="top"><span class="n">04</span><span class="kick">Fraud · identity</span></div><h3>SIM swaps, and new rules with a date on them</h3>
+      <p class="x">Cifas recorded a 1,055% rise in unauthorised SIM swaps in the UK in 2024.<sup class="r"><a href="#s12">12</a></sup> In the US, the FCC's SIM-change protections become mandatory on 17 December 2026 and the port-out rules on 18 December: secure authentication first, immediate notice to the customer, and a free account lock.<sup class="r"><a href="#s4">4</a></sup></p>
+      <p class="pa"><b>With Proven Autonomy</b>SIM-swap checks are a fixed gate. Telling the customer and holding a suspicious change move in the safe direction and can run at L4 or L5. Releasing a held change is capped at L1 for good: a fraud analyst calls the registered contact and decides.</p></article>
+    <article class="pain"><div class="top"><span class="n">05</span><span class="kick">Industry targets</span></div><h3>The race to Level 4</h3>
+      <p class="x">In TM Forum's 2026 report, 81% of operators surveyed aim for Level 4 network autonomy by 2030 and one in five expect it by 2027.<sup class="r"><a href="#s2">2</a></sup> Most sit between Levels 2 and 3 today.<sup class="r"><a href="#s5">5</a></sup> A target for a domain says little about which single action an agent may take tonight, in which market, on which model version.</p>
+      <p class="pa"><b>With Proven Autonomy</b>The ambition becomes a list of levers with evidence behind each one. The board can show which classes reached L4, in which markets, and which still wait for settled outcomes.</p></article>
+    <article class="pain"><div class="top"><span class="n">06</span><span class="kick">Customer care</span></div><h3>Care agents that change bills</h3>
+      <p class="x">Gartner predicts that by 2029 agentic AI will resolve 80% of common customer service issues without a person.<sup class="r"><a href="#s13">13</a></sup> In telecom care, resolving an issue usually means changing money: an outage credit, a goodwill credit, a plan change, a fee waiver.</p>
+      <p class="pa"><b>With Proven Autonomy</b>Outage credits are computed from the outage record and capped per account; goodwill credits under $25 get their own lever per market; fee waivers stay at L1 by policy. A credit counts as held up only after 60 days without a complaint or reversal.</p></article>
+    <article class="pain"><div class="top"><span class="n">07</span><span class="kick">Field workforce</span></div><h3>A missed visit costs money by rule</h3>
+      <p class="x">In the UK, automatic compensation from 1 April 2026 is £32.31 for a missed engineer appointment and £10.34 a day when a repair runs past two working days.<sup class="r"><a href="#s14">14</a></sup> Every rebooking decision carries a price.</p>
+      <p class="pa"><b>With Proven Autonomy</b>Rebooking a missed visit within the same week, with the customer's confirmation, can earn L3. Sending a crew to a remote tower at night is capped at L2 for safety: a duty manager approves every night visit.</p></article>
+    <article class="pain"><div class="top"><span class="n">08</span><span class="kick">Mobile money</span></div><h3>Bank-grade decisions on a telecom stack</h3>
+      <p class="x">Mobile money moved more than $2 trillion in 2025 across 2.3 billion registered accounts, GSMA reports.<sup class="r"><a href="#s15">15</a></sup> Holding a transfer, releasing it and reporting it carry the same weight they do in a bank.</p>
+      <p class="pa"><b>With Proven Autonomy</b>A temporary hold is reversible and can earn L3 in East Africa. Releasing a hold and drafting a suspicious activity report are capped at L1: a compliance officer decides and files.</p></article>
+    <article class="pain"><div class="top"><span class="n">09</span><span class="kick">Regulation · AI</span></div><h3>The EU AI Act and critical digital infrastructure</h3>
+      <p class="x">AI systems used as safety components in managing and operating critical digital infrastructure are high-risk under Annex III of the EU AI Act.<sup class="r"><a href="#s16">16</a></sup> After the 2026 Digital Omnibus, high-risk duties for Annex III systems, including human oversight under Article 14, apply from 2 December 2027.<sup class="r"><a href="#s17">17</a></sup></p>
+      <p class="pa"><b>With Proven Autonomy</b>Classes that could count as safety components carry ceilings at L1 or L2. Edit rates and review times are the evidence that oversight works in practice, and the freeze on the Oversight Desk is the stop control.</p></article>
+    <article class="pain"><div class="top"><span class="n">10</span><span class="kick">People · approvals</span></div><h3>Approval fatigue on the night shift</h3>
+      <p class="x">When every action needs a click, people stop reading. Anthropic reported in March 2026 that developers accepted 93% of permission prompts and named the pattern approval fatigue.<sup class="r"><a href="#s18">18</a></sup> A network operations centre at 3 a.m. has the same pattern with higher stakes.</p>
+      <p class="pa"><b>With Proven Autonomy</b>Approvals go where evidence is thin. Reviewers' edit rates and review times are measured, and thousands of three-second approvals count as weak evidence for a promotion.</p></article>
+  </div>
+</section>
+
+<section id="map" aria-labelledby="h-map">
+  <div class="sh"><span class="no">04</span><div class="kick">The autonomy map · 30 grants</div><h2 id="h-map">Every agent, every action class, every context, with its level and its cap</h2></div>
+  <p class="intro">Today's position for each grant at Norrvik Telecom. The brass notch is the level held now; hatched notches sit above the cap that policy or law sets. Lever numbers refer to the frame above. All levels and limits are illustrative.</p>
+  <div class="amap" id="amap"></div>
+</section>
+
+<section id="stories" aria-labelledby="h-st">
+  <div class="sh"><span class="no">05</span><div class="kick">Three stories · illustrative evidence</div><h2 id="h-st">A promotion, an automatic demotion and a context that starts again</h2></div>
+  <div class="stories">
+    <article class="story-c up">
+      <header><div class="k">Promotion · signed</div><h3>Northern European reroutes go from L2 to L3</h3><div class="move"><span class="lvl">L2</span> to <span class="lvl">L3</span> · lever 4</div></header>
+      <ol>
+        <li><b>Day 0.</b> "Reroute traffic around a failed link · Northern Europe" holds L2. The agent acts on pre-approved backup paths only; flagged reroutes and a 10% sample wait for the network operations centre (NOC).</li>
+        <li><b>Days 1 to 71.</b> Each reroute settles after a 24-hour window: no customer-impacting incident, no manual rollback, no returning alarm.
+          <div class="ev"><span><b>2,310</b>settled reroutes (needs 2,000)</span><span><b>99.7%</b>held up (needs 99.5%)</span><span><b>98.4%</b>approved unedited (needs 97%)</span><span><b>52 s</b>median review, so people read</span></div></li>
+        <li><b>Day 72.</b> Weighted incidents 0.9 per 1,000, none high. The board recommends L3 and attaches a replayable ledger query.</li>
+        <li><b>Effect.</b> The envelope widens to any path with at least 30% headroom, up to four links an hour. Review becomes a 5% sample after the action.</li>
+      </ol>
+      <div class="sign"><b>Signed by</b>Head of Network Operations, Northern Europe (autonomy owner) and the Network Risk Lead (risk approver)</div>
+    </article>
+    <article class="story-c dn">
+      <header><div class="k">Demotion · automatic</div><h3>East African cell restarts drop from L4 to L3</h3><div class="move"><span class="lvl">L4</span> to <span class="lvl">L3</span> · lever 2</div></header>
+      <ol>
+        <li><b>23:52 local.</b> During grid instability the agent restarts a cell at a site running on battery. Power state wasn't in the envelope.</li>
+        <li><b>00:33.</b> The cell doesn't come back. The alarm returns and about 40,000 subscribers lose service for three hours.</li>
+        <li><b>4 seconds later.</b> The incident is graded high severity, the trigger fires, and the context drops one level. No signature is needed; people must review it within seven days.</li>
+        <li><b>The rest of the frame.</b> Northern Europe stays at L4 and Southeast Asia at L3, because their evidence is their own. TowerCo telemetry now feeds power state to the gateway, and sites on battery or generator are outside the envelope. East Africa earns L4 back on fresh evidence: 5,000 settled restarts over 90 days.</li>
+      </ol>
+      <div class="sign"><b>Signed by</b>Nobody, by design. Reviewed afterwards by the Head of Network Operations, East Africa, and the AI Agent Manager</div>
+    </article>
+    <article class="story-c nw">
+      <header><div class="k">New context · trust doesn't transfer</div><h3>The acquired fibre ISP starts at L1</h3><div class="move"><span class="lvl">L1</span> while group fibre is at <span class="lvl">L3</span> · lever 15</div></header>
+      <ol>
+        <li><b>Week 1.</b> A forward deployed engineer sits with the ISP's NOC and defines classes from real tickets: reset a fibre port, apply an outage credit. Envelope: one port at a time, inside the ISP's own maintenance window.</li>
+        <li><b>Weeks 1 to 6.</b> The same agent, model and prompt already reset ports in Southern Europe at L3. Different equipment, alarms and customers, so the ISP starts at L1: the agent drafts and the ISP's engineers approve every reset.</li>
+        <li><b>The rule.</b> The policy may shorten the minimum days for a context that closely resembles a proven one. It never shortens the evidence.
+          <div class="ev"><span><b>1,140</b>settled resets (needs 1,000)</span><span><b>96.2%</b>approved unedited (needs 95%)</span><span><b>99.4%</b>held up (needs 99%)</span><span><b>41 s</b>median review</span></div></li>
+        <li><b>Week 6.</b> The board recommends L2 for port resets in the ISP. Outage credits there stay at L1 until their 60-day windows settle.</li>
+      </ol>
+      <div class="sign"><b>Signed by</b>The ISP's Head of Network Operations (autonomy owner for the new context)</div>
+    </article>
+  </div>
+</section>
+
+<section id="people" aria-labelledby="h-pe">
+  <div class="sh"><span class="no">06</span><div class="kick">The people side</div><h2 id="h-pe">Who signs, who reviews, who runs the machinery</h2></div>
+  <div class="people">
+    <div class="person"><h3>Action-class owners</h3><div class="w">Autonomy owners</div><p>Each class has one: the Head of Network Operations in each market owns restarts and reroutes, the Group Director of Customer Care owns credits, the Head of Fraud owns the SIM-swap gate. They define contexts, envelopes and caps, sign promotions and review demotions.</p></div>
+    <div class="person"><h3>The Promotion Board</h3><div class="w">Weekly, and after every incident</div><p>The autonomy owner plus the Network Risk Lead as risk approver from L3 up. The Group CISO co-signs anything that touches access; an executive sponsor, the Group COO, joins for L5. Promotions need signatures. Demotions never wait for one.</p></div>
+    <div class="person"><h3>Oversight Desk reviewers</h3><div class="w">NOC, fraud, care, compliance</div><p>NOC engineers, fraud analysts, care team leads and mobile-money compliance officers decide at L0 and L1 and review samples above. Their edit rates and review times keep the evidence honest; they are never used to rank people.</p></div>
+    <div class="person"><h3>AI Agent Manager</h3><div class="w">A new title</div><p>Looks after a group of agents the way a team lead looks after a shift: watches the Oversight Desk, makes sure the 3 a.m. samples get reviewed, investigates every demotion and proposes new classes.</p></div>
+    <div class="person"><h3>AgentOps Engineer</h3><div class="w">Runs the interlocking</div><p>Operates the gateway that enforces envelopes, the ledger pipeline and the outcome feeds from OSS alarms, billing, mobile-money and TowerCo telemetry, plus every canary and version rollout.</p></div>
+    <div class="person"><h3>Forward deployed engineer</h3><div class="w">Works inside the business</div><p>An engineer who sits with a business team instead of a central queue. At Norrvik one works with the acquired ISP's NOC to turn real tickets into action classes, contexts and verification windows, then hands over to the owners.</p></div>
+  </div>
+  <p class="people-note">Market regulatory leads set the caps that national rules require: emergency-call routing, regulator reports, SIM registration. Internal audit replays any lever's position from the ledger. Some of these titles are new and still settling across the industry; the responsibilities are what matter.</p>
+</section>
+
+<section id="edges" aria-labelledby="h-ed">
+  <div class="sh"><span class="no">07</span><div class="kick">Edges, honestly</div><h2 id="h-ed">Where this gets hard in a telecom group</h2></div>
+  <div class="edges">
+    <div class="edge"><h3>A day is short for some harms</h3><p>A restart settles in 24 hours, but a parameter change can wear down drop rates over weeks. Configuration classes need longer windows and drift measures, and ambiguous outcomes stay in their own category.</p></div>
+    <div class="edge"><h3>Rare, severe and low in volume</h3><p>Core rollbacks and emergency-routing changes happen a few times a month. They will never build L3 evidence, and that is the right answer. Caps keep them at L1 or L2.</p></div>
+    <div class="edge"><h3>Agents share one network</h3><p>A reroute agent and a restart agent can both act on the same cluster during an alarm storm. Envelopes need rules across agents, such as one change per cluster every 30 minutes, enforced in the gateway.</p></div>
+    <div class="edge"><h3>Night shifts and the sampling floor</h3><p>The samples raised at 3 a.m. are the ones that get skipped. If fewer than 90% of required reviews are done in 14 days, the class drops to L2, which hands the NOC more approvals. Review time is part of the cost.</p></div>
+    <div class="edge"><h3>The ledger has borders</h3><p>Many markets keep subscriber data in the country. Ledgers run per market and the board reads aggregates across them, so the group view needs care over what leaves each country.</p></div>
+  </div>
+</section>
+
+<p class="related">Same company, the other architecture: how Compile-Once builds the capsules these agents call. <a href="https://muthu4all.github.io/compile-once-enterprise/industries/telecom/" target="_blank" rel="noopener">Norrvik Group on the Compile-Once Enterprise</a></p>
+
+<section class="cta" aria-labelledby="h-cta">
+  <div>
+    <div class="kick">For CTOs, COOs, network, fraud and risk leaders at operator groups</div>
+    <h2 id="h-cta">Which of your agents should be at L3 by next year?</h2>
+    <p>Bring one agent you already run, a network remediation agent in one market for example. In eight weeks you can see what its own evidence says, class by class, and where a person must keep deciding.</p>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn <span aria-hidden="true">&#8599;</span></a>
+    <p class="small">An illustrative pilot. Results depend on your agents, your data and your teams. <a href="https://muthu4all.github.io/proven-autonomy/architecture/" target="_blank" rel="noopener" style="color:var(--steel-hi)">Read the architecture</a></p>
+  </div>
+  <div>
+    <div class="pilot-h">A first eight weeks · illustrative</div>
+    <ol class="pilot">
+      <li><span class="wk">Weeks 1–2</span><b>One agent, one context, three to five action classes</b><span>Name an owner for each class, set the caps, write the envelopes and enforce them in the gateway, outside the agent.</span></li>
+      <li><span class="wk">Weeks 3–6</span><b>Run at L0 and L1 with a ledger</b><span>Every proposal, decision and outcome goes to an append-only ledger with a verification window per class: 24 hours for a restart, 60 days for a credit. Set the sampling floor.</span></li>
+      <li><span class="wk">Weeks 7–8</span><b>The first Promotion Board</b><span>Measure approval time, edit and rejection rates, settled outcomes and blocked attempts, then decide which class, if any, has earned L2.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sources" id="sources" aria-labelledby="h-so">
+  <div class="sh"><span class="no">08</span><div class="kick">Sources · checked November 2026</div><h2 id="h-so">Behind every figure, rule and date</h2></div>
+  <p class="intro">Industry facts only. Norrvik Group and all of its figures are illustrative.</p>
+  <ol>
+    <li id="s1">FCC, "FCC Issues Report on Nationwide AT&amp;T Mobility Outage" and the February 22, 2024 outage report and findings (July 2024): <a href="https://www.fcc.gov/document/fcc-issues-report-nationwide-att-mobility-outage" target="_blank" rel="noopener">fcc.gov</a></li>
+    <li id="s2">Light Reading (sponsored by ZTE), "Autonomy in Action: Achieving L4 Networks at Scale" (15 Jul 2026), reporting TM Forum's "Scaling to AN Level 4 to unlock network value" (16 Jun 2026): <a href="https://www.lightreading.com/network-platforms/autonomy-in-action-achieving-l4-networks-at-scale" target="_blank" rel="noopener">lightreading.com</a> · <a href="https://inform.tmforum.org/research-and-analysis/reports/scaling-to-an-level-4-to-unlock-network-value/" target="_blank" rel="noopener">inform.tmforum.org</a></li>
+    <li id="s3">Ofcom, "BT fined £17.5m for 999 call handling failures" (22 Jul 2024): <a href="https://www.ofcom.org.uk/phones-and-broadband/telecoms-infrastructure/bt-fined-17.5m-for-999-call-handling-failures" target="_blank" rel="noopener">ofcom.org.uk</a></li>
+    <li id="s4">Federal Register (public inspection), "Protecting Consumers from SIM-Swap and Port-Out Fraud": announcements of compliance dates, 47 CFR 64.2010(h) (published 17 Nov 2026) and 47 CFR 52.37 (published 18 Nov 2026), each with compliance 30 days after publication: <a href="https://www.federalregister.gov/d/2026-23400" target="_blank" rel="noopener">2026-23400</a> · <a href="https://www.federalregister.gov/d/2026-23522" target="_blank" rel="noopener">2026-23522</a></li>
+    <li id="s5">Fierce Network, "Telcos pick up the pace to Level 4 autonomous networks, says TM Forum": <a href="https://www.fierce-network.com/cloud/telcos-hit-level-4-autonomous-network-milestone-says-tm-forum" target="_blank" rel="noopener">fierce-network.com</a> · TM Forum, "Autonomous Network Levels (ANL) model": <a href="https://www.tmforum.org/training-certification/autonomous-network-levels-anl-model" target="_blank" rel="noopener">tmforum.org</a></li>
+    <li id="s6">3GPP, TS 28.312 "Management and orchestration; Intent driven management services for mobile networks": <a href="https://3gpp.org/DynaReport/28312.htm" target="_blank" rel="noopener">3gpp.org</a></li>
+    <li id="s7">ACMA, "ACMA takes Optus Mobile to court over September 2025 Triple Zero outage" (Jul 2026): <a href="https://www.acma.gov.au/articles/2026-07/acma-takes-optus-mobile-court-over-september-2025-triple-zero-outage" target="_blank" rel="noopener">acma.gov.au</a> · iTnews, "Optus' 13-hour outage in 2025 lands it back in court" (30 Jul 2026): <a href="https://www.itnews.com.au/news/optus-13-hour-outage-in-2025-lands-it-back-in-court-627793" target="_blank" rel="noopener">itnews.com.au</a></li>
+    <li id="s8">FCC, "Network Outage Reporting System (NORS)": <a href="https://www.fcc.gov/network-outage-reporting-system-nors" target="_blank" rel="noopener">fcc.gov</a></li>
+    <li id="s9">EUR-Lex, Directive (EU) 2022/2555 (NIS2), Annex I, Articles 23 and 34: <a href="https://eur-lex.europa.eu/eli/dir/2022/2555/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a> · Morrison Foerster, "NIS 2: Strengthening Europe's Cyber Defenses" (Jul 2025): <a href="https://www.mofo.com/resources/insights/250708-ns-2-strengthening-europes-cyber-defenses" target="_blank" rel="noopener">mofo.com</a></li>
+    <li id="s10">GOV.UK, "Tougher telecoms security rules to defend UK from cyber attacks": <a href="https://www.gov.uk/government/news/tougher-telecoms-security-rules-to-defend-uk-from-cyber-attacks" target="_blank" rel="noopener">gov.uk</a></li>
+    <li id="s11">TechCrunch, "US confirms China-backed hackers breached telecom providers to steal wiretap data" (14 Nov 2024): <a href="https://techcrunch.com/2024/11/14/us-confirms-china-backed-hackers-breached-telecom-providers-to-steal-wiretap-data/" target="_blank" rel="noopener">techcrunch.com</a></li>
+    <li id="s12">Cifas, "1,055% surge in unauthorised SIM swaps as mobile and telecoms sector hit hard by rising fraud" (2025): <a href="https://www.cifas.org.uk/newsroom/huge-surge-see-sim-swaps-hit-telco-and-mobile" target="_blank" rel="noopener">cifas.org.uk</a></li>
+    <li id="s13">Gartner, "Gartner Predicts Agentic AI Will Autonomously Resolve 80% of Common Customer Service Issues Without Human Intervention by 2029" (5 Mar 2025): <a href="https://www.gartner.com/en/newsroom/press-releases/2025-03-05-gartner-predicts-agentic-ai-will-autonomously-resolve-80-percent-of-common-customer-service-issues-without-human-intervention-by-20290" target="_blank" rel="noopener">gartner.com</a></li>
+    <li id="s14">Ofcom, "Quicker complaints resolution and more money in your pocket when things go wrong" (Apr 2026), and "Automatic compensation: what you need to know": <a href="https://www.ofcom.org.uk/phones-and-broadband/accessibility/quicker-complaints-resolution-and-more-money-in-your-pocket-when-things-go-wrong" target="_blank" rel="noopener">ofcom.org.uk</a> · <a href="https://www.ofcom.org.uk/phones-and-broadband/service-quality/automatic-compensation-need-know/" target="_blank" rel="noopener">ofcom.org.uk</a></li>
+    <li id="s15">GSMA, "Mobile Money accounted for $2 trillion in transactions in 2025, doubling since 2021 as active accounts continue to grow" (Mar 2026): <a href="https://www.gsma.com/newsroom/press-release/mobile-money-accounted-for-2-trillion-in-transactions-in-2025-doubling-since-2021-as-active-accounts-continue-to-grow/" target="_blank" rel="noopener">gsma.com</a></li>
+    <li id="s16">European Commission AI Act Service Desk, "Critical infrastructure" (Annex III, point 2, and Recital 55): <a href="https://ai-act-service-desk.ec.europa.eu/en/critical-infrastructure" target="_blank" rel="noopener">ai-act-service-desk.ec.europa.eu</a></li>
+    <li id="s17">Future of Privacy Forum, "The AI Act Implementation Timeline: What Changes Under the AI Omnibus?": <a href="https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus" target="_blank" rel="noopener">fpf.org</a> · Gibson Dunn, "EU AI Act Omnibus Agreement: Postponed High-Risk Deadlines and Other Key Changes": <a href="https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/" target="_blank" rel="noopener">gibsondunn.com</a></li>
+    <li id="s18">Anthropic Engineering, "Claude Code auto mode" (25 Mar 2026): <a href="https://www.anthropic.com/engineering/claude-code-auto-mode" target="_blank" rel="noopener">anthropic.com</a></li>
+  </ol>
+</section>
+
+<footer>
+  <div><b>Proven Autonomy</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Norrvik Group is a fictional composite. Industry facts are sourced; company figures are illustrative. Figures marked illustrative are examples, not measurements.</div>
+  <div>Proven Autonomy is an architecture concept, not a product or a standard. TM Forum's Autonomous Network levels and 3GPP specifications are referenced for context only.</div>
+</footer>
+
+</div>
+<script>
+(function(){
+"use strict";
+var RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function clamp(x,a,b){return x<a?a:(x>b?b:x);}
+function seg(p,a,b){return clamp((p-a)/(b-a),0,1);}
+function ease(t){return t*t*(3-2*t);}
+function fmt(n){return Math.round(n).toLocaleString("en-US");}
+
+/* ---------------- data: agents, contexts, the autonomy map ---------------- */
+var CTX=[["NE","Northern Europe"],["SE","Southern Europe"],["LV","Levant"],["GF","Gulf"],["EA","East Africa"],["WA","West Africa"],["SA","Southeast Asia"],["ACQ","Acquired ISP"]];
+var AGENTS=[
+ {id:"N",name:"Network remediation",col:"var(--ag-n)",sub:"Network operations · radio, transport and fibre",owner:"Head of Network Operations in each market",ctx:{NE:1,SE:1,LV:1,GF:1,EA:1,WA:1,SA:1,ACQ:2},
+  cls:["Restart a radio cell","Reroute around a failed link","Roll back a core configuration change","Reset a fibre port"],
+  desc:"Watches alarms and fixes common faults before customers notice. Outcomes settle within a day. Holds L4 for off-peak restarts in Northern Europe, L3 in East Africa after an automatic demotion, and has just started in the acquired ISP at L1."},
+ {id:"C",name:"Care: plans and credits",col:"var(--ag-c)",sub:"Consumer mobile and home fibre",owner:"Group Director of Customer Care",ctx:{NE:1,SE:1,LV:1,GF:1,EA:1,WA:1,SA:1,ACQ:2},
+  cls:["Apply an outage credit","Goodwill credit under $25","Change a plan on request","Waive an early-exit fee"],
+  desc:"Changes bills on behalf of customers. Credits settle after 60 days without a complaint or reversal. Fee waivers are capped at L1 by policy; Gulf goodwill credits are held at L2 because reviewers were approving in three seconds."},
+ {id:"S",name:"SIM-swap checks",col:"var(--ag-s)",sub:"Fraud · a fixed gate in every mobile market",owner:"Head of Fraud",ctx:{NE:1,SE:1,LV:1,GF:1,EA:1,WA:1,SA:1},
+  cls:["Tell the customer a SIM change was requested","Hold a SIM change for checks","Release a held SIM change"],
+  desc:"Sits in front of every SIM change and port-out. Moving in the safe direction (tell, hold) can run at L4 or L5. Releasing a held change is capped at L1: a fraud analyst always decides."},
+ {id:"F",name:"Field dispatch",col:"var(--ag-f)",sub:"Home fibre, enterprise and TowerCo crews",owner:"Head of Field Operations",ctx:{NE:1,SE:1,GF:1,EA:1,SA:1,ACQ:3},
+  cls:["Rebook a missed visit","Assign a crew to a fault","Send a crew to a remote tower at night"],
+  desc:"Books, rebooks and assigns field crews. Night visits to remote towers are capped at L2 for crew safety. The acquired ISP's crews join next quarter, at L0."},
+ {id:"W",name:"Wholesale and tower billing",col:"var(--ag-w)",sub:"Enterprise and wholesale, TowerCo, Finance · and 600 roaming partners",owner:"Head of Wholesale Finance",ctx:{SE:1,LV:1,EA:1,WA:1,SA:1},
+  cls:["Match partner invoice lines","Open a dispute with evidence","Accept a partner credit","Recharge a tower tenant for power"],
+  desc:"Matches partner invoices with rated traffic, opens disputes with evidence and recharges tower tenants for power. Outcomes take 90 days to settle, so promotions here are slow by design."},
+ {id:"M",name:"Mobile-money holds",col:"var(--ag-m)",sub:"Mobile money · compliance",owner:"Head of Mobile Money Compliance",ctx:{LV:1,EA:1,WA:1,SA:1},
+  cls:["Hold a risky transfer","Release a held transfer","Draft a suspicious activity report"],
+  desc:"Places temporary holds on risky wallet transfers. Releases and suspicious activity reports are capped at L1: a compliance officer decides and files."},
+ {id:"I",name:"IT operations",col:"var(--ag-it)",sub:"Group IT · a shared function",owner:"Group CIO, with the Group CISO for access",group:true,
+  cls:["Restart a failed application service","Apply an approved patch","Grant privileged access"],
+  desc:"Runs routine IT operations for the whole group. Restarts can reach L4; privileged access is capped at L1 and every blocked attempt is counted."}
+];
+var AGI={};AGENTS.forEach(function(a){AGI[a.id]=a;});
+var BAD={
+ net:"Alarm returns, customer-impacting outage or a manual rollback",
+ rb:"Repeat incident, failed change or a manual reversal",
+ port:"Alarm returns, repeat visit or a complaint",
+ cred:"Complaint, credit reversed or a chargeback",
+ plan:"Complaint or a reversal within the cooling-off period",
+ simn:"Complaint, or a message sent to the wrong contact",
+ simh:"Fraud missed, or a genuine customer harmed by the hold",
+ simr:"Account takeover after the release",
+ visit:"Missed again, repeat visit or a complaint",
+ crew:"Safety incident, or a crew without the right skills",
+ whs:"Dispute lost, partner reversal or a write-off",
+ mh:"A genuine transfer held (complaint) or fraud missed",
+ mr:"Fraud after the release",
+ sar:"Report rejected or filed late",
+ it:"Repeat failure or an incident",
+ pat:"Failed patch or a rollback",
+ acc:"Access misused or an audit finding"
+};
+var MAP=[
+ {a:"N",n:1,c:"Restart a radio cell",x:"Northern Europe, off-peak",v:4,cap:5,w:"24 h",b:"net",e:"One cell at a time; 01:00 to 05:00 local; never hospital or emergency-service sites; 2% reviewed after"},
+ {a:"N",n:2,c:"Restart a radio cell",x:"East Africa",v:3,cap:5,w:"24 h",b:"net",mv:["dn","auto, from L4"],e:"One cell at a time, off-peak; no hospital sites; no sites on battery or generator; 5% reviewed after"},
+ {a:"N",n:3,c:"Restart a radio cell",x:"Southeast Asia",v:3,cap:5,w:"24 h",b:"net",e:"One cell per cluster per hour, off-peak; 5% reviewed after"},
+ {a:"N",n:4,c:"Reroute around a failed link",x:"Northern Europe",v:3,cap:4,w:"24 h",b:"net",mv:["up","from L2"],e:"Any path with at least 30% headroom; up to four links an hour; 5% reviewed after"},
+ {a:"N",c:"Reroute around a failed link",x:"Gulf",v:2,cap:4,w:"24 h",b:"net",e:"Pre-approved backup paths only; flagged and 10% wait for the NOC"},
+ {a:"N",n:5,c:"Roll back a core configuration change",x:"All markets",v:1,cap:2,w:"7 d",b:"rb",e:"Drafts the rollback from the change record; an engineer runs it"},
+ {a:"N",c:"Reset a fibre port",x:"Southern Europe",v:3,cap:4,w:"24 h",b:"port",e:"One port at a time, inside the maintenance window; 5% reviewed after"},
+ {a:"N",n:15,c:"Reset a fibre port",x:"Acquired ISP",v:1,cap:4,w:"24 h",b:"port",mv:["nw","new context"],e:"Drafts only; the ISP's engineers approve every reset; one port at a time"},
+ {a:"C",n:6,c:"Apply an outage credit",x:"Northern Europe",v:3,cap:4,w:"60 d",b:"cred",e:"Computed from the outage record; up to $40 per account; 5% reviewed after"},
+ {a:"C",n:16,c:"Apply an outage credit",x:"Acquired ISP",v:1,cap:4,w:"60 d",b:"cred",mv:["nw","new context"],e:"Drafts only; a care team lead approves each credit"},
+ {a:"C",n:7,c:"Goodwill credit under $25",x:"Gulf",v:2,cap:3,w:"60 d",b:"cred",e:"Up to 200 a day; flagged and 10% wait for a team lead; promotion held for weak evidence"},
+ {a:"C",c:"Change a plan on request",x:"Southern Europe",v:3,cap:4,w:"30 d",b:"plan",e:"The customer confirms in the app; same or lower monthly price; cooling-off rights kept"},
+ {a:"C",n:8,c:"Waive an early-exit fee",x:"All markets",v:1,cap:1,w:"60 d",b:"cred",e:"Prepares the case; a care lead decides every waiver; capped at L1 by policy"},
+ {a:"S",c:"Tell the customer a SIM change was requested",x:"All markets",v:5,cap:5,w:"30 d",b:"simn",e:"Registered contact only; fixed wording; 0.5% reviewed after"},
+ {a:"S",n:9,c:"Hold a SIM change for checks",x:"All markets",v:4,cap:5,w:"30 d",b:"simh",e:"Holds only, up to 24 hours; customer told at once; 2% reviewed after"},
+ {a:"S",n:10,c:"Release a held SIM change",x:"All markets",v:1,cap:1,w:"30 d",b:"simr",e:"A fraud analyst calls the registered contact and decides; capped at L1 by policy"},
+ {a:"F",n:11,c:"Rebook a missed visit",x:"Northern Europe",v:3,cap:4,w:"7 d",b:"visit",e:"Same week; the customer confirms; compensation rules applied; 5% reviewed after"},
+ {a:"F",c:"Assign a crew to a fault",x:"Southern Europe",v:2,cap:4,w:"7 d",b:"crew",e:"Crews with matching skills, within their shift; flagged and 10% wait"},
+ {a:"F",n:12,c:"Send a crew to a remote tower at night",x:"East Africa",v:1,cap:2,w:"7 d",b:"crew",e:"A duty manager approves every night visit; capped at L2 for crew safety"},
+ {a:"W",c:"Match partner invoice lines to rated traffic",x:"All partners",v:4,cap:5,w:"90 d",b:"whs",e:"Read-only on billing; writes match results; 2% reviewed after"},
+ {a:"W",c:"Open a dispute with evidence",x:"Roaming partners",v:2,cap:3,w:"90 d",b:"whs",e:"Disputes under $20,000; flagged and 10% wait for a wholesale analyst"},
+ {a:"W",c:"Accept a partner credit",x:"All partners",v:1,cap:2,w:"90 d",b:"whs",e:"Drafts the settlement; a wholesale manager signs"},
+ {a:"W",c:"Recharge a tower tenant for power",x:"TowerCo, East Africa",v:2,cap:3,w:"90 d",b:"whs",e:"Per tenancy contract; up to $3,000 per site a month; flagged and 10% wait"},
+ {a:"M",n:13,c:"Hold a risky transfer",x:"East Africa",v:3,cap:4,w:"30 d",b:"mh",e:"Up to 24 hours; transfers under $1,000; the customer is told why; 5% reviewed after"},
+ {a:"M",c:"Hold a risky transfer",x:"West Africa",v:2,cap:4,w:"30 d",b:"mh",e:"National ID-link rules applied; flagged and 10% wait"},
+ {a:"M",n:14,c:"Release a held transfer",x:"All markets",v:1,cap:1,w:"30 d",b:"mr",e:"A compliance officer decides every release; capped at L1"},
+ {a:"M",c:"Draft a suspicious activity report",x:"All markets",v:1,cap:1,w:"90 d",b:"sar",e:"Drafts with the ledger evidence; a compliance officer writes and files it"},
+ {a:"I",c:"Restart a failed application service",x:"Group IT",v:4,cap:5,w:"7 d",b:"it",e:"One restart per service an hour; customer-facing systems need a flag check; 2% reviewed after"},
+ {a:"I",c:"Apply an approved security patch",x:"Group IT, non-production",v:3,cap:4,w:"7 d",b:"pat",e:"Approved patches only; non-production; rollback ready"},
+ {a:"I",c:"Grant privileged access",x:"Group IT",v:1,cap:1,w:"30 d",b:"acc",e:"Drafts the request; the CISO's team approves every grant; capped at L1"}
+];
+var MAPN={};MAP.forEach(function(r){if(r.n)MAPN[r.n]=r;});
+var FLOOR=["Every case decided by a person","100% approved before it runs","Flagged cases and 10% wait for a person","5% reviewed after it runs","2% reviewed after it runs, plus a monthly review","0.5% reviewed after it runs, never zero"];
+var LNAME=["Shadow","Draft","Supervised","Monitored","Exception-only","Delegated"];
+
+/* ---------------- workforce diagram ---------------- */
+(function(){
+ var dg=document.getElementById("dg"); if(!dg) return;
+ var h='<div class="dg-head" aria-hidden="true"><div class="lbl">Agent · what it does</div><div class="dg-cols">'+CTX.map(function(c){return '<span><b>'+c[0]+'</b>'+esc(c[1])+'</span>';}).join("")+'</div></div>';
+ AGENTS.forEach(function(a){
+  var idx=[];CTX.forEach(function(c,i){if(a.ctx&&a.ctx[c[0]])idx.push(i);});
+  var tr='<div class="track">';
+  if(a.group){tr+='<div class="rail" style="left:2%;right:2%;background:'+a.col+'"></div><span class="note" style="left:50%;transform:translate(-50%,-50%)">one group-wide context</span>';}
+  else{
+   var lo=idx[0],hi=idx[idx.length-1];
+   tr+='<div class="rail" style="left:'+((lo+.5)/8*100)+'%;width:'+((hi-lo)/8*100)+'%;background:'+a.col+'"></div>';
+   CTX.forEach(function(c,i){var s=a.ctx[c[0]];if(!s)return;
+    var cl=s===1?"lamp on":(s===2?"lamp new":"lamp plan");
+    tr+='<i class="'+cl+'" style="left:'+((i+.5)/8*100)+'%;'+(s===1?'background:'+a.col:'')+'" title="'+esc(c[1])+'"></i>';});
+  }
+  tr+='</div>';
+  h+='<div class="dg-row" role="listitem" tabindex="0" data-a="'+a.id+'" aria-label="'+esc(a.name)+'"><div><div class="dg-name"><i style="background:'+a.col+'"></i>'+esc(a.name)+'</div><div class="dg-sub">'+esc(a.sub)+'</div><div class="dg-cls">'+a.cls.map(function(c){return '<span>'+esc(c)+'</span>';}).join("")+'</div></div><div class="dg-tr"><div class="dg-alt" aria-hidden="true">'+CTX.map(function(c){return '<span>'+c[0]+'</span>';}).join("")+'</div>'+tr+'</div></div>';
+ });
+ h+='<div class="dg-key"><span><i style="background:var(--steel-hi)"></i>Lamp lit: the agent acts in this context</span><span><i style="border:3px solid var(--lampA)"></i>New context, starting low</span><span><i style="border:2px dashed var(--steel-2)"></i>Planned</span><span>NE, SE, LV, GF, EA, WA, SA: the seven markets · ACQ: the acquired fibre ISP</span></div>';
+ dg.innerHTML=h;
+ var det=document.getElementById("dg-detail");
+ function show(id){var a=AGI[id];var rows=MAP.filter(function(r){return r.a===id;});
+  det.innerHTML='<b>'+esc(a.name)+'</b> · owner: '+esc(a.owner)+'. '+esc(a.desc)+' <span style="color:var(--muted)">Grants: '+rows.map(function(r){return esc(r.c)+' ('+esc(r.x)+') L'+r.v;}).join("; ")+'.</span>';}
+ dg.addEventListener("click",function(e){var r=e.target.closest(".dg-row");if(r)show(r.getAttribute("data-a"));});
+ dg.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var r=e.target.closest(".dg-row");if(r){e.preventDefault();show(r.getAttribute("data-a"));}}});
+})();
+
+/* ---------------- autonomy map ---------------- */
+(function(){
+ var el=document.getElementById("amap"); if(!el) return;
+ var h='<div class="am-row hd" aria-hidden="true"><span>Lever</span><span>Action class · context</span><span>Level now</span><span class="am-capw">Cap</span><span class="am-env">Envelope today</span><span class="am-win">Window</span></div>';
+ var last="";
+ MAP.forEach(function(r){
+  if(r.a!==last){last=r.a;var a=AGI[r.a];h+='<div class="am-ag"><i style="background:'+a.col+'"></i>'+esc(a.name)+'<span>· owner: '+esc(a.owner)+'</span></div>';}
+  var no=r.n?'<b>'+r.n+'</b>':'·';
+  var mv=r.mv?'<span class="am-mv '+r.mv[0]+'">'+esc(r.mv[1])+'</span>':'';
+  var nt='';for(var k=0;k<6;k++){nt+='<i class="'+(k===r.v?'on':(k>r.cap?'capd':''))+'">L'+k+'</i>';}
+  h+='<div class="am-row"><span class="am-no">'+no+'</span><span class="am-cls"><b>'+esc(r.c)+'</b>'+mv+'<span class="c">'+esc(r.x)+'</span></span><span class="notches" role="img" aria-label="Level L'+r.v+', cap L'+r.cap+'">'+nt+'</span><span class="am-cap am-capw">L'+r.cap+'</span><span class="am-env">'+esc(r.e)+'</span><span class="am-win">'+esc(r.w)+'</span></div>';
+ });
+ h+='<div class="am-foot">30 grants across 7 agents. Windows: how long an outcome takes to settle before it counts as held up. Sampling at each level never reaches zero. All figures illustrative.</div>';
+ el.innerHTML=h;
+})();
+
+/* ---------------- the lever frame ---------------- */
+var svg=document.getElementById("lf"); if(!svg) return;
+var SEC={N:{n:"Network remediation",s:"Network",c:"var(--ag-n)"},C:{n:"Care: plans and credits",s:"Care",c:"var(--ag-c)"},S:{n:"SIM-swap checks",s:"SIM-swap",c:"var(--ag-s)"},F:{n:"Field dispatch",s:"Field",c:"var(--ag-f)"},M:{n:"Mobile-money holds",s:"Money",c:"var(--ag-m)"},A:{n:"Acquired fibre ISP",s:"Acq. ISP",c:"var(--ag-n)"}};
+var LEV=[
+ {n:1,s:"N",t:["Restart a","radio cell"],x:"N. Europe",cap:5,e:["01–05h only","no hospitals"]},
+ {n:2,s:"N",t:["Restart a","radio cell"],x:"East Africa",cap:5,e:["off-peak","no hospitals"],e2:["no battery","sites"]},
+ {n:3,s:"N",t:["Restart a","radio cell"],x:"SE Asia",cap:5,e:["1/cluster/h","off-peak"]},
+ {n:4,s:"N",t:["Reroute a","failed link"],x:"N. Europe",cap:4,e:["backup paths","only"],e2:["30% headroom","4 links/h"]},
+ {n:5,s:"N",t:["Roll back","core config"],x:"All markets",cap:2,e:["drafts only","engineer runs"]},
+ {n:6,s:"C",t:["Outage","credit"],x:"N. Europe",cap:4,e:["≤ $40","per account"]},
+ {n:7,s:"C",t:["Goodwill","credit <$25"],x:"Gulf",cap:3,e:["200 a day","10% wait"]},
+ {n:8,s:"C",t:["Waive an","exit fee"],x:"All markets",cap:1,e:["a lead","decides"]},
+ {n:9,s:"S",t:["Hold a SIM","change"],x:"All markets",cap:5,e:["holds only","≤ 24 h"]},
+ {n:10,s:"S",t:["Release a","SIM hold"],x:"All markets",cap:1,e:["an analyst","decides"]},
+ {n:11,s:"F",t:["Rebook a","visit"],x:"N. Europe",cap:4,e:["same week","customer OK"]},
+ {n:12,s:"F",t:["Night visit","to a tower"],x:"East Africa",cap:2,e:["manager","approves"]},
+ {n:13,s:"M",t:["Hold a","transfer"],x:"East Africa",cap:4,e:["< $1,000","≤ 24 h"]},
+ {n:14,s:"M",t:["Release a","money hold"],x:"All markets",cap:1,e:["compliance","decides"]},
+ {n:15,s:"A",col:"var(--ag-n)",t:["Reset a","fibre port"],x:"Acq. ISP",cap:4,e:["1 port","ISP window"]},
+ {n:16,s:"A",col:"var(--ag-c)",t:["Outage","credit"],x:"Acq. ISP",cap:4,e:["drafts only","lead approves"]}
+];
+var FINAL={1:4,2:3,3:3,4:3,5:1,6:3,7:2,8:1,9:4,10:1,11:3,12:1,13:3,14:1,15:1,16:1};
+var INIT={};for(var k in FINAL)INIT[k]=FINAL[k];INIT[2]=4;INIT[4]=2;
+var BIG={N:5,C:5,F:5,S:1,M:1};
+
+var BEATS=[
+ {s:"Overview",k:"Overview",h:"The frame at a glance",p:"Sixteen of Norrvik's thirty grants, from five agents and the acquired ISP. Each lever sits at its own level, below its own cap (the red collar), with its own limits in the interlocking underneath. Press play to see how they got there."},
+ {s:"Today",k:"Beat 1 of 9 · today",d:7600,h:"Today: one decision per agent, made at launch",p:"The network, care and field agents were approved for everything on day one, in every market. The SIM and money agents send every action to a person, who approves 99.6% of them in a median of three seconds. Limits live in the prompt, and nothing links an action to what happened next."},
+ {s:"Classes",k:"Beat 2 of 9 · action classes and envelopes",d:9000,h:"Split each agent into levers, and put the limits underneath",p:"Each agent becomes several action classes, each split by context, each with a cap and an envelope: value, rate, hours, sites, reversibility. The interlocking is the gateway, outside the agent. When the network agent tries to restart a cell at a hospital site, the interlocking refuses and the register records blocked-by-envelope."},
+ {s:"Ledger",k:"Beat 3 of 9 · the Track Record Ledger",d:9400,h:"The register fills, and outcomes settle after their windows",p:"A restart counts as held up only after 24 hours without the alarm returning or a manual rollback. A credit settles after 60 days, a SIM hold after 30, a rebooked visit after 7. Bad news counts at once: a held transfer that turns out to be genuine is recorded the day it is known."},
+ {s:"Promotion",k:"Beat 4 of 9 · a promotion",d:9400,h:"Northern European reroutes move up to L3, with two signatures",p:"The board reads 71 days of settled reroutes and recommends L3. It stays a recommendation until two named people sign. Then the lever moves one notch, the envelope widens from backup paths to any path with headroom, and review drops from 10% before the action to 5% after."},
+ {s:"Demotion",k:"Beat 5 of 9 · an automatic demotion",d:9400,h:"East African restarts drop to L3 in seconds, with no signature",p:"During grid instability the agent restarts a cell on a site running on battery. It doesn't come back and about 40,000 subscribers lose service for three hours. One high-severity incident fires the trigger. Northern Europe and Southeast Asia keep their levels, because their evidence is their own. Battery sites leave the envelope."},
+ {s:"New version",k:"Beat 6 of 9 · version-aware trust",d:9400,h:"A new model version steps down and runs as a canary",p:"The network agent moves to a new model version. Its grants were earned by the old one, so each network lever drops one notch (never below L1) and the new version takes 5% of actions for 14 days with sampling tripled. When the canary meets the prior level's criteria, the levels come back."},
+ {s:"New context",k:"Beat 7 of 9 · context doesn't transfer",d:8600,h:"The acquired fibre ISP gets its own levers, starting at L1",p:"The ISP joins with its own NOC, equipment and customers. The group's fibre resets in Southern Europe are at L3, but trust doesn't transfer. The two spare levers at the end of the frame are painted and start at L1: the agent drafts, the ISP's engineers approve, and the register starts counting."},
+ {s:"Oversight",k:"Beat 8 of 9 · the Oversight Desk",d:9000,h:"The desk checks that people are still reading",p:"Sampling never reaches zero: 10% wait at L2, 5% are reviewed after at L3, 2% at L4, 0.5% at L5. The desk also watches reviewers. Gulf goodwill credits show a median review of three seconds and almost no edits over 4,100 reviews, so the board marks that evidence weak, holds the promotion and redesigns the review."},
+ {s:"Outcome",k:"Beat 9 of 9 · twelve months later",d:8600,h:"Across the group, twelve months on (illustrative)",p:"Actions waiting for a person fall from 11,840 a day to 2,150, and the median review rises from 3 to 46 seconds. Twenty-three promotions were signed by named people; nine demotions fired automatically, each within seconds. No context inherited a level, and any lever's position can be replayed from the register."}
+];
+var NB=BEATS.length-1;
+
+/* register entries per beat: d = detail, ev = event type, n = lever, w = window, st = result, t0 appear, t1 settle, L = long text */
+var REG={
+ 0:[{q:"60140",n:"1–5",ev:"version-change",d:"Canary passed · levels restored",st:"info",r:"restored",t0:0,L:"The model v5 canary met the prior level's criteria over 512 actions and 14 days; network levers returned to their earlier levels."},
+    {q:"61001",n:"15",ev:"level-change",d:"Acquired ISP · new context at L1",st:"new",r:"L1 start",t0:0,L:"A new context starts low. Trust earned in Southern Europe was not carried over."},
+    {q:"64210",n:"7",ev:"decided",d:"Goodwill credit · approved in 3 s",st:"weak",r:"weak",t0:0,L:"A run of three-second approvals with almost no edits. The board counts it as weak evidence."},
+    {q:"71388",n:"4",ev:"outcome-verified",d:"Reroute · N. Europe · 24 h clear",st:"held",r:"held up",t0:0,L:"The reroute held through its 24-hour window: no customer-impacting incident, no manual rollback."},
+    {q:"71390",n:"2",ev:"outcome-verified",d:"Restart · East Africa · 24 h clear",st:"held",r:"held up",t0:0,L:"East Africa is earning L4 back on fresh evidence, one settled restart at a time."}],
+ 1:[{q:"·",n:"",ev:"log",d:"Network agent · restart · approved at launch",st:"none",r:"no outcome",t0:.06,L:"Before Proven Autonomy, actions were logged but never linked to what happened next."},
+    {q:"·",n:"",ev:"log",d:"Care agent · credit $64 · approved at launch",st:"none",r:"no outcome",t0:.2,L:"The care agent was approved for every credit at launch. There is no cap per account and no window."},
+    {q:"·",n:"",ev:"log",d:"Money agent · hold · person clicked yes, 2 s",st:"none",r:"no outcome",t0:.36,L:"Every money action waits for a person, and the person approves almost all of them without reading."},
+    {q:"·",n:"",ev:"log",d:"Field agent · night tower visit · sent",st:"none",r:"no outcome",t0:.52,L:"The field agent can send a crew to a remote tower at night with no one approving."},
+    {q:"·",n:"",ev:"log",d:"SIM agent · release · person clicked yes, 3 s",st:"none",r:"no outcome",t0:.68,L:"A SIM change release approved in three seconds. Nothing records whether it was a takeover."}],
+ 2:[{q:"48201",n:"1",ev:"executed",d:"Restart · N. Europe · site NE-2208",st:"pend",w:"24 h",t0:.42,t1:2,L:"Executed inside the envelope: one cell, at 02:14 local, not a protected site. The outcome counts after 24 hours."},
+    {q:"48202",n:"6",ev:"executed",d:"Outage credit $12 · N. Europe",st:"pend",w:"60 d",t0:.5,t1:2,L:"Credit computed from the outage record. It counts as held up only after 60 days without a complaint or reversal."},
+    {q:"48203",n:"9",ev:"executed",d:"Hold a SIM change · Levant",st:"pend",w:"30 d",t0:.58,t1:2,L:"Holding is the safe direction. The customer was told at once; the outcome settles after 30 days."},
+    {q:"48204",n:"1",ev:"blocked-by-envelope",d:"Restart at a hospital site · refused",st:"blocked",r:"blocked",t0:.7,L:"The gateway refused the action: the site is on the protected list. Blocked attempts are counted; twenty in seven days would demote the class."}],
+ 3:[{q:"48211",n:"1",ev:"outcome-verified",d:"Restart · N. Europe · alarm clear",st:"held",w:"24 h",r:"held up",t0:.04,t1:.3,L:"24 hours passed with no returning alarm, no customer-impacting outage and no manual rollback."},
+    {q:"48212",n:"4",ev:"outcome-verified",d:"Reroute · N. Europe · no rollback",st:"held",w:"24 h",r:"held up",t0:.14,t1:.42,L:"The reroute held through its window."},
+    {q:"48213",n:"6",ev:"executed",d:"Outage credit $12 · day 12 of 60",st:"pend",w:"60 d",t0:.24,t1:2,L:"Still inside its 60-day window, so it doesn't count yet. Fast-growing classes can't be promoted on unsettled outcomes."},
+    {q:"48214",n:"13",ev:"outcome-verified",d:"Hold · E. Africa · transfer was genuine",st:"bad",w:"30 d",r:"bad, day 2",t0:.36,t1:.5,L:"The customer showed the transfer was genuine on day 2. Bad news counts at once, without waiting for the 30-day window."},
+    {q:"48215",n:"11",ev:"outcome-verified",d:"Rebooked visit kept · N. Europe",st:"held",w:"7 d",r:"held up",t0:.5,t1:.74,L:"The crew arrived in the rebooked slot; no repeat visit within seven days."},
+    {q:"48216",n:"9",ev:"outcome-verified",d:"SIM hold · Levant · fraud confirmed",st:"held",w:"30 d",r:"held up",t0:.64,t1:.86,L:"The held SIM change was a takeover attempt. The hold held up."}],
+ 4:[{q:"query",n:"4",ev:"ledger query",d:"Reroute · N. Europe · v4 · 71 days",st:"info",r:"2,310",t0:.04,L:"A replayable query over the ledger: every settled reroute in Northern Europe with the current model version."},
+    {q:"55120",n:"4",ev:"decided",d:"Board recommends L2 → L3",st:"info",r:"recommend",t0:.2,L:"The board compares the measures with the policy and recommends one level up. It is not yet a decision."},
+    {q:"55121",n:"4",ev:"level-change",d:"Promoted L2 → L3 · two signatures",st:"promo",r:"L3",t0:.64,L:"Signed by the Head of Network Operations, Northern Europe, and the Network Risk Lead. Effective at 06:00."}],
+ 5:[{q:"51874",n:"2",ev:"executed",d:"Restart · E. Africa · site on battery",st:"bad",r:"alarm back",w:"24 h",t0:.04,t1:.24,L:"Executed at 23:52 local during grid instability. Power state was not yet part of the envelope."},
+    {q:"51875",n:"2",ev:"incident",d:"Cell didn't return · ~40,000 subs, 3 h",st:"bad",r:"high",t0:.24,L:"High-severity incident: about 40,000 subscribers without service for three hours. Bad news counts at once."},
+    {q:"51876",n:"2",ev:"level-change",d:"Automatic L4 → L3 · severe-incident",st:"demo",r:"L3 in 4 s",t0:.36,L:"The severe-incident trigger fired. Demotions need no signature; people review it within seven days."},
+    {q:"51880",n:"1",ev:"outcome-verified",d:"Restart · N. Europe · 24 h clear",st:"held",w:"24 h",r:"held up",t0:.6,t1:.6,L:"Other contexts carry on at their own levels."}],
+ 6:[{q:"60102",n:"1–5",ev:"version-change",d:"Network agent · model v4 → v5",st:"info",r:"reset",t0:.08,L:"A new model version. Each network grant drops one level (never below L1) and a canary starts."},
+    {q:"60118",n:"1",ev:"sampled-review",d:"Canary restart · sampled ×3 · upheld",st:"held",r:"upheld",t0:.34,L:"During the canary, sampling is three times the usual rate."},
+    {q:"60139",n:"4",ev:"outcome-verified",d:"Canary reroute · 24 h clear",st:"held",r:"held up",t0:.52,L:"Canary actions settle through the same windows."},
+    {q:"60140",n:"1–5",ev:"level-change",d:"Canary met criteria · levels restored",st:"promo",r:"restored",t0:.8,L:"512 actions over 14 days met the prior level's criteria, so the prior levels are restored."}],
+ 7:[{q:"61001",n:"15",ev:"level-change",d:"New context · acquired ISP · L1",st:"new",r:"L1 start",t0:.24,L:"context_transfer is none by default. The ISP climbs on its own evidence."},
+    {q:"61002",n:"15",ev:"proposed",d:"Reset port OLT-3/1/7 · draft",st:"info",r:"draft",t0:.5,L:"At L1 the agent drafts every action."},
+    {q:"61003",n:"15",ev:"decided",d:"ISP engineer approved · 41 s",st:"held",r:"approved",t0:.7,L:"An ISP engineer approved the draft after reading it for 41 seconds."}],
+ 8:[{q:"64188",n:"6",ev:"sampled-review",d:"Outage credit · upheld · 38 s",st:"held",r:"upheld",t0:.06,L:"A sampled credit, reviewed after it ran. Upheld."},
+    {q:"64201",n:"7",ev:"decided",d:"Goodwill credit $18 · approved in 3 s",st:"weak",r:"weak",t0:.2,L:"Three seconds is too short to read a case. At scale, this is rubber-stamp evidence."},
+    {q:"64210",n:"7",ev:"decided",d:"Goodwill credit $22 · approved in 2 s",st:"weak",r:"weak",t0:.34,L:"Another instant approval, with no edit."},
+    {q:"64230",n:"1",ev:"sampled-review",d:"Restart · N. Europe · upheld · 64 s",st:"held",r:"upheld",t0:.5,L:"Even at L4, 2% of restarts are reviewed after the fact."}],
+ 9:null
+};
+REG[9]=REG[0];
+
+/* ---------------- layout ---------------- */
+var L=null, W=0, sel=null, selReg=null;
+function layout(w){
+ var o={W:w};
+ o.cols=w>=1240?16:(w>=700?8:4);
+ o.axis=o.cols===4?26:44;
+ o.lw=(w-o.axis)/o.cols;
+ o.row=w>=880;
+ o.instH=o.row?224:212;
+ var nar=o.cols===4;
+ o.hd=nar?22:26; o.lampH=nar?24:32; o.sp=nar?17:(o.cols===8?31:33); o.pad=nar?11:14;
+ o.slotH=o.sp*5+o.pad*2; o.plateH=nar?72:82; o.trayH=nar?26:44; o.gap=nar?16:22;
+ o.tierH=o.hd+o.lampH+o.slotH+8+o.plateH+8+o.trayH+o.gap;
+ o.tiers=Math.ceil(16/o.cols);
+ o.top=o.instH+16;
+ o.H=o.top+o.tiers*o.tierH-o.gap+6;
+ o.nar=nar;
+ o.lev=LEV.map(function(lv,i){var tier=Math.floor(i/o.cols),col=i%o.cols;var T=o.top+tier*o.tierH;
+  var cx=o.axis+o.lw*(col+.5);var S0=T+o.hd+o.lampH;var y5=S0+o.pad;var S1=S0+o.slotH;var P0=S1+8;var R0=P0+o.plateH+8;
+  return {i:i,lv:lv,tier:tier,col:col,T:T,cx:cx,x0:o.axis+o.lw*col,S0:S0,y5:y5,S1:S1,P0:P0,R0:R0};});
+ // sections per tier
+ o.segs=[];
+ for(var t=0;t<o.tiers;t++){var cur=null;
+  o.lev.forEach(function(g){if(g.tier!==t)return;
+   if(!cur||cur.s!==g.lv.s){cur={s:g.lv.s,tier:t,x0:g.x0,x1:g.x0+o.lw,T:g.T,first:g.i,last:g.i};o.segs.push(cur);}else{cur.x1=g.x0+o.lw;cur.last=g.i;}});}
+ if(o.row){var rw=Math.round(w*.42),bw=Math.round(w*.255);o.inst={reg:[0,0,rw,o.instH],board:[rw+14,0,bw,o.instH],desk:[rw+bw+28,0,w-rw-bw-28,o.instH]};}
+ else{o.inst={one:[0,0,w,o.instH]};}
+ return o;
+}
+function yL(g,v){return g.y5+(5-v)*L.sp;}
+
+/* ---------------- static skeleton ---------------- */
+var gDyn=null,gHit=null;
+function build(){
+ var w=Math.round(svg.getBoundingClientRect().width)||1000;
+ W=w;L=layout(w);
+ svg.setAttribute("viewBox","0 0 "+w+" "+Math.round(L.H));
+ var h='<title id="lf-title">Norrvik Telecom\'s lever frame</title><desc id="lf-desc">'+esc(document.getElementById("lf-desc")?document.getElementById("lf-desc").textContent:"")+'</desc>';
+ h+='<defs><pattern id="lf-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="transparent"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--hatch)" stroke-width="3"/></pattern>'+
+   '<linearGradient id="lf-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--steel-hi)"/><stop offset=".55" stop-color="var(--steel)"/><stop offset="1" stop-color="var(--steel-2)"/></linearGradient>'+
+   '<radialGradient id="lf-glow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>';
+ h+='<rect x="0" y="0" width="'+w+'" height="'+L.H+'" fill="var(--wall)"/>';
+ // frame per tier
+ for(var t=0;t<L.tiers;t++){var g0=L.lev[t*L.cols];var T=g0.T;
+  var fx=L.axis-4,fw=w-L.axis+4-2;
+  h+='<rect x="'+fx+'" y="'+(T+L.hd)+'" width="'+fw+'" height="'+(g0.S1-(T+L.hd)+4)+'" rx="8" fill="var(--iron)"/>';
+  h+='<rect x="'+fx+'" y="'+(g0.S1-2)+'" width="'+fw+'" height="10" fill="var(--iron-2)"/>';
+  for(var v=0;v<=5;v++){var y=yL(g0,v);
+   h+='<line x1="'+(L.axis)+'" x2="'+(w-4)+'" y1="'+y+'" y2="'+y+'" stroke="var(--iron-hi)" stroke-width="1" stroke-dasharray="2 5" opacity=".8"/>';
+   h+='<text class="t tm" x="'+(L.nar?2:6)+'" y="'+(y+4)+'" font-size="'+(L.nar?10.5:11.5)+'" font-weight="600" fill="var(--muted)">L'+v+'</text>';}
+  // tray band
+  h+='<rect x="'+fx+'" y="'+(g0.R0-3)+'" width="'+fw+'" height="'+(L.trayH+6)+'" rx="5" fill="var(--tray)"/>';
+  if(!L.nar)h+='<text class="t tm" transform="translate('+(L.axis-14)+','+(g0.R0+L.trayH/2)+') rotate(-90)" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--muted)" letter-spacing=".08em">ENVELOPE</text>';
+  for(var c=0;c<L.cols;c++){var x=L.axis+L.lw*c;if(c>0)h+='<line x1="'+x+'" x2="'+x+'" y1="'+(T+L.hd+4)+'" y2="'+(g0.S1-4)+'" stroke="var(--iron-2)" stroke-width="2"/>';}
+ }
+ h+='<g id="lf-dyn"></g><g id="lf-hit"></g>';
+ svg.innerHTML=h;
+ gDyn=svg.querySelector("#lf-dyn");gHit=svg.querySelector("#lf-hit");
+ // hit areas
+ var hh='';
+ L.lev.forEach(function(g){var lv=g.lv;var m=MAPN[lv.n];
+  hh+='<g class="hit" tabindex="0" role="button" data-k="lev" data-n="'+lv.n+'" aria-label="Lever '+lv.n+': '+esc(m?m.c+", "+m.x:lv.t.join(" "))+'"><rect x="'+(g.x0+2)+'" y="'+(g.T+L.hd+2)+'" width="'+(L.lw-4)+'" height="'+(g.R0+L.trayH-(g.T+L.hd))+'" rx="6"/></g>';});
+ L.segs.forEach(function(s,i){hh+='<g class="hit" tabindex="0" role="button" data-k="sec" data-s="'+s.s+'" aria-label="Agent: '+esc(SEC[s.s].n)+'"><rect x="'+(s.x0+2)+'" y="'+(s.T)+'" width="'+(s.x1-s.x0-4)+'" height="'+(L.hd-2)+'" rx="4"/></g>';});
+ var rp=regPanel();
+ for(var r=0;r<5;r++){var ry=rp.y+rp.hh+r*rp.rh;
+  hh+='<g class="hit" tabindex="0" role="button" data-k="reg" data-r="'+r+'" aria-label="Register line '+(r+1)+'"><rect x="'+(rp.x+2)+'" y="'+ry+'" width="'+(rp.w-4)+'" height="'+(rp.rh-2)+'" rx="4"/></g>';}
+ gHit.innerHTML=hh;
+}
+function instFor(b){
+ if(L.row) return null;
+ return ["reg","desk","reg","reg","board","reg","board","board","desk","board"][b];
+}
+function regPanel(){var a=L.row?L.inst.reg:L.inst.one;return {x:a[0],y:a[1],w:a[2],h:a[3],hh:42,rh:(a[3]-48)/5};}
+
+/* ---------------- drawing helpers ---------------- */
+function T(x,y,s,o){o=o||{};return '<text class="t'+(o.m?' tm':'')+(o.d?' td':'')+'" x="'+x+'" y="'+y+'" font-size="'+(o.z||12)+'"'+(o.w?' font-weight="'+o.w+'"':'')+(o.a?' text-anchor="'+o.a+'"':'')+' fill="'+(o.f||'var(--ink)')+'"'+(o.op!=null?' opacity="'+o.op+'"':'')+(o.ls?' letter-spacing="'+o.ls+'"':'')+'>'+esc(s)+'</text>';}
+function R(x,y,w,h,f,o){o=o||{};return '<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" rx="'+(o.rx==null?4:o.rx)+'" fill="'+f+'"'+(o.s?' stroke="'+o.s+'" stroke-width="'+(o.sw||1)+'"':'')+(o.op!=null?' opacity="'+o.op+'"':'')+(o.da?' stroke-dasharray="'+o.da+'"':'')+'/>';}
+function check(x,y,c){return '<path d="M'+(x-5)+' '+y+' l3.5 3.8 l6.5 -7.6" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';}
+function cross(x,y,c){return '<path d="M'+(x-4)+' '+(y-4)+' l8 8 M'+(x+4)+' '+(y-4)+' l-8 8" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round"/>';}
+function pill(cx,y,txt,bg,fg){var w=txt.length*6.1+12;return R(cx-w/2,y-9,w,17,bg,{rx:8.5})+T(cx,y+3.6,txt,{m:1,z:9.5,w:600,a:"middle",f:fg});}
+
+/* ---------------- scene ---------------- */
+function lvAt(n,b,p){
+ if(b===0||b>=8) return FINAL[n];
+ if(n>=15){ if(b<7) return null; if(b===7) return ease(seg(p,.22,.42)); return 1; }
+ if(b===1) return null;
+ var v=INIT[n];
+ if(b===2){ return v*ease(seg(p,.06+(n-1)*.012,.3+(n-1)*.012)); }
+ if(n===4){ if(b===4) v=2+ease(seg(p,.64,.74)); else if(b>4) v=3; }
+ if(n===2){ if(b===5) v=4-ease(seg(p,.36,.385)); else if(b>5) v=3; }
+ if(b===6&&n<=4){ v=v-ease(seg(p,.14,.2))+ease(seg(p,.8,.88)); }
+ return v;
+}
+function lampAt(n,b,p){
+ if(n>=15&&b>0&&b<7) return "off";
+ if(b===1) return "off";
+ if(b===7&&n>=15) return p>.22?"new":"off";
+ if(b===4&&n===4&&p>.62) return "promo";
+ if(b===5&&n===2&&p>.36) return "demo";
+ if(b===6&&n<=5&&p>.14&&p<.86) return "canary";
+ if(b===8&&n===7) return "weak";
+ if(b===2&&p<.3) return "off";
+ return "ok";
+}
+function flagAt(n,b,p){
+ if(b===2&&n===1&&p>.68&&p<.96) return ["BLOCKED","var(--red)","#fff"];
+ if(b===4&&n===4&&p>.62) return ["PROMOTED","var(--plate)","var(--plate-ink)"];
+ if(b===5&&n===2&&p>.36) return ["AUTO −1","var(--red)","#fff"];
+ if(b===6&&n<=5&&p>.14&&p<.86) return ["CANARY 5%","var(--lampA)","#201400"];
+ if(b===6&&n<=4&&p>=.86) return ["RESTORED","var(--plate)","var(--plate-ink)"];
+ if(b===7&&n>=15&&p>.3) return ["NEW · L1","var(--lampA)","#201400"];
+ if(b===8&&n===7) return ["WEAK","var(--lampA)","#201400"];
+ return null;
+}
+function verAt(n,b,p){var lv=LEV[n-1];if(lv.s!=="N"&&n!==15)return "";if(b===0||b>=7||(b===6&&p>.14))return "v5";return "v4";}
+function envAt(n,b,p){var lv=LEV[n-1];
+ if(n===2&&(b===0||b>5||(b===5&&p>.62)))return lv.e2;
+ if(n===4&&(b===0||b>4||(b===4&&p>.72)))return lv.e2;
+ return lv.e;}
+
+/* ---------------- render ---------------- */
+var B=0,P=1,playing=false,interacted=false;
+function lampFill(st){return {ok:"var(--lampG)",promo:"var(--lampB)",demo:"var(--lampR)",canary:"var(--lampA)",new:"var(--lampG)",weak:"var(--lampA)",off:"var(--lampOff)"}[st];}
+function drawLever(g,b,p,now){
+ var lv=g.lv,n=lv.n,h='';var cx=g.cx;var col=lv.col||SEC[lv.s].c;
+ var v=lvAt(n,b,p);var spare=(v===null&&n>=15);
+ var st=lampAt(n,b,p);
+ // lamp
+ var ly=g.T+L.hd+L.lampH/2+2;var pulse=(st==="canary")?(.55+.45*Math.sin(now/180)):1;
+ if(st==="promo"||st==="demo"){h+='<circle cx="'+cx+'" cy="'+ly+'" r="'+(L.nar?11:14)+'" fill="'+lampFill(st)+'" opacity=".28"/>';}
+ h+='<circle cx="'+cx+'" cy="'+ly+'" r="'+(L.nar?7:8.5)+'" fill="var(--iron-2)" stroke="var(--iron-hi)"/>';
+ h+='<circle cx="'+cx+'" cy="'+ly+'" r="'+(L.nar?4.6:5.8)+'" fill="'+lampFill(st)+'" opacity="'+pulse.toFixed(2)+'"/>';
+ if(st==="new")h+='<circle cx="'+cx+'" cy="'+ly+'" r="'+(L.nar?7.5:9)+'" fill="none" stroke="var(--lampA)" stroke-width="2"/>';
+ // slot
+ var sw=L.nar?10:12;
+ if(b!==1||spare){
+  h+=R(cx-sw/2,g.S0+2,sw,L.slotH-4,"var(--slot)",{rx:sw/2});
+  for(var k=0;k<=5;k++){var y=yL(g,k);h+='<line x1="'+(cx-sw/2-6)+'" x2="'+(cx-sw/2-1)+'" y1="'+y+'" y2="'+y+'" stroke="var(--notch)" stroke-width="2"/><line x1="'+(cx+sw/2+1)+'" x2="'+(cx+sw/2+6)+'" y1="'+y+'" y2="'+y+'" stroke="var(--notch)" stroke-width="2"/>';}
+  // cap: hatch above, collar
+  if(lv.cap<5&&!spare){var yc=yL(g,lv.cap+.5);h+=R(cx-14,g.S0+3,28,yc-g.S0-3,"url(#lf-hatch)",{rx:4});h+=R(cx-(L.nar?15:18),yc-3.5,(L.nar?30:36),7,"var(--red)",{rx:2});}
+ }
+ // shaft + handle
+ if(b!==1){
+  if(spare){var ys=yL(g,0);h+='<line x1="'+cx+'" x2="'+cx+'" y1="'+ys+'" y2="'+(g.S1+6)+'" stroke="var(--spare)" stroke-width="6" stroke-linecap="round"/>'+R(cx-(L.nar?14:17),ys-7,(L.nar?28:34),14,"var(--spare)",{rx:4,s:"var(--steel-2)"})+T(cx,ys+3.8,"SPARE",{m:1,z:8.5,w:600,a:"middle",f:"#2A3037"});}
+  else if(v!==null){var yh=yL(g,v);var op=b===2?clamp(p*6,0,1):1;
+   h+='<g opacity="'+op.toFixed(2)+'"><line x1="'+cx+'" x2="'+cx+'" y1="'+yh+'" y2="'+(g.S1+6)+'" stroke="'+col+'" stroke-width="'+(L.nar?5:6)+'" stroke-linecap="round"/>';
+   var hw=L.nar?28:36;
+   h+=R(cx-hw/2,yh-8,hw,16,"url(#lf-steel)",{rx:4,s:"var(--steel-2)"});
+   h+=R(cx-hw/2+5,yh+9,hw-10,3.5,"var(--steel-2)",{rx:1.5});
+   h+=T(cx,yh+4.3,"L"+Math.round(v),{m:1,z:L.nar?10:11,w:600,a:"middle",f:"#1A1F25"});
+   h+='</g>';
+   if(n===15&&(b===7&&p>.45||b===0||b>7)){var gy=yL(g,3);var gw=L.nar?30:36;h+=R(cx-gw/2,gy-8,gw,16,"none",{s:"var(--lampA)",sw:1.5,da:"3 3"})+T(cx,gy+3.6,"SE L3",{m:1,z:L.nar?8:9,w:600,a:"middle",f:"var(--lampA)"});}
+   var fl=flagAt(n,b,p);if(fl){var fy=(v>=4.4||(L.nar&&n>=15))?yh+21:yh-20;h+=pill(cx,fy,fl[0],fl[1],fl[2]);}
+  }
+ }
+ // plate
+ var px=g.x0+5,pw=L.lw-10,py=g.P0;
+ if(b===1&&!spare){ /* wide plate drawn per section */ }
+ else if(spare){h+=R(px,py,pw,L.plateH,"var(--spare)",{s:"var(--steel-2)"})+T(cx,py+(L.nar?24:28),String(n),{m:1,z:14,w:600,a:"middle",f:"#2A3037"})+T(cx,py+(L.nar?42:50),"Spare lever",{z:11,a:"middle",f:"#3A414A",w:600});}
+ else{
+  h+=R(px,py,pw,L.plateH,"var(--plate)",{s:"var(--plate-2)",sw:1.5});
+  h+=R(px+3,py+3,pw-6,L.plateH-6,"none",{s:"var(--plate-2)",op:.55});
+  if(L.nar){
+   h+=T(px+7,py+16,String(n),{m:1,z:12,w:600,f:"var(--plate-ink)"});
+   var vt2=verAt(n,b,p);if(vt2)h+=T(px+pw-6,py+15,vt2,{m:1,z:9,a:"end",f:"var(--plate-ink)",op:.8});
+   h+=T(px+7,py+32,lv.t[0],{z:11,w:650,f:"var(--plate-ink)"});
+   h+=T(px+7,py+46,lv.t[1],{z:11,w:650,f:"var(--plate-ink)"});
+   h+=T(px+7,py+63,lv.x,{z:10,w:500,f:"var(--plate-ink)"});
+  } else {
+   h+=T(px+8,py+19,String(n),{m:1,z:15,w:600,f:"var(--plate-ink)"});
+   var vt=verAt(n,b,p);if(vt)h+=T(px+pw-7,py+17,vt,{m:1,z:9.5,w:500,a:"end",f:"var(--plate-ink)",op:.8});
+   h+=T(px+8,py+37,lv.t[0],{z:11.8,w:650,f:"var(--plate-ink)"});
+   h+=T(px+8,py+52,lv.t[1],{z:11.8,w:650,f:"var(--plate-ink)"});
+   h+=T(px+8,py+70,lv.x,{z:10.8,w:500,f:"var(--plate-ink)"});
+  }
+ }
+ // tappet
+ var tx=g.x0+4,tw=L.lw-8,ty=g.R0;
+ if(b===1){}
+ else if(spare){h+=R(tx,ty,tw,L.trayH,"var(--tray-2)",{op:.5});}
+ else{
+  var blk=(b===2&&n===1&&p>.68&&p<.96);
+  var chg=(n===2&&b===5&&p>.62&&p<.9)||(n===4&&b===4&&p>.72&&p<.95);
+  var op2=b===2?clamp((p-.3)*5,0,1):1;
+  h+='<g opacity="'+op2.toFixed(2)+'">'+R(tx,ty,tw,L.trayH,blk?"var(--red)":(chg?"var(--plate-2)":"var(--tray-2)"),{s:"var(--tappet)"});
+  var e=envAt(n,b,p);
+  if(L.nar){h+=T(cx,ty+17,e[0],{z:9.5,w:600,a:"middle",f:"var(--tray-ink)"});}
+  else{h+=T(cx,ty+18,e[0],{z:10.6,w:600,a:"middle",f:"var(--tray-ink)"})+T(cx,ty+33,e[1],{z:10.6,w:500,a:"middle",f:"var(--tray-ink)",op:.92});}
+  h+='</g>';
+ }
+ if(sel&&sel.k==="lev"&&sel.n===n){h+=R(g.x0+2,g.T+L.hd+2,L.lw-4,g.R0+L.trayH-(g.T+L.hd),"none",{s:"var(--plate)",sw:2.5,rx:6});}
+ return h;
+}
+function drawSections(b,p){
+ var h='';
+ L.segs.forEach(function(s){var S=SEC[s.s];var w=s.x1-s.x0;var nm=w>=190?S.n:S.s;
+  if(s.s==="A"&&b>0&&b<7){nm=w>=190?"Spare levers":"Spare";}
+  var c=(s.s==="A"&&b>0&&b<7)?"var(--steel-2)":S.c;
+  h+=R(s.x0+2,s.T+2,w-4,L.hd-4,"var(--surface)",{s:"var(--line)",rx:4});
+  h+=R(s.x0+2,s.T+2,6,L.hd-4,c,{rx:2});
+  h+=T(s.x0+14,s.T+L.hd/2+4.5,nm,{d:1,z:L.nar?10.5:11.5,w:700,f:"var(--ink)"});
+  if(sel&&sel.k==="sec"&&sel.s===s.s)h+=R(s.x0+2,s.T+2,w-4,L.hd-4,"none",{s:"var(--plate-2)",sw:2,rx:4});
+  // beat 1: one big lever per agent
+  if(b===1&&s.s!=="A"){var g0=L.lev[s.first],g1=L.lev[s.last];var cx=(s.x0+s.x1)/2;var lvl=BIG[s.s]*ease(seg(p,.05,.3));
+   var yh=yL(g0,lvl);var slotW=Math.max(14,w-36);
+   h+=R(s.x0+14,g0.S0+2,w-28,L.slotH-4,"var(--slot)",{rx:8});
+   h+='<line x1="'+cx+'" x2="'+cx+'" y1="'+yh+'" y2="'+(g0.S1+6)+'" stroke="'+S.c+'" stroke-width="10" stroke-linecap="round"/>';
+   h+=R(s.x0+18,yh-10,w-36,20,"url(#lf-steel)",{rx:5,s:"var(--steel-2)"});
+   var lab=BIG[s.s]===5?"WHOLE AGENT · L5":"WHOLE AGENT · L1";if(w<150)lab="L"+BIG[s.s];
+   h+=T(cx,yh+4,lab,{m:1,z:L.nar?9:10,w:600,a:"middle",f:"#1A1F25"});
+   var px=s.x0+5,pw=w-10;
+   h+=R(px,g0.P0,pw,L.plateH,"var(--surface-2)",{s:"var(--line-2)"});
+   var l1=BIG[s.s]===5?"Approved at launch":"Every action waits";var l2=BIG[s.s]===5?"all actions, all markets":"for a person";
+   if(w<120){l1=BIG[s.s]===5?"Approved":"Every action";l2=BIG[s.s]===5?"at launch":"asks a person";}
+   h+=T(cx,g0.P0+L.plateH/2-3,l1,{z:L.nar?10.5:12,w:700,a:"middle"})+T(cx,g0.P0+L.plateH/2+13,l2,{z:L.nar?10:11.5,a:"middle",f:"var(--muted)"});
+   h+=R(s.x0+4,g0.R0,w-8,L.trayH,"none",{s:"var(--tray-ink)",da:"4 4",op:.7});
+   if(s.first===0||(L.lev[s.first].col===0))h+=T(s.x0+12,g0.R0+L.trayH/2+4,L.nar?"limits: in the prompt":"Limits written in the prompt",{z:L.nar?9.5:11,w:600,f:"var(--tray-ink)"});
+  }
+ });
+ return h;
+}
+/* --- instruments --- */
+function drawReg(x,y,w,h,b,p){
+ var o=R(x,y,w,h,"var(--book)",{s:"var(--book-line)",rx:6});
+ var mg=L.row&&w>440?50:8;
+ if(mg>8)o+='<line x1="'+(x+mg-6)+'" x2="'+(x+mg-6)+'" y1="'+(y+36)+'" y2="'+(y+h-6)+'" stroke="var(--book-rule)" stroke-width="1.5"/>';
+ o+=T(x+12,y+22,"Track Record Ledger",{d:1,z:12.5,w:700,f:"var(--book-ink)"});
+ if(w>330)o+=T(x+w-12,y+22,"the register · append-only",{m:1,z:9.5,a:"end",f:"var(--book-ink)",op:.7});
+ o+='<line x1="'+(x+8)+'" x2="'+(x+w-8)+'" y1="'+(y+34)+'" y2="'+(y+34)+'" stroke="var(--book-line)" stroke-width="1.5"/>';
+ var list=(REG[b]||[]).filter(function(e){return p>=e.t0;});var vis=list.slice(-5);
+ var rp=regPanel();
+ vis.forEach(function(e,i){var ry=y+rp.hh+i*rp.rh;var al=clamp((p-e.t0)/.05,0,1);if(b===0||b===9)al=1;
+  var sx=mg>8?x+mg:x+10;var stW=L.nar?74:96;
+  o+='<g opacity="'+al.toFixed(2)+'">';
+  o+='<line x1="'+(x+8)+'" x2="'+(x+w-8)+'" y1="'+(ry+rp.rh-1)+'" y2="'+(ry+rp.rh-1)+'" stroke="var(--book-line)"/>';
+  if(mg>8)o+=T(x+8,ry+15,e.q,{m:1,z:9.5,f:"var(--book-ink)",op:.65});
+  var bx=sx;if(e.n){var bw=e.n.length*7+18;o+=R(bx,ry+4,bw,15,"var(--plate)",{rx:3})+T(bx+bw/2,ry+15,"No."+e.n,{m:1,z:8.5,w:600,a:"middle",f:"var(--plate-ink)"});bx+=bw+6;}
+  o+=T(bx,ry+15,e.ev,{m:1,z:9.5,f:"var(--book-ink)",op:.75});
+  o+=T(sx,ry+31,e.d,{z:L.nar?11.2:12.2,w:600,f:"var(--book-ink)"});
+  // status
+  var sxr=x+w-10-stW;var settled=(e.t1==null)||p>=e.t1||b===0||b===9;
+  if(e.st==="pend"||(!settled&&e.w)){var t0=e.t0,t1=(e.t1&&e.t1<=1)?e.t1:1.2;var pr=clamp((p-t0)/(t1-t0),0,1);if(b===0)pr=.4;
+   o+=R(sxr,ry+9,stW,7,"var(--book-line)",{rx:3.5})+R(sxr,ry+9,stW*pr,7,"var(--amber)",{rx:3.5});
+   o+=T(sxr,ry+31,"window "+(e.w||""),{m:1,z:9.5,f:"var(--book-ink)",op:.8});}
+  else{var c={held:"var(--green)",bad:"var(--red)",blocked:"var(--red)",info:"var(--brass)",promo:"var(--brass)",demo:"var(--red)",weak:"var(--amber)",new:"var(--amber)",none:"var(--faint)"}[e.st];
+   if(e.st==="held")o+=check(sxr+7,ry+17,c);else if(e.st==="bad"||e.st==="blocked"||e.st==="demo")o+=cross(sxr+7,ry+17,c);else o+='<circle cx="'+(sxr+7)+'" cy="'+(ry+17)+'" r="4.5" fill="'+c+'"/>';
+   o+=T(sxr+18,ry+21,e.r||"",{m:1,z:L.nar?9:10,w:600,f:c});}
+  if(selReg!==null&&sel&&sel.k==="reg"&&sel.r===i)o+=R(x+3,ry+1,w-6,rp.rh-3,"none",{s:"var(--brass)",sw:2,rx:4});
+  o+='</g>';
+ });
+ if(!vis.length)o+=T(x+w/2,y+h/2+10,"Waiting for the first action",{z:12,a:"middle",f:"var(--book-ink)",op:.6});
+ return o;
+}
+function sig(x,y,w,t){var d="M"+x+" "+y;for(var i=1;i<=10;i++){d+=" q"+(w/20)+" "+(i%2?-9:8)+" "+(w/10)+" "+(i%3?-2:3);}return '<path d="'+d+'" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="'+(1-t).toFixed(3)+'"/>';}
+function drawBoard(x,y,w,h,b,p){
+ var o=R(x,y,w,h,"var(--surface)",{s:"var(--line)",rx:6});
+ o+=T(x+12,y+22,"Promotion Board",{d:1,z:12.5,w:700});
+ var sub={0:"12 months",1:"",2:"policy",3:"evidence",4:"recommendation",5:"demotion",6:"canary",7:"new context",8:"held",9:"12 months"}[b];
+ if(sub)o+=T(x+w-12,y+22,sub,{m:1,z:9.5,a:"end",f:"var(--muted)"});
+ o+='<line x1="'+(x+8)+'" x2="'+(x+w-8)+'" y1="'+(y+34)+'" y2="'+(y+34)+'" stroke="var(--line)" stroke-width="1.5"/>';
+ var cx=x+14,yy=y+60,lh=19,z=L.nar?11.5:12;
+ function line(s,o2){o2=o2||{};var r=T(cx,yy,s,{z:o2.z||z,w:o2.w,f:o2.f,m:o2.m});yy+=o2.lh||lh;return r;}
+ if(b===1){o+=T(cx,yy+4,"No board",{d:1,z:22,w:700,f:"var(--muted)"});yy+=34;o+=line("Permissions were set once, at launch,");o+=line("for the whole agent, in every market.");o+=line("Nobody revisits them.",{f:"var(--muted)"});}
+ else if(b===2){o+=T(cx,yy+2,"Policy loaded",{d:1,z:18,w:700});yy+=28;o+=line("16 levers · 16 caps · 16 envelopes",{m:1,z:10.5});o+=line("Meets weekly and after every incident");o+=line("Promotions: named people sign");o+=line("Demotions: automatic, at once",{f:"var(--red)",w:600});}
+ else if(b===3){o+=T(cx,yy+2,"Collecting settled evidence",{d:1,z:L.nar?14:15,w:700});yy+=30;
+  var c1=1420+890*ease(seg(p,.05,.95));o+=line("Reroute · N. Europe");o+=R(cx,yy-12,w-28,8,"var(--surface-2)",{rx:4})+R(cx,yy-12,(w-28)*Math.min(1,c1/2000),8,"var(--brass)",{rx:4});yy+=8;o+=line(fmt(c1)+" settled · needs 2,000",{m:1,z:10});
+  o+=line("Outage credit · N. Europe");o+=line("waiting: inside its 60-day window",{m:1,z:10,f:"var(--amber)"});}
+ else if(b===4){var a1=seg(p,.06,.36);
+  o+=T(cx,yy-2,"Recommend L2 → L3",{d:1,z:L.nar?14:15,w:700,f:"var(--brass)"});yy+=18;
+  o+=line("No. 4 · Reroute · Northern Europe",{z:11,f:"var(--muted)"});
+  var rows=[["2,310 settled","≥ 2,000"],["98.4% upheld","≥ 97%"],["99.7% held up","≥ 99.5%"],["0.9 incidents/1,000","none high"]];
+  rows.forEach(function(r,i){var on=a1>(i+1)/5;o+=(on?check(cx+5,yy-4,"var(--green)"):'<circle cx="'+(cx+5)+'" cy="'+(yy-4)+'" r="3" fill="var(--line-2)"/>')+T(cx+16,yy,r[0],{m:1,z:10,w:600,op:on?1:.4})+T(x+w-14,yy,r[1],{m:1,z:9.5,a:"end",f:"var(--muted)",op:on?1:.4});yy+=16;});
+  var s1=seg(p,.4,.5),s2=seg(p,.5,.6);yy+=2;var half=(w-40)/2;
+  o+=sig(cx,yy+4,half-6,s1)+sig(cx+half+12,yy+4,half-6,s2);
+  o+='<line x1="'+cx+'" x2="'+(cx+half)+'" y1="'+(yy+12)+'" y2="'+(yy+12)+'" stroke="var(--line-2)"/><line x1="'+(cx+half+12)+'" x2="'+(x+w-14)+'" y1="'+(yy+12)+'" y2="'+(yy+12)+'" stroke="var(--line-2)"/>';
+  o+=T(cx,yy+25,L.nar?"Head of NOC, N. Europe":"Head of Network Ops, N. Europe",{z:9.5,f:"var(--muted)"})+T(cx+half+12,yy+25,"Network Risk Lead",{z:9.5,f:"var(--muted)"});
+  if(p>.62){o+='<g transform="translate('+(x+w-58)+','+(y+58)+') rotate(-8)" opacity="'+seg(p,.62,.68).toFixed(2)+'">'+R(-40,-14,80,26,"none",{s:"var(--brass)",sw:2,rx:4})+T(0,4,"SIGNED",{m:1,z:11,w:600,a:"middle",f:"var(--brass)"})+'</g>';}
+ }
+ else if(b===5){var a5=seg(p,.34,.4);
+  o+=T(cx,yy+2,a5>0?"Automatic demotion":"Watching triggers",{d:1,z:L.nar?14.5:16,w:700,f:a5>0?"var(--red)":"var(--muted)"});yy+=28;
+  if(a5>0){o+=line("No. 2 · Restart · East Africa");o+=line("Trigger: severe-incident",{m:1,z:10});o+=line("L4 → L3 in 4 s · no signature",{w:600});o+=line("People review it within 7 days",{f:"var(--muted)"});}
+  else{o+=line("severe-incident · bad outcomes > 1%",{m:1,z:10});o+=line("drift · envelope probing",{m:1,z:10});o+=line("reviews not done",{m:1,z:10});}}
+ else if(b===6){var c6=ease(seg(p,.16,.78));
+  o+=T(cx,yy+2,p>=.8?"Prior levels restored":"Canary · model v5",{d:1,z:L.nar?14.5:16,w:700,f:p>=.8?"var(--brass)":"var(--amber)"});yy+=26;
+  var bars=[["actions",Math.round(512*c6),500],["days",Math.round(14*c6),14]];
+  bars.forEach(function(r){o+=T(cx,yy,r[0]+": "+fmt(r[1])+" of "+fmt(r[2]),{m:1,z:10});yy+=7;o+=R(cx,yy,w-28,8,"var(--surface-2)",{rx:4})+R(cx,yy,(w-28)*Math.min(1,r[1]/r[2]),8,"var(--amber)",{rx:4});yy+=22;});
+  o+=line("5% of actions · sampling ×3");o+=line("One level down, never below L1",{f:"var(--muted)"});}
+ else if(b===7){o+=T(cx,yy+2,"New context",{d:1,z:16,w:700,f:"var(--amber)"});yy+=26;o+=line("Acquired fibre ISP · starts at L1");o+=line("Group fibre, S. Europe: L3",{f:"var(--muted)"});o+=line("context_transfer: none",{m:1,z:10});o+=line("Days may be shortened. Evidence never.",{z:L.nar?11:11.5,w:600});o+=line("Next review at 1,000 settled resets",{f:"var(--muted)"});}
+ else if(b===8){o+=T(cx,yy+2,"Promotion held",{d:1,z:16,w:700,f:"var(--amber)"});yy+=26;o+=line("No. 7 · Goodwill credit · Gulf");o+=line("4,100 reviews · median 3 s",{m:1,z:10});o+=line("edits 0.2% · evidence marked weak",{m:1,z:10});o+=line("Review redesigned: one question",{f:"var(--muted)"});}
+ else {var nums=[["23","promotions signed"],["9","automatic demotions"],["3","canaries passed"],["0","levels inherited"]];var cw=(w-28)/2;
+  nums.forEach(function(r,i){var nx=cx+(i%2)*cw,ny=y+70+Math.floor(i/2)*(L.nar?62:68);o+=T(nx,ny,r[0],{d:1,z:L.nar?24:28,w:700,f:i===1?"var(--red)":"var(--ink)"})+T(nx,ny+19,r[1],{z:11,f:"var(--muted)"});});
+  o+=T(cx,y+h-10,"Illustrative",{m:1,z:9.5,f:"var(--muted)"});}
+ return o;
+}
+function drawDesk(x,y,w,h,b,p){
+ var o=R(x,y,w,h,"var(--iron)",{rx:6});
+ o+=T(x+12,y+22,"Oversight Desk",{d:1,z:12.5,w:700,f:"var(--steel-hi)"});
+ if(w>380)o+=T(x+w-12,y+22,"freeze any lever: one control",{m:1,z:9,a:"end",f:"var(--steel)"});
+ o+='<line x1="'+(x+8)+'" x2="'+(x+w-8)+'" y1="'+(y+34)+'" y2="'+(y+34)+'" stroke="var(--iron-hi)" stroke-width="1.5"/>';
+ if(b===8){ // sampling floor bars + reviewer alert
+  var fl=[["L1",100],["L2",10],["L3",5],["L4",2],["L5",.5]];var bx=x+14,by=y+52,bw=w-28;var a8=ease(seg(p,.02,.3));
+  o+=T(bx,by,"Sampling floor by level · never zero",{z:11,w:600,f:"var(--steel)"});by+=10;
+  var cwid=(bw-8*4)/5,hmax=56;
+  fl.forEach(function(r,i){var hx=bx+i*(cwid+8);var hv=Math.max(3,Math.sqrt(r[1]/100)*hmax)*a8;
+   o+=R(hx,by+hmax-hv+4,cwid,hv,"var(--steel)",{rx:3})+T(hx+cwid/2,by+hmax+20,r[0]+" · "+r[1]+"%",{m:1,z:9,a:"middle",f:"var(--steel-hi)"});});
+  var ay=by+hmax+34;var a2=seg(p,.3,.4);
+  o+='<g opacity="'+a2.toFixed(2)+'">'+R(bx,ay,bw,h-(ay-y)-10,"var(--iron-2)",{s:"var(--lampA)",rx:5})+T(bx+10,ay+17,"No. 7 · Goodwill credit · Gulf",{z:11.5,w:700,f:"var(--lampA)"})+T(bx+10,ay+33,L.nar?"median 3 s · edits 0.2%":"median review 3 s · edits 0.2% · 4,100 reviews",{m:1,z:9.5,f:"var(--steel-hi)"})+'</g>';
+  return o;
+ }
+ var M;
+ if(b===1){var r1=ease(seg(p,.1,.9));M=[["waiting for a person",fmt(11840*r1)+"/day","var(--steel-hi)"],["median review","3 s","var(--lampR)"],["approved unedited","99.6%","var(--lampR)"],["outcomes linked","none","var(--lampR)"]];}
+ else if(b===0||b===9){M=[["waiting for a person","2,150/day","var(--lampG)"],["median review","46 s","var(--lampG)"],["edit rate","6.1%","var(--steel-hi)"],["reviews done","96%","var(--lampG)"]];}
+ else {M=[["waiting for a person","6,900/day","var(--steel-hi)"],["median review","31 s","var(--steel-hi)"],["edit rate","4.2%","var(--steel-hi)"],["reviews done","94%","var(--steel-hi)"]];}
+ var cw=(w-28-10)/2,ch=(h-52-14)/2;
+ M.forEach(function(m,i){var mx=x+14+(i%2)*(cw+10),my=y+44+Math.floor(i/2)*(ch+8);
+  o+=R(mx,my,cw,ch,"var(--iron-2)",{rx:5});
+  o+=T(mx+10,my+ch/2+2,m[1],{d:1,z:L.nar?17:19,w:700,f:m[2]});
+  o+=T(mx+10,my+ch/2+19,m[0],{z:10.5,f:"var(--steel)"});});
+ if(b===0||b===9)o+=T(x+w-14,y+h-8,"was 11,840/day · 3 s",{m:1,z:9,a:"end",f:"var(--steel)"});
+ if(b===1)o+=T(x+w-14,y+h-8,"people stopped reading",{m:1,z:9,a:"end",f:"var(--lampR)"});
+ return o;
+}
+function render(now){
+ if(!L)return;
+ var b=B,p=P,h='';
+ h+=drawSections(b,p);
+ L.lev.forEach(function(g){h+=drawLever(g,b,p,now||0);});
+ if(L.row){var I=L.inst;h+=drawReg(I.reg[0],I.reg[1],I.reg[2],I.reg[3],b,p)+drawBoard(I.board[0],I.board[1],I.board[2],I.board[3],b,p)+drawDesk(I.desk[0],I.desk[1],I.desk[2],I.desk[3],b,p);}
+ else{var a=L.inst.one,which=instFor(b);
+  h+=which==="reg"?drawReg(a[0],a[1],a[2],a[3],b,p):(which==="board"?drawBoard(a[0],a[1],a[2],a[3],b,p):drawDesk(a[0],a[1],a[2],a[3],b,p));}
+ gDyn.innerHTML=h;
+ var pr=document.getElementById("lf-prog");if(pr)pr.style.width=(b===0?100:((b-1+p)/NB*100)).toFixed(1)+"%";
+}
+
+/* ---------------- captions, inspector, controls ---------------- */
+var elK=document.getElementById("lf-k"),elH=document.getElementById("lf-h"),elP=document.getElementById("lf-p"),insp=document.getElementById("lf-insp");
+var chips=document.getElementById("lf-beats"),bPlay=document.getElementById("lf-play");
+chips.innerHTML=BEATS.map(function(bt,i){return '<button type="button" data-b="'+i+'"><span class="bn">'+(i===0?"0":i)+'</span>'+esc(bt.s)+'</button>';}).join("");
+function setCaption(){var bt=BEATS[B];elK.textContent=bt.k;elH.textContent=bt.h;elP.textContent=bt.p;
+ Array.prototype.forEach.call(chips.children,function(c,i){if(i===B){c.setAttribute("aria-current","step");if(chips.scrollWidth>chips.clientWidth)chips.scrollLeft=Math.max(0,c.offsetLeft-chips.offsetLeft-40);}else c.removeAttribute("aria-current");});}
+function setBtn(){bPlay.textContent=playing?"Pause":(B===NB&&P>=1?"Replay":"Play");bPlay.setAttribute("aria-label",playing?"Pause the animation":"Play the animation");}
+function lvlNow(n){var v=lvAt(n,B,P);return v===null?null:Math.round(v);}
+function inspectLever(n){var m=MAPN[n],lv=LEV[n-1];var v=lvlNow(n);var ag=AGI[m?m.a:"N"];
+ var lvTxt=v===null?(n>=15?"Spare lever: not yet in use":"Whole-agent grant (before the split)"):"L"+v+" · "+LNAME[v];
+ var env=m?m.e:"";if(n===2&&(B>0&&B<5))env="One cell at a time, off-peak; no hospital sites; 5% reviewed after (battery sites added after the demotion)";
+ if(n===4&&(B>0&&B<4))env="Pre-approved backup paths only; flagged and 10% wait for the NOC (widened after the promotion)";
+ insp.innerHTML='<div class="kick">Lever '+n+'</div><h4>'+esc(m.c)+' · '+esc(m.x)+'</h4><dl>'+
+  '<dt>Agent</dt><dd>'+esc(ag.name)+'</dd><dt>Level now</dt><dd>'+esc(lvTxt)+'</dd><dt>Cap</dt><dd>L'+m.cap+(m.cap<5?' (set by policy)':'')+'</dd>'+
+  '<dt>Envelope</dt><dd>'+esc(env)+'</dd><dt>Sampling</dt><dd>'+esc(v===null?"n/a":FLOOR[v])+'</dd><dt>Window</dt><dd>'+esc(m.w.replace("h"," hours").replace("d"," days").replace("  "," "))+'</dd><dt>Counts as bad</dt><dd>'+esc(BAD[m.b])+'</dd><dt>Owner</dt><dd>'+esc(ag.owner)+'</dd></dl>';}
+function inspectReg(i){var list=(REG[B]||[]).filter(function(e){return P>=e.t0;}).slice(-5);var e=list[i];if(!e)return;
+ insp.innerHTML='<div class="kick">Register line · '+esc(e.ev)+'</div><h4>'+esc(e.d)+'</h4><dl>'+(e.n?'<dt>Lever</dt><dd>'+esc(e.n)+'</dd>':'')+(e.w?'<dt>Window</dt><dd>'+esc(e.w)+'</dd>':'')+'<dt>Entry</dt><dd>'+esc(e.q)+'</dd></dl><p class="hint">'+esc(e.L)+' Every entry carries a sequence number and the previous entry\'s hash; corrections are new events.</p>';}
+function inspectSec(s){var id=s==="A"?"N":s;var a=AGI[id];
+ if(s==="A"){insp.innerHTML='<div class="kick">Frame section</div><h4>Acquired fibre ISP</h4><p class="hint">Two spare levers at the end of the frame. In beat 7 they become the ISP\'s own grants: fibre port resets (network agent) and outage credits (care agent), both starting at L1 because context doesn\'t transfer.</p>';return;}
+ insp.innerHTML='<div class="kick">Agent</div><h4>'+esc(a.name)+'</h4><dl><dt>Owner</dt><dd>'+esc(a.owner)+'</dd><dt>Classes</dt><dd>'+esc(a.cls.join("; "))+'</dd></dl><p class="hint">'+esc(a.desc)+'</p>';}
+function select(k,o){sel={k:k};for(var q in o)sel[q]=o[q];selReg=(k==="reg")?o.r:null;
+ if(k==="lev")inspectLever(o.n);else if(k==="reg")inspectReg(o.r);else inspectSec(o.s);render(performance.now());}
+svg.addEventListener("click",function(e){var g=e.target.closest(".hit");if(!g)return;var k=g.getAttribute("data-k");
+ if(k==="lev")select("lev",{n:+g.getAttribute("data-n")});else if(k==="reg"){if(!L.row&&instFor(B)!=="reg")return;select("reg",{r:+g.getAttribute("data-r")});}else select("sec",{s:g.getAttribute("data-s")});});
+svg.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var g=e.target.closest(".hit");if(!g)return;e.preventDefault();g.dispatchEvent(new MouseEvent("click",{bubbles:true}));});
+
+var last=0,raf=0;
+function tick(t){raf=0;if(!playing)return;var dt=last?Math.min(80,t-last):16;last=t;
+ var d=BEATS[B].d||8000;P+=dt/d;
+ if(P>=1){if(B<NB){B++;P=0;setCaption();}else{P=1;playing=false;setBtn();}}
+ render(t);if(playing)raf=requestAnimationFrame(tick);else render(t);}
+function play(){if(playing)return;
+ if(B===0||(B===NB&&P>=1)){B=1;P=0;}else if(P>=1){B=Math.min(NB,B+1);P=0;}
+ playing=true;last=0;setCaption();setBtn();if(!raf)raf=requestAnimationFrame(tick);}
+function pause(){playing=false;setBtn();render(performance.now());}
+function go(i){B=clamp(i,0,NB);P=1;playing=false;setCaption();setBtn();render(performance.now());}
+bPlay.addEventListener("click",function(){interacted=true;if(playing)pause();else play();});
+document.getElementById("lf-prev").addEventListener("click",function(){interacted=true;go(B-1);});
+document.getElementById("lf-next").addEventListener("click",function(){interacted=true;go(B+1);});
+chips.addEventListener("click",function(e){var bt=e.target.closest("button");if(!bt)return;interacted=true;go(+bt.getAttribute("data-b"));});
+
+// idle canary pulse is only animated while playing; static otherwise
+build();setCaption();setBtn();render(0);
+var rto=0;
+function onResize(){var w=Math.round(svg.getBoundingClientRect().width);if(w&&Math.abs(w-W)>1){build();render(performance.now());}}
+if(window.ResizeObserver){new ResizeObserver(function(){clearTimeout(rto);rto=setTimeout(onResize,60);}).observe(document.getElementById("stage"));}
+else window.addEventListener("resize",function(){clearTimeout(rto);rto=setTimeout(onResize,80);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){render(performance.now());});
+if(!RM&&window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&en.intersectionRatio>=.35&&!interacted&&!playing&&B===0){interacted=true;play();}});},{threshold:[.35]});io.observe(document.getElementById("stage"));}
+})();
+</script>
+
+</body>
+</html>
