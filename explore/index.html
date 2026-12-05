@@ -384,10 +384,10 @@ footer b{color:var(--ink)}
   </div>
   <ol class="pains">
     <li><h3>Approval fatigue</h3><p>When every action needs a click, people stop reading. Anthropic reported that Claude Code users accepted 93% of permission prompts and named the pattern approval fatigue (March 2026). The EU AI Act's Article 14 names the same risk: automation bias.</p><p class="fx"><b>Instead:</b> approvals go only where evidence is thin, at L1 and L2 plus a sample. Edit and rejection rates show whether reviewers are still reading.</p></li>
-    <li><h3>Over-permissioned agents</h3><p>OWASP lists Excessive Agency (too much functionality, permission or autonomy) among the top ten risks for LLM applications. IBM found that 97% of organisations reporting an AI-related breach lacked proper AI access controls (2025).</p><p class="fx"><b>Instead:</b> each action class has an envelope enforced in the gateway and sized to its level. Broad access is proven class by class.</p></li>
-    <li><h3>No evidence for promotions</h3><p>Trust in fully autonomous agents fell from 43% to 27% in a year (Capgemini, 2025). Gartner expects over 40% of agentic AI projects to be cancelled by the end of 2027, citing cost, unclear value or inadequate risk controls.</p><p class="fx"><b>Instead:</b> the Promotion Board recommends from volume, agreement with people, verified outcomes and incidents. From L3, a named person signs.</p></li>
-    <li><h3>Drift after model updates</h3><p>Behaviour shifts between versions of the same model. In one study, GPT-4's accuracy at identifying prime numbers went from 84% to 51% between its March and June 2023 versions (Chen, Zaharia and Zou).</p><p class="fx"><b>Instead:</b> a new model, prompt or tool version starts one step lower and runs as a canary until its own evidence matches.</p></li>
-    <li><h3>"Why was it allowed?"</h3><p>Auditors and boards ask for the system behind AI decisions. ISO/IEC 42001 (December 2023) defines an AI management system, and NIST's AI RMF 1.0 makes Govern one of its four functions. IBM found 63% of breached organisations had no AI governance policy or were still writing one.</p><p class="fx"><b>Instead:</b> every level points to its evidence in the ledger, the rule that applied and the person who approved it. The ledger can be replayed.</p></li>
+    <li><h3>Over-permissioned agents</h3><p>OWASP lists Excessive Agency (too much functionality, permission or autonomy) among the top ten risks for LLM applications. IBM found that 97% of organizations reporting an AI-related breach lacked proper AI access controls (2025).</p><p class="fx"><b>Instead:</b> each action class has an envelope enforced in the gateway and sized to its level. Broad access is proven class by class.</p></li>
+    <li><h3>No evidence for promotions</h3><p>Trust in fully autonomous agents fell from 43% to 27% in a year (Capgemini, 2025). Gartner expects over 40% of agentic AI projects to be canceled by the end of 2027, citing cost, unclear value or inadequate risk controls.</p><p class="fx"><b>Instead:</b> the Promotion Board recommends from volume, agreement with people, verified outcomes and incidents. From L3, a named person signs.</p></li>
+    <li><h3>Drift after model updates</h3><p>Behavior shifts between versions of the same model. In one study, GPT-4's accuracy at identifying prime numbers went from 84% to 51% between its March and June 2023 versions (Chen, Zaharia and Zou).</p><p class="fx"><b>Instead:</b> a new model, prompt or tool version starts one step lower and runs as a canary until its own evidence matches.</p></li>
+    <li><h3>"Why was it allowed?"</h3><p>Auditors and boards ask for the system behind AI decisions. ISO/IEC 42001 (December 2023) defines an AI management system, and NIST's AI RMF 1.0 makes Govern one of its four functions. IBM found 63% of breached organizations had no AI governance policy or were still writing one.</p><p class="fx"><b>Instead:</b> every level points to its evidence in the ledger, the rule that applied and the person who approved it. The ledger can be replayed.</p></li>
     <li><h3>Regulation on human oversight</h3><p>Article 14 of the EU AI Act requires that people can override, reverse or stop high-risk systems. After the AI Omnibus, those duties apply to Annex III systems from 2 December 2027. Singapore's Model AI Governance Framework for Agentic AI (January 2026) asks for checkpoints where human approval is required.</p><p class="fx"><b>Instead:</b> classes the law keeps human stay at L0 or L1, whatever their record. The ladder makes that a written, visible decision.</p></li>
   </ol>
 </section>
@@ -561,7 +561,7 @@ footer b{color:var(--ink)}
 <section class="blk" aria-labelledby="fit-h">
   <div class="head">
     <h2 id="fit-h">How it fits with the rest of the Atlas</h2>
-    <p>The Compile-Once Enterprise turns repeatable work into tested, deterministic code that runs with zero model calls. Proven Autonomy governs the work that still needs an agent's judgement. Use both, and the agents are left with only the decisions that need them, each one on a level it has proven.</p>
+    <p>The Compile-Once Enterprise turns repeatable work into tested, deterministic code that runs with zero model calls. Proven Autonomy governs the work that still needs an agent's judgment. Use both, and the agents are left with only the decisions that need them, each one on a level it has proven.</p>
   </div>
   <ul class="atlas">
     <li><span class="no">01</span><div><b><a href="https://muthu4all.github.io/compile-once-enterprise/">The Compile-Once Enterprise</a></b><span>The LLM builds. Code runs. Repeatable work becomes small, owned programs.</span></div><span class="tag live">live</span></li>
@@ -582,7 +582,7 @@ footer b{color:var(--ink)}
     <div class="edge"><h3>Rubber-stamping at L1</h3><p>If reviewers approve everything, agreement looks perfect and means nothing. Measure edit and rejection rates and time per review, and add known test cases to the queue.</p></div>
     <div class="edge"><h3>Gaming the metric</h3><p>An agent can learn to hand hard cases to people and keep the easy ones. Watch the mix of cases each class takes, and sample at random as well as by flag.</p></div>
     <div class="edge"><h3>Some decisions stay human by law</h3><p>EU AI Act Article 14 sets human-oversight duties for high-risk systems, and GDPR Article 22 limits decisions based solely on automated processing. For those classes the ceiling is set by law, whatever the record says.</p></div>
-    <div class="edge"><h3>Liability doesn't move</h3><p>At every level, the organisation remains responsible for what its agents do. A named approver records a decision. It doesn't transfer accountability to the agent or the vendor.</p></div>
+    <div class="edge"><h3>Liability doesn't move</h3><p>At every level, the organization remains responsible for what its agents do. A named approver records a decision. It doesn't transfer accountability to the agent or the vendor.</p></div>
   </div>
   <p class="prior">Autonomy-level frameworks already exist. Feng, McDonald and Zhang's "Levels of Autonomy for AI Agents" (2025) defines five levels by the user's role, and NeuBird AI's Earned Autonomy framework (August 2026) sets four trust levels for agents in production operations. Proven Autonomy adds the machinery around the levels: grants per action class and context, verification windows on outcomes, version-aware resets with a canary, a sampling floor, and automatic demotion.</p>
 </section>
@@ -645,7 +645,7 @@ const fmt=n=>Math.round(n).toLocaleString("en-US");
 
 /* ---------- the ladder ---------- */
 const LV=[["L0","Shadow","100% compared"],["L1","Draft","100% approved"],["L2","Supervised","20% before"],["L3","Monitored","5% after"],["L4","Exception-only","2% after"],["L5","Delegated","0.5% after"]];
-const LVD=["The agent proposes silently. People decide, and the proposals are compared with what they did.","The agent drafts. A person approves every action.","The agent acts. Flagged and sampled actions wait for a person first.","The agent acts inside its envelope. A sample is reviewed afterwards.","The agent acts and reports exceptions. Reviews are periodic.","Full autonomy inside a mandate. Rare, for low-severity, high-volume, well-proven work."];
+const LVD=["The agent proposes silently. People decide, and the proposals are compared with what they did.","The agent drafts. A person approves every action.","The agent acts. Flagged and sampled actions wait for a person first.","The agent acts inside its envelope. A sample is reviewed afterward.","The agent acts and reports exceptions. Reviews are periodic.","Full autonomy inside a mandate. Rare, for low-severity, high-volume, well-proven work."];
 const LVS=["Proposes silently. People decide.","Drafts. A person approves every action.","Acts. Flagged and sampled actions wait for a person.","Acts inside its envelope. A sample is reviewed after.","Acts and reports exceptions. Periodic reviews.","Full autonomy inside a mandate. Rare."];
 const SAMP=[1,1,.2,.05,.02,.005];
 const TOOLS=["read only","drafts in the tool","writes, held for approval","writes","writes, in bulk","writes, in bulk, scheduled"];
@@ -849,7 +849,7 @@ function drawDayOne(a){
   });
   ctx.globalAlpha=a; rr(nx,ny,nw,nh,10); ctx.fillStyle=C.s2; ctx.fill(); ctx.strokeStyle=C.L[5]; ctx.lineWidth=1.6; ctx.stroke(); ctx.globalAlpha=1;
   T("Price agent",nx+nw/2,ny+nh/2+1,F(700,ph?13:15,DISP),C.ink,"center","middle",a);
-  T("Behaviour since launch: not measured",P2.x+ip,P2.y+P2.h-(ph?12:18),F(600,ph?11.5:13,MONO),C.down,"left","alphabetic",a);
+  T("Behavior since launch: not measured",P2.x+ip,P2.y+P2.h-(ph?12:18),F(600,ph?11.5:13,MONO),C.down,"left","alphabetic",a);
   // caption
   const s1="Two one-time decisions.",fnt=F(750,ph?16:20,DISP);
   if(ph){T(s1,x0,y1-30,fnt,C.ink,"left","alphabetic",a);T("Neither is based on evidence.",x0,y1-8,fnt,C.down,"left","alphabetic",a)}
@@ -1222,7 +1222,7 @@ const VIG=[
   r:[["Move a routine follow-up within the same clinician's list, up to 7 days",3,"window 14 days: did the patient attend?"],["Offer a freed slot to the next patient on the waiting list",3,""],["Move an appointment to another site",2,""],["Reschedule an oncology or urgent-referral appointment",1,"clinical priority stays with a person"],["Cancel an appointment",0,""]],
   note:"A missed urgent appointment counts as a severe incident: the class drops a level at once and the desk is alerted."},
  {k:"Telecom · fictional",n:"Norrvik Telecom",p:"A mobile operator in Nigeria, Brazil and Indonesia",ag:"Network auto-remediation agent",
-  r:[["Restart a radio unit at night, when traffic is low",4,"window 24 hours: alarm cleared, no repeat"],["Roll back a configuration change made in the last 24 hours",3,""],["Re-route traffic between neighbouring cells",2,""],["Change a core network element",1,""],["Act during a declared major incident",0,"people lead; the agent proposes"]],
+  r:[["Restart a radio unit at night, when traffic is low",4,"window 24 hours: alarm cleared, no repeat"],["Roll back a configuration change made in the last 24 hours",3,""],["Re-route traffic between neighboring cells",2,""],["Change a core network element",1,""],["Act during a declared major incident",0,"people lead; the agent proposes"]],
   note:"A new vendor software release counts as a version change: the restart class drops to L3 with a canary on 5% of sites."},
 ];
 $("#vig").innerHTML=VIG.map(v=>`<article class="vg"><div class="k">${v.k}</div><h3>${v.n}</h3><p class="ag">${v.p}. <b>${v.ag}.</b></p><ul class="acl">${v.r.map(r=>`<li style="--lc:var(--l${r[1]})"><span>${r[0]}</span><span class="ml" aria-label="level L${r[1]}">${[0,1,2,3,4,5].map(i=>`<i class="${i===r[1]?"on":""}"></i>`).join("")}<em>L${r[1]}</em></span>${r[2]?`<small>${r[2]}</small>`:""}</li>`).join("")}</ul><p class="note">${v.note}</p></article>`).join("");

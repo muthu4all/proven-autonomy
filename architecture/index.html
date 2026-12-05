@@ -52,7 +52,7 @@
 <article class="prose">
 
 <h2 id="principle">1. The principle</h2>
-<p><b>An AI agent's freedom is earned per task from its track record, and it can be taken back.</b> Organisations already know how to extend trust gradually. A new employee gets sign-off authority as they prove themselves. A credit limit grows with repayment history. A surgeon is credentialed for specific procedures, one at a time. Proven Autonomy applies the same habits to AI agents, with three additions that software makes possible: every action is recorded, the limits are enforced by machines, and trust can be withdrawn in milliseconds.</p>
+<p><b>An AI agent's freedom is earned per task from its track record, and it can be taken back.</b> Organizations already know how to extend trust gradually. A new employee gets sign-off authority as they prove themselves. A credit limit grows with repayment history. A surgeon is credentialed for specific procedures, one at a time. Proven Autonomy applies the same habits to AI agents, with three additions that software makes possible: every action is recorded, the limits are enforced by machines, and trust can be withdrawn in milliseconds.</p>
 <p>Three consequences follow. Autonomy decisions rest on evidence instead of a launch-day opinion. Human attention goes where the record is thin or the stakes are high, instead of being spread across hundreds of identical approvals. And every grant of autonomy has an owner, a scope, a version and a reason that an auditor can replay.</p>
 
 <h2 id="terms">2. Core terms</h2>
@@ -144,7 +144,7 @@
   </tbody>
 </table>
 </div>
-<p>Two rules apply at every level. The agent may always hand a case to a person; handing over is never penalised, but the rate is watched (see <a href="#anti">anti-patterns</a>). And anything outside the envelope goes to a person, whatever the level.</p>
+<p>Two rules apply at every level. The agent may always hand a case to a person; handing over is never penalized, but the rate is watched (see <a href="#anti">anti-patterns</a>). And anything outside the envelope goes to a person, whatever the level.</p>
 
 <h2 id="envelope">5. The envelope</h2>
 <p>The envelope is the set of hard limits attached to a level. It is written in the autonomy policy and enforced by the component that executes actions: an agent gateway, a tool proxy or the business system's own permission layer. The agent can't widen it, can't see around it, and can't argue with it.</p>
@@ -185,7 +185,7 @@
 </table>
 </div>
 <h3>6.2 Verification windows</h3>
-<p>Each class sets how long an outcome takes to settle. Windows are a business judgement; the values below are illustrative.</p>
+<p>Each class sets how long an outcome takes to settle. Windows are a business judgment; the values below are illustrative.</p>
 <div class="scroll-x">
 <table>
   <thead><tr><th>Action class</th><th>Window</th><th>What counts as bad</th></tr></thead>
@@ -226,7 +226,7 @@
 </table>
 </div>
 <h3>7.3 Governance step</h3>
-<p>A promotion is a recommendation until named people sign it. The board attaches the evidence and a replayable ledger query, the approvers sign, and the decision takes effect at a set time. Promotions move one level at a time. Demotions need no signature: they take effect the moment a trigger fires, and people review them afterwards with a deadline.</p>
+<p>A promotion is a recommendation until named people sign it. The board attaches the evidence and a replayable ledger query, the approvers sign, and the decision takes effect at a set time. Promotions move one level at a time. Demotions need no signature: they take effect the moment a trigger fires, and people review them afterward with a deadline.</p>
 
 <h2 id="motion">8. Rules of motion</h2>
 <figure class="figure">
@@ -330,7 +330,7 @@
   <thead><tr><th>Role</th><th>Responsibility</th></tr></thead>
   <tbody>
     <tr><td><b>Autonomy owner</b> (one per action class)</td><td>The business leader accountable for the class: defines contexts, envelopes and the ceiling, signs promotions, reviews demotions. Usually the person who already owns the process.</td></tr>
-    <tr><td><b>Risk approver</b></td><td>Second line of defence. Co-signs every promotion to L3 and above and sets the severity scale.</td></tr>
+    <tr><td><b>Risk approver</b></td><td>Second line of defense. Co-signs every promotion to L3 and above and sets the severity scale.</td></tr>
     <tr><td><b>AI Agent Manager</b></td><td>Manages a group of agents the way a team lead manages people: watches the Oversight Desk, makes sure sampled reviews happen, investigates demotions, proposes new classes.</td></tr>
     <tr><td><b>AgentOps Engineer</b></td><td>Runs the machinery: the gateway and envelope enforcement, the ledger pipeline, outcome feeds, canaries and version rollouts.</td></tr>
     <tr><td><b>Forward deployed engineer</b></td><td>Works inside the business team at the start to define action classes, contexts and verification windows from real work, then hands over.</td></tr>
@@ -339,19 +339,19 @@
   </tbody>
 </table>
 </div>
-<p>The architecture does not by itself make an organisation compliant with any law or standard. It makes the evidence easier to produce: who allowed an agent to do what, on what evidence, under which limits, and what happened next.</p>
+<p>The architecture does not by itself make an organization compliant with any law or standard. It makes the evidence easier to produce: who allowed an agent to do what, on what evidence, under which limits, and what happened next.</p>
 
 <h2 id="regulation">11. Regulation and standards</h2>
-<p>How the parts map to obligations and frameworks that organisations already work with. This is orientation, not legal advice.</p>
+<p>How the parts map to obligations and frameworks that organizations already work with. This is orientation, not legal advice.</p>
 <div class="scroll-x">
 <table>
   <thead><tr><th>Instrument</th><th>What it asks</th><th>Where Proven Autonomy helps</th></tr></thead>
   <tbody>
     <tr><td><b>EU AI Act, Article 14</b> (human oversight)</td><td>High-risk AI systems must be designed so people can oversee them in use: understand capabilities and limits, stay aware of automation bias, interpret outputs, decide not to use or override an output, and stop the system. Under the 2026 Digital Omnibus amendments, high-risk obligations apply from 2 December 2027 for stand-alone (Annex III) systems and 2 August 2028 for systems in regulated products (Annex I).</td><td>Ceilings keep high-risk classes at L1 or L2 where a person decides. Edit rates and review times measure automation bias. The Oversight Desk freeze is the stop control. The ledger documents how oversight worked in practice.</td></tr>
     <tr><td><b>GDPR, Article 22</b></td><td>People have the right not to be subject to a decision based solely on automated processing that has legal or similarly significant effects, with narrow exceptions. Where an exception applies, safeguards include the right to obtain human intervention, to express a view and to contest the decision.</td><td>Classes that make such decisions carry a ceiling or a built-in route to a person. Contexts record where data subjects are. The ledger links each decision to its inputs, so it can be explained and contested.</td></tr>
-    <tr><td><b>NIST AI Risk Management Framework 1.0</b> (January 2023)</td><td>Voluntary guidance organised in four functions: Govern, Map, Measure, Manage.</td><td>Govern: autonomy owners and the policy. Map: action classes, contexts and severity. Measure: the ledger and the board's measures. Manage: promotions, demotions, freezes and canaries.</td></tr>
+    <tr><td><b>NIST AI Risk Management Framework 1.0</b> (January 2023)</td><td>Voluntary guidance organized in four functions: Govern, Map, Measure, Manage.</td><td>Govern: autonomy owners and the policy. Map: action classes, contexts and severity. Measure: the ledger and the board's measures. Manage: promotions, demotions, freezes and canaries.</td></tr>
     <tr><td><b>ISO/IEC 42001:2023</b></td><td>A certifiable management system standard for AI, with a plan-do-check-act cycle.</td><td>The policy, ledger and decisions are the operating records such a management system needs for oversight, monitoring and improvement of agents.</td></tr>
-    <tr><td><b>Singapore, Model AI Governance Framework for Agentic AI</b> (IMDA, launched 22 January 2026)</td><td>Guidance for organisations deploying agents, in four dimensions: assess and bound risks upfront, make humans meaningfully accountable, implement technical controls, and enable end-user responsibility.</td><td>Envelopes and ceilings bound the risk. Autonomy owners and named approvers make accountability concrete. The gateway is the technical control.</td></tr>
+    <tr><td><b>Singapore, Model AI Governance Framework for Agentic AI</b> (IMDA, launched 22 January 2026)</td><td>Guidance for organizations deploying agents, in four dimensions: assess and bound risks upfront, make humans meaningfully accountable, implement technical controls, and enable end-user responsibility.</td><td>Envelopes and ceilings bound the risk. Autonomy owners and named approvers make accountability concrete. The gateway is the technical control.</td></tr>
   </tbody>
 </table>
 </div>
@@ -364,18 +364,18 @@
 <li><b>People rubber-stamp at L1.</b> Measure edit rates and review times; treat a long run of instant approvals as weak evidence, and redesign the review so it asks one specific question.</li>
 <li><b>Agents can game the metric.</b> An agent that hands every hard case to a person will look flawless. Watch hand-over rate and case mix next to quality, and sample from what the agent declined as well as what it did.</li>
 <li><b>Regulation may cap a class regardless of track record.</b> EU AI Act human-oversight duties for high-risk systems and GDPR Article 22 are the obvious examples. Ceilings exist for this.</li>
-<li><b>Liability stays with the organisation at every level.</b> The ladder changes who reviews and when. It never changes who is accountable.</li>
-<li><b>Severity scales are judgement calls.</b> Two teams will weight the same incident differently. Have the risk function own the scale and keep it consistent across classes.</li>
+<li><b>Liability stays with the organization at every level.</b> The ladder changes who reviews and when. It never changes who is accountable.</li>
+<li><b>Severity scales are judgment calls.</b> Two teams will weight the same incident differently. Have the risk function own the scale and keep it consistent across classes.</li>
 </ul>
 
 <h2 id="maturity">13. Maturity model</h2>
-<p>Stages describe the organisation, so they are numbered differently from the ladder's levels.</p>
+<p>Stages describe the organization, so they are numbered differently from the ladder's levels.</p>
 <div class="levels">
   <div class="level"><b style="color:var(--l0)">S1</b><div><h3>Fixed gates</h3><p>Each agent is either fully approved or fully trusted, decided once at launch.</p></div></div>
   <div class="level"><b style="color:var(--l1)">S2</b><div><h3>Logged</h3><p>Agent actions are logged, but outcomes are not linked back and nothing changes levels.</p></div></div>
   <div class="level"><b style="color:var(--l2)">S3</b><div><h3>Classes and envelopes</h3><p>Action classes are defined and envelopes are enforced in a gateway, outside the agent.</p></div></div>
   <div class="level"><b style="color:var(--l3)">S4</b><div><h3>Earned</h3><p>The ledger holds verified outcomes; the board recommends; demotions are automatic; versions reset trust.</p></div></div>
-  <div class="level"><b style="color:var(--l5)">S5</b><div><h3>Portfolio</h3><p>Every agent in the organisation runs on one policy format; audit replays decisions from the ledger; autonomy is reported to the board of directors like any other risk.</p></div></div>
+  <div class="level"><b style="color:var(--l5)">S5</b><div><h3>Portfolio</h3><p>Every agent in the organization runs on one policy format; audit replays decisions from the ledger; autonomy is reported to the board of directors like any other risk.</p></div></div>
 </div>
 
 <h2 id="anti">14. Anti-patterns</h2>
@@ -416,8 +416,8 @@
 <li><b>Freeze:</b> an instant stop for a class or context, lifted only through the promotion path.</li>
 </ul>
 
-<h2 id="cite">17. Credit, licence and citation</h2>
-<p>Proven Autonomy is a concept and architecture by Muthukumar Subramanian. This text is published under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: you may share and adapt it with attribution. The specification schemas and examples are under the MIT licence.</p>
+<h2 id="cite">17. Credit, license and citation</h2>
+<p>Proven Autonomy is a concept and architecture by Muthukumar Subramanian. This text is published under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: you may share and adapt it with attribution. The specification schemas and examples are under the MIT license.</p>
 <p class="cite"><b>Cite as:</b> Subramanian, M. (2026). <i>Proven Autonomy: an architecture for trusting AI agents</i> (v0.1). https://muthu4all.github.io/proven-autonomy/</p>
 </article>
 
