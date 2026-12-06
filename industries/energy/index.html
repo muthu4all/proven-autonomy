@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy Energy</title>
+<meta name="description" content="An energy group&#x27;s AI agents on Proven Autonomy: outage notices, meter exceptions, field scheduling, vegetation work packs, trade confirmations, plant alarms, billing and IT/OT changes, each earning its level per task and per network, drawn as a permit rack with lockout tags. Live switching stays with people. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/industries/energy/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy Energy">
+<meta property="og:description" content="An energy group&#x27;s AI agents on Proven Autonomy: outage notices, meter exceptions, field scheduling, vegetation work packs, trade confirmations, plant alarms, billing and IT/OT changes, each earning its level per task and per network, drawn as a permit rack with lockout tags. Live switching stays with people. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/industries/energy/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/industries/energy/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap">
+<style>
+cite{font-style:normal}
+/* Energy edition of Proven Autonomy. Visual world: a permit rack with lockout/tagout.
+   Each permit card is one action class in one context; its grade is the level (L0 to L5);
+   the padlocks under each card are the envelope, applied by the gateway outside the agent;
+   a red DANGER tag withdraws a permit at once, a yellow CAUTION tag marks re-authorization after a model change,
+   a blue NOTICE tag marks a new site. Hazard stripes mark grades above the cap. Live switching keeps a lock no agent holds. */
+:root{
+  --bg:#ECEDEA; --paper:#F4F4F1; --surface:#FFFFFF; --surface-2:#E3E5E2; --line:#CDD1CE; --line-2:#A6ACA9;
+  --ink:#121417; --muted:#474E54; --faint:#646C72;
+  --board:#D3D8D9; --board-2:#C3C9CB; --rivet:#97A0A5; --steel:#7D868C;
+  --card:#FBFBF8; --card-ink:#15181B; --band:#1B1E21; --band-ink:#F4F1EA; --band-hi:#FF8A2E;
+  --orange:#E8620C; --orange-ink:#A84400; --orange-soft:rgba(232,98,12,.13); --on-orange:#1A0C00;
+  --danger:#C41E17; --on-danger:#FFFFFF; --danger-soft:rgba(196,30,23,.10);
+  --caution:#F2C200; --on-caution:#1A1600; --caution-ink:#7A5E00;
+  --notice:#1F5FA8; --on-notice:#FFFFFF; --notice-soft:rgba(31,95,168,.11);
+  --go:#1C7442; --on-go:#FFFFFF; --go-soft:rgba(28,116,66,.11);
+  --pip-off:#E2E5E2; --pip-line:#959C9F; --hz-a:#1B1E21; --hz-b:#F2C200;
+  --lock:#30363B; --lock-ink:#F4F1EA; --shackle:#8E979D;
+  --tape:#1B1E21; --tape-ink:#F4F1EA;
+  --shadow:0 10px 28px rgba(20,26,30,.10);
+  --f-disp:"Oswald","Arial Narrow","Roboto Condensed","Segoe UI",system-ui,sans-serif;
+  --f-mono:"Share Tech Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1113; --paper:#14171A; --surface:#1A1E22; --surface-2:#22272C; --line:#2D3338; --line-2:#434B52;
+    --ink:#ECEAE4; --muted:#ADB3B8; --faint:#858C92;
+    --board:#1C2125; --board-2:#252B30; --rivet:#414A50; --steel:#6E777E;
+    --card:#262B30; --card-ink:#EEEBE4; --band:#090A0B; --band-ink:#F4F1EA; --band-hi:#FF8A2E;
+    --orange:#FF7A1F; --orange-ink:#FF9C55; --orange-soft:rgba(255,122,31,.16); --on-orange:#1A0C00;
+    --danger:#E5372E; --on-danger:#FFFFFF; --danger-soft:rgba(229,55,46,.16);
+    --caution:#F5C518; --on-caution:#1A1600; --caution-ink:#F5C518;
+    --notice:#3D83D6; --on-notice:#FFFFFF; --notice-soft:rgba(61,131,214,.18);
+    --go:#3DB56C; --on-go:#06140B; --go-soft:rgba(61,181,108,.16);
+    --pip-off:#30363C; --pip-line:#4E575E; --hz-a:#0B0C0D; --hz-b:#D9AE10;
+    --lock:#3B4349; --lock-ink:#F4F1EA; --shackle:#9AA3A9;
+    --tape:#F4F1EA; --tape-ink:#121417;
+    --shadow:0 14px 34px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1113; --paper:#14171A; --surface:#1A1E22; --surface-2:#22272C; --line:#2D3338; --line-2:#434B52;
+  --ink:#ECEAE4; --muted:#ADB3B8; --faint:#858C92;
+  --board:#1C2125; --board-2:#252B30; --rivet:#414A50; --steel:#6E777E;
+  --card:#262B30; --card-ink:#EEEBE4; --band:#090A0B; --band-ink:#F4F1EA; --band-hi:#FF8A2E;
+  --orange:#FF7A1F; --orange-ink:#FF9C55; --orange-soft:rgba(255,122,31,.16); --on-orange:#1A0C00;
+  --danger:#E5372E; --on-danger:#FFFFFF; --danger-soft:rgba(229,55,46,.16);
+  --caution:#F5C518; --on-caution:#1A1600; --caution-ink:#F5C518;
+  --notice:#3D83D6; --on-notice:#FFFFFF; --notice-soft:rgba(61,131,214,.18);
+  --go:#3DB56C; --on-go:#06140B; --go-soft:rgba(61,181,108,.16);
+  --pip-off:#30363C; --pip-line:#4E575E; --hz-a:#0B0C0D; --hz-b:#D9AE10;
+  --lock:#3B4349; --lock-ink:#F4F1EA; --shackle:#9AA3A9;
+  --tape:#F4F1EA; --tape-ink:#121417;
+  --shadow:0 14px 34px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-disp);font-weight:300;font-size:18.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1400px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px));padding-block:0 40px}
+a{color:var(--orange-ink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+b,strong{font-weight:500}
+.mono{font-family:var(--f-mono)}
+sup{font-family:var(--f-mono);font-size:.62em;color:var(--orange-ink);margin-left:1px}
+p{margin:0 0 .9em}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0 14px;border-bottom:2px solid var(--ink)}
+.top .brand{font-weight:600;font-size:18px;letter-spacing:.06em;text-transform:uppercase}
+.top .brand span{font-weight:300;color:var(--muted);text-transform:none;letter-spacing:0}
+.top .right{display:flex;align-items:center;gap:14px;min-width:0}
+.top .fict{font-family:var(--f-mono);font-size:13px;color:var(--muted);text-align:right}
+.tbtn{font-family:var(--f-mono);font-size:13px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line-2);border-radius:4px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+
+/* hook */
+.hook{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);gap:48px;padding:54px 0 26px;align-items:start}
+.eyebrow{font-family:var(--f-mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.eyebrow:before{content:"";width:34px;height:12px;background:repeating-linear-gradient(-45deg,var(--hz-a) 0 6px,var(--hz-b) 6px 12px);border-radius:2px;flex:none}
+h1{font-weight:600;font-size:clamp(38px,5.1vw,74px);line-height:1.04;letter-spacing:-.005em;margin:0 0 26px;text-transform:uppercase}
+h1 .hl{background:linear-gradient(transparent 58%, var(--orange-soft) 58%);box-shadow:inset 0 -.12em 0 var(--orange);padding:0 .06em}
+.lede{font-size:21px;line-height:1.6;max-width:62ch}
+.lede b{font-weight:500}
+/* the big isolation tag */
+.tagcol{display:flex;justify-content:center;padding-top:8px}
+.bigtag{position:relative;width:min(380px,100%);background:var(--surface);border:3px solid var(--ink);border-radius:12px 12px 22px 22px;transform:rotate(-2.5deg);box-shadow:var(--shadow);margin-top:56px}
+.bigtag:before{content:"";position:absolute;left:50%;top:-58px;width:3px;height:66px;background:var(--steel);transform:translateX(-50%);border-radius:2px}
+.bigtag .hole{position:absolute;left:50%;top:14px;width:26px;height:26px;border-radius:50%;transform:translateX(-50%);background:var(--bg);border:5px solid var(--steel)}
+.bigtag .head{margin-top:52px;background:var(--danger);color:var(--on-danger);font-weight:700;font-size:40px;letter-spacing:.14em;text-align:center;line-height:1.25;padding:6px 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.bigtag .body{padding:18px 24px 6px;text-align:center}
+.bigtag .num{font-family:var(--f-mono);font-size:64px;line-height:1.05;color:var(--danger);letter-spacing:-.01em}
+.bigtag .lbl{font-weight:500;font-size:22px;line-height:1.25;text-transform:uppercase;margin-top:6px}
+.bigtag .sub{font-size:17px;color:var(--muted);margin-top:8px;line-height:1.4}
+.bigtag .foot{border-top:2px dashed var(--line-2);margin:14px 18px 0;padding:12px 0 18px;text-align:center;font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+/* small tags */
+.tagrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:8px 0 34px;position:relative;padding-top:22px}
+.tagrow:before{content:"";position:absolute;left:0;right:0;top:6px;height:5px;background:var(--steel);border-radius:3px}
+.stag{position:relative;background:var(--surface);border:2px solid var(--ink);border-radius:6px 6px 14px 14px;padding:30px 18px 16px;min-width:0}
+.stag:before{content:"";position:absolute;left:50%;top:-18px;width:2px;height:24px;background:var(--steel)}
+.stag:after{content:"";position:absolute;left:50%;top:8px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);border:3px solid var(--steel)}
+.stag .st-k{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:inline-block;padding:2px 8px;border-radius:3px;margin-bottom:10px}
+.stag.c1 .st-k{background:var(--ink);color:var(--bg)}
+.stag.c2 .st-k{background:var(--danger);color:var(--on-danger)}
+.stag.c3 .st-k{background:var(--notice);color:var(--on-notice)}
+.stag.c4 .st-k{background:var(--caution);color:var(--on-caution)}
+.stag .st-n{font-family:var(--f-mono);font-size:40px;line-height:1.05}
+.stag .st-t{font-size:16.5px;line-height:1.45;margin-top:8px;color:var(--ink)}
+/* answer + borrowed */
+.answer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-bottom:18px}
+.permitbox{background:var(--surface);border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.permitbox .pb-h{display:flex;justify-content:space-between;gap:10px;background:var(--band);color:var(--band-ink);font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px}
+.permitbox .pb-h span:last-child{color:var(--band-hi)}
+.permitbox .pb-b{padding:18px 20px 20px;font-size:18.5px}
+.permitbox .pb-b p:last-child{margin-bottom:0}
+.tagline{font-weight:600;font-size:24px;text-transform:uppercase;letter-spacing:.03em;margin-top:12px}
+.credit{font-weight:500;font-size:17px;margin-top:14px}
+.credit span{color:var(--muted);font-weight:300}
+.borrow h3{margin:0 0 10px;font-weight:600;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.grades{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:14px}
+.grades div{border:1.5px solid var(--line-2);border-radius:4px;padding:6px 4px;text-align:center;font-size:14px;line-height:1.25;min-width:0}
+.grades div b{display:block;font-family:var(--f-mono);font-weight:400;font-size:15px;color:var(--orange-ink)}
+
+/* sections */
+section.sec{padding:64px 0 10px}
+.sh{display:flex;gap:18px;align-items:flex-start;margin-bottom:14px}
+.sh .no{flex:none;display:flex;align-items:stretch;border:2px solid var(--ink);border-radius:4px;overflow:hidden;margin-top:8px}
+.sh .no i{width:16px;background:repeating-linear-gradient(-45deg,var(--hz-a) 0 5px,var(--hz-b) 5px 10px)}
+.sh .no span{font-family:var(--f-mono);font-size:17px;padding:4px 9px;background:var(--surface)}
+.sh .k{font-family:var(--f-mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h2{font-weight:600;font-size:clamp(30px,3.4vw,46px);line-height:1.1;margin:4px 0 0;text-transform:uppercase;letter-spacing:.005em}
+.intro{max-width:74ch;font-size:19px;margin:6px 0 24px}
+
+/* workforce cards */
+.wf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.wfc{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:0 0 14px;cursor:pointer;text-align:left;color:var(--card-ink);font:inherit;min-width:0;overflow:hidden}
+.wfc:hover{border-color:var(--orange)}
+.wfc.sel{border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-soft)}
+.wfc .wh{background:var(--band);color:var(--band-ink);padding:12px 16px 10px;position:relative}
+.wfc .wh .slot{position:absolute;right:14px;top:12px;width:34px;height:9px;border-radius:5px;background:var(--bg);border:2px solid var(--steel)}
+.wfc .wh .code{font-family:var(--f-mono);font-size:13px;color:var(--band-hi);letter-spacing:.06em}
+.wfc .wh .nm{font-weight:600;font-size:21px;line-height:1.15;text-transform:uppercase;margin-top:2px}
+.wfc .ln{font-family:var(--f-mono);font-size:13px;color:var(--muted);padding:8px 16px 2px}
+.wfc ul{list-style:none;margin:6px 0 0;padding:0 16px}
+.wfc li{padding:7px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.3}
+.wfc li .cx{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.chip{font-family:var(--f-mono);font-size:12.5px;border-radius:3px;padding:1px 6px;border:1.5px solid var(--line-2);white-space:nowrap}
+.chip.l0{background:transparent;color:var(--muted);border-style:dashed}
+.chip.l1{background:var(--surface-2);color:var(--ink)}
+.chip.l2{background:var(--orange-soft);color:var(--orange-ink);border-color:var(--orange)}
+.chip.l3,.chip.l4,.chip.l5{background:var(--orange);color:var(--on-orange);border-color:var(--orange)}
+.chip.l4{box-shadow:inset 0 -3px 0 var(--on-orange)}
+.chip.l5{box-shadow:inset 0 -3px 0 var(--on-orange), inset 0 3px 0 var(--on-orange)}
+.chip.sq{border-color:var(--notice)}
+.wfkey{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:15px;color:var(--muted);margin:14px 0 0}
+.wfdet{margin-top:16px;background:var(--surface);border:1.5px solid var(--line-2);border-left:6px solid var(--orange);border-radius:6px;padding:14px 18px;font-size:17.5px;min-height:60px}
+.wfdet b{font-weight:500}
+
+/* animation */
+.stage{margin-top:8px;background:var(--paper);border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-bottom:2px solid var(--ink);background:var(--surface)}
+.ctrl button{font-family:var(--f-disp);font-weight:500;font-size:16px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line-2);border-radius:4px;padding:6px 12px;cursor:pointer;line-height:1.2}
+.ctrl button.play{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:84px;letter-spacing:.04em;text-transform:uppercase}
+.ctrl .beats{display:flex;flex-wrap:wrap;gap:6px}
+.ctrl .beats button{font-size:15px;padding:5px 10px}
+.ctrl .beats button i{font-style:normal;font-family:var(--f-mono);color:var(--muted);margin-right:5px;font-size:13px}
+.ctrl .beats button[aria-current="true"]{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
+.ctrl .beats button[aria-current="true"] i{color:var(--on-orange)}
+.svgbox{background:var(--paper);padding:12px}
+.pa-svg{display:block;width:100%;height:auto;user-select:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 16px;border-top:1.5px solid var(--line);font-size:15px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.lg{display:inline-block;width:18px;height:14px;border-radius:2px;border:1.5px solid var(--pip-line)}
+.lg.on{background:var(--orange)} .lg.hz{background:repeating-linear-gradient(-45deg,var(--hz-a) 0 4px,var(--hz-b) 4px 8px)}
+.lg.d{background:var(--danger)} .lg.c{background:var(--caution)} .lg.n{background:var(--notice)} .lg.p{background:var(--go)}
+.lg.lk{width:14px;height:12px;background:var(--lock);border-radius:2px;border:0;box-shadow:0 -5px 0 -2px var(--shackle)}
+.filt{display:flex;flex-wrap:wrap;gap:6px 6px;align-items:center;padding:10px 16px;border-top:1.5px solid var(--line);font-size:15px}
+.filt .fl{font-family:var(--f-mono);font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-right:4px}
+.filt button{font-family:var(--f-disp);font-size:14.5px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line-2);border-radius:20px;padding:3px 11px;cursor:pointer}
+.filt button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.below{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+.nar,.insp{padding:16px 20px 20px;min-width:0}
+.nar{border-right:1.5px solid var(--line)}
+.nar .bk,.insp .bk{font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.nar h3,.insp h3{margin:4px 0 8px;font-weight:600;font-size:23px;line-height:1.2;text-transform:uppercase}
+.nar p,.insp p{font-size:18px;margin:0 0 .6em}
+.nar .il{font-size:15px;color:var(--faint)}
+.insp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:6px 0 0;font-size:16.5px}
+.insp dt{font-family:var(--f-mono);font-size:13px;color:var(--muted);padding-top:3px;text-transform:uppercase}
+.insp dd{margin:0}
+.insp ul{margin:4px 0 0;padding-left:18px;font-size:16.5px}
+
+/* svg classes */
+.pa-svg text{font-family:var(--f-mono);fill:var(--ink)}
+.sv-board{fill:var(--board);stroke:var(--board-2);stroke-width:2}
+.sv-rivet{fill:var(--rivet)}
+.sv-bh{font-family:var(--f-disp)!important;font-weight:600;font-size:21px;letter-spacing:.08em}
+.sv-bs{font-size:13px;fill:var(--muted)!important}
+.c-card{fill:var(--card);stroke:var(--line-2);stroke-width:1.2}
+.c-band{fill:var(--band)}
+.c-no{font-size:14px;fill:var(--band-ink)!important}
+.c-gr{font-size:14px;fill:var(--band-hi)!important}
+.c-ti{font-family:var(--f-disp)!important;font-weight:500;font-size:17.5px;fill:var(--card-ink)!important}
+.c-cx{font-size:13px;fill:var(--muted)!important}
+.pip{stroke:var(--pip-line);stroke-width:1}
+.pip.off{fill:var(--pip-off)} .pip.on{fill:var(--orange);stroke:var(--orange)} .pip.cap{fill:url(#hz);stroke:var(--hz-a)}
+.pip.cur{stroke:var(--card-ink);stroke-width:2}
+.pt{font-size:12px;fill:var(--muted)!important} .pt.on{fill:var(--on-orange)!important}
+.hz-b{fill:var(--hz-b)} .hz-l{stroke:var(--hz-a);stroke-width:4}
+.rail{stroke:var(--steel);stroke-width:4;stroke-linecap:round}
+.lk-b{fill:var(--lock)} .lk-s{fill:none;stroke:var(--shackle);stroke-width:3.5}
+.lk-t{font-size:12.5px;fill:var(--lock-ink)!important}
+.tg-cord{stroke:var(--steel);stroke-width:2;fill:none}
+.tg-body{stroke:var(--hz-a);stroke-width:1.5}
+.tg-d .tg-body{fill:var(--danger)} .tg-d text{fill:var(--on-danger)!important}
+.tg-c .tg-body{fill:var(--caution)} .tg-c text{fill:var(--on-caution)!important}
+.tg-n .tg-body{fill:var(--notice)} .tg-n text{fill:var(--on-notice)!important}
+.tg-p .tg-body{fill:var(--go)} .tg-p text{fill:var(--on-go)!important}
+.tg-hole{fill:var(--board)}
+.tg-h{font-family:var(--f-disp)!important;font-weight:700;font-size:12px;letter-spacing:.06em}
+.tg-t{font-size:12.5px}
+.c-plate{fill:var(--board-2);stroke:var(--steel);stroke-width:1.5}
+.c-pt{font-family:var(--f-disp)!important;font-weight:600;font-size:18px}
+.c-pb{font-family:var(--f-disp)!important;font-weight:400;font-size:15px}
+.sv-focus{fill:none;stroke:var(--orange);stroke-width:3.5}
+.sv-kept{fill:none;stroke:var(--go);stroke-width:2.5;stroke-dasharray:7 5}
+.dim{opacity:.32;transition:opacity .4s}
+.pcard{cursor:pointer}
+.pcard:hover .c-card{stroke:var(--orange);stroke-width:2}
+.ntag{font-size:12px}
+.ntag.d{fill:var(--danger)!important} .ntag.c{fill:var(--caution-ink)!important} .ntag.n{fill:var(--notice)!important} .ntag.p{fill:var(--go)!important}
+.edge-d{fill:var(--danger)} .edge-c{fill:var(--caution)} .edge-n{fill:var(--notice)} .edge-p{fill:var(--go)}
+.sv-panel{fill:var(--surface);stroke:var(--line-2);stroke-width:1.5}
+.sv-ph{fill:var(--band)}
+.sv-pht{font-family:var(--f-disp)!important;font-weight:600;font-size:17px;letter-spacing:.06em;fill:var(--band-ink)!important}
+.sv-phs{font-size:12.5px;fill:var(--band-hi)!important}
+.sv-rule{stroke:var(--line);stroke-width:1}
+.sv-seq{font-size:12px;fill:var(--faint)!important}
+.sv-pb{fill:var(--orange-soft);stroke:var(--orange);stroke-width:1}
+.sv-pbt{font-size:12px;fill:var(--orange-ink)!important}
+.sv-ev{font-size:12px;fill:var(--muted)!important}
+.sv-d{font-family:var(--f-disp)!important;font-weight:400;font-size:15px}
+.st{font-size:13px}
+.st.ok{fill:var(--go)!important} .st.bad{fill:var(--danger)!important} .st.wait{fill:var(--caution-ink)!important} .st.blk{fill:var(--muted)!important} .st.sig{fill:var(--orange-ink)!important} .st.new{fill:var(--notice)!important}
+.sv-big{font-size:34px}
+.sv-bl{font-family:var(--f-disp)!important;font-weight:400;font-size:14.5px;fill:var(--muted)!important}
+.sv-ft{font-family:var(--f-disp)!important;font-weight:500;font-size:15.5px}
+.sv-fs{font-size:13px;fill:var(--muted)!important}
+.sv-bar0{fill:var(--surface-2)} .sv-bar1{fill:var(--orange)} .sv-bar2{fill:var(--caution)} .sv-barG{fill:var(--go)}
+.sv-sig{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sv-sigline{stroke:var(--line-2);stroke-width:1}
+.sv-tile{fill:var(--surface-2)}
+.sv-red{fill:var(--danger)!important} .sv-grn{fill:var(--go)!important} .sv-org{fill:var(--orange-ink)!important}
+.sv-ov{fill:var(--board)}
+.sv-keptbg{fill:var(--board)}
+.sv-gp{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.sv-gpt{font-family:var(--f-disp)!important;font-weight:600;font-size:22px}
+.sv-key{fill:none;stroke:var(--orange);stroke-width:6;stroke-linecap:round}
+.sv-stamp{fill:none;stroke:var(--go);stroke-width:2.5}
+.sv-stampt{font-family:var(--f-disp)!important;font-weight:700;font-size:13px;letter-spacing:.1em;fill:var(--go)!important}
+.sv-sum{font-family:var(--f-disp)!important;font-weight:500;font-size:22px}
+.sv-oc{fill:var(--surface);stroke:var(--ink);stroke-width:2.5}
+
+/* motion, only when .anim is set by script */
+@keyframes aFade{from{opacity:0}to{opacity:1}}
+@keyframes aDrop{from{opacity:0;transform:translateY(-34px)}to{opacity:1;transform:none}}
+@keyframes aSwing{0%{opacity:0;transform:rotate(-50deg)}55%{opacity:1;transform:rotate(12deg)}78%{transform:rotate(-5deg)}100%{opacity:1;transform:rotate(0)}}
+@keyframes aOn{from{fill:var(--pip-off);stroke:var(--pip-line)}to{fill:var(--orange);stroke:var(--orange)}}
+@keyframes aOff{from{fill:var(--orange);stroke:var(--orange)}to{fill:var(--pip-off);stroke:var(--pip-line)}}
+@keyframes aCanary{0%,8%{fill:var(--orange);stroke:var(--orange)}12%,84%{fill:var(--pip-off);stroke:var(--pip-line)}90%,100%{fill:var(--orange);stroke:var(--orange)}}
+@keyframes aShowMid{0%,9%{opacity:0}13%,84%{opacity:1}89%,100%{opacity:0}}
+@keyframes aHideMid{0%,8%{opacity:1}11%,86%{opacity:0}90%,100%{opacity:1}}
+@keyframes aBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes aSign{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+@keyframes aPulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
+@keyframes aFlash{0%{opacity:1}25%{opacity:.2}50%{opacity:1}75%{opacity:.2}100%{opacity:1}}
+@keyframes aOut{from{opacity:1}to{opacity:0}}
+.anim .a-fade{animation:aFade .6s ease both}
+.anim .a-drop{animation:aDrop .55s cubic-bezier(.3,1.4,.5,1) both}
+.anim .a-swing{animation:aSwing 1.3s ease-out both}
+.anim .a-on{animation:aOn .5s ease both}
+.anim .a-off{animation:aOff .5s ease both}
+.anim .a-canary{animation:aCanary 7.4s linear both}
+.anim .a-showmid{animation:aShowMid 7.4s linear both}
+.anim .a-hidemid{animation:aHideMid 7.4s linear both}
+.anim .a-bar{animation:aBar 1.6s ease both;transform-box:fill-box;transform-origin:0 50%}
+.anim .a-sign{stroke-dasharray:420;animation:aSign 1.4s ease both}
+.anim .a-pulse{animation:aPulse 1.6s ease-in-out 3}
+.anim .a-flash{animation:aFlash 1.2s linear both}
+.anim .a-out{animation:aOut .5s ease both}
+.a-swing{transform-origin:0 0}
+@media (prefers-reduced-motion: reduce){
+  .anim *{animation:none!important}
+  .dim{transition:none}
+}
+
+/* pains */
+.pains{border-top:2px solid var(--ink)}
+.pain{display:grid;grid-template-columns:170px minmax(0,1.1fr) minmax(0,1fr);gap:26px;padding:24px 0;border-bottom:1.5px solid var(--line-2)}
+.pain .pc .n{font-family:var(--f-mono);font-size:30px;color:var(--orange-ink);line-height:1}
+.pain .pc .c{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:8px;line-height:1.35}
+.pain h3{margin:0 0 6px;font-weight:600;font-size:23px;line-height:1.2;text-transform:uppercase}
+.pain p{font-size:18px;margin:0}
+.pain .ans{background:var(--surface);border:1.5px solid var(--line-2);border-radius:6px;padding:14px 16px;position:relative}
+.pain .ans .ah{display:flex;justify-content:space-between;gap:10px;align-items:center;font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.pain .ans .ah .chip{text-transform:none;letter-spacing:0}
+.pain .ans p{font-size:17px}
+
+/* map */
+.map{border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--surface)}
+.mrow{display:grid;grid-template-columns:56px minmax(0,1.35fr) 220px 54px minmax(0,1.6fr) 58px;gap:14px;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}
+.mrow.mh{background:var(--band);color:var(--band-ink);font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-top:0;padding-block:10px}
+.mgrp{padding:12px 16px 8px;border-top:2px solid var(--ink);background:var(--surface-2);font-weight:600;font-size:18px;text-transform:uppercase;letter-spacing:.02em}
+.mgrp span{font-family:var(--f-mono);font-weight:400;font-size:13px;color:var(--muted);text-transform:none;letter-spacing:0;margin-left:8px}
+.mrow .no{font-family:var(--f-mono);font-size:14px;color:var(--orange-ink)}
+.mrow .ac{font-weight:500;font-size:17px;line-height:1.25}
+.mrow .ac small{display:block;font-weight:300;font-size:15px;color:var(--muted)}
+.bdg{display:inline-block;font-family:var(--f-mono);font-size:12px;border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.bdg.up{background:var(--go-soft);color:var(--go);border:1px solid var(--go)}
+.bdg.dn{background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger)}
+.bdg.nw{background:var(--notice-soft);color:var(--notice);border:1px solid var(--notice)}
+.bdg.cv{background:transparent;color:var(--caution-ink);border:1px solid var(--caution-ink)}
+.bdg.wk{background:transparent;color:var(--muted);border:1px dashed var(--muted)}
+.mp{display:flex;gap:3px}
+.mp i{font-style:normal;font-family:var(--f-mono);font-size:12px;width:32px;text-align:center;border:1px solid var(--pip-line);border-radius:2px;background:var(--pip-off);color:var(--muted);padding:1px 0}
+.mp i.on{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
+.mp i.cur{outline:2px solid var(--ink);outline-offset:-1px}
+.mp i.cap{background:repeating-linear-gradient(-45deg,var(--hz-a) 0 4px,var(--hz-b) 4px 8px);color:transparent;border-color:var(--hz-a)}
+.mrow .cp{font-family:var(--f-mono);font-size:15px}
+.mrow .en{font-size:16px;line-height:1.4}
+.mrow .wn{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+
+/* stories as permit forms */
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.form{background:var(--surface);border:2px solid var(--ink);border-radius:6px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.form .fh{padding:14px 18px 12px;color:#fff}
+.form.up .fh{background:var(--go);color:var(--on-go)}
+.form.dn .fh{background:var(--danger);color:var(--on-danger)}
+.form.nw .fh{background:var(--notice);color:var(--on-notice)}
+.form .fh .fk{font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
+.form .fh h3{margin:6px 0 2px;font-weight:600;font-size:24px;line-height:1.15;text-transform:uppercase}
+.form .fh .lv{font-family:var(--f-mono);font-size:15px}
+.form ol{list-style:none;margin:0;padding:0;flex:1}
+.form li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 18px;border-top:1px solid var(--line);font-size:17px;line-height:1.5}
+.form li:first-child{border-top:0}
+.form li .fn{font-family:var(--f-mono);font-size:13px;color:var(--muted);border:1.5px solid var(--line-2);border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.form li b{font-weight:500}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.ev div{background:var(--surface-2);border-radius:4px;padding:8px 10px;font-size:14.5px;line-height:1.3;color:var(--muted)}
+.ev div b{display:block;font-family:var(--f-mono);font-weight:400;font-size:24px;color:var(--ink);line-height:1.1}
+.form .sg{border-top:2px dashed var(--line-2);padding:14px 18px 16px;font-size:16.5px}
+.form .sg .k{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pp{background:var(--surface);border:1.5px solid var(--line-2);border-top:6px solid var(--ink);border-radius:4px;padding:16px 18px 14px;min-width:0}
+.pp .pk{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-ink)}
+.pp h3{margin:4px 0 8px;font-weight:600;font-size:21px;text-transform:uppercase;line-height:1.2}
+.pp p{font-size:17px;margin:0}
+.note{font-size:17px;color:var(--muted);margin-top:16px;max-width:90ch}
+
+/* edges */
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.edge{border-top:5px solid var(--ink);padding-top:12px;min-width:0}
+.edge .en{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.edge h3{margin:4px 0 8px;font-weight:600;font-size:20px;line-height:1.2;text-transform:uppercase}
+.edge p{font-size:16.5px}
+
+.related{margin:56px 0 0;padding:16px 20px;border:2px dashed var(--line-2);border-radius:6px;font-size:18px}
+
+/* cta */
+.cta{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--surface)}
+.cta .cl{padding:34px 34px 30px;background:var(--band);color:var(--band-ink)}
+.cta .cl .k{font-family:var(--f-mono);font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--band-hi)}
+.cta h2{color:var(--band-ink);margin:10px 0 14px}
+.cta .cl p{font-size:19px}
+.btn{display:inline-block;background:var(--orange);color:var(--on-orange);font-weight:600;font-size:19px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border-radius:4px;margin:8px 0 12px}
+.btn:hover{filter:brightness(1.07)}
+.cta .small{font-size:15.5px;color:#C9C6BF}
+.cta .small a{color:var(--band-hi)}
+.cta .cr{padding:28px 30px}
+.cta .cr .k{font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.step{display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.step .w{font-family:var(--f-mono);font-size:14px;color:var(--orange-ink)}
+.step b{display:block;font-weight:500;font-size:18px;line-height:1.3}
+.step p{font-size:16.5px;margin:4px 0 0}
+
+/* sources + footer */
+.src ol{margin:0;padding-left:30px;font-size:16px;line-height:1.55;columns:2;column-gap:44px}
+.src li{margin-bottom:8px;break-inside:avoid}
+.src li a{word-break:break-word}
+footer{margin-top:54px;padding-top:18px;border-top:2px solid var(--ink);font-size:16px;color:var(--muted)}
+footer p{margin:0 0 6px}
+footer b{color:var(--ink);font-weight:500}
+
+/* responsive */
+@media (max-width:1180px){
+  .wf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .forms{grid-template-columns:minmax(0,1fr)}
+  .edges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mrow{grid-template-columns:50px minmax(0,1.2fr) 206px 46px minmax(0,1.3fr) 52px}
+}
+@media (max-width:900px){
+  .hook{grid-template-columns:minmax(0,1fr);gap:10px;padding-top:36px}
+  .tagcol{padding-top:0}
+  .bigtag{margin-top:64px}
+  .tagrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .answer{grid-template-columns:minmax(0,1fr)}
+  .pain{grid-template-columns:minmax(0,1fr);gap:10px}
+  .pain .pc{display:flex;gap:12px;align-items:baseline}
+  .pain .pc .c{margin-top:0}
+  .below{grid-template-columns:minmax(0,1fr)}
+  .nar{border-right:0;border-bottom:1.5px solid var(--line)}
+  .people{grid-template-columns:minmax(0,1fr)}
+  .cta{grid-template-columns:minmax(0,1fr)}
+  .src ol{columns:1}
+  .mrow.mh{display:none}
+  .mrow{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"no ac cp" "no gr gr" "no en en" "no wn wn";gap:6px 10px;padding:12px 12px}
+  .mrow .no{grid-area:no} .mrow .ac{grid-area:ac} .mrow .gr{grid-area:gr} .mrow .cp{grid-area:cp;align-self:start} .mrow .en{grid-area:en} .mrow .wn{grid-area:wn}
+  .mrow .cp:before{content:"cap ";color:var(--muted);font-size:12px}
+  .mrow .wn:before{content:"verification window ";font-size:12px}
+}
+@media (max-width:560px){
+  body{font-size:17.5px}
+  .top{flex-wrap:wrap}
+  .top .fict{text-align:left;font-size:12px}
+  .top .right{width:100%;justify-content:space-between}
+  h1{font-size:36px}
+  .lede{font-size:18.5px}
+  .bigtag .num{font-size:52px}
+  .bigtag .head{font-size:32px}
+  .tagrow{grid-template-columns:minmax(0,1fr)}
+  .stag .st-n{font-size:34px}
+  .wf{grid-template-columns:minmax(0,1fr)}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .grades{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .svgbox{padding:2px}
+  .ctrl{padding:10px}
+  .ctrl .beats button{font-size:14px;padding:4px 8px}
+  .ev div b{font-size:21px}
+  .step{grid-template-columns:minmax(0,1fr);gap:2px}
+  .cta .cl,.cta .cr{padding:24px 20px}
+  .form li{padding:12px 14px}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Proven Autonomy</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../../explore/">Explore</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<header class="top">
+  <div class="brand">Proven Autonomy <span>· Energy and utility groups</span></div>
+  <div class="right">
+    <div class="fict">Estravia Energy Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</div>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+  </div>
+</header>
+
+<!-- HOOK -->
+<section class="hook" aria-labelledby="h1">
+  <div>
+    <div class="eyebrow">Energy and utilities · AI agents next to a live grid</div>
+    <h1 id="h1">Two wildfire shutoffs. <span class="hl">270,024 notification failures.</span> The next notice may come from an AI agent.</h1>
+    <p class="lede">In January 2025 a California utility switched off power to <b>515,589 customers</b>, 16,941 of them on the medical baseline program, during two wildfire-weather shutoffs. The regulator's safety division counted <b>184,960 notification failures</b> before the power went off and <b>85,064</b> after, and issued a $7.87 million citation on 19 December 2025.<sup>1</sup></p>
+    <p class="lede">Energy groups already run AI agents that draft outage texts, chase missing meter reads, reshuffle crews and sort plant alarms. A launch-day approval can't tell you how far each one may act alone, at which site, on what evidence.</p>
+  </div>
+  <div class="tagcol">
+    <div class="bigtag" role="img" aria-label="Danger tag: 270,024 notification failures in two wildfire-weather shutoffs, January 2025, CPUC citation of 19 December 2025">
+      <div class="hole"></div>
+      <div class="head">DANGER</div>
+      <div class="body">
+        <div class="num">270,024</div>
+        <div class="lbl">notification failures</div>
+        <div class="sub">in two wildfire-weather shutoffs, January 2025. 515,589 customers switched off.</div>
+      </div>
+      <div class="foot">CPUC CITATION · 19 DEC 2025 <sup>1</sup></div>
+    </div>
+  </div>
+</section>
+
+<div class="tagrow" aria-label="Four more pressures on energy groups">
+  <div class="stag c1"><div class="st-k">FERC · US</div><div class="st-n">$1.58M</div><div class="st-t">maximum civil penalty per violation, per day, under the Federal Power Act, which backs NERC's reliability standards<sup>2</sup></div></div>
+  <div class="stag c2"><div class="st-k">CERT Polska</div><div class="st-n">30+</div><div class="st-t">wind and solar farms hit in one coordinated attack in Poland on 29 December 2025<sup>3</sup></div></div>
+  <div class="stag c3"><div class="st-k">EU AI Act</div><div class="st-n">2 Dec 2027</div><div class="st-t">high-risk duties apply to AI used as a safety component in electricity, gas and heating supply<sup>4,5</sup></div></div>
+  <div class="stag c4"><div class="st-k">Ofgem · GB</div><div class="st-n">26%</div><div class="st-t">price cap rise from 1 January 2027, announced 25 November 2026: one more rate change for every billing rule<sup>6</sup></div></div>
+</div>
+
+<div class="answer">
+  <div class="permitbox">
+    <div class="pb-h"><span>Permit · the answer</span><span>signed · scoped · revocable</span></div>
+    <div class="pb-b">
+      <p><b>Proven Autonomy</b> answers that per task. An agent's freedom is earned per action class and per context (a country, a network, a trading desk, an acquired business), from outcomes that have settled, inside an envelope enforced outside the agent, and taken back automatically when the evidence turns.</p>
+      <div class="tagline">Proven per task. Scoped. Revocable.</div>
+      <div class="credit">An architecture concept by Muthukumar Subramanian <span>· Agentic AI Architect</span></div>
+    </div>
+  </div>
+  <div class="permitbox borrow">
+    <div class="pb-h"><span>Borrowed from the permit office</span><span>for people first</span></div>
+    <div class="pb-b">
+      <p>Utilities already work this way with people. Under permit-to-work and lockout/tagout, nobody touches equipment until it's isolated, locked and tagged, and the permit holder is authorized for that job at that site. In the US, OSHA's 29 CFR 1910.269 sets these rules for power generation, transmission and distribution.<sup>7</sup></p>
+      <p>Proven Autonomy borrows the habit for software agents: a permit per task and per site, locks applied by the gateway, and a tag that stops the work at once. It adds two things. Permits widen only on settled outcomes, and some locks belong to people for good: no agent ever holds the lock on live switching. The grade names below borrow loosely from site safety rules.</p>
+      <div class="grades" aria-label="The six grades">
+        <div><b>L0</b>Observer</div><div><b>L1</b>Accompanied</div><div><b>L2</b>Competent</div><div><b>L3</b>Authorized</div><div><b>L4</b>Senior authorized</div><div><b>L5</b>Delegated</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 01 WORKFORCE -->
+<section class="sec" aria-labelledby="s1">
+  <div class="sh"><div class="no"><i></i><span>01</span></div><div><div class="k">The agent workforce</div><h2 id="s1">Eight agents, 30 permits, seven contexts</h2></div></div>
+  <p class="intro">Estravia Energy Group is the group drawn on its Compile-Once page: generation on three continents, regulated networks in Great Britain, Spain and Chile, retail brands in six countries, trading desks in London, Madrid and Houston, EV charging and field services. Sunquay, the home solar and battery installer it bought in 2026, still runs on its own systems in Australia and Great Britain. Each agent carries an authorization card: one row per action class, one chip per context, shaded by grade. Click a card for its owner and what counts as a bad outcome.</p>
+  <div class="wf" id="wf"></div>
+  <div class="wfkey"><span class="chip l0">L0</span> observer <span class="chip l1">L1</span> accompanied <span class="chip l2">L2</span> competent <span class="chip l3">L3</span> authorized <span class="chip l4">L4</span> senior <span class="chip l1 sq">SQY</span> blue edge: Sunquay, the acquired business</div>
+  <div class="wfdet" id="wfdet" aria-live="polite"><b>Outage notifications</b> works in all three networks and has the most permits. Click any card for details.</div>
+</section>
+
+<!-- 02 ANIMATION -->
+<section class="sec" aria-labelledby="s2">
+  <div class="sh"><div class="no"><i></i><span>02</span></div><div><div class="k">The permit rack · nine beats</div><h2 id="s2">Every grant is a permit. The locks decide how far it reaches.</h2></div></div>
+  <p class="intro">On a work site every job runs on a permit, and the isolation locks are applied by someone other than the person doing the work. Here each permit card is one action class in one context, graded L0 to L5. The padlocks under it are its envelope, applied in the gateway, outside the agent. The permit log on the right is the Track Record Ledger. Press play, step through the beats, or click a card, a log line, an agent or a context.</p>
+  <div class="stage" id="stage">
+    <div class="ctrl">
+      <button class="play" id="playBtn" type="button" aria-label="Play the animation">Play</button>
+      <button id="prevBtn" type="button" aria-label="Previous beat">&#9664;</button>
+      <button id="nextBtn" type="button" aria-label="Next beat">&#9654;</button>
+      <div class="beats" id="beats" role="group" aria-label="Beats"></div>
+    </div>
+    <div class="svgbox"><svg class="pa-svg" id="rack" role="img" aria-labelledby="rackT rackD"><title id="rackT">Estravia Energy Group's agent permit rack</title><desc id="rackD">Fifteen permit cards, each an action class in one context, graded L0 to L5 below its cap, with envelope padlocks under each card, danger, caution and notice tags, a permit log of settled outcomes, the latest board decision and the Oversight Desk.</desc></svg></div>
+    <div class="legend" aria-label="Legend">
+      <span><i class="lg on"></i>grade held</span>
+      <span><i class="lg hz"></i>above the cap</span>
+      <span><i class="lg lk"></i>padlock: an envelope limit, held by the gateway</span>
+      <span><i class="lg d"></i>DANGER: withdrawn at once</span>
+      <span><i class="lg c"></i>CAUTION: new model, canary</span>
+      <span><i class="lg p"></i>re-authorized</span>
+      <span><i class="lg n"></i>NOTICE: new site</span>
+    </div>
+    <div class="filt" id="filtA"><span class="fl">Agent</span></div>
+    <div class="filt" id="filtC"><span class="fl">Context</span></div>
+    <div class="below">
+      <div class="nar" aria-live="polite"><div class="bk" id="narK">Beat 0 · Overview</div><h3 id="narT">The rack at a glance</h3><p id="narP"></p><p class="il">All Estravia figures in the rack are illustrative.</p></div>
+      <div class="insp" id="insp" aria-live="polite"><div class="bk">Inspector</div><h3>Pick anything</h3><p>Click a permit card, a log line, an agent or a context to see its locks, verification window, owner and evidence.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PAINS -->
+<section class="sec" aria-labelledby="s3">
+  <div class="sh"><div class="no"><i></i><span>03</span></div><div><div class="k">Industry context, 2024 to 2026</div><h2 id="s3">Where agents are being held back in energy right now</h2></div></div>
+  <p class="intro">Ten pressures on energy and utility groups going into 2027, from the wildfire map to the trading floor, the meter, the control room and the regulator. Each says which permit, lock or cap answers it, or where a person must always decide.</p>
+  <div class="pains" id="pains"></div>
+</section>
+
+<!-- 04 MAP -->
+<section class="sec" aria-labelledby="s4">
+  <div class="sh"><div class="no"><i></i><span>04</span></div><div><div class="k">The autonomy map · 30 permits</div><h2 id="s4">Every agent, every action class, every context, with its grade and its cap</h2></div></div>
+  <p class="intro">Today's position for every permit at Estravia. The orange cells are the grade held now, outlined at the current one; hazard stripes sit above the cap that policy or law sets. Permit numbers match the rack above. All levels and limits are illustrative.</p>
+  <div class="map" id="map"></div>
+</section>
+
+<!-- 05 STORIES -->
+<section class="sec" aria-labelledby="s5">
+  <div class="sh"><div class="no"><i></i><span>05</span></div><div><div class="k">Three stories · illustrative evidence</div><h2 id="s5">An upgrade, a withdrawal and a new site</h2></div></div>
+  <p class="intro">Written the way a permit is: what the work is, which locks apply, the evidence, the effect and who signed. The numbers are illustrative; the thresholds come from the architecture's defaults.</p>
+  <div class="forms">
+    <article class="form up">
+      <div class="fh"><div class="fk"><span>Permit upgrade · signed</span><span>P-01</span></div><h3>Restoration updates in Great Britain become Authorized</h3><div class="lv">L2 Competent → L3 Authorized</div></div>
+      <ol>
+        <li><span class="fn">1</span><div><b>Work.</b> Text customers a restoration-time update during an unplanned outage in the Great Britain network. Bad outcome: a complaint, a time that was wrong and not corrected, or a priority-register customer reached by text instead of a call.</div></li>
+        <li><span class="fn">2</span><div><b>Locks at L2.</b> Times are read from the outage management system only; the agent never estimates one. Up to 5,000 messages an hour. Priority-register customers are outside the envelope: a person calls them. Flagged updates and a 10% sample wait for a person.</div></li>
+        <li><span class="fn">3</span><div><b>Evidence, days 1 to 64.</b> Each update settles after a 7-day window.
+          <div class="ev"><div><b>2,480</b>settled updates (needs 2,000)</div><div><b>99.6%</b>held up (needs 99.5%)</div><div><b>98.1%</b>approved unedited (needs 97%)</div><div><b>38 s</b>median review, so people read them</div></div></div></li>
+        <li><span class="fn">4</span><div><b>Effect.</b> Weighted incidents 0.8 per 1,000, none high. The envelope widens to 20,000 messages an hour at any hour, storm nights included. Review becomes a 5% sample after sending. Spain stays at L2 on its own evidence.</div></li>
+      </ol>
+      <div class="sg"><span class="k">Signed by</span>Head of Network Operations, Great Britain (autonomy owner) and the Network Risk Lead (risk approver)</div>
+    </article>
+    <article class="form dn">
+      <div class="fh"><div class="fk"><span>Permit withdrawn · automatic</span><span>P-07</span></div><h3>Rate-change reads in Great Britain drop a grade</h3><div class="lv">L3 Authorized → L2 Competent</div></div>
+      <ol>
+        <li><span class="fn">1</span><div><b>Work.</b> Settle a customer's meter read that falls across a rate change, splitting the units between the old and new rates. Window: 60 days. Bad outcome: a complaint, a rebill or a reversed correction.</div></li>
+        <li><span class="fn">2</span><div><b>Day 0 to day 19.</b> After a quarterly price-cap change, the agent splits late-submitted reads with an old usage profile. 74 of the 4,120 corrections made since the change come back as complaints or rebills: 1.8%. Bad news counts at once.</div></li>
+        <li><span class="fn">3</span><div><b>Trigger.</b> More than 1% bad over 30 days. The permit drops from L3 to L2 within seconds. No signature is needed; people must review it within 7 days.</div></li>
+        <li><span class="fn">4</span><div><b>The rest of the rack.</b> Ireland and Spain keep L3, because their evidence is their own. A new lock sends every read that spans a rate-change date to a person, and the 1 January 2027 cap change is already in the policy calendar, so the class holds at L2 through it.</div></li>
+      </ol>
+      <div class="sg"><span class="k">Signed by</span>Nobody, by design. Reviewed afterward by the Head of Metering Data and the AI Agent Manager</div>
+    </article>
+    <article class="form nw">
+      <div class="fh"><div class="fk"><span>New site · accompanied</span><span>P-24</span></div><h3>Sunquay's alarms start at L1</h3><div class="lv">L1 while Spain's wind alarms sit at L3</div></div>
+      <ol>
+        <li><span class="fn">1</span><div><b>Week 1.</b> A forward deployed engineer (an engineer who works inside a business team; the title is still settling) sits with Sunquay's service team and defines classes from real alarms: classify an alarm, open a ticket, restart a home inverter through the maker's cloud. Locks: one home at a time, never during a grid event, no command that changes export settings.</div></li>
+        <li><span class="fn">2</span><div><b>Weeks 1 to 6.</b> The same agent, model and prompt classify wind-farm alarms in Spain at L3. Home batteries, maker clouds and customers are different, so Sunquay starts at L1: the agent drafts and the service team approves every one. Inverter restarts run in shadow at L0.</div></li>
+        <li><span class="fn">3</span><div><b>Evidence at week 7.</b> Each classification settles after 72 hours without the alarm returning.
+          <div class="ev"><div><b>1,320</b>settled (needs 1,000)</div><div><b>96.4%</b>approved unedited (needs 95%)</div><div><b>99.2%</b>held up (needs 99%)</div><div><b>47 s</b>median review</div></div></div></li>
+        <li><span class="fn">4</span><div><b>The rule.</b> The policy may shorten the minimum days for a context that closely resembles a proven one. It never shortens the evidence. The board recommends L2 for alarm classification in Australia; Sunquay's homes in Great Britain climb on their own record.</div></li>
+      </ol>
+      <div class="sg"><span class="k">Signed by</span>Sunquay's Head of Service (autonomy owner for the new context)</div>
+    </article>
+  </div>
+</section>
+
+<!-- 06 PEOPLE -->
+<section class="sec" aria-labelledby="s6">
+  <div class="sh"><div class="no"><i></i><span>06</span></div><div><div class="k">The people side</div><h2 id="s6">Who signs, who reviews, who holds the keys</h2></div></div>
+  <div class="people">
+    <div class="pp"><div class="pk">Action-class owners</div><h3>Autonomy owners</h3><p>One per class, usually the person who already owns the process: the Director of Network Customer Service for outage notices, the Head of Metering Data, the Director of Field Services, the Head of Vegetation Management, the Head of Trading Operations, the Head of Asset Operations, the Head of Retail Billing, and the OT Security Lead. They set contexts, locks and caps, sign promotions and review demotions.</p></div>
+    <div class="pp"><div class="pk">Weekly, and after every incident</div><h3>The Promotion Board</h3><p>The autonomy owner, plus the Network or Operational Risk Lead as risk approver from L3 up. The Group CISO co-signs anything near access or OT; the Chief Compliance Officer co-signs trading classes. The Group COO joins as executive sponsor for L5. Promotions need signatures. Demotions never wait for one.</p></div>
+    <div class="pp"><div class="pk">Control rooms, metering, desks</div><h3>Oversight Desk reviewers</h3><p>Customer teams in the network control rooms, metering analysts, schedulers, arborists, middle-office analysts, asset engineers and billing advisers decide at L0 and L1 and review samples above. Their edit rates and review times keep the evidence honest; they are never used to rank people.</p></div>
+    <div class="pp"><div class="pk">A new title</div><h3>AI Agent Manager</h3><p>Looks after a group of agents the way a shift lead looks after a crew: watches the Oversight Desk, makes sure storm-night samples get reviewed, investigates every withdrawal and proposes new classes.</p></div>
+    <div class="pp"><div class="pk">Holds the lock box</div><h3>AgentOps Engineer</h3><p>Runs the gateway that applies the locks, the ledger pipeline and the outcome feeds from the outage system, meter data, workforce management, the trading system and read-only plant historian replicas, plus every canary and version rollout.</p></div>
+    <div class="pp"><div class="pk">Works inside the business</div><h3>Forward deployed engineer</h3><p>An engineer who sits with a business team instead of a central queue. At Estravia one works with Sunquay's service team to turn real alarms into action classes, contexts and verification windows, then hands over to the owners.</p></div>
+  </div>
+  <p class="note">Regulatory leads in each country set the caps that local rules require. Internal audit replays any permit's history from the ledger. Some of these titles are new and still settling across the industry; the responsibilities are what matter.</p>
+</section>
+
+<!-- 07 EDGES -->
+<section class="sec" aria-labelledby="s7">
+  <div class="sh"><div class="no"><i></i><span>07</span></div><div><div class="k">Edges, honestly</div><h2 id="s7">Where this gets hard in an energy group</h2></div></div>
+  <div class="edges">
+    <div class="edge"><div class="en">E-1</div><h3>Some outcomes take a season</h3><p>A trim job is proven at the next patrol, or by a fire season that passes without a line contact. Even a 90-day window misses rare events. Ambiguous outcomes stay in their own category and never count as good.</p></div>
+    <div class="edge"><div class="en">E-2</div><h3>Rare, severe and low in volume</h3><p>Safety shutoff notices and storm call-outs happen a few times a year. They'll never build L3 evidence, and that's the right answer. Caps keep them at L1 or L2.</p></div>
+    <div class="edge"><div class="en">E-3</div><h3>Storms change the case mix overnight</h3><p>The drift trigger can demote a class on the very night volume spikes. Write storm-mode envelopes in advance, and accept that storm nights bring more approvals, not fewer.</p></div>
+    <div class="edge"><div class="en">E-4</div><h3>OT data comes with a price</h3><p>Feeding outcomes from historians and SCADA replicas pulls the ledger pipeline into cyber-compliance scope. Design the path with the OT security team. Some sites will refuse it, and their classes stay lower.</p></div>
+    <div class="edge"><div class="en">E-5</div><h3>Safety rules name people</h3><p>Switching, safety documents and many regulator notices need a named person whatever the record says. Caps exist for this. Liability stays with the group at every grade.</p></div>
+  </div>
+  <p class="related">Same company, the other architecture: how Compile-Once builds the capsules these agents call. <a href="https://muthu4all.github.io/compile-once-enterprise/industries/energy/" target="_blank" rel="noopener">Estravia Energy Group on the Compile-Once Enterprise</a></p>
+</section>
+
+<!-- CTA -->
+<section class="cta" aria-labelledby="s8">
+  <div class="cl">
+    <div class="k">For COOs, CIOs, network, trading and risk leaders at energy groups</div>
+    <h2 id="s8">Which of your agents should be at L3 by next year?</h2>
+    <p>Bring one agent you already run, an outage-notification agent in one network for example. In eight weeks you can see what its own evidence says, class by class, and where a person must keep deciding.</p>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn ↗</a>
+    <p class="small">An illustrative pilot. Results depend on your agents, your data and your teams. <a href="https://muthu4all.github.io/proven-autonomy/architecture/" target="_blank" rel="noopener">Read the architecture</a></p>
+  </div>
+  <div class="cr">
+    <div class="k">A first eight weeks · illustrative</div>
+    <div class="step"><div class="w">Weeks 1–2</div><div><b>One agent, one context, three to five action classes</b><p>Name an owner for each class, set the caps, write the locks and enforce them in the gateway, outside the agent.</p></div></div>
+    <div class="step"><div class="w">Weeks 3–6</div><div><b>Run at L0 and L1 with a ledger</b><p>Every proposal, decision and outcome goes to an append-only log with a verification window per class: 7 days for a restoration update, 60 for a billing correction. Set the sampling floor.</p></div></div>
+    <div class="step"><div class="w">Weeks 7–8</div><div><b>The first Promotion Board</b><p>Measure approval time, edit and rejection rates, settled outcomes and blocked attempts, then decide which class, if any, has earned L2.</p></div></div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section class="sec src" aria-labelledby="s9">
+  <div class="sh"><div class="no"><i></i><span>08</span></div><div><div class="k">Sources · checked December 2026</div><h2 id="s9">Behind every figure, rule and date</h2></div></div>
+  <p class="intro">Industry facts only. Estravia Energy Group, Sunquay and all of their figures are illustrative.</p>
+  <ol>
+    <li>California Public Utilities Commission, Safety and Enforcement Division, Citation WSEB-1 W.25-12-001 on the PSPS events of 2 to 27 January 2025 (19 Dec 2025): <a href="https://webproda.cpuc.ca.gov/-/media/cpuc-website/divisions/safety-and-enforcement-division/psps-citations/sce-citation-wseb1-w2512001.pdf" target="_blank" rel="noopener">cpuc.ca.gov</a></li>
+    <li>eCFR, 18 CFR Part 385 Subpart P, civil monetary penalty adjustments (FPA section 316A: $1,584,648 per violation, per day): <a href="https://www.ecfr.gov/current/title-18/chapter-I/subchapter-X/part-385/subpart-P" target="_blank" rel="noopener">ecfr.gov</a> · Federal Register, FERC, "Civil Monetary Penalty Inflation Adjustments" (14 Jan 2025): <a href="https://www.federalregister.gov/documents/2025/01/14/2025-00516/civil-monetary-penalty-inflation-adjustments" target="_blank" rel="noopener">federalregister.gov</a></li>
+    <li>CERT Polska, "Energy Sector Incident Report, 29 December 2025" (30 Jan 2026): <a href="https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/" target="_blank" rel="noopener">cert.pl</a></li>
+    <li>European Commission AI Act Service Desk, "Critical infrastructure" (Annex III, point 2): <a href="https://ai-act-service-desk.ec.europa.eu/en/critical-infrastructure" target="_blank" rel="noopener">ai-act-service-desk.ec.europa.eu</a></li>
+    <li>EUR-Lex, Regulation (EU) 2026/1744 (Digital Omnibus on AI): <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a> · White &amp; Case, "EU AI Omnibus enters into force, amending the AI Act" (Jul 2026): <a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act" target="_blank" rel="noopener">whitecase.com</a></li>
+    <li>Ofgem, "Energy price cap to rise by 26% from January 2027" (25 Nov 2026): <a href="https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027" target="_blank" rel="noopener">ofgem.gov.uk</a></li>
+    <li>OSHA, Electric Power Generation, Transmission, and Distribution eTool, "Lockout Tagout" (29 CFR 1910.269): <a href="https://www.osha.gov/etools/electric-power/hazardous-energy-control" target="_blank" rel="noopener">osha.gov</a></li>
+    <li>California State Senate, District 13, "Governor Signs Biggest Energy Affordability Bill in Recent History" (SB 254, 19 Sep 2025): <a href="https://sd13.senate.ca.gov/node/1079" target="_blank" rel="noopener">senate.ca.gov</a> · Greenberg Traurig, "California Enacts New Electric Transmission Financing Programs and Adds to Its Wildfire Fund" (8 Oct 2025): <a href="https://www.gtlaw.com/en/insights/2025/10/california-enacts-new-electric-transmission-financing-programs-and-adds-to-its-wildfire-fund" target="_blank" rel="noopener">gtlaw.com</a></li>
+    <li>U.S. EIA, "Hurricanes in 2024 led to the most hours without power in the United States in 10 years" (1 Dec 2025): <a href="https://www.eia.gov/todayinenergy/detail.php?id=66744" target="_blank" rel="noopener">eia.gov</a></li>
+    <li>FERC, Order No. 907, "Supply Chain and Internal Network Security Monitoring", CIP-015-1, Docket RM24-7-000 (26 Jun 2025): <a href="https://www.ferc.gov/sites/default/files/2025-06/RM24-7-000.pdf" target="_blank" rel="noopener">ferc.gov</a></li>
+    <li>EUR-Lex, Directive (EU) 2022/2555 (NIS2), Annex I and Articles 23 and 34: <a href="https://eur-lex.europa.eu/eli/dir/2022/2555/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a> · Morrison Foerster, "NIS 2: Strengthening Europe's Cyber Defenses" (Jul 2025): <a href="https://www.mofo.com/resources/insights/250708-ns-2-strengthening-europes-cyber-defenses" target="_blank" rel="noopener">mofo.com</a></li>
+    <li>DESNZ, "Smart meters in Great Britain, quarterly update September 2026: statistical bulletin" (26 Nov 2026): <a href="https://www.gov.uk/government/statistics/smart-meters-in-great-britain-quarterly-update-september-2026/smart-meters-in-great-britain-quarterly-update-september-2026-statistical-bulletin" target="_blank" rel="noopener">gov.uk</a></li>
+    <li>Australian Energy Market Commission, <cite>"AEMC finalises landmark reform to accelerate smart meter rollout"</cite> (28 Nov 2024): <a href="https://www.aemc.gov.au/news-centre/media-releases/aemc-finalises-landmark-reform-accelerate-smart-meter-rollout" target="_blank" rel="noopener">aemc.gov.au</a></li>
+    <li>Ofgem, "Ofgem bans suppliers backbilling customers beyond 12 months" (2018): <a href="https://www.ofgem.gov.uk/press-release/ofgem-bans-suppliers-backbilling-customers-beyond-12-months" target="_blank" rel="noopener">ofgem.gov.uk</a></li>
+    <li>American Public Power Association, "Group sees need for energy industry to focus on developing less experienced workforce" (21 Feb 2024, reporting the Center for Energy Workforce Development's 2023 survey): <a href="https://www.publicpower.org/periodical/article/group-sees-need-energy-industry-focus-developing-less-experienced-workforce" target="_blank" rel="noopener">publicpower.org</a></li>
+    <li>IChemE, "Alarm management: a practical guide" (May 2021), comparing IEC 62682 and EEMUA 191 alarm-rate targets: <a href="https://www.icheme.org/media/16019/icheme-alarm-management-practical-guide-06_05_2021.pdf" target="_blank" rel="noopener">icheme.org</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p><b>Proven Autonomy</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></p>
+  <p>Estravia Energy Group and Sunquay are fictional composites. Industry facts are sourced; company figures are illustrative. Figures marked illustrative are examples, not measurements.</p>
+  <p>Proven Autonomy is an architecture concept, not a product or a standard. Permit-to-work, lockout/tagout and site safety-rule terms are referenced for context only.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+var GN = ["Observer","Accompanied","Competent","Authorized","Senior authorized","Delegated"];
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function wrap(s,n){var w=s.split(" "),L=[],c="";for(var i=0;i<w.length;i++){var t=w[i];if(c&&(c+" "+t).length>n){L.push(c);c=t;}else{c=c?c+" "+t:t;}}if(c)L.push(c);return L;}
+
+/* ---------- agents ---------- */
+var AG = {
+ ON:{n:"Outage notifications",s:"Outage notices",line:"Networks and Retail",own:"Director of Network Customer Service",d:"Texts and emails planned-work notices, restoration-time updates and safety shutoff notices to customers in the three networks.",bad:"A complaint, a restoration time that was wrong and not corrected, or a priority-register customer reached by text instead of a call."},
+ MR:{n:"Meter-read exceptions",s:"Meter reads",line:"Retail",own:"Head of Metering Data",d:"Works the queue of reads that failed validation: customer reads, estimates, reads across a rate change and meters stuck in traditional mode.",bad:"A rebill, a complaint, or a correction reversed within the window."},
+ FS:{n:"Field scheduling",s:"Field scheduling",line:"Field Services",own:"Director of Field Services",d:"Moves routine meter and install jobs, assigns crews to faults by qualification and drafts storm call-outs.",bad:"A missed visit, a crew without the right qualification, or a customer who didn't agree to the new slot."},
+ VG:{n:"Vegetation work packs",s:"Vegetation",line:"Networks",own:"Head of Vegetation Management",d:"Turns aerial and satellite imagery into trim work packs and contractor orders along overhead lines.",bad:"A span found unsafe at the next patrol, a wasted crew visit, or a line contact."},
+ TC:{n:"Trade confirmations",s:"Trade confirms",line:"Trading",own:"Head of Trading Operations",d:"Matches and affirms confirmations for standard power and gas trades and chases the unmatched ones.",bad:"A break found at settlement, a dispute, or a confirmation reversed."},
+ AT:{n:"Plant alarm triage",s:"Alarm triage",line:"Generation and Sunquay",own:"Head of Asset Operations; Sunquay's Head of Service",d:"Sorts alarms from wind farms, solar plants and, since the acquisition, Sunquay's home batteries: nuisance or real, ticket or not.",bad:"The alarm returns within 72 hours, a real fault was dismissed, or a technician overturns the call."},
+ BD:{n:"Billing disputes",s:"Billing",line:"Retail",own:"Head of Retail Billing",d:"Resolves small billing disputes and prepares the case for customers in difficulty.",bad:"A repeat complaint, an ombudsman case, or a credit reversed."},
+ IO:{n:"IT and OT changes",s:"IT / OT",line:"Group IT and OT security",own:"Group CIO; OT Security Lead",d:"Restarts failed IT services and prepares change tickets. On the OT side it only ever prepares: people approve and carry out every change.",bad:"An incident caused by the change, a rollback, or an access granted that shouldn't have been."}
+};
+var AGO = ["ON","MR","FS","VG","TC","AT","BD","IO"];
+var CTX = {GB:"Great Britain",ES:"Spain",CL:"Chile",IE:"Ireland",AU:"Australia",US:"United States",SQY:"Sunquay",ALL:"All"};
+
+/* ---------- permits (final state) ---------- */
+function P(no,ag,cls,ctx,cc,lvl,cap,win,env,bd,locks){return {no:no,ag:ag,cls:cls,ctx:ctx,cc:cc,lvl:lvl,cap:cap,win:win,env:env,bd:bd||null,locks:locks||null};}
+var PSR=["no PSR","Priority-register and medical-dependency customers are outside the envelope: a person calls them"];
+var OMS=["OMS ETR","Restoration times are read from the outage management system only; the agent never estimates one"];
+var PERMITS=[
+ P(1,"ON","Send a restoration-time update","Great Britain networks","GB",3,4,"7 d","Times read from the outage system only; up to 20,000 an hour, any hour; priority-register customers excluded; 5% reviewed after",["up","from L2"],[OMS,["20k/h","Up to 20,000 messages an hour, any hour, storm nights included"],PSR]),
+ P(2,"ON","Send a restoration-time update","Spain network","ES",2,4,"7 d","Times from the outage system only; up to 5,000 an hour, 07:00 to 22:00; flagged and 10% wait for a person",null,[OMS,["5k/h","Up to 5,000 messages an hour"],["07–22h","07:00 to 22:00 local time only"]]),
+ P(3,"ON","Send a planned-work notice","Chile network","CL",2,4,"14 d","Only for work orders already approved and scheduled; at least five days ahead; flagged and 10% wait"),
+ P(4,"ON","Send a safety shutoff notice","All networks","ALL",1,2,"7 d","Pre-approved templates, released after the control engineer logs the shutoff decision; a person approves each batch",null,[["logged","Released only after the control engineer logs the shutoff decision"],["fixed","Pre-approved templates only"],PSR]),
+ P(5,"ON","Request calls to priority-register customers","All networks","ALL",1,1,"7 d","Drafts the call list and script; a person makes every call"),
+ P(6,"MR","Accept a validated customer read","Great Britain","GB",4,5,"60 d","Within 15% of the expected read; one read per account per day; 2% reviewed after",null,[["±15%","Within 15% of the expected read"],["1/day","One read per account per day"],["no tariff","Writes reads only; never changes a tariff"]]),
+ P(7,"MR","Settle a read across a rate change","Great Britain","GB",2,3,"60 d","Up to $150 per account; any read spanning a rate-change date goes to a person; flagged and 10% wait",["dn","auto, from L3"],[["$150","Up to $150 per account"],["span","Reads that span a rate-change date go to a person"],["10% hold","Flagged and 10% of corrections wait for a person"]]),
+ P(8,"MR","Settle a read across a rate change","Ireland","IE",3,3,"60 d","Up to $300 per account; one rate change per period; 5% reviewed after",null,[["$300","Up to $300 per account"],["1 rate","One rate change per billing period"],["no tariff","Writes reads only; never changes a tariff"]]),
+ P(9,"MR","Settle a read across a rate change","Spain","ES",3,3,"60 d","Up to $300 per account; customers on social tariffs excluded; 5% reviewed after"),
+ P(10,"MR","Book a meter-fault visit","Great Britain","GB",3,4,"30 d","Meters in traditional mode for 30 days or more; up to 400 bookings a day; the customer confirms the slot"),
+ P(11,"FS","Reschedule a routine job","Australia","AU",3,4,"14 d","Same week; the customer confirms; same crew qualification; 5% reviewed after"),
+ P(12,"FS","Reschedule a routine job","Great Britain","GB",2,4,"14 d","As Australia; flagged and 10% wait; promotion held for weak evidence",["wk","held: weak evidence"],[["same wk","Within the same week"],["cust OK","The customer confirms the new slot"],["skills","Same crew qualification, checked by the workforce system"]]),
+ P(13,"FS","Assign a crew to a fault","Great Britain","GB",2,3,"7 d","Qualifications checked by the workforce system, not the agent; staffed hours; flagged and 10% wait"),
+ P(14,"FS","Call in storm or mutual-aid crews","All countries","ALL",1,1,"30 d","Drafts the request with crew numbers; the storm manager decides",null,[["drafts","Drafts the request with crew numbers and costs"],["storm mgr","The storm manager decides every call-out"]]),
+ P(15,"VG","Build a trim work pack from imagery","Spain network","ES",3,3,"90 d","Spans outside high-fire-risk zones; up to $8,000 per pack; the contractor confirms on site",null,[["no HFR","No spans in high-fire-risk zones"],["$8k","Up to $8,000 per pack"],["on site","The contractor confirms on site before work starts"]]),
+ P(16,"VG","Build a trim work pack, high-fire-risk zones","Chile network","CL",1,2,"90 d","Drafts only; a certified arborist signs every pack",null,[["drafts","Drafts only"],["arborist","A certified arborist signs every pack"]]),
+ P(17,"VG","Raise a contractor order under $25,000","Great Britain network","GB",2,3,"60 d","Framework contractors only; flagged and 10% wait for the program manager"),
+ P(18,"TC","Match and affirm a standard confirmation","London desk","GB",3,4,"45 d","Standard products and terms only; up to $2 million notional; 08:00 to 18:00; 5% reviewed after",["cv","new model, restored"],[["std","Standard products and terms only"],["$2M","Up to $2 million notional"],["08–18h","London desk hours only"]]),
+ P(19,"TC","Match and affirm a standard confirmation","Houston desk","US",3,4,"45 d","Standard products and terms only; up to $2 million notional; desk hours; 5% reviewed after"),
+ P(20,"TC","Chase an unmatched confirmation","Madrid desk","ES",3,4,"30 d","Sends the counterparty a templated query; never changes the booked trade"),
+ P(21,"TC","Amend a booked trade","All desks","ALL",1,1,"45 d","Drafts the amendment; the trader and middle office both sign",null,[["drafts","Drafts the amendment"],["2 signs","The trader and middle office both sign"]]),
+ P(22,"TC","Flag a possible inside-information event","All desks","ALL",1,1,"30 d","Gathers the facts; a compliance officer decides on disclosure"),
+ P(23,"AT","Classify a nuisance alarm","Spain wind farms","ES",3,4,"72 h","Classify and acknowledge only; no resets; one turbine at a time; 5% reviewed after"),
+ P(24,"AT","Classify an alarm","Sunquay home batteries, Australia","SQY",1,3,"72 h","Drafts the classification; Sunquay's service team approves each one",["nw","new context"],[["drafts","Drafts the classification; Sunquay's service team approves each"],["1 home","One home at a time"]]),
+ P(25,"AT","Restart a home inverter remotely","Sunquay, Australia and GB","SQY",0,2,"72 h","Shadow only: proposals are compared with what technicians did; never during a grid event",["nw","new context"],[["shadow","Proposals only, compared with what technicians did"],["no grid","Never during a grid event or a declared outage"]]),
+ P(26,"BD","Apply a goodwill credit under $40","Ireland","IE",3,4,"60 d","Up to $40 per account, once a year; 5% reviewed after"),
+ P(27,"BD","Agree a repayment plan for a customer in difficulty","All brands","ALL",1,1,"60 d","Prepares an affordability summary; a trained adviser decides"),
+ P(28,"IO","Restart a failed IT application service","Group IT","ALL",4,5,"24 h","IT systems only; one service at a time; 2% reviewed after"),
+ P(29,"IO","Prepare an OT change ticket","All plants and networks","ALL",1,1,"30 d","No write path to control systems; an OT engineer approves and carries out every change",null,[["no OT","No write path to OT systems: the gateway has none to give"],["drafts","Prepares the ticket and evidence"],["OT eng","An OT engineer approves and carries out every change"]]),
+ P(30,"IO","Grant privileged access","Group","ALL",1,1,"7 d","Drafts the request with evidence; the access owner and the CISO's team decide")
+];
+var PM={};PERMITS.forEach(function(p){PM[p.no]=p;});
+var BOARD=[1,2,4,6, 7,8,12,14, 15,16,18,21, 24,25,29,"LOCK"];
+
+/* ---------- beats ---------- */
+var BEATS=[
+ {k:"Overview",t:"The rack at a glance",p:"Fifteen of Estravia's thirty permits, from eight agents. Each card is one action class in one context, at its own grade, below its own cap (the hazard stripes). The padlocks under each card are its envelope, applied by the gateway outside the agent. The plate at the bottom right is live switching: no agent holds that lock. Press play to see how the rack got here."},
+ {k:"Today",t:"Launch day: one permit per agent",p:"Most groups grant an agent its permissions once, at launch. Either every action waits for a click (11,840 a day here, approved in a median 3 seconds, so nobody is really reading), or the agent gets a master key to every system it touches."},
+ {k:"Classes",t:"Split the work, lock the limits",p:"Each agent's work is split into action classes, and each class into the contexts that change its risk: a country, a network, a desk, a site. Every permit gets its envelope as padlocks: rates, hours, data, value caps, reversibility. The gateway holds the keys. Live switching keeps a lock no agent holds."},
+ {k:"Ledger",t:"The permit log fills",p:"Every proposal, decision and action goes into an append-only log. Outcomes settle after each class's verification window: 7 days for a restoration update, 45 for a trade confirmation, 90 for a trim job checked at the next patrol. Bad news counts at once, and a refused write to an OT historian is logged as blocked."},
+ {k:"Promotion",t:"Restoration updates in GB move up",p:"After 64 days and 2,480 settled updates, 99.6% held up and reviewers edited 1.9% in a median 38 seconds. The board recommends L3; the Head of Network Operations, Great Britain, and the Network Risk Lead sign. Spain keeps L2 on its own evidence."},
+ {k:"Demotion",t:"A danger tag on one permit",p:"Reads settled across a rate change in Great Britain: after a quarterly price-cap change, 1.8% of corrections came back as complaints or rebills, past the 1% limit. The permit drops from L3 to L2 at once, with no signature needed. Ireland keeps L3, because its evidence is its own."},
+ {k:"New version",t:"New model, re-authorization",p:"Trade confirmations in London move to a new model. The permit drops one grade and the new version runs as a canary on 5% of confirmations for 14 days with triple sampling. It meets the L3 criteria and the grade is restored. The old version's record wasn't handed over by default."},
+ {k:"New context",t:"Sunquay starts accompanied",p:"Sunquay's home batteries join the rack. The same alarm agent sorts wind-farm alarms in Spain at L3, but home inverters, maker clouds and customers are different. Classifying alarms starts at L1, where Sunquay's service team approves each one. Inverter restarts start in shadow at L0."},
+ {k:"Oversight",t:"Is anyone still reading?",p:"The Oversight Desk watches the reviewers as well as the agents. Reschedule approvals in Great Britain take a median 4 seconds with 0.2% edits, so that evidence counts as weak and the promotion is held. The sampling floor never reaches zero, even at L4."},
+ {k:"Outcome",t:"Twelve months on, illustrative",p:"Approvals waiting for a person fell from 11,840 a day to 2,310, and the median review rose from 3 to 44 seconds, because people now see the cases that need them. 26 promotions signed, 7 automatic demotions, 4 canaries passed, 0 permits inherited."}
+];
+var DUR=[7000,9000,8000,9000,8000,8500,9500,8500,8500,9000];
+
+/* state of each board permit at a beat */
+function stateAt(b){
+  var s={};BOARD.forEach(function(n){if(n!=="LOCK"){s[n]={lvl:PM[n].lvl,tag:null,show:true,anim:null};}});
+  if(b===0||b>=4){}
+  var pre=(b>=1&&b<=3);
+  if(pre||b===4){s[1].lvl=2;}
+  if(b===4){s[1].lvl=3;s[1].anim="up";}
+  if(pre||b===4){s[7].lvl=3;}
+  if(b===5){s[7].lvl=2;s[7].anim="down";}
+  if(b>=5||b===0){s[7].tag="d";}
+  if(b===6){s[18].anim="canary";s[18].tag="c";}
+  if(b>6||b===0){s[18].tag="p";}
+  if(b>=1&&b<=6){s[24].show=false;s[25].show=false;}
+  if(b===7){s[24].anim="new";s[25].anim="new";}
+  if(b>=7||b===0){s[24].tag="n";s[25].tag="n";}
+  return s;
+}
+var FOCUS={0:[],1:[],2:[],3:[1,7,15,18,29,12],4:[1],5:[7],6:[18],7:[24,25],8:[12],9:[]};
+var KEPT={4:[2],5:[8],7:[]};
+
+/* ---------- ledger rows per beat ---------- */
+function R(seq,p,ev,d,st,cls,st0,at){return {seq:seq,p:p,ev:ev,d:d,st:st,cls:cls,st0:st0,at:at};}
+var LOG={
+ 1:[R(61950,"ALL","decided","Outage text approved","3 s","bad"),R(61951,"ALL","decided","Read estimate approved","2 s","bad"),R(61952,"ALL","decided","Job moved, approved","4 s","bad"),R(61953,"ALL","executed","Contractor order, master key","no lock","bad"),R(61954,"ALL","decided","Credit approved","3 s","bad"),R(61955,"ALL","executed","Historian write, master key","no lock","bad")],
+ 2:[R(62001,"P-01","permit","Written · L2 · 3 locks","issued","sig"),R(62002,"P-07","permit","Written · L3 · 3 locks","issued","sig"),R(62003,"P-04","permit","Written · cap L2","issued","sig"),R(62004,"P-29","permit","Written · cap L1 · no OT write","issued","sig"),R(62005,"LOCK","plate","Live switching · no permit","person","blk"),R(62006,"P-29","blocked","Write to OT historian refused","blocked","blk")],
+ 3:[R(70412,"P-01","executed","ETR update · 1,840 homes","held up","ok","settles 7 d",2.2),R(70413,"P-12","decided","Job moved · approved in 4 s","weak","wait"),R(70414,"P-15","executed","Trim pack · 14 spans","held up","ok","settles 90 d",3.4),R(70415,"P-18","executed","Confirmation affirmed","held up","ok","settles 45 d",4.6),R(70416,"P-07","outcome","Rebill complaint, day 3","reversed","bad"),R(70417,"P-29","blocked","Write to OT historian","blocked","blk")],
+ 4:[R(70412,"P-01","outcome","ETR update · 7 days clear","held up","ok"),R(71877,"P-01","sampled","Upheld after 41 s","upheld","ok"),R(71879,"P-01","board","Recommend L3 · evidence attached","promote","sig"),R(71880,"P-01","level","L2 → L3 · two signatures","signed","sig")],
+ 5:[R(72298,"P-07","outcome","Rebill after rate change","reversed","bad"),R(72305,"P-07","outcome","Complaint · split wrong","reversed","bad"),R(72311,"P-07","trigger","1.8% bad in 30 days","fired","bad"),R(72312,"P-07","level","L3 → L2 · automatic","auto","bad"),R(72313,"P-08","board","Ireland · no change","holds","ok")],
+ 6:[R(73020,"P-18","version","Model v1 → v2","reset","wait"),R(73021,"P-18","level","L3 → L2 · canary 5%","canary","wait"),R(73388,"P-18","canary","14 days · 3× sampling","passed","ok","running",5.0),R(73390,"P-18","level","L2 → L3 · restored","restored","ok","",6.4)],
+ 7:[R(74002,"P-24","permit","New context · Sunquay · L1","issued","new"),R(74003,"P-25","permit","Shadow · inverter restarts","L0","new"),R(74011,"P-24","decided","Alarm draft edited by tech","edited","wait"),R(74019,"P-25","proposed","Restart proposed · not run","shadow","blk")],
+ 8:[R(74510,"P-12","sampled","Upheld in 4 s","weak","wait"),R(74511,"P-12","sampled","Upheld in 3 s","weak","wait"),R(74520,"P-06","sampled","Upheld after 52 s · 2% floor","upheld","ok"),R(74533,"P-12","board","Promotion held · weak evidence","held","wait")],
+ 0:[R(74002,"P-24","permit","New context · Sunquay · L1","issued","new"),R(73390,"P-18","level","L2 → L3 · restored","restored","ok"),R(72312,"P-07","level","L3 → L2 · automatic","auto","bad"),R(71880,"P-01","level","L2 → L3 · two signatures","signed","sig"),R(70415,"P-18","executed","Confirmation affirmed","held up","ok"),R(70417,"P-29","blocked","Write to OT historian","blocked","blk")]
+};
+LOG[9]=LOG[0];
+
+/* ---------- SVG building ---------- */
+var svg=document.getElementById("rack");
+var beat=0, playing=false, timer=null, layout="", filterAg=null, filterCx=null, autoStarted=false;
+
+function rect(x,y,w,h,cls,rx,extra){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'+(rx?' rx="'+rx+'"':'')+' class="'+cls+'" '+(extra||'')+'/>';}
+function txt(x,y,s,cls,extra){return '<text x="'+x+'" y="'+y+'" class="'+cls+'" '+(extra||'')+'>'+esc(s)+'</text>';}
+function dly(s){return ' style="animation-delay:'+s+'s"';}
+
+function padlock(cx,top,label,delay,anim){
+  var w=62,h=24,x=cx-w/2;
+  var g='<g'+(anim?' class="a-drop"'+dly(delay):'')+'>';
+  g+='<path class="lk-s" d="M'+(cx-9)+' '+(top+1)+' v-6 a9 9 0 0 1 18 0 v6"/>';
+  g+=rect(x,top,w,h,"lk-b",3);
+  g+=txt(cx,top+16.5,label,"lk-t",'text-anchor="middle"');
+  return g+'</g>';
+}
+function tagShape(x,y,kind,lines,cls,narrow,delay){
+  /* hole at (x,y); body hangs below */
+  var w=narrow?44:54,h=narrow?58:78;
+  var head={d:"DANGER",c:"CAUTION",n:"NOTICE",p:"RE-AUTH"}[kind];
+  var s='<g transform="translate('+x+' '+y+')"><g class="tg-'+kind+' '+(cls||'')+'"'+(delay!=null?' style="animation-delay:'+delay+'s"':'')+'>';
+  s+='<path class="tg-body" d="M'+(-w/2+6)+' 0 H'+(w/2-6)+' L'+(w/2)+' 8 V'+h+' H'+(-w/2)+' V8 Z"/>';
+  s+='<circle cx="0" cy="8" r="4" class="tg-hole"/>';
+  s+=txt(0,narrow?24:28,head,"tg-h",'text-anchor="middle"');
+  for(var i=0;i<lines.length;i++){s+=txt(0,(narrow?39:46)+i*(narrow?13:15),lines[i],"tg-t",'text-anchor="middle"');}
+  return s+'</g></g>';
+}
+var TAGL={d:["L3→L2","AUTO"],c:["NEW","MODEL"],p:["v2","L3 OK"],n:["NEW","SITE"]};
+
+function pips(x,y,lvl,cap,pw,ph,gap,anim,prev){
+  var s="";
+  for(var i=0;i<6;i++){
+    var px=x+i*(pw+gap), c, lab=true;
+    if(i>cap){c="pip cap";lab=false;}
+    else if(i<=lvl){c="pip on"+(i===lvl?" cur":"");}
+    else c="pip off";
+    var a="";
+    if(anim==="up"&&i===lvl)a=' a-on" style="animation-delay:1.4s';
+    if(anim==="down"&&i===lvl+1)a=' a-off" style="animation-delay:1.6s';
+    if(anim==="canary"&&i===lvl)a=' a-canary" style="animation-delay:.4s';
+    s+='<rect x="'+px+'" y="'+y+'" width="'+pw+'" height="'+ph+'" rx="2" class="'+c+a+'"/>';
+    if(lab)s+=txt(px+pw/2,y+ph/2+4.5,"L"+i,"pt"+(i<=lvl?" on":""),'text-anchor="middle"');
+  }
+  return s;
+}
+
+function cardWide(n,x,y,st,b){
+  if(n==="LOCK")return lockPlate(x,y,250,190,false);
+  var p=PM[n],W=250,H=142;
+  var dim=isDim(n,b)?" dim":"";
+  if(!st.show){return '<g>'+rect(x,y,W,H,"c-card",6,'style="fill:none;stroke-dasharray:6 6"')+txt(x+W/2,y+H/2-4,"RESERVED","c-cx",'text-anchor="middle"')+txt(x+W/2,y+H/2+16,"for the 2026 acquisition","c-cx",'text-anchor="middle"')+'</g>';}
+  var g='<g class="pcard'+dim+(st.anim==="new"?" a-fade":"")+'" data-p="'+n+'" tabindex="0" role="button" aria-label="Permit P-'+(n<10?"0":"")+n+': '+esc(p.cls)+', '+esc(p.ctx)+', '+GN[st.lvl]+'"'+(st.anim==="new"?dly(.6):'')+'>';
+  g+=rect(x,y,W,H,"c-card",6);
+  g+='<path class="c-band" d="M'+x+' '+(y+30)+' V'+(y+6)+' a6 6 0 0 1 6 -6 H'+(x+W-6)+' a6 6 0 0 1 6 6 V'+(y+30)+' Z"/>';
+  g+=txt(x+12,y+20,"P-"+(n<10?"0":"")+n,"c-no");
+  var gtxt="L"+st.lvl+" "+GN[st.lvl].toUpperCase();
+  if(st.anim==="canary"){
+    g+='<text x="'+(x+W-12)+'" y="'+(y+20)+'" text-anchor="end" class="c-gr a-hidemid" style="animation-delay:.4s">L3 AUTHORIZED</text>';
+    g+='<text x="'+(x+W-12)+'" y="'+(y+20)+'" text-anchor="end" class="c-gr a-showmid" style="animation-delay:.4s;opacity:0">L2 CANARY</text>';
+  } else {
+    g+='<text x="'+(x+W-12)+'" y="'+(y+20)+'" text-anchor="end" class="c-gr'+(st.anim==="up"||st.anim==="down"?' a-flash" style="animation-delay:1.3s':'')+'">'+esc(gtxt)+'</text>';
+  }
+  var tl=wrap(p.cls,st.tag?22:25).slice(0,2);
+  g+=txt(x+12,y+54,tl[0],"c-ti");
+  if(tl[1])g+=txt(x+12,y+75,tl[1],"c-ti");
+  g+=txt(x+12,y+97,p.cc+" · "+AG[p.ag].s,"c-cx");
+  g+=pips(x+12,y+108,st.lvl,p.cap,26,22,3,st.anim);
+  /* locks */
+  var L=p.locks||[];
+  g+='<line class="rail" x1="'+(x+14)+'" y1="'+(y+H+10)+'" x2="'+(x+W-14)+'" y2="'+(y+H+10)+'"/>';
+  var drop=(b===2);
+  for(var i=0;i<L.length;i++){
+    var cx=x+W/2+(i-(L.length-1)/2)*76;
+    g+=padlock(cx,y+H+22,L[i][0],0.5+i*0.35+(BOARD.indexOf(n)%4)*0.12,drop);
+  }
+  if(st.tag){
+    var tAnim=(st.anim==="down"&&st.tag==="d")||(st.anim==="canary")||(st.anim==="new")?" a-swing":"";
+    var dl=st.anim==="down"?1.0:(st.anim==="new"?1.2:0.2);
+    var lines=TAGL[st.tag];
+    if(n===25&&st.tag==="n")lines=["NEW","SHADOW"];
+    var tg=tagShape(x+W-34,y+38,st.tag,lines,tAnim.trim(),false,tAnim?dl:null);
+    g+='<line class="tg-cord" x1="'+(x+W-34)+'" y1="'+(y+30)+'" x2="'+(x+W-34)+'" y2="'+(y+42)+'"/>'+tg;
+  }
+  g+='</g>';
+  return g;
+}
+function cardNarrow(n,x,y,st,b){
+  var W=183,H=112;
+  if(n==="LOCK")return lockPlate(x,y,W,H,true);
+  var p=PM[n];
+  var dim=isDim(n,b)?" dim":"";
+  if(!st.show){return '<g>'+rect(x,y,W,H,"c-card",6,'style="fill:none;stroke-dasharray:6 6"')+txt(x+W/2,y+H/2,"RESERVED · 2026","c-cx",'text-anchor="middle"')+'</g>';}
+  var g='<g class="pcard'+dim+(st.anim==="new"?" a-fade":"")+'" data-p="'+n+'" tabindex="0" role="button" aria-label="Permit P-'+(n<10?"0":"")+n+': '+esc(p.cls)+', '+esc(p.ctx)+'"'+(st.anim==="new"?dly(.6):'')+'>';
+  g+=rect(x,y,W,H,"c-card",6);
+  if(st.tag)g+=rect(x,y+24,5,H-24,"edge-"+st.tag);
+  g+='<path class="c-band" d="M'+x+' '+(y+24)+' V'+(y+6)+' a6 6 0 0 1 6 -6 H'+(x+W-6)+' a6 6 0 0 1 6 6 V'+(y+24)+' Z"/>';
+  g+='<text x="'+(x+9)+'" y="'+(y+17)+'" class="c-no" style="font-size:12.5px">P-'+(n<10?"0":"")+n+'</text>';
+  var gtxt="L"+st.lvl+" "+GN[st.lvl].toUpperCase();
+  if(st.lvl===4)gtxt="L4 SENIOR";
+  if(st.anim==="canary"){
+    g+='<text x="'+(x+W-9)+'" y="'+(y+17)+'" text-anchor="end" class="c-gr a-hidemid" style="font-size:12.5px;animation-delay:.4s">L3 AUTHORIZED</text>';
+    g+='<text x="'+(x+W-9)+'" y="'+(y+17)+'" text-anchor="end" class="c-gr a-showmid" style="font-size:12.5px;animation-delay:.4s;opacity:0">L2 CANARY</text>';
+  } else g+='<text x="'+(x+W-9)+'" y="'+(y+17)+'" text-anchor="end" class="c-gr'+(st.anim==="up"||st.anim==="down"?' a-flash':'')+'" style="font-size:12.5px'+(st.anim==="up"||st.anim==="down"?';animation-delay:1.3s':'')+'">'+esc(gtxt)+'</text>';
+  var tl=wrap(p.cls,22).slice(0,2);
+  g+='<text x="'+(x+11)+'" y="'+(y+42)+'" class="c-ti" style="font-size:15px">'+esc(tl[0])+'</text>';
+  if(tl[1])g+='<text x="'+(x+11)+'" y="'+(y+60)+'" class="c-ti" style="font-size:15px">'+esc(tl[1])+'</text>';
+  g+='<text x="'+(x+11)+'" y="'+(y+79)+'" class="c-cx" style="font-size:12px">'+esc(p.cc)+' · '+(p.locks?p.locks.length:0)+' locks</text>';
+  if(st.tag){var tw={d:"DANGER",c:"CAUTION",n:"NOTICE",p:"RE-AUTH"}[st.tag];
+    g+='<text x="'+(x+W-9)+'" y="'+(y+79)+'" text-anchor="end" class="ntag '+st.tag+(st.anim?' a-fade':'')+'" style="font-size:12px;animation-delay:1s">'+tw+'</text>';}
+  g+=pips(x+11,y+87,st.lvl,p.cap,24,18,3,st.anim);
+  return g+'</g>';
+}
+function lockPlate(x,y,W,H,narrow){
+  var g='<g class="pcard" data-p="LOCK" tabindex="0" role="button" aria-label="Live switching: no agent permit">';
+  g+=rect(x,y,W,H,"c-plate",6);
+  g+='<clipPath id="lpc'+(narrow?'n':'w')+'"><rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+(narrow?14:18)+'" rx="6"/></clipPath>';
+  g+='<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+(narrow?14:18)+'" fill="url(#hz)" clip-path="url(#lpc'+(narrow?'n':'w')+')"/>';
+  if(narrow){
+    g+='<path class="lk-s" d="M'+(x+22)+' '+(y+44)+' v-8 a11 11 0 0 1 22 0 v8" style="stroke-width:4"/>'+rect(x+16,y+44,34,28,"lk-b",3);
+    g+=txt(x+33,y+63,"CE","lk-t",'text-anchor="middle"');
+    g+='<text x="'+(x+60)+'" y="'+(y+40)+'" class="c-pt" style="font-size:15px">LIVE SWITCHING</text>';
+    g+='<text x="'+(x+60)+'" y="'+(y+58)+'" class="c-pb" style="font-size:13px">No agent permit.</text>';
+    g+='<text x="'+(x+60)+'" y="'+(y+75)+'" class="c-pb" style="font-size:13px">Control engineer\'s</text>';
+    g+='<text x="'+(x+60)+'" y="'+(y+92)+'" class="c-pb" style="font-size:13px">own lock.</text>';
+  } else {
+    g+='<path class="lk-s" d="M'+(x+32)+' '+(y+64)+' v-12 a16 16 0 0 1 32 0 v12" style="stroke-width:6"/>'+rect(x+22,y+64,52,42,"lk-b",4);
+    g+=txt(x+48,y+91,"CE","lk-t",'text-anchor="middle" style="font-size:15px"');
+    g+=txt(x+90,y+52,"LIVE SWITCHING","c-pt");
+    g+=txt(x+90,y+76,"Operate switchgear,","c-pb");
+    g+=txt(x+90,y+96,"curtail or trip a plant.","c-pb");
+    g+=txt(x+18,y+136,"No agent permit at any grade.","c-pb");
+    g+=txt(x+18,y+158,"The control engineer's own lock.","c-pb");
+    g+=txt(x+18,y+180,"PERSONAL LOCK · NO KEY ISSUED","c-cx");
+  }
+  return g+'</g>';
+}
+function isDim(n,b){
+  if(filterAg||filterCx){var p=PM[n];if(!p)return true;if(filterAg&&p.ag!==filterAg)return true;if(filterCx&&p.cc!==filterCx)return true;return false;}
+  var f=FOCUS[b]||[];if(!f.length)return false;
+  if(f.indexOf(n)>=0)return false;if((KEPT[b]||[]).indexOf(n)>=0)return false;return true;
+}
+
+/* ---------- panels ---------- */
+function panelHead(x,y,w,title,sub){return rect(x,y,w,34,"sv-ph",6)+rect(x,y+20,w,14,"sv-ph")+txt(x+14,y+23,title.toUpperCase(),"sv-pht")+txt(x+w-14,y+22,sub,"sv-phs",'text-anchor="end"');}
+function drawLog(x,y,w,h,b,narrow){
+  var s=rect(x,y,w,h,"sv-panel",6)+panelHead(x,y,w,"Permit log","append-only");
+  var rows=LOG[b]||LOG[0], rh=narrow?33:48, y0=y+44, an=(b!==0&&b!==9);
+  var max=Math.floor((h-48)/rh);rows=rows.slice(0,max);
+  rows.forEach(function(r,i){
+    var ry=y0+i*rh;
+    var g='<g class="lrow'+(an?' a-fade':'')+'" data-led="'+b+':'+i+'" tabindex="0" role="button" style="cursor:pointer'+(an?';animation-delay:'+(0.3+i*0.45)+'s':'')+'">';
+    if(i>0)g+='<line class="sv-rule" x1="'+(x+10)+'" y1="'+(ry-4)+'" x2="'+(x+w-10)+'" y2="'+(ry-4)+'"/>';
+    if(narrow){
+      g+=rect(x+10,ry+1,44,18,"sv-pb",3)+txt(x+32,ry+14,r.p,"sv-pbt",'text-anchor="middle"');
+      g+='<text x="'+(x+62)+'" y="'+(ry+15)+'" class="sv-d" style="font-size:14px">'+esc(r.d)+'</text>';
+    } else {
+      g+=txt(x+14,ry+13,"#"+r.seq,"sv-seq")+txt(x+70,ry+13,r.ev,"sv-ev");
+      g+=rect(x+14,ry+20,46,18,"sv-pb",3)+txt(x+37,ry+33,r.p,"sv-pbt",'text-anchor="middle"');
+      g+=txt(x+70,ry+35,r.d,"sv-d");
+    }
+    var sx=x+w-14, sy=narrow?ry+15:ry+14;
+    if(r.st0&&an){
+      g+='<text x="'+sx+'" y="'+sy+'" text-anchor="end" class="st wait a-out" style="animation-delay:'+r.at+'s;opacity:1">'+esc(r.st0)+'</text>';
+      g+='<text x="'+sx+'" y="'+sy+'" text-anchor="end" class="st '+r.cls+' a-fade" style="animation-delay:'+(r.at+0.5)+'s">'+esc(r.st)+'</text>';
+    } else g+=txt(sx,sy,r.st,"st "+r.cls,'text-anchor="end"');
+    s+=g+'</g>';
+  });
+  return s;
+}
+function tiles(x,y,w,items,an){
+  var s="",tw=(w-10)/2,th=62;
+  items.forEach(function(it,i){var tx=x+(i%2)*(tw+10),ty=y+Math.floor(i/2)*(th+8);
+    s+='<g'+(an?' class="a-fade"'+dly(0.3+i*0.3):'')+'>'+rect(tx,ty,tw,th,"sv-tile",4)+txt(tx+12,ty+32,it[0],"sv-big "+(it[2]||""),'style="font-size:26px"')+txt(tx+12,ty+52,it[1],"sv-bl")+'</g>';});
+  return s;
+}
+function drawAuth(x,y,w,h,b,narrow){
+  var s=rect(x,y,w,h,"sv-panel",6), an=(b!==0&&b!==9), cy=y+44;
+  var head={0:["Board record","12 months"],1:["Launch day","no evidence"],2:["Permits written","policy v1"],3:["Evidence building","P-01 · GB"],4:["Promotion","P-01 · signed"],5:["Demotion","P-07 · automatic"],6:["Version reset","P-18 · canary"],7:["New context","P-24 · Sunquay"],8:["Review quality","last 30 days"],9:["Board record","12 months"]}[b];
+  s+=panelHead(x,y,w,head[0],head[1]);
+  var L=x+14, R=x+w-14;
+  if(b===0||b===9){
+    s+=tiles(L,cy,w-28,[["26","promotions signed","sv-grn"],["7","automatic demotions","sv-red"],["4","canaries passed"],["0","permits inherited"]],an);
+    s+=txt(L,cy+150,"Illustrative. Replays from the log.","sv-fs");
+  } else if(b===1){
+    s+=txt(L,cy+20,"One signature per agent,","sv-ft")+txt(L,cy+42,"for everything it might ever do.","sv-ft");
+    s+=tiles(L,cy+58,w-28,[["8","agents"],["8","signatures"],["0","outcomes checked","sv-red"],["4","master keys","sv-red"]],an);
+  } else if(b===2){
+    s+=tiles(L,cy,w-28,[["30","permits written"],["9","caps set by policy"],["71","locks in the gateway","sv-grn"],["0","locks in prompts"]],an);
+    s+=txt(L,cy+150,"The agent never checks its own limits.","sv-fs");
+  } else if(b===3||b===4){
+    var bars=[["Settled updates","2,480 / 2,000",1],["Held up","99.6% / 99.5%",1],["Approved unedited","98.1% / 97%",1],["Days at L2","64 / 60",1]];
+    bars.forEach(function(r,i){var by=cy+i*(narrow?30:36);
+      s+=txt(L,by+12,r[0],"sv-bl")+txt(R,by+12,r[1],"sv-fs",'text-anchor="end"');
+      s+=rect(L,by+17,w-28,7,"sv-bar0",3)+'<rect x="'+L+'" y="'+(by+17)+'" width="'+(w-28)+'" height="7" rx="3" class="sv-barG'+(b===3&&an?' a-bar" style="animation-delay:'+(1+i*0.5)+'s':'')+'"/>';});
+    var sy=cy+(narrow?134:150);
+    if(b===4){
+      s+=txt(L,sy,"L2 → L3 · board recommends","sv-ft");
+      var sw=(w-40)/2;
+      [["Head of Network Ops, GB",0],["Network Risk Lead",1]].forEach(function(sg,i){var sx=L+i*(sw+12),yy=sy+(narrow?32:42);
+        s+='<path class="sv-sig'+(an?' a-sign" style="animation-delay:'+(1.2+i*1.3)+'s':'')+'" d="M'+(sx+4)+' '+(yy-4)+' c10 -18 18 10 26 -4 s10 -14 18 2 s14 6 22 -8 s12 10 26 0"/>';
+        s+='<line class="sv-sigline" x1="'+sx+'" y1="'+(yy+4)+'" x2="'+(sx+sw)+'" y2="'+(yy+4)+'"/>'+txt(sx,yy+20,sg[0],"sv-fs",'style="font-size:12px"');});
+    } else s+=txt(L,sy,"Waiting: outcomes settle after 7 days.","sv-fs");
+  } else if(b===5){
+    s+=txt(L,cy+18,"Trigger: bad outcomes > 1% in 30 days","sv-ft")+txt(L,cy+42,"74 of 4,120 corrections = 1.8%","sv-fs");
+    s+=tiles(L,cy+56,w-28,[["L3→L2","Great Britain","sv-red"],["L3","Ireland, kept","sv-grn"]],an);
+    s+=txt(L,cy+150,"Signed: nobody. Review due in 7 days.","sv-fs");
+  } else if(b===6){
+    s+=txt(L,cy+18,"Model v1 → v2 · partial reset","sv-ft")+txt(L,cy+42,"Canary: 5% of traffic · 14 days · 3× sampling","sv-fs");
+    s+=rect(L,cy+56,w-28,12,"sv-bar0",4)+'<rect x="'+L+'" y="'+(cy+56)+'" width="'+(w-28)+'" height="12" rx="4" class="sv-bar2'+(an?' a-bar" style="animation-delay:1.2s;animation-duration:4.6s':'')+'"/>';
+    s+=txt(L,cy+86,"612 canary actions · 99.8% held · 1.6% edits","sv-fs");
+    s+='<g'+(an?' class="a-fade"'+dly(6.2):'')+'>'+txt(L,cy+118,"Met L3 criteria · grade restored","sv-ft sv-grn")+'</g>';
+  } else if(b===7){
+    s+=txt(L,cy+18,"Trust doesn't transfer","sv-ft")+txt(L,cy+42,"Same agent, same model, new homes","sv-fs");
+    s+=tiles(L,cy+56,w-28,[["L3","Spain wind alarms"],["L1","Sunquay alarms","sv-org"]],an);
+    s+=txt(L,cy+150,"Restarts: shadow (L0) until evidence.","sv-fs");
+  } else if(b===8){
+    var rr=[["P-01 GB updates","38 s · 1.9%","ok"],["P-07 GB reads","52 s · 6.4%","ok"],["P-12 GB reschedules","4 s · 0.2%","bad"],["P-18 London confirms","41 s · 2.2%","ok"]];
+    s+=txt(L,cy+12,"median review · edit rate","sv-fs");
+    rr.forEach(function(r,i){var ry=cy+(narrow?32:36)+i*(narrow?26:30);s+='<g'+(an?' class="a-fade"'+dly(0.4+i*0.4):'')+'>'+txt(L,ry,r[0],"sv-d",'style="font-size:14.5px"')+txt(R,ry,r[1],"st "+r[2],'text-anchor="end"')+'</g>';});
+  }
+  return s;
+}
+function drawDesk(x,y,w,h,b,narrow){
+  var s=rect(x,y,w,h,"sv-panel",6), an=(b!==0&&b!==9), cy=y+44;
+  s+=panelHead(x,y,w,"Oversight Desk","freeze: one control");
+  var L=x+14;
+  if(b===1){
+    s+=tiles(L,cy,w-28,[["11,840","waiting a day","sv-red"],["3 s","median review","sv-red"],["0.4%","edited"],["n/a","sampling floor"]],an);
+    s+=txt(L,cy+150,"Approval fatigue: clicks, not reviews.","sv-fs");
+  } else if(b===9){
+    s+=tiles(L,cy,w-28,[["2,310","waiting a day (was 11,840)","sv-grn"],["44 s","median review (was 3 s)","sv-grn"],["5.8%","edited (was 0.4%)"],["97%","samples reviewed"]],an);
+    s+=txt(L,cy+150,"Illustrative · 12 months","sv-fs");
+  } else {
+    s+=tiles(L,cy,w-28,[["2,310","waiting a day"],["44 s","median review"],["5.8%","edited"],["97%","samples reviewed"]],an&&b===8);
+    if(b===8)s+='<g class="'+(an?'a-fade':'')+'"'+(an?dly(1.6):'')+'>'+rect(L,cy+142,w-28,30,"sv-tile",4)+txt(L+10,cy+162,"P-12 GB: 4 s reviews = weak evidence","st bad")+'</g>';
+    else s+=txt(L,cy+150,"Sampling floor: 0.5% at L5, never zero.","sv-fs");
+  }
+  return s;
+}
+
+/* overlays */
+function todayOverlay(x,y,w,h,narrow){
+  var s='<g class="a-fade">'+rect(x,y,w,h,"sv-ov",8);
+  var modes={ON:["wait","4,210"],MR:["wait","3,960"],FS:["wait","1,870"],BD:["wait","1,800"],VG:["key"],TC:["key"],AT:["key"],IO:["key"]};
+  var order=["ON","MR","FS","BD","VG","TC","AT","IO"];
+  var cols=narrow?2:4, gw=narrow?183:250, gh=narrow?178:330, gx=narrow?8:24, gy=y+(narrow?12:14), pitchX=narrow?191:262, pitchY=narrow?188:350;
+  order.forEach(function(a,i){
+    var cx=gx+(i%cols)*pitchX, cyy=gy+Math.floor(i/cols)*pitchY, m=modes[a];
+    var g='<g class="a-fade"'+dly(0.2+i*0.18)+'>'+rect(cx,cyy,gw,gh,"sv-gp",6);
+    g+='<path class="c-band" d="M'+cx+' '+(cyy+28)+' V'+(cyy+6)+' a6 6 0 0 1 6 -6 H'+(cx+gw-6)+' a6 6 0 0 1 6 6 V'+(cyy+28)+' Z"/>';
+    g+=txt(cx+10,cyy+19,"GENERAL PERMIT · ALL WORK","c-no",narrow?'style="font-size:11.5px"':'');
+    var nl=wrap(AG[a].n,narrow?18:16);
+    nl.forEach(function(l,j){g+='<text x="'+(cx+12)+'" y="'+(cyy+(narrow?52:62)+j*(narrow?22:28))+'" class="sv-gpt"'+(narrow?' style="font-size:18px"':'')+'>'+esc(l.toUpperCase())+'</text>';});
+    var by=cyy+(narrow?100:140);
+    if(m[0]==="wait"){
+      g+=txt(cx+12,by,"Every action waits","sv-fs",narrow?'':'style="font-size:14px"');
+      g+='<text x="'+(cx+12)+'" y="'+(by+(narrow?30:44))+'" class="sv-big sv-red"'+(narrow?' style="font-size:26px"':'')+'>'+m[1]+'</text>';
+      g+=txt(cx+12,by+(narrow?50:68),"approvals a day · 3 s","sv-fs");
+      if(!narrow){for(var k=0;k<3;k++){g+='<g class="a-fade"'+dly(1.2+k*0.5+i*0.1)+'><rect x="'+(cx+14+k*76)+'" y="'+(by+92)+'" width="70" height="26" rx="3" class="sv-stamp" transform="rotate(-6 '+(cx+49+k*76)+' '+(by+105)+')"/>'+txt(cx+49+k*76,by+110,"OK 3 s","sv-stampt",'text-anchor="middle" transform="rotate(-6 '+(cx+49+k*76)+' '+(by+105)+')"')+'</g>';}}
+    } else {
+      var kx=cx+(narrow?30:40), ky=by+(narrow?20:36);
+      g+='<circle cx="'+kx+'" cy="'+ky+'" r="'+(narrow?11:16)+'" class="sv-key"/><path class="sv-key" d="M'+(kx+(narrow?11:16))+' '+ky+' h'+(narrow?60:110)+' m-'+(narrow?14:22)+' 0 v'+(narrow?10:14)+' m-'+(narrow?14:22)+' -'+(narrow?10:14)+' v'+(narrow?10:14)+'"/>';
+      g+=txt(cx+12,ky+(narrow?36:52),"MASTER KEY","sv-ft sv-org");
+      g+=txt(cx+12,ky+(narrow?54:74),"every system it touches","sv-fs");
+    }
+    s+=g+'</g>';
+  });
+  var sy=narrow?y+h-70:y+h-110;
+  s+='<g class="a-fade"'+dly(2.4)+'>';
+  if(narrow){s+=txt(x+14,sy,"11,840 approvals a day, median 3 s.","sv-sum",'style="font-size:17px"')+txt(x+14,sy+26,"Four agents hold master keys.","sv-sum",'style="font-size:17px"');}
+  else {s+=txt(x+24,sy,"11,840 approvals a day, median 3 seconds: nobody is really reading.","sv-sum")+txt(x+24,sy+34,"Four agents hold standing write access to every system they touch.","sv-sum");}
+  return s+'</g></g>';
+}
+function outcomeOverlay(x,y,w,h){
+  var s='<g class="a-fade">'+rect(x,y,w,h,"sv-oc",8);
+  s+=txt(x+30,y+48,"TWELVE MONTHS ON · ILLUSTRATIVE","sv-pht",'style="fill:var(--ink)!important;font-size:22px"');
+  var st=[["11,840 → 2,310","approvals waiting for a person each day"],["3 s → 44 s","median review: people see the cases that need them"],["26 · 7","promotions signed · automatic demotions"],["4 · 0","canaries passed · permits inherited"]];
+  st.forEach(function(r,i){var sx=x+30+(i%2)*((w-60)/2), sy=y+110+Math.floor(i/2)*120;
+    s+='<g class="a-fade"'+dly(0.5+i*0.5)+'>'+txt(sx,sy,r[0],"sv-big",'style="font-size:40px"')+txt(sx,sy+30,r[1],"sv-bl",'style="font-size:17px"')+'</g>';});
+  return s+'</g>';
+}
+
+function defs(){
+  return '<defs><pattern id="hz" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" class="hz-b"/><line x1="0" y1="0" x2="0" y2="10" class="hz-l"/></pattern></defs>';
+}
+function boardFrame(x,y,w,h){
+  var s=rect(x,y,w,h,"sv-board",10);
+  [[x+10,y+10],[x+w-10,y+10],[x+10,y+h-10],[x+w-10,y+h-10]].forEach(function(r){s+='<circle cx="'+r[0]+'" cy="'+r[1]+'" r="3.5" class="sv-rivet"/>';});
+  return s;
+}
+
+function render(b,animate){
+  var narrow=layout==="n", st=stateAt(b), out=defs();
+  svg.setAttribute("class","pa-svg"+(animate&&!RM?" anim":""));
+  if(!narrow){
+    svg.setAttribute("viewBox","0 0 1440 940");
+    out+=boardFrame(0,0,1080,940);
+    out+=txt(24,36,"ESTRAVIA ENERGY GROUP · AGENT PERMIT RACK","sv-bh");
+    out+=txt(1056,35,"15 of 30 permits · illustrative","sv-bs",'text-anchor="end"');
+    var html="";
+    BOARD.forEach(function(n,i){var c=i%4,r=Math.floor(i/4),x=24+c*262,y=60+r*218;
+      if(b===1)return;
+      html+=cardWide(n,x,y,n==="LOCK"?null:st[n],b);
+      var f=(FOCUS[b]||[]).indexOf(n)>=0&&!filterAg&&!filterCx&&b!==3, k=(KEPT[b]||[]).indexOf(n)>=0;
+      if(f)html+='<rect x="'+(x-5)+'" y="'+(y-5)+'" width="260" height="'+(152)+'" rx="9" class="sv-focus'+(animate?' a-pulse':'')+'"/>';
+      if(k)html+='<rect x="'+(x-5)+'" y="'+(y-5)+'" width="260" height="152" rx="9" class="sv-kept"/>'+rect(x+60,y-15,130,20,"sv-keptbg",4)+txt(x+125,y,"KEEPS ITS GRADE","st ok",'text-anchor="middle"');
+    });
+    out+=html;
+    if(b===1)out+=todayOverlay(10,50,1060,880,false);
+    if(b===9)out+=outcomeOverlay(150,300,780,290);
+    out+=drawLog(1096,0,344,360,b,false);
+    out+=drawAuth(1096,372,344,290,b,false);
+    out+=drawDesk(1096,674,344,266,b,false);
+  } else {
+    svg.setAttribute("viewBox","0 0 390 1296");
+    var slot={0:"log",1:"desk",2:"auth",3:"log",4:"auth",5:"auth",6:"auth",7:"auth",8:"desk",9:"desk"}[b];
+    if(slot==="log")out+=drawLog(8,0,374,250,b,true);
+    else if(slot==="auth")out+=drawAuth(8,0,374,250,b,true);
+    else out+=drawDesk(8,0,374,250,b,true);
+    out+=boardFrame(0,262,390,1034);
+    out+=txt(12,290,"AGENT PERMIT RACK","sv-bh",'style="font-size:18px"');
+    out+=txt(378,289,"15 of 30 · illustrative","sv-bs",'text-anchor="end" style="font-size:12px"');
+    BOARD.forEach(function(n,i){var c=i%2,r=Math.floor(i/2),x=8+c*191,y=306+r*122;
+      if(b===1)return;
+      out+=cardNarrow(n,x,y,n==="LOCK"?null:st[n],b);
+      var f=(FOCUS[b]||[]).indexOf(n)>=0&&!filterAg&&!filterCx&&b!==3, k=(KEPT[b]||[]).indexOf(n)>=0;
+      if(f)out+='<rect x="'+(x-3)+'" y="'+(y-3)+'" width="189" height="118" rx="8" class="sv-focus'+(animate?' a-pulse':'')+'"/>';
+      if(k)out+='<rect x="'+(x-3)+'" y="'+(y-3)+'" width="189" height="118" rx="8" class="sv-kept"/>';
+    });
+    if(b===1)out+=todayOverlay(4,300,382,990,true);
+  }
+  svg.innerHTML=out;
+  updateUI(b);
+}
+
+/* ---------- UI ---------- */
+var beatsEl=document.getElementById("beats");
+BEATS.forEach(function(bt,i){var bu=document.createElement("button");bu.type="button";bu.innerHTML="<i>"+i+"</i>"+bt.k;bu.addEventListener("click",function(){stop();go(i,true);});beatsEl.appendChild(bu);});
+function updateUI(b){
+  Array.prototype.forEach.call(beatsEl.children,function(c,i){c.setAttribute("aria-current",i===b?"true":"false");});
+  document.getElementById("narK").textContent="Beat "+b+" of 9 · "+BEATS[b].k;
+  document.getElementById("narT").textContent=BEATS[b].t;
+  document.getElementById("narP").textContent=BEATS[b].p;
+}
+function go(b,animate){beat=(b+10)%10;render(beat,animate);}
+var playBtn=document.getElementById("playBtn");
+function schedule(){clearTimeout(timer);timer=setTimeout(function(){if(!playing)return;if(beat===9){go(0,false);stop();return;}go(beat+1,true);schedule();},DUR[beat]);}
+function play(){if(RM){go((beat+1)%10,false);return;}playing=true;playBtn.textContent="Pause";playBtn.setAttribute("aria-label","Pause the animation");if(beat===0||beat===9)go(1,true);else go(beat,true);schedule();}
+function stop(){playing=false;clearTimeout(timer);playBtn.textContent="Play";playBtn.setAttribute("aria-label","Play the animation");}
+playBtn.addEventListener("click",function(){autoStarted=true;if(playing)stop();else play();});
+document.getElementById("prevBtn").addEventListener("click",function(){stop();go(beat-1,true);});
+document.getElementById("nextBtn").addEventListener("click",function(){stop();go(beat+1,true);});
+
+/* filters */
+function mkFilt(el,list,label,isAg){
+  list.forEach(function(k){var bu=document.createElement("button");bu.type="button";bu.textContent=label(k);bu.setAttribute("aria-pressed","false");
+    bu.addEventListener("click",function(){stop();
+      if(isAg){filterAg=(filterAg===k?null:k);filterCx=null;}else{filterCx=(filterCx===k?null:k);filterAg=null;}
+      syncFilt();render(beat,false);
+      if(isAg&&filterAg)showAgent(k);else if(!isAg&&filterCx)showCtx(k);
+    });el.appendChild(bu);});
+}
+function syncFilt(){
+  Array.prototype.forEach.call(document.querySelectorAll("#filtA button"),function(b,i){b.setAttribute("aria-pressed",AGO[i]===filterAg?"true":"false");});
+  Array.prototype.forEach.call(document.querySelectorAll("#filtC button"),function(b,i){b.setAttribute("aria-pressed",CXO[i]===filterCx?"true":"false");});
+}
+var CXO=["GB","ES","CL","IE","AU","US","SQY","ALL"];
+mkFilt(document.getElementById("filtA"),AGO,function(k){return AG[k].s;},true);
+mkFilt(document.getElementById("filtC"),CXO,function(k){return k==="ALL"?"Group-wide":CTX[k];},false);
+
+var insp=document.getElementById("insp");
+function pno(n){return "P-"+(n<10?"0":"")+n;}
+function showPermit(n){
+  if(n==="LOCK"){insp.innerHTML='<div class="bk">Inspector · the plate</div><h3>Live switching</h3><p>Operating switchgear, curtailing or tripping a plant and issuing a switching permit are not agent action classes at any grade. The agent may draft a switching schedule for a control engineer to check; the switching itself sits behind the engineer\'s personal lock, and the gateway has no route to it.</p>';return;}
+  var p=PM[n], st=stateAt(beat)[n]||{lvl:p.lvl}, a=AG[p.ag];
+  var locks=p.locks?'<ul>'+p.locks.map(function(l){return "<li><b>"+esc(l[0])+"</b>: "+esc(l[1])+"</li>";}).join("")+"</ul>":esc(p.env);
+  insp.innerHTML='<div class="bk">Inspector · '+pno(n)+' · '+esc(a.n)+'</div><h3>'+esc(p.cls)+'</h3><dl><dt>Context</dt><dd>'+esc(p.ctx)+'</dd><dt>Grade</dt><dd>L'+st.lvl+' '+GN[st.lvl]+' · cap L'+p.cap+(p.bd?' · '+esc(p.bd[1]):'')+'</dd><dt>Locks</dt><dd>'+locks+'</dd><dt>Window</dt><dd>'+esc(p.win)+'. Bad outcome: '+esc(a.bad)+'</dd><dt>Owner</dt><dd>'+esc(a.own)+'</dd></dl>';
+}
+function showAgent(k){var a=AG[k],ps=PERMITS.filter(function(p){return p.ag===k;});
+  insp.innerHTML='<div class="bk">Inspector · agent</div><h3>'+esc(a.n)+'</h3><p>'+esc(a.d)+'</p><dl><dt>Line</dt><dd>'+esc(a.line)+'</dd><dt>Owner</dt><dd>'+esc(a.own)+'</dd><dt>Permits</dt><dd>'+ps.map(function(p){return pno(p.no)+" "+esc(p.cc)+" L"+p.lvl;}).join(" · ")+'</dd></dl>';}
+function showCtx(k){var ps=PERMITS.filter(function(p){return p.cc===k;});
+  insp.innerHTML='<div class="bk">Inspector · context</div><h3>'+esc(k==="ALL"?"Group-wide permits":CTX[k])+'</h3><p>'+ps.length+' permits. Trust earned here does not carry over to another context by default.</p><ul>'+ps.map(function(p){return "<li>"+pno(p.no)+" "+esc(p.cls)+": L"+p.lvl+" (cap L"+p.cap+")</li>";}).join("")+'</ul>';}
+function showLed(key){var parts=key.split(":"),r=(LOG[+parts[0]]||[])[+parts[1]];if(!r)return;
+  var expl={executed:"The action ran inside its locks. It counts as held up only after the verification window closes.",outcome:"An outcome. Bad news counts the moment it arrives; good news waits for the window.",blocked:"The gateway refused an action outside the envelope. Twenty refusals in seven days demote the class and open an investigation.",decided:"A person approved, edited or rejected a draft. Review time is recorded, so very fast approvals count as weak evidence.",permit:"A permit written into the autonomy policy, with its locks and cap.",level:"A grade change. Promotions carry signatures; demotions fire automatically and are reviewed within 7 days.",trigger:"A demotion trigger fired from the evidence in the log.",version:"A model, prompt or tool version changed. The old record isn't inherited.",canary:"The new version ran on a small share of traffic with heavier sampling.",board:"A Promotion Board recommendation with a replayable query attached.",sampled:"A person reviewed a sampled action after it ran.",proposed:"A proposal recorded in shadow. Nothing ran.",plate:"A plate, not a permit: no agent class exists for this work."}[r.ev]||"";
+  insp.innerHTML='<div class="bk">Inspector · log entry #'+r.seq+'</div><h3>'+esc(r.ev)+' · '+esc(r.p)+'</h3><p>'+esc(r.d)+' → <b>'+esc(r.st)+'</b></p><p>'+esc(expl)+'</p><p class="il" style="font-size:15px;color:var(--faint)">Each entry carries a sequence number and the previous entry\'s hash, so the log can be appended to but not edited.</p>';}
+svg.addEventListener("click",function(e){var t=e.target.closest("[data-p],[data-led]");if(!t)return;stop();
+  if(t.hasAttribute("data-p")){var v=t.getAttribute("data-p");showPermit(v==="LOCK"?"LOCK":+v);}else showLed(t.getAttribute("data-led"));});
+svg.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var t=e.target.closest("[data-p],[data-led]");if(!t)return;e.preventDefault();t.dispatchEvent(new MouseEvent("click",{bubbles:true}));});
+
+/* layout switching */
+var stage=document.getElementById("stage");
+function checkLayout(){var w=stage.clientWidth, l=w<760?"n":"w";if(l!==layout){layout=l;render(beat,false);}}
+if(window.ResizeObserver){new ResizeObserver(checkLayout).observe(stage);}else{window.addEventListener("resize",checkLayout);}
+checkLayout();
+if(window.IntersectionObserver&&!RM){
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting&&x.intersectionRatio>0.35&&!autoStarted){autoStarted=true;play();}});},{threshold:[0.35]});
+  io.observe(stage);
+}
+
+/* ---------- workforce cards ---------- */
+var wf=document.getElementById("wf"), wfdet=document.getElementById("wfdet");
+var wfCode={ON:"AG-1",MR:"AG-2",FS:"AG-3",VG:"AG-4",TC:"AG-5",AT:"AG-6",BD:"AG-7",IO:"AG-8"};
+AGO.forEach(function(k){var a=AG[k],ps=PERMITS.filter(function(p){return p.ag===k;}),cls={};
+  ps.forEach(function(p){(cls[p.cls]=cls[p.cls]||[]).push(p);});
+  var li=Object.keys(cls).map(function(c){return "<li>"+esc(c)+'<div class="cx">'+cls[c].map(function(p){return '<span class="chip l'+p.lvl+(p.cc==="SQY"?" sq":"")+'" title="'+esc(p.ctx)+'">'+esc(p.cc==="ALL"?"All":p.cc)+" L"+p.lvl+"</span>";}).join("")+"</div></li>";}).join("");
+  var b=document.createElement("button");b.type="button";b.className="wfc";b.setAttribute("aria-label",a.n+": details");
+  b.innerHTML='<div class="wh"><span class="slot"></span><div class="code">'+wfCode[k]+' · '+ps.length+' permits</div><div class="nm">'+esc(a.n)+'</div></div><div class="ln">'+esc(a.line)+'</div><ul>'+li+'</ul>';
+  b.addEventListener("click",function(){Array.prototype.forEach.call(wf.children,function(c){c.classList.remove("sel");});b.classList.add("sel");
+    wfdet.innerHTML="<b>"+esc(a.n)+"</b> · "+esc(a.line)+". "+esc(a.d)+" <b>Owner:</b> "+esc(a.own)+". <b>Bad outcome:</b> "+esc(a.bad);});
+  wf.appendChild(b);});
+
+/* ---------- pains ---------- */
+var PAINS=[
+ ["H-01","Customers · safety shutoffs","Shutoff notices that didn't land","In January 2025 a California utility switched off 515,589 customers in two wildfire-weather shutoffs. The CPUC's safety division counted 184,960 advance and 85,064 post de-energization notification failures and issued a $7,865,360 citation on 19 December 2025.<sup>1</sup>","Safety shutoff notices are capped at L2. The agent releases pre-approved notices only after the control engineer logs the shutoff decision, and priority-register customers get a call from a person. Routine restoration updates in Great Britain earned L3 on 2,480 settled updates.","cap L2"],
+ ["H-02","Liability · wildfire","Wildfire liability lands on the bill","California's SB 254, signed on 19 September 2025, added $18 billion to the state wildfire fund and extended it through 2045, split between customers and shareholders. It also requires $6 billion of utility wildfire-safety spending to be financed in a way that lowers bills.<sup>8</sup>","Vegetation work packs climb on evidence checked at the next patrol, a 90-day window. In high-fire-risk zones the permit is capped at L2 and a certified arborist signs every pack. The decision to de-energize a line is never an agent class.","cap L2 in fire zones"],
+ ["H-03","Operations · storms","Storm restoration surges","US customers averaged 11 hours without power in 2024, nearly twice the decade before; major events such as hurricanes Beryl, Helene and Milton caused 80% of those hours.<sup>9</sup> Storm nights are when approval queues break.","Storm-mode envelopes are written in advance: restoration updates may scale to 20,000 an hour, but they read times only from the outage system. Calling in mutual-aid crews stays at L1 with the storm manager.","L1 for call-outs"],
+ ["H-04","Regulation · US grid security","NERC CIP and the cost of a gap","FERC approved CIP-015-1 on 26 June 2025, requiring internal network security monitoring for high and medium impact BES Cyber Systems.<sup>10</sup> The maximum civil penalty under the Federal Power Act stands at $1,584,648 per violation, per day.<sup>2</sup>","OT change tickets are capped at L1: the agent prepares the ticket and evidence, an OT engineer approves and carries out the change. The gateway gives the agent no write path into control systems, and every refused attempt is logged as blocked; 20 in a week demote the class.","cap L1"],
+ ["H-05","Cyber · renewables","Attacks on wind and solar sites","On 29 December 2025 attackers hit more than 30 wind and solar farms in Poland, damaging remote terminal units so the sites lost contact with the distribution operator, and tried to wipe data at a heat and power plant serving almost half a million customers. CERT Polska published its report on 30 January 2026.<sup>3</sup>","Alarm triage can classify and ticket at L3, but resetting or curtailing a plant isn't an agent class. During a suspected cyber event the Oversight Desk freezes every class at a site with one control, and the freeze lifts only through the promotion path.","freeze per site"],
+ ["H-06","Regulation · EU cyber","NIS2 for energy","Electricity, gas, oil, hydrogen and district heating are essential sectors under NIS2. Essential entities face fines of at least €10 million or 2% of worldwide turnover, with an early warning due within 24 hours of a significant incident and a notification within 72.<sup>11</sup>","Notifications to authorities are capped at L1: the agent drafts from the ledger with the evidence attached, and a person files. The ledger also answers the auditor's question: who allowed which agent to do what, and when.","cap L1"],
+ ["H-07","Regulation · AI","The EU AI Act and critical infrastructure","AI used as a safety component in the management and operation of water, gas, heating or electricity supply is high-risk under Annex III of the EU AI Act.<sup>4</sup> After the Digital Omnibus, Regulation (EU) 2026/1744, those duties apply from 2 December 2027.<sup>5</sup>","Classes that could count as safety components carry caps at L1 or L2. Edit rates and review times show human oversight working in practice, and the freeze on the Oversight Desk is the stop control.","caps L1–L2"],
+ ["H-08","Customers · billing","Another rate change on the calendar","Ofgem announced on 25 November 2026 that Great Britain's price cap will rise 26% from 1 January 2027, affecting around 20 million households on standard variable tariffs.<sup>6</sup> Suppliers also can't back-bill homes for energy used more than 12 months ago in most cases.<sup>14</sup>","A tariff change is a known drift event. Classes that settle reads across a rate change hold their grade through it, reads that span the date go to a person, and more than 1% bad outcomes in 30 days demotes the class in that country only.","demotion per country"],
+ ["H-09","Data · metering","Smart meters that stopped being smart","At the end of September 2026 large suppliers in Great Britain had about 2.9 million smart meters in traditional mode, read by hand or estimated.<sup>12</sup> Australia's market commission set a target of universal smart meters across the national market by 2030.<sup>13</sup>","Accepting a validated read is low severity and high volume, so it can reach L4. Booking a field visit for a meter stuck in traditional mode sits at L3 with a daily cap. Each country climbs on its own data.","up to L4"],
+ ["H-10","People · attention","Thin experience, long queues","In CEWD's 2023 survey, 56% of US energy workers had fewer than 10 years of service, and more than 60% of engineers and line workers.<sup>15</sup> Control-room alarm guidance (EEMUA 191, IEC 62682) treats about one alarm per 10 minutes as the acceptable average for an operator.<sup>16</sup> An approval queue is an alarm list by another name.","Approvals go where evidence is thin. Every reviewer's edit rate and review time is measured, so a queue of 3-second approvals counts as weak evidence. Newer staff review samples with the evidence attached, which doubles as training.","weak evidence flagged"]
+];
+document.getElementById("pains").innerHTML=PAINS.map(function(p){return '<div class="pain"><div class="pc"><div class="n">'+p[0]+'</div><div class="c">'+p[1]+'</div></div><div><h3>'+p[2]+'</h3><p>'+p[3]+'</p></div><div class="ans"><div class="ah"><span>With Proven Autonomy</span><span class="chip l2">'+p[5]+'</span></div><p>'+p[4]+'</p></div></div>';}).join("");
+
+/* ---------- map ---------- */
+var BCL={up:"up",dn:"dn",nw:"nw",cv:"cv",wk:"wk"};
+var mh='<div class="mrow mh"><div>No.</div><div>Action class · context</div><div>Grade now</div><div>Cap</div><div>Envelope today</div><div>Window</div></div>';
+AGO.forEach(function(k){var a=AG[k];
+  mh+='<div class="mgrp">'+esc(a.n)+'<span>owner: '+esc(a.own)+'</span></div>';
+  PERMITS.filter(function(p){return p.ag===k;}).forEach(function(p){
+    var pp='<div class="mp">';for(var i=0;i<6;i++){var c=i>p.cap?"cap":(i<=p.lvl?"on":"");if(i===p.lvl)c+=" cur";pp+='<i class="'+c+'">L'+i+'</i>';}pp+='</div>';
+    mh+='<div class="mrow"><div class="no">'+pno(p.no)+'</div><div class="ac">'+esc(p.cls)+(p.bd?'<span class="bdg '+BCL[p.bd[0]]+'">'+esc(p.bd[1])+'</span>':'')+'<small>'+esc(p.ctx)+'</small></div><div class="gr">'+pp+'</div><div class="cp">L'+p.cap+'</div><div class="en">'+esc(p.env)+'</div><div class="wn">'+esc(p.win)+'</div></div>';
+  });});
+document.getElementById("map").innerHTML=mh;
+
+/* ---------- theme ---------- */
+document.getElementById("themeBtn").addEventListener("click",function(){
+  var r=document.documentElement, cur=r.getAttribute("data-theme");
+  var dark=cur?cur==="dark":(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+  r.setAttribute("data-theme",dark?"light":"dark");
+});
+})();
+</script>
+
+</body>
+</html>

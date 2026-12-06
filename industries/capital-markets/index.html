@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy Capital Markets</title>
+<meta name="description" content="A capital markets group&#x27;s AI agents on Proven Autonomy: trade breaks, settlement fails, corporate actions, KYC, reporting corrections, research briefs, margin calls and IT, each holding a signed mandate per market with limits and a kill switch outside the agent. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/industries/capital-markets/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy Capital Markets">
+<meta property="og:description" content="A capital markets group&#x27;s AI agents on Proven Autonomy: trade breaks, settlement fails, corporate actions, KYC, reporting corrections, research briefs, margin calls and IT, each holding a signed mandate per market with limits and a kill switch outside the agent. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/industries/capital-markets/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/industries/capital-markets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Ubuntu+Mono:wght@400;700&display=swap">
+<style>
+/* Visual world: the limits book. Every agent holds a signed mandate card per action class and per market,
+   with limit bars enforced by the gateway, a guarded kill switch that trips on its own, and the signatures
+   of the people who widened it. Fenmarch's pages start blank. Ivory paper, ink navy, signal red. */
+:root{
+  --bg:#F2EEE3; --paper:#FCFAF4; --paper-2:#F3EEE2; --paper-3:#E9E2D2; --sunk:#E6DFCF;
+  --line:#D8CFBB; --line-2:#B9AD93; --rule:#C9D3E3;
+  --ink:#121F3A; --ink-2:#2A3956; --muted:#55607A; --faint:#848B9C;
+  --navy:#14254A; --navy-2:#1F3769; --bar:#1F3769; --navy-ink:#F4F1E8; --navy-muted:#B9C3D8;
+  --red:#C21F2B; --red-2:#E0434D; --red-soft:rgba(194,31,43,.09); --red-ink:#FFFFFF;
+  --l0:#6C7385; --l1:#2F5DA8; --l2:#0B7C82; --l3:#2A7A3E; --l4:#946200; --l5:#14254A;
+  --ok:#2A7A3E; --ok-soft:rgba(42,122,62,.10);
+  --ver:#6A44BE; --ver-soft:rgba(106,68,190,.10);
+  --gold:#9A6B00; --gold-soft:rgba(154,107,0,.12);
+  --sig:#1B3A8A;
+  --focus:#1F3769; --shadow:rgba(18,31,58,.14);
+  --f-sans:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"Ubuntu Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#08101E; --paper:#0F1A2E; --paper-2:#14213A; --paper-3:#1A2944; --sunk:#0C1628;
+    --line:#22314E; --line-2:#3A4C70; --rule:#22355A;
+    --ink:#EFEBDF; --ink-2:#D2D5DE; --muted:#A3ADC2; --faint:#76819A;
+    --navy:#0B1529; --navy-2:#16284A; --bar:#7FA2E6; --navy-ink:#F1EDE2; --navy-muted:#A9B5CE;
+    --red:#FF5A50; --red-2:#FF7D74; --red-soft:rgba(255,90,80,.13); --red-ink:#1A0606;
+    --l0:#98A0B2; --l1:#86AEF0; --l2:#4CC7C9; --l3:#74D08A; --l4:#E9B95A; --l5:#E9E3D2;
+    --ok:#74D08A; --ok-soft:rgba(116,208,138,.13);
+    --ver:#B8A0FA; --ver-soft:rgba(184,160,250,.14);
+    --gold:#E9B95A; --gold-soft:rgba(233,185,90,.14);
+    --sig:#9DB8FF;
+    --focus:#E9B95A; --shadow:rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08101E; --paper:#0F1A2E; --paper-2:#14213A; --paper-3:#1A2944; --sunk:#0C1628;
+  --line:#22314E; --line-2:#3A4C70; --rule:#22355A;
+  --ink:#EFEBDF; --ink-2:#D2D5DE; --muted:#A3ADC2; --faint:#76819A;
+  --navy:#0B1529; --navy-2:#16284A; --bar:#7FA2E6; --navy-ink:#F1EDE2; --navy-muted:#A9B5CE;
+  --red:#FF5A50; --red-2:#FF7D74; --red-soft:rgba(255,90,80,.13); --red-ink:#1A0606;
+  --l0:#98A0B2; --l1:#86AEF0; --l2:#4CC7C9; --l3:#74D08A; --l4:#E9B95A; --l5:#E9E3D2;
+  --ok:#74D08A; --ok-soft:rgba(116,208,138,.13);
+  --ver:#B8A0FA; --ver-soft:rgba(184,160,250,.14);
+  --gold:#E9B95A; --gold-soft:rgba(233,185,90,.14);
+  --sig:#9DB8FF;
+  --focus:#E9B95A; --shadow:rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 var(--f-sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 36px}
+.w{max-width:1280px;margin:0 auto}
+a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:hover{color:var(--red)}
+:focus-visible{outline:2.5px solid var(--focus);outline-offset:3px;border-radius:3px}
+h1,h2,h3{margin:0;font-family:var(--f-sans);text-wrap:balance}
+p{margin:0 0 14px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+sup.s{font:700 .66em var(--f-mono);margin-left:2px}
+sup.s a{text-decoration:none;color:var(--red)}
+
+/* top line */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-block:16px;border-bottom:2px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1rem;letter-spacing:-.01em}
+.brand svg{width:28px;height:28px;flex:none}
+.brand small{display:block;font:400 .9rem var(--f-mono);color:var(--muted);letter-spacing:.02em}
+.tbtn{font:600 .88rem var(--f-sans);color:var(--ink);background:var(--paper);border:1.5px solid var(--line-2);border-radius:4px;padding:7px 14px;cursor:pointer}
+.tbtn:hover{border-color:var(--red)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);padding-block:clamp(28px,4.5vw,56px) 8px;align-items:start}
+.kick{font:700 .95rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.kick b{color:var(--red);font-weight:700}
+.hero h1{font-size:clamp(2.05rem,4.4vw,3.6rem);line-height:1.05;font-weight:800;letter-spacing:-.028em}
+.hero h1 .n{background:linear-gradient(transparent 62%,var(--red-soft) 62%);padding:0 .06em}
+.hero h1 .h2l{display:block;font-size:.56em;line-height:1.18;font-weight:600;color:var(--ink-2);margin-top:.4em;letter-spacing:-.015em;max-width:26ch}
+.deck{font-size:clamp(1.03rem,1.45vw,1.14rem);color:var(--ink-2);max-width:66ch;margin:20px 0 0}
+.answer{margin:22px 0 0;padding:16px 18px 14px;border-left:5px solid var(--red);background:var(--paper);border-radius:0 6px 6px 0;box-shadow:0 1px 0 var(--line)}
+.answer p{margin:0;font-size:1.07rem;color:var(--ink)}
+.answer .tag{display:block;margin-top:8px;font:700 1.05rem var(--f-mono);letter-spacing:.04em;color:var(--red)}
+.credit{margin:18px 0 0;font-size:.98rem;color:var(--ink-2)}
+.credit b{color:var(--ink)}
+.note{margin:6px 0 0;font:400 1rem var(--f-mono);color:var(--muted)}
+
+/* the blanket mandate in the hero */
+.blanket{margin:0;position:relative}
+.bm{position:relative;background:var(--paper);border:1.5px solid var(--line-2);border-radius:4px;padding:22px 22px 18px;box-shadow:0 22px 40px -26px var(--shadow),0 1px 0 var(--line);background-image:linear-gradient(var(--paper),var(--paper))}
+.bm:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--navy-2);border-radius:4px 0 0 4px}
+.bm-h{display:flex;justify-content:space-between;gap:10px;font:700 .95rem var(--f-mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;border-bottom:1.5px solid var(--ink);padding-bottom:8px}
+.bm-t{font-size:1.3rem;font-weight:800;margin:12px 0 10px;letter-spacing:-.01em}
+.bm dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;margin:0;font-size:1rem}
+.bm dt{font:700 .98rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.bm dd{margin:0;font-weight:600}
+.bm dd.x{color:var(--red)}
+.bm-bars{margin:14px 0 4px;display:grid;gap:6px}
+.bm-bar{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;font:400 .98rem var(--f-mono);color:var(--muted)}
+.bm-bar i{display:block;height:12px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--red) 0 10px,transparent 10px 14px);opacity:.75}
+.bm-sig{display:flex;align-items:flex-end;gap:12px;margin-top:16px;font:400 .98rem var(--f-mono);color:var(--muted)}
+.bm-sig i{flex:1;border-bottom:1.5px dashed var(--line-2);height:22px}
+.bm-sig em{font-style:normal;color:var(--red);font-weight:700}
+.stamp{position:absolute;right:18px;top:64px;transform:rotate(-7deg);border:3px solid var(--red);color:var(--red);font:700 1.02rem/1.1 var(--f-mono);letter-spacing:.08em;padding:6px 10px;border-radius:4px;text-align:center;background:var(--paper);opacity:.92}
+.blanket figcaption{margin-top:12px;font-size:.95rem;color:var(--muted)}
+
+.readings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:clamp(26px,4vw,40px) 0 clamp(28px,4vw,44px);border-top:2px solid var(--ink);border-bottom:1px solid var(--line-2)}
+.rd{padding:14px 16px 14px 0;min-width:0}
+.rd+.rd{padding-left:16px;border-left:1px solid var(--line)}
+.rd b{display:block;font:700 1.55rem/1.1 var(--f-mono);color:var(--ink);letter-spacing:-.01em}
+.rd span{display:block;margin-top:6px;font-size:.92rem;line-height:1.42;color:var(--ink-2)}
+
+/* sections */
+section{padding-block:clamp(34px,5.5vw,64px);border-top:1px solid var(--line-2)}
+.sk{font:700 .95rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;display:flex;gap:10px;align-items:baseline}
+.sk b{display:inline-block;color:var(--paper);background:var(--ink);padding:1px 8px;border-radius:2px;font-weight:700}
+h2{font-size:clamp(1.65rem,3.1vw,2.5rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;max-width:30ch}
+.lead{color:var(--ink-2);max-width:74ch;margin-top:16px}
+
+/* workforce map */
+.wf{margin-top:26px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);overflow:hidden}
+.wf-h,.wf-r{display:grid;grid-template-columns:minmax(280px,2.7fr) repeat(7,minmax(0,1fr)) minmax(160px,1.35fr);align-items:stretch}
+.wf-h{background:var(--navy);color:var(--navy-ink)}
+.wf-h>div{padding:10px 8px;font:700 .92rem/1.2 var(--f-mono);text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:flex-end}
+.wf-h>div:first-child{padding-left:16px}
+.wf-h .fen{color:#FFB4AE}
+.wf-r{border-top:1px solid var(--line)}
+.wf-r:nth-child(odd){background:var(--paper-2)}
+.wf-n{padding:12px 12px 12px 16px;min-width:0}
+.wf-n b{display:block;font-size:1.02rem;line-height:1.3}
+.wf-n span{display:block;font-size:.9rem;color:var(--muted);line-height:1.4;margin-top:2px}
+.wf-c{position:relative;min-width:0;border-left:1px dashed var(--line)}
+.wf-c.on:after{content:"";position:absolute;left:-1px;right:0;top:50%;height:14px;transform:translateY(-50%);background:var(--bar)}
+.wf-c.on.fen:after{background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 12px)}
+.wf-c.on.rs:after{left:30%;border-radius:7px 0 0 7px}
+.wf-c.on.re:after{right:30%;border-radius:0 7px 7px 0}
+.wf-c.on.rs.re:after{left:22%;right:22%;border-radius:7px}
+.wf-c.own:before{content:"owner";position:absolute;left:50%;top:calc(50% - 25px);transform:translateX(-50%);font:700 .82rem var(--f-mono);color:var(--red);letter-spacing:.04em}
+.wf-x{padding:10px 12px;display:flex;flex-wrap:wrap;gap:4px;align-content:center;border-left:1px solid var(--line);min-width:0}
+.wf-x em{font:700 .92rem var(--f-mono);font-style:normal;padding:1px 6px;border:1px solid var(--line-2);border-radius:3px;color:var(--ink-2)}
+.wf-x em.f{border-style:dashed;border-color:var(--red);color:var(--red)}
+.wf-foot{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:.92rem;color:var(--muted)}
+.wf-foot i{display:inline-block;width:26px;height:10px;vertical-align:middle;margin-right:6px;background:var(--bar);border-radius:5px}
+.wf-foot i.f{background:repeating-linear-gradient(90deg,var(--red) 0 6px,transparent 6px 9px)}
+.wf-n .ln{display:none;font:400 .98rem var(--f-mono);color:var(--ink-2);margin-top:4px}
+.am-r .am-a.rep{visibility:hidden}
+.wf-note{margin-top:14px;color:var(--ink-2);max-width:80ch;font-size:.98rem}
+
+/* stage */
+.why{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px 40px;margin-top:16px;align-items:start}
+.why p{color:var(--ink-2);margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.92rem;color:var(--ink-2)}
+.lg{display:inline-flex;align-items:center;gap:7px}
+.lg i{font:700 .95rem var(--f-mono);font-style:normal;color:var(--paper);border-radius:3px;padding:1px 6px;min-width:28px;text-align:center}
+.lg i.l0{background:var(--l0)}.lg i.l1{background:var(--l1)}.lg i.l2{background:var(--l2)}.lg i.l3{background:var(--l3)}.lg i.l4{background:var(--l4)}.lg i.l5{background:var(--l5);color:var(--bg)}
+.lg i.sw{background:var(--red);color:var(--red-ink)}
+.lg i.cv{background:var(--ver);color:var(--paper)}
+.stage{position:relative;margin-top:22px;border-radius:6px;background:var(--sunk);border:1px solid var(--line)}
+#book{display:block;width:100%;height:auto;border-radius:6px;cursor:pointer;touch-action:manipulation}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.b{font:700 .95rem var(--f-sans);color:var(--ink);background:var(--paper);border:1.5px solid var(--line-2);border-radius:4px;padding:9px 16px;cursor:pointer;min-height:44px}
+.b:hover{border-color:var(--ink)}
+.b.pri{background:var(--ink);color:var(--paper);border-color:var(--ink);min-width:96px}
+.beats{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.beats button{font:700 1rem var(--f-mono);width:44px;height:44px;border-radius:4px;border:1.5px solid var(--line-2);background:var(--paper);color:var(--ink-2);cursor:pointer}
+.beats button[aria-current="step"]{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.agents{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:12px;align-items:center}
+.agents>span{font:700 .95rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
+.agents button{font:600 .9rem var(--f-sans);color:var(--ink-2);background:transparent;border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.agents button[aria-pressed="true"]{background:var(--navy-2);border-color:var(--navy-2);color:var(--navy-ink)}
+.stage-low{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 28px;margin-top:18px}
+.cap{border-top:3px solid var(--red);padding-top:12px;min-width:0}
+.cap h3{font-size:1.3rem;line-height:1.25;font-weight:800;margin-bottom:8px}
+.cap .bn{font:700 1rem var(--f-mono);color:var(--red);display:block;margin-bottom:4px;letter-spacing:.04em}
+.cap p{color:var(--ink-2);margin:0}
+.insp{border:1.5px solid var(--line-2);border-radius:4px;background:var(--paper);padding:14px 16px;min-width:0;font-size:.98rem}
+.insp h4{margin:0 0 6px;font-size:1.06rem;line-height:1.3}
+.insp .k{font:700 .95rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px}
+.insp p{margin:0 0 8px;color:var(--ink-2)}
+.insp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:6px 0 0}
+.insp dt{font:700 .95rem var(--f-mono);color:var(--muted)}
+.insp dd{margin:0;color:var(--ink)}
+.kbd{font-size:.9rem;color:var(--muted);margin-top:10px}
+
+/* pains */
+.pains{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;counter-reset:p}
+.pn{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1.5px solid var(--ink);min-width:0}
+.pn .fig{min-width:0}
+.pn .fig b{display:block;font:700 1.55rem/1.05 var(--f-mono);color:var(--red);letter-spacing:-.01em;word-break:break-word}
+.pn .fig span{display:block;font-size:.86rem;line-height:1.35;color:var(--muted);margin-top:6px}
+.pn h3{font-size:1.16rem;line-height:1.3;margin-bottom:6px;font-weight:800}
+.pn p{color:var(--ink-2);font-size:.98rem;margin-bottom:10px}
+.wpa{display:block;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--bar);border-radius:0 4px 4px 0;padding:10px 12px;font-size:.96rem;color:var(--ink);margin:0}
+.wpa strong{font-weight:800}
+.wpa .cl{display:inline-block;font:700 .9rem var(--f-mono);color:var(--navy-ink);background:var(--navy-2);padding:0 6px;border-radius:2px;margin-right:6px;letter-spacing:.03em}
+.wpa .cl.cap{background:var(--red);color:var(--red-ink)}
+
+/* autonomy map */
+.mapnote{margin-top:12px;color:var(--ink-2);max-width:80ch;font-size:.98rem}
+.amap{margin-top:24px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);overflow:hidden}
+.am-h,.am-r{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr) 84px minmax(0,2.3fr);gap:0}
+.am-h{background:var(--navy);color:var(--navy-ink)}
+.am-h>div{padding:10px 12px;font:700 .92rem var(--f-mono);text-transform:uppercase;letter-spacing:.04em}
+.am-r{border-top:1px solid var(--line)}
+.am-r.first{border-top:2px solid var(--ink-2)}
+.am-r>div{padding:10px 12px;min-width:0}
+.am-a{font-weight:700;font-size:.95rem;line-height:1.3}
+.am-a small{display:block;font-weight:500;color:var(--muted);font-size:.86rem}
+.am-c{font-size:.95rem;line-height:1.35}
+.am-l{display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start}
+.chip{display:inline-flex;align-items:center;gap:4px;font:700 .92rem/1 var(--f-mono);border-radius:3px;padding:3px 5px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--paper-2)}
+.chip i{font-style:normal;color:var(--paper);border-radius:2px;padding:1px 4px}
+.chip.dn{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.chip.up{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.chip.cv{border-color:var(--ver);box-shadow:inset 0 0 0 1px var(--ver)}
+.chip.fen{border-style:dashed;border-color:var(--red)}
+.am-cap{font:700 1rem var(--f-mono);text-align:center}
+.am-cap span{display:inline-block;border:2px solid var(--red);color:var(--red);border-radius:3px;padding:1px 5px}
+.am-e{font-size:.92rem;color:var(--ink-2);line-height:1.42}
+.amkey{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:.92rem;color:var(--muted)}
+.amkey .chip{font-size:.86rem}
+
+/* stories */
+.stories{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.st{background:var(--paper);border:1.5px solid var(--line-2);border-top:6px solid var(--bar);border-radius:4px;padding:18px 18px 16px;min-width:0}
+.st.dn{border-top-color:var(--red)}
+.st.nc{border-top-color:var(--ver)}
+.st .sk2{font:700 .95rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.st h3{font-size:1.22rem;line-height:1.25;margin:6px 0 10px;font-weight:800}
+.st .chg{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.st .chg b{font:700 1.3rem var(--f-mono)}
+.st .chg span{font-size:.9rem;color:var(--muted)}
+.st ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line-2)}
+.st li{position:relative;padding:0 0 12px 16px;font-size:.96rem;color:var(--ink-2)}
+.st li:before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--bar)}
+.st.dn li:before{border-color:var(--red)}
+.st.nc li:before{border-color:var(--ver)}
+.st li b{display:block;font:700 .98rem var(--f-mono);color:var(--ink)}
+.sigs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.sigs div{border-top:1.5px solid var(--ink);padding-top:4px;font-size:.86rem;color:var(--muted)}
+.sigs svg{display:block;height:30px;width:100%;margin-bottom:2px}
+.sigs path{fill:none;stroke:var(--sig);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* people */
+.ppl{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px}
+.pp{border-top:1.5px solid var(--ink);padding:16px 0 18px;min-width:0}
+.pp .rk{font:700 .95rem var(--f-mono);color:var(--red);text-transform:uppercase;letter-spacing:.05em}
+.pp h3{font-size:1.14rem;margin:4px 0 6px;font-weight:800}
+.pp p{font-size:.97rem;color:var(--ink-2);margin:0}
+
+/* edges */
+.edges{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.ed{border-top:1px solid var(--line-2);padding:16px 0;min-width:0}
+.ed h3{font-size:1.1rem;margin-bottom:6px;font-weight:800;display:flex;gap:10px;align-items:baseline}
+.ed h3 span{font:700 1rem var(--f-mono);color:var(--red)}
+.ed p{font-size:.98rem;color:var(--ink-2);margin:0}
+.rel{margin:0;padding:22px 0;border-top:1px solid var(--line-2);font-size:1.02rem;color:var(--ink-2)}
+.rel b{color:var(--ink)}
+
+/* call to action */
+.cta{background:var(--navy);color:var(--navy-ink);border-radius:6px;padding:clamp(26px,4.5vw,56px) clamp(18px,4vw,52px);border-top:none;margin-top:10px}
+.cta .sk{color:var(--navy-muted)}
+.cta .sk b{background:var(--red);color:var(--red-ink)}
+.cta h2{color:var(--navy-ink);max-width:24ch}
+.cta .lead{color:var(--navy-muted)}
+.pilot{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--navy-muted)}
+.pl{padding:14px 16px 14px 0;min-width:0}
+.pl+.pl{padding-left:16px;border-left:1px solid rgba(185,195,216,.35)}
+.pl b{display:block;font:700 1rem var(--f-mono);color:#FFB4AE;letter-spacing:.04em}
+.pl h3{font-size:1.06rem;margin:4px 0 6px;color:var(--navy-ink)}
+.pl p{font-size:.95rem;color:var(--navy-muted);margin:0}
+.go-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
+.go{display:inline-flex;align-items:center;gap:10px;font:800 1.06rem var(--f-sans);background:var(--red);color:var(--red-ink);text-decoration:none;padding:15px 24px;border-radius:4px;border:2px solid var(--red)}
+.go:hover{color:var(--red-ink);filter:brightness(1.08)}
+.go-row span{color:var(--navy-muted);font-size:.98rem}
+
+/* sources */
+.src h2{font-size:1.6rem}
+.src ol{margin:18px 0 0;padding-left:28px;columns:2;column-gap:40px;font-size:.92rem;color:var(--ink-2)}
+.src li{break-inside:avoid;margin-bottom:8px;line-height:1.42}
+.src li::marker{font-family:var(--f-mono);color:var(--red);font-weight:700}
+.src li:target{background:var(--red-soft)}
+.src .chk{color:var(--muted);font-size:.95rem;margin-top:8px}
+footer{border-top:2px solid var(--ink);padding-top:18px;margin-top:10px;font-size:.92rem;color:var(--muted)}
+footer p{margin:0 0 6px}
+footer b{color:var(--ink)}
+
+@media (max-width:1100px){
+  .readings{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rd:nth-child(4){padding-left:0;border-left:none}
+  .rd:nth-child(n+4){border-top:1px solid var(--line)}
+  .stories{grid-template-columns:minmax(0,1fr)}
+  .ppl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .blanket{max-width:560px}
+  .why,.stage-low{grid-template-columns:minmax(0,1fr)}
+  .pains{grid-template-columns:minmax(0,1fr)}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .pilot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pl:nth-child(3){padding-left:0;border-left:none}
+  .src ol{columns:1}
+  .wf-h{display:none}
+  .wf-r{grid-template-columns:minmax(0,1fr);padding:4px 0 10px}
+  .wf-c{display:none}
+  .wf-x{border-left:none;padding:0 12px 4px 16px}
+  .wf-n .ln{display:block}
+  .am-h{display:none}
+  .am-r{grid-template-columns:minmax(0,1fr) auto;padding:8px 0}
+  .am-r>div{padding:4px 14px}
+  .am-a{grid-column:1/-1;grid-row:1}
+  .am-r .am-a.rep{display:none}
+  .am-c{grid-column:1;grid-row:2}
+  .am-cap{grid-column:2;grid-row:2;align-self:start}
+  .am-v{grid-column:1/-1;grid-row:3}
+  .am-cap:before{content:"ceiling ";font:400 .86rem var(--f-sans);color:var(--muted)}
+}
+@media (max-width:560px){
+  body{font-size:16.5px}
+  .readings{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .rd:nth-child(n){padding-left:0;border-left:none;padding-right:10px}
+  .rd:nth-child(even){padding-left:12px;border-left:1px solid var(--line)}
+  .rd:nth-child(n+3){border-top:1px solid var(--line)}
+  .rd b{font-size:1.3rem}
+  .rd:last-child{grid-column:1/-1;padding-left:0;border-left:none}
+  .pn{grid-template-columns:minmax(0,1fr);gap:8px}
+  .pn .fig{display:flex;gap:12px;align-items:baseline}
+  .pn .fig span{margin-top:0}
+  .ppl{grid-template-columns:minmax(0,1fr)}
+  .pilot{grid-template-columns:minmax(0,1fr)}
+  .pl+.pl{padding-left:0;border-left:none;border-top:1px solid rgba(185,195,216,.35)}
+  .stamp{top:128px;right:12px;font-size:.8rem;padding:4px 8px}
+  .pn .fig b{flex:none;white-space:nowrap}
+  .pn .fig span{flex:1;min-width:0}
+  .brand small{display:none}
+  .go{width:100%;justify-content:center}
+  .beats button{width:40px;height:40px}
+  .sk{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important;transition:none!important} }
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Proven Autonomy</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../../explore/">Explore</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+<div class="w">
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="4" width="22" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="14" y1="4" x2="14" y2="24" stroke="currentColor" stroke-width="2"/><rect x="17" y="9" width="5" height="9" rx="1.5" fill="var(--red)"/></svg><div>Proven Autonomy <small>Capital markets · the limits book</small></div></div>
+  <button class="tbtn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+</header>
+
+<section class="hero" aria-labelledby="h1" style="border-top:none">
+  <div>
+    <p class="kick"><b>PA</b> Architecture concept · Whole capital markets group · Planning for 2027</p>
+    <h1 id="h1"><span class="n">4 million orders</span> in 45 minutes, to fill 212. <span class="h2l">Markets learned to put limits outside the machine. Who sets the limits on your AI agents?</span></h1>
+    <p class="deck">On 1 August 2012 one US market maker's automated router did exactly that, lost more than $460 million, and became the SEC's first case under the market access rule.<sup class="s"><a href="#s5">5</a></sup> Since then every broker with market access runs pre-trade limits it controls itself.<sup class="s"><a href="#s6">6</a></sup> Now AI agents are taking over post-trade work. FINRA's 2026 oversight report lists the risks of agents acting without human validation and beyond their intended authority,<sup class="s"><a href="#s1">1</a></sup> ESMA says the management body stays responsible whether a person or an AI tool decides,<sup class="s"><a href="#s4">4</a></sup> and Europe settles in one day from 11 October 2027.<sup class="s"><a href="#s9">9</a></sup> Most agents still carry one approval from launch day, so people click yes all night or the agent has a key to everything.</p>
+    <div class="answer">
+      <p>Proven Autonomy gives each agent a written mandate per action class and per market, enforced outside the agent like a pre-trade limit, widened only on settled evidence with named signatures, and tripped automatically the moment the record turns.</p>
+      <span class="tag">Proven per task. Scoped. Revocable.</span>
+    </div>
+    <p class="credit">An architecture concept by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+    <p class="note">Calderhay Capital Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+  </div>
+  <figure class="blanket" aria-label="The mandate most AI agents carry today">
+    <div class="bm">
+      <div class="bm-h"><span>Calderhay · Agent mandate</span><span>No. 0001</span></div>
+      <div class="bm-t">Settlement fails agent</div>
+      <dl>
+        <dt>Actions</dt><dd>all</dd>
+        <dt>Markets</dt><dd>all 15 countries</dd>
+        <dt>Limits</dt><dd class="x">none written</dd>
+        <dt>Hours</dt><dd>any</dd>
+        <dt>Evidence</dt><dd>a demo, once</dd>
+        <dt>Kill switch</dt><dd class="x">none</dd>
+      </dl>
+      <div class="bm-bars" aria-hidden="true">
+        <div class="bm-bar"><span>VALUE</span><i></i></div>
+        <div class="bm-bar"><span>RATE</span><i></i></div>
+        <div class="bm-bar"><span>DATA</span><i></i></div>
+      </div>
+      <div class="bm-sig"><span>Signed</span><i></i><em>launch committee, once</em></div>
+      <div class="stamp" aria-hidden="true">NO LIMITS<br>ON FILE</div>
+    </div>
+    <figcaption>The mandate most agents carry today: one approval at launch, every action, every market, no limit the agent can't argue with. Illustrative.</figcaption>
+  </figure>
+</section>
+<div class="readings" role="list" aria-label="Sourced figures and dates">
+  <div class="rd" role="listitem"><b>4,000,000+</b><span>orders in 45 minutes from one router, trying to fill 212 customer orders (2012)<sup class="s"><a href="#s5">5</a></sup></span></div>
+  <div class="rd" role="listitem"><b>9 Dec 2025</b><span>FINRA's 2026 oversight report flags agents acting without human validation<sup class="s"><a href="#s1">1</a>,<a href="#s2">2</a></sup></span></div>
+  <div class="rd" role="listitem"><b>30 May 2024</b><span>ESMA: decisions stay with the management body, whether people or AI take them<sup class="s"><a href="#s4">4</a></sup></span></div>
+  <div class="rd" role="listitem"><b>25 May 2026</b><span>IOSCO's final AI supervisory toolkit covers emerging agentic AI<sup class="s"><a href="#s8">8</a></sup></span></div>
+  <div class="rd" role="listitem"><b>11 Oct 2027</b><span>the EU, the UK and Switzerland move to T+1 settlement<sup class="s"><a href="#s9">9</a></sup></span></div>
+</div>
+
+<section aria-labelledby="h-wf">
+  <p class="sk"><b>01</b> The group's agent workforce</p>
+  <h2 id="h-wf">Eight AI agents, five business lines, fifteen countries and one acquisition</h2>
+  <p class="lead">Calderhay runs investment management, a broker-dealer, securities services, a wealth platform and private markets funds, with shared operations, compliance, finance, treasury and technology. In 2026 it bought Fenmarch Credit Partners, a private-credit manager in New York and London. These are the agents it runs, named by the job they do. Each bar shows the lines an agent works for; the red word marks the function that owns it. Each one holds a different level for every kind of action and every market.</p>
+  <div class="wf" id="wf" role="table" aria-label="Which business lines and markets each agent works in"></div>
+  <div class="wf-foot"><span><i></i>works for this line</span><span><i class="f"></i>works on Fenmarch's systems, as separate contexts</span><span>Codes are the markets or regimes where it holds mandates</span></div>
+  <p class="wf-note">No agent here sends orders or makes an investment decision. Trading algorithms have their own pre-trade controls and kill functionality, and portfolio managers decide what to buy. No agent gives advice to a client either: the wealth agent briefs advisers, and there is no action class for advice.</p>
+</section>
+
+<section aria-labelledby="h-st">
+  <p class="sk"><b>02</b> The signature view · the limits book</p>
+  <h2 id="h-st">Every agent holds a signed mandate per task and per market, with a kill switch on each card</h2>
+  <div class="why">
+    <p>Trading floors already work this way. A desk's mandate lists what it may trade, how much and when; pre-trade limits sit outside the trader under SEC Rule 15c3-5,<sup class="s"><a href="#s6">6</a></sup> and MiFID II's RTS 6 requires algorithmic traders to keep kill functionality that cancels unexecuted orders at once.<sup class="s"><a href="#s7">7</a></sup> Those rules govern orders. Proven Autonomy brings the same habits to back-office agents: one mandate card per action class and market, limits widened only on outcomes that have settled, signed by named people, and tripped by a trigger without waiting for anyone. Step through nine beats, or open any agent's pages and click a card, a ledger square or a kill switch.</p>
+    <div class="legend" aria-label="Levels and marks">
+      <span class="lg"><i class="l0">L0</i>Shadow</span>
+      <span class="lg"><i class="l1">L1</i>Draft</span>
+      <span class="lg"><i class="l2">L2</i>Supervised</span>
+      <span class="lg"><i class="l3">L3</i>Monitored</span>
+      <span class="lg"><i class="l4">L4</i>Exception-only</span>
+      <span class="lg"><i class="l5">L5</i>Delegated</span>
+      <span class="lg"><i class="sw">KS</i>Kill switch tripped</span>
+      <span class="lg"><i class="cv">v</i>New version, canary</span>
+    </div>
+  </div>
+  <div class="stage">
+    <canvas id="book" tabindex="0" role="img" aria-label="The Calderhay limits book. Index tabs along the top open each agent's pages. The left page shows one mandate card in full: the action class, the market, its level stamp, limit bars enforced by the gateway, a guarded kill switch, the track record ledger and the signatures. The right page lists the agent's mandate cards for every action class and market. A caption below follows the story beat by beat."></canvas>
+  </div>
+  <div class="ctl" aria-label="Animation controls">
+    <button class="b" id="bPrev" type="button">Back</button>
+    <button class="b pri" id="bPlay" type="button">Play</button>
+    <button class="b" id="bNext" type="button">Next</button>
+    <ol class="beats" id="beats" aria-label="Beats"></ol>
+  </div>
+  <div class="agents" id="agents"><span>Open an agent:</span></div>
+  <div class="stage-low">
+    <div class="cap" aria-live="polite"><span class="bn" id="capN"></span><h3 id="capT"></h3><p id="capP"></p></div>
+    <div class="insp" id="insp" aria-live="polite"></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-pn">
+  <p class="sk"><b>03</b> Where agents are being held back</p>
+  <h2 id="h-pn">Where agents are being held back in capital markets right now</h2>
+  <p class="lead">Ten pressures a group COO, CRO, CIO or head of operations will recognize, from supervisors and settlement cycles to recordkeeping and the business you just bought. Each names the action class, envelope, ceiling or rule that answers it, or says plainly where a person must always decide.</p>
+  <div class="pains">
+    <article class="pn"><div class="fig"><b>9 Dec 2025</b><span>FINRA's 2026 report adds a section on AI agents</span></div><div>
+      <h3>Agents acting without validation, beyond their authority</h3>
+      <p>FINRA's 2026 Annual Regulatory Oversight Report defines AI agents and lists their risks, starting with agents "acting autonomously without human validation and approval" and acting beyond their intended scope and authority. It asks firms where a person stays in the loop, how agent actions are tracked and which guardrails limit them.<sup class="s"><a href="#s1">1</a>,<a href="#s2">2</a></sup> Regulatory Notice 24-09 had already said in June 2024 that existing rules, supervision included, apply to gen AI.<sup class="s"><a href="#s3">3</a></sup></p>
+      <p class="wpa"><span class="cl">levels</span><strong>With Proven Autonomy:</strong> every action class has a level that says when a person looks, an envelope the agent can't widen, and a ledger line for every action. Written supervisory procedures can point at one policy file and one replayable record.</p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>30 May 2024</b><span>ESMA public statement on AI in investment services</span></div><div>
+      <h3>Responsibility stays with the management body</h3>
+      <p>ESMA's statement says firms' decisions remain the responsibility of management bodies whether people or AI-based tools take them, and expects records of AI use that cover decision processes, data sources, algorithms and changes over time.<sup class="s"><a href="#s4">4</a></sup></p>
+      <p class="wpa"><span class="cl">board</span><strong>With Proven Autonomy:</strong> every promotion names who signed it and on what evidence, and every model, prompt or tool change is a version event with a partial reset. Directors can see autonomy by task and market like any other risk.</p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>4m+ orders</b><span>in 45 minutes, to fill 212 customer orders (2012)</span></div><div>
+      <h3>Runaway automation and pre-trade controls</h3>
+      <p>In 2012 a US market maker's router sent more than 4 million orders in 45 minutes while trying to fill 212 customer orders, and the firm lost more than $460 million. It was the SEC's first case under Rule 15c3-5,<sup class="s"><a href="#s5">5</a></sup> adopted in November 2010, which requires brokers with market access to run pre-trade risk controls under their own direct and exclusive control.<sup class="s"><a href="#s6">6</a></sup></p>
+      <p class="wpa"><span class="cl">envelope</span><strong>With Proven Autonomy:</strong> the envelope is the same idea for back-office agents: value caps, rates, hours and data scope, checked by the gateway before anything runs. Twenty blocked attempts in seven days is itself a demotion trigger.</p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>11 Oct 2027</b><span>EU, UK and Switzerland move to T+1</span></div><div>
+      <h3>T+1 in Europe, after T+1 in the US</h3>
+      <p>The US moved to one-day settlement on 28 May 2024.<sup class="s"><a href="#s10">10</a></sup> The EU, the UK and Switzerland follow on 11 October 2027, and the FCA expects firms to be testing their amended processes during 2027.<sup class="s"><a href="#s9">9</a></sup> Night work that had a day of slack gets a few hours.</p>
+      <p class="wpa"><span class="cl">rule</span><strong>With Proven Autonomy:</strong> each market is its own context, so a market's move to T+1 is treated like a tool change. Settlement classes keep their level only after a canary on the new cycle with heavier sampling. Evidence earned on T+2 doesn't carry over by default.</p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>2.12%</b><span>average US CNS fail rate in July 2024, after T+1</span></div><div>
+      <h3>Settlement fails and cash penalties</h3>
+      <p>After the US switch, nearly 95% of trades were affirmed by the 21:00 ET cut-off, yet the July 2024 CNS fail rate averaged 2.12%, in line with T+2.<sup class="s"><a href="#s11">11</a></sup> EU depositories have charged cash penalties on failing instructions since 1 February 2022.<sup class="s"><a href="#s12">12</a></sup></p>
+      <p class="wpa"><span class="cl">window</span><strong>With Proven Autonomy:</strong> chasing a counterparty can climb quickly because its outcome settles within days. Raising a securities borrow to cover a fail costs money, so it is capped at L2: flagged and sampled borrows wait for a person.</p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>924,584</b><span>incorrect transaction reports behind one UK fine (2025)</span></div><div>
+      <h3>Reporting errors from a wrong setup</h3>
+      <p>EMIR Refit raised reportable fields from 129 to 203 in the EU on 29 April 2024, and the UK followed on 30 September 2024.<sup class="s"><a href="#s13">13</a>,<a href="#s20">20</a></sup> In August 2025 the FCA fined a broker £1,087,300 over 924,584 incorrect transaction reports caused by an incorrect system setup that went uncorrected.<sup class="s"><a href="#s14">14</a></sup></p>
+      <p class="wpa"><span class="cl cap">ceiling</span><strong>With Proven Autonomy:</strong> correcting a rejected field climbs on evidence from repository acceptance and later reconciliation. Telling a regulator about a reporting error is capped at L1, and a new field map is a tool change with a canary.</p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>67%</b><span>of asset-servicing errors put down to data issues (2025)</span></div><div>
+      <h3>Corporate actions</h3>
+      <p>The ValueExchange's 2025 asset-servicing study puts up to 67% of errors down to data issues, and voluntary events grew 49% in a year.<sup class="s"><a href="#s15">15</a></sup> One rights issue lands on funds, custody clients and wealth accounts, each with its own deadline.</p>
+      <p class="wpa"><span class="cl cap">ceiling</span><strong>With Proven Autonomy:</strong> turning a notice into the event record can climb; applying a default option is capped at L2; submitting an election for a client is capped at L1. A notice's window closes only when the payment or entitlement lands.</p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>$600m+</b><span>SEC recordkeeping penalties in fiscal 2024, against 70+ firms</span></div><div>
+      <h3>Every message an agent sends is a record</h3>
+      <p>In fiscal 2024 the SEC's recordkeeping cases produced more than $600 million in civil penalties against more than 70 firms, and about $2 billion since December 2021.<sup class="s"><a href="#s16">16</a></sup> A chase to a counterparty or a brief to an adviser is a business communication, whoever writes it.</p>
+      <p class="wpa"><span class="cl">envelope</span><strong>With Proven Autonomy:</strong> the envelope allows only approved, captured channels, such as the matching platform, payment messaging and recorded email. Every message carries its ledger entry, so the record and the reason travel together.</p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>17 Jan 2025</b><span>DORA applies across EU financial entities</span></div><div>
+      <h3>Resilience, and a model that can change under you</h3>
+      <p>Since 17 January 2025 DORA has required in-scope firms to keep a register of ICT third-party arrangements at entity and consolidated level.<sup class="s"><a href="#s17">17</a></sup> The model behind an agent is one of them, and its provider can ship a new version on its own schedule.</p>
+      <p class="wpa"><span class="cl">versions</span><strong>With Proven Autonomy:</strong> every grant records the model, prompt and tool versions that earned it. A new model drops one level and runs a canary, and the Oversight Desk can freeze any class or market at once.</p>
+    </div></article>
+    <article class="pn"><div class="fig"><b>$2.1tn</b><span>private credit assets and commitments, 2023 (IMF)</span></div><div>
+      <h3>Private credit, and the business you just bought</h3>
+      <p>Private credit grew to about $2.1 trillion of assets and undeployed commitments in 2023, by the IMF's estimate.<sup class="s"><a href="#s18">18</a></sup> In March 2025 the FCA's review of private-market valuation asked firms to handle conflicts better and keep valuation independent.<sup class="s"><a href="#s19">19</a></sup> Acquired managers arrive with their own loan systems, investor registers and spreadsheets.</p>
+      <p class="wpa"><span class="cl">context</span><strong>With Proven Autonomy:</strong> Fenmarch's pages in the limits book start blank. Its contexts begin at L0 or L1 and climb on their own outcomes. Valuations stay with the valuation committee, outside every agent's mandate.</p>
+    </div></article>
+  </div>
+</section>
+
+<section aria-labelledby="h-am">
+  <p class="sk"><b>04</b> The autonomy map</p>
+  <h2 id="h-am">Thirty action classes, 140 mandates, one limits book</h2>
+  <p class="mapnote">Today's level for 24 of the 30 action classes, three per agent, in every market where the agent works, the ceiling the class can never pass, and the envelope at its highest level in one line. All levels, limits and windows are illustrative. The L0 to L5 numbering echoes SAE J3016's driving-automation levels;<sup class="s"><a href="#s21">21</a></sup> here a level belongs to one action class in one market, is earned from verified outcomes and can be withdrawn.</p>
+  <div class="amap" id="amap" role="table" aria-label="Autonomy map: agent, action class, levels by market, ceiling and envelope"></div>
+  <div class="amkey"><span><span class="chip up">LDN <i style="background:var(--l3)">L3</i></span> promoted this quarter</span><span><span class="chip dn">HKG <i style="background:var(--l2)">L2</i></span> automatic demotion, earning back</span><span><span class="chip cv">EU <i style="background:var(--l3)">L3</i></span> restored after a model canary</span><span><span class="chip fen">FEN <i style="background:var(--l1)">L1</i></span> Fenmarch, a new context</span></div>
+</section>
+
+<section aria-labelledby="h-sto">
+  <p class="sk"><b>05</b> Three stories</p>
+  <h2 id="h-sto">A promotion, a tripped switch and a blank page</h2>
+  <p class="lead">Trade-break repairs widen in London, settlement chasing trips in Hong Kong in the same month, and the KYC agent meets Fenmarch. Each context carries its own evidence. Numbers are illustrative.</p>
+  <div class="stories">
+    <article class="st">
+      <span class="sk2">Promotion · Trade break repair agent</span>
+      <h3>London settlement-field repairs earn L3</h3>
+      <div class="chg"><b>L2 → L3</b><span>two named signatures</span></div>
+      <ol>
+        <li><b>Day 0</b>Repairs in London run at L2: settlement fields only, from the golden-source SSI store, up to $10m notional per trade. Flagged repairs and 10% of the rest wait for an analyst.</li>
+        <li><b>Days 1 to 64</b>2,380 repairs settle on their intended date and pass a 10-business-day window without a new break. 99.6% hold up; the 9 that broke again counted the day they did.</li>
+        <li><b>Reviews</b>Analysts edited 1.6% of sampled repairs and spent a median 52 seconds on each, so the agreement reflects real reading.</li>
+        <li><b>Board</b>The weekly Promotion Board checks the L3 bar: 2,000 settled, 60 days, 99.5% held up, no high-severity incident. Recommendation: one level up.</li>
+        <li><b>Signed</b>Head of Markets Operations, EMEA (autonomy owner) and Operational Risk Lead, Markets (risk approver).</li>
+        <li><b>Monday 06:00 London</b>The cap rises to $25m and 5% of repairs are reviewed after they run. New York already holds L3 on its own record; Frankfurt stays at L2.</li>
+      </ol>
+      <div class="sigs" aria-label="Signatures">
+        <div><svg viewBox="0 0 140 30" aria-hidden="true"><path d="M4 22 C14 4,20 26,30 14 S44 6,50 18 C56 26,62 8,70 12 S86 24,96 10 L110 16 C118 20,126 12,136 14"/></svg>Head of Markets Operations</div>
+        <div><svg viewBox="0 0 140 30" aria-hidden="true"><path d="M6 18 C12 8,18 8,22 18 S30 26,36 12 C40 4,48 22,58 16 S74 6,82 20 C88 26,98 10,108 14 S126 18,134 8"/></svg>Operational Risk Lead</div>
+      </div>
+    </article>
+    <article class="st dn">
+      <span class="sk2">Kill switch · Settlement fails agent</span>
+      <h3>Hong Kong chasing trips to L2</h3>
+      <div class="chg"><b>L3 → L2</b><span>automatic, no signature</span></div>
+      <ol>
+        <li><b>Three weeks before</b>A one-off market closure is announced. The group calendar picks it up for New York and London; the feed behind the agent's Hong Kong context does not.</li>
+        <li><b>Tuesday evening</b>The agent chases 46 counterparties to confirm settlement on the closed day, and they confirm.</li>
+        <li><b>07:38 HKT</b>The post-execution sample (5% at L3) and a jump in pending fails flag the pattern. An analyst confirms it and logs a high-severity incident: 19 trades have failed.</li>
+        <li><b>07:43:09 HKT</b>The severe-incident trigger fires. Hong Kong chasing falls to L2 at once; flagged and sampled chases wait for a person again.</li>
+        <li><b>Same minute</b>New York keeps L4; London and Frankfurt keep L3; Tokyo and Sydney stay at L2. Their evidence is their own.</li>
+        <li><b>Review by Friday</b>The Head of Settlements, APAC adds a gateway check: every value date must be a business day in the market's golden-source calendar. Hong Kong climbs back only on fresh settled evidence.</li>
+      </ol>
+    </article>
+    <article class="st nc">
+      <span class="sk2">New context · KYC refresh agent</span>
+      <h3>Fenmarch's pages start blank, then L1</h3>
+      <div class="chg"><b>LDN L3 ≠ FEN L1</b><span>trust doesn't transfer</span></div>
+      <ol>
+        <li><b>Joining</b>Fenmarch lends about $19bn to mid-sized companies from New York and London, on its own loan-administration system and investor register, with KYC files in PDFs and spreadsheets.</li>
+        <li><b>Grant</b>The agent holds L3 in London for requesting missing documents. For Fenmarch the Head of KYC Operations grants L1: it drafts, an analyst approves every request. Name-screening work starts at L0, in shadow.</li>
+        <li><b>Days 1 to 30</b>410 drafts. Analysts edit 11%: borrower groups with layers of holding companies, feeder-fund investors, document types the group never saw.</li>
+        <li><b>Board</b>Hold at L1. L2 needs 1,000 settled requests over 30 days with 95% approved unedited, and Fenmarch's file-review results don't feed the ledger yet. No outcome feed, no climb.</li>
+        <li><b>Ceiling</b>Changing a client's risk rating stays at L1 group-wide, by policy of the Group Head of Financial Crime Compliance.</li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="h-pp">
+  <p class="sk"><b>06</b> The people side</p>
+  <h2 id="h-pp">Who signs the mandates, who reads the samples, who runs the gateway</h2>
+  <p class="lead">Some of these titles are new and still settling across the industry. The responsibilities are what matter. Liability stays with the firm at every level; the ladder only changes who reviews and when.</p>
+  <div class="ppl">
+    <div class="pp"><span class="rk">Signs promotions</span><h3>The Promotion Board</h3><p>Meets weekly and after every incident: the autonomy owner of each class, Operational Risk as second line, Compliance, and Model Risk Management. Internal audit attends and can replay any decision from the ledger. L3 and above need two named signatures; L5 adds an executive sponsor.</p></div>
+    <div class="pp"><span class="rk">One per action class</span><h3>Autonomy owners</h3><p>The leaders who already own the process: the heads of markets operations, settlements, asset servicing, KYC operations, regulatory reporting, collateral and production services, and the head of advice standards in Wealth. They set contexts, envelopes and ceilings and review every automatic demotion by its deadline.</p></div>
+    <div class="pp"><span class="rk">Second line</span><h3>Risk approvers</h3><p>Operational Risk co-signs every promotion to L3 and above and owns the severity scale, so a "high" incident means the same thing in custody as in the broker-dealer.</p></div>
+    <div class="pp"><span class="rk">The Oversight Desk</span><h3>Reviewers</h3><p>Settlement analysts, corporate-actions specialists, KYC analysts and reporting analysts in London, New York, Luxembourg, Hong Kong and Singapore. They decide at L1 and review samples above it. Their edit rates and review times keep the evidence honest and are never used to rank them.</p></div>
+    <div class="pp"><span class="rk">New role</span><h3>AI Agent Manager</h3><p>Looks after a group of agents the way a desk head looks after a team: watches the Oversight Desk, makes sure sampled reviews get done across time zones, investigates every tripped switch and proposes new action classes.</p></div>
+    <div class="pp"><span class="rk">New roles</span><h3>AgentOps engineer, forward deployed engineer</h3><p>An AgentOps engineer runs the gateway that enforces envelopes, the ledger pipeline, the outcome feeds from settlement and repositories, and canaries. A forward deployed engineer works inside a team, say corporate actions in Luxembourg, for the first weeks, turns real work into action classes, contexts and verification windows, then hands over.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ed">
+  <p class="sk"><b>07</b> Edges, honestly</p>
+  <h2 id="h-ed">Where this gets hard in capital markets</h2>
+  <p class="lead">Proven Autonomy makes the evidence easier to produce. It doesn't make a firm compliant with any rule by itself, and some classes will never climb.</p>
+  <div class="edges">
+    <div class="ed"><h3><span>1</span>Rare and severe beats volume</h3><p>A runaway event may come once in a decade, and no count of good outcomes proves it won't. Anything that changes a trade's price or quantity, moves client assets outside agreed limits, or speaks for the firm to a regulator keeps a ceiling at L1.</p></div>
+    <div class="ed"><h3><span>2</span>Windows run from hours to months</h3><p>A chase settles in a day. A reporting correction is proven only when the repository's reconciliation agrees, and a corporate action only when the payment lands, sometimes weeks later. Those classes climb slowly, and ambiguous outcomes are never counted as good.</p></div>
+    <div class="ed"><h3><span>3</span>Every market is different, and T+1 resets them</h3><p>Calendars, cut-offs, partial settlement and penalty regimes differ by market, so trust rarely transfers. The move to T+1 in Europe will put many settlement contexts through a canary at the same time, and reviewers need capacity for it.</p></div>
+    <div class="ed"><h3><span>4</span>Some decisions stay with a person by rule or policy</h3><p>Advice to clients, elections on a client's behalf, valuations, risk ratings and suspicious-activity decisions. The ceiling is the answer, and the agent's job there is a better case file.</p></div>
+    <div class="ed"><h3><span>5</span>Reviewers tire, especially overnight</h3><p>T+1 pushes reviews into the night in New York and early morning in Asia. Three-second approvals are weak evidence, and an agent that hands every hard case to a person looks flawless. The desk watches review time, edit rate and hand-over rate together. And where the gateway can't sit in front of a licensed vendor platform, the class waits at L1.</p></div>
+  </div>
+</section>
+
+<p class="rel"><b>Related.</b> Same company, the other architecture: <a href="https://muthu4all.github.io/compile-once-enterprise/industries/capital-markets/" target="_blank" rel="noopener">how Compile-Once builds the capsules these agents call</a>.</p>
+
+<section class="cta" aria-labelledby="h-cta">
+  <p class="sk"><b>08</b> For capital markets leaders</p>
+  <h2 id="h-cta">Which of your agents should be at L3 by next year?</h2>
+  <p class="lead">Bring one agent you already run. In eight weeks you can see which of its tasks have earned more room, on evidence your risk function and your supervisor can replay. An illustrative first pilot:</p>
+  <div class="pilot">
+    <div class="pl"><b>Weeks 1–2</b><h3>One agent, one market</h3><p>Say settlement fails in London. Split its work into 3 to 5 action classes with owners, ceilings, verification windows and envelopes.</p></div>
+    <div class="pl"><b>Weeks 3–4</b><h3>Limits outside the agent</h3><p>Enforce the envelope in the gateway or tool layer, start the hash-chained ledger and wire the outcome feeds from settlement.</p></div>
+    <div class="pl"><b>Weeks 5–6</b><h3>Sampling floor and desk</h3><p>Set the sampling floor, open the Oversight Desk and start measuring edit rates and review times.</p></div>
+    <div class="pl"><b>Weeks 7–8</b><h3>First Promotion Board</h3><p>Decide on settled evidence. Measure approval time, edit rates, settled outcomes and blocked attempts against today.</p></div>
+  </div>
+  <div class="go-row">
+    <a class="go" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn <span aria-hidden="true">↗</span></a>
+    <span>A working session on one of your agents. No slides needed.</span>
+  </div>
+</section>
+
+<section class="src" aria-labelledby="h-src">
+  <h2 id="h-src">Sources</h2>
+  <p class="chk">Checked December 2026. Company names, people, the animation's numbers, the stories and the pilot are illustrative.</p>
+  <ol>
+    <li id="s1"><a href="https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai" target="_blank" rel="noopener">FINRA: 2026 Annual Regulatory Oversight Report, GenAI: Continuing and Emerging Trends (AI agents)</a></li>
+    <li id="s2"><a href="https://www.finra.org/media-center/newsreleases/2025/finra-publishes-2026-regulatory-oversight-report-empower-member-firm" target="_blank" rel="noopener">FINRA: FINRA Publishes 2026 Regulatory Oversight Report (9 December 2025)</a></li>
+    <li id="s3"><a href="https://www.finra.org/rules-guidance/notices/24-09" target="_blank" rel="noopener">FINRA: Regulatory Notice 24-09, regulatory obligations when using gen AI and LLMs (June 2024)</a></li>
+    <li id="s4"><a href="https://www.esma.europa.eu/sites/default/files/2024-05/ESMA35-335435667-5924__Public_Statement_on_AI_and_investment_services.pdf" target="_blank" rel="noopener">ESMA: Public Statement on AI and investment services (30 May 2024)</a></li>
+    <li id="s5"><a href="https://www.sec.gov/news/press-release/2013-222" target="_blank" rel="noopener">US SEC: press release 2013-222, first enforcement action under the market access rule</a></li>
+    <li id="s6"><a href="https://www.federalregister.gov/documents/2010/11/15/2010-28303/risk-management-controls-for-brokers-or-dealers-with-market-access" target="_blank" rel="noopener">Federal Register: Risk Management Controls for Brokers or Dealers With Market Access, Rule 15c3-5 (adopted November 2010)</a></li>
+    <li id="s7"><a href="https://eur-lex.europa.eu/eli/reg/2017/589/oj" target="_blank" rel="noopener">EUR-Lex: Commission Delegated Regulation (EU) 2017/589 (RTS 6), Article 12, kill functionality</a></li>
+    <li id="s8"><a href="https://www.regulationtomorrow.com/2026/05/iosco-final-report-supervisory-toolkit-for-ai-use-in-capital-markets/" target="_blank" rel="noopener">Regulation Tomorrow: IOSCO final report, Supervisory Toolkit for AI use in Capital Markets (25 May 2026)</a></li>
+    <li id="s9"><a href="https://www.fca.org.uk/markets/about-t1-settlement" target="_blank" rel="noopener">FCA: About T+1 settlement (UK, EU and Switzerland, 11 October 2027)</a></li>
+    <li id="s10"><a href="https://www.sec.gov/exams/educationhelpguidesfaqs/t1-faq" target="_blank" rel="noopener">US SEC: Shortening the securities transaction settlement cycle, FAQ (compliance date 28 May 2024)</a></li>
+    <li id="s11"><a href="https://www.dtcc.com/news/2024/september/12/sifma-ici-and-dtcc-release-t1-after-action-report" target="_blank" rel="noopener">DTCC: SIFMA, ICI and DTCC release T+1 After Action Report (12 September 2024)</a></li>
+    <li id="s12"><a href="https://www.esma.europa.eu/esmas-activities/markets-and-infrastructure/central-securities-depositories" target="_blank" rel="noopener">ESMA: Central Securities Depositories, settlement discipline (cash penalties since 1 February 2022)</a></li>
+    <li id="s13"><a href="https://www.bloomberg.com/professional/insights/regulation/emir-refit-its-rts" target="_blank" rel="noopener">Bloomberg Professional: EMIR Refit ITS/RTS, reporting from 29 April 2024 (129 to 203 fields)</a></li>
+    <li id="s14"><a href="https://www.fca.org.uk/news/press-releases/fca-fines-sigma-broking-limited-transaction-reporting-failures" target="_blank" rel="noopener">FCA: press release on a fine for transaction reporting failures (1 August 2025)</a></li>
+    <li id="s15"><a href="https://thevalueexchange.foleon.com/2026/cx25-broadening-asset-servicing-today/key-findings" target="_blank" rel="noopener">The ValueExchange: CX25, Broadening asset servicing today, key findings</a></li>
+    <li id="s16"><a href="https://www.sec.gov/newsroom/press-releases/2024-186" target="_blank" rel="noopener">US SEC: press release 2024-186, enforcement results for fiscal year 2024</a></li>
+    <li id="s17"><a href="https://eba.europa.eu/activities/direct-supervision-and-oversight/digital-operational-resilience-act/preparation-dora-application" target="_blank" rel="noopener">EBA: Preparations for reporting of DORA registers of information (DORA applicable from 17 January 2025)</a></li>
+    <li id="s18"><a href="https://www.imf.org/en/Blogs/Articles/2024/04/08/fast-growing-usd2-trillion-private-credit-market-warrants-closer-watch" target="_blank" rel="noopener">IMF: Fast-Growing $2 Trillion Private Credit Market Warrants Closer Watch (April 2024)</a></li>
+    <li id="s19"><a href="https://www.fca.org.uk/publications/multi-firm-reviews/private-market-valuation-practices" target="_blank" rel="noopener">FCA: Private market valuation practices, multi-firm review (March 2025)</a></li>
+    <li id="s20"><a href="https://www.sidley.com/en/insights/newsupdates/2024/02/2024-european-market-infrastructure-regulation-refit" target="_blank" rel="noopener">Sidley: 2024 EMIR Refit (EU 29 April 2024, UK 30 September 2024)</a></li>
+    <li id="s21"><a href="https://saemobilus.sae.org/content/j3016_202104" target="_blank" rel="noopener">SAE International: J3016, Taxonomy and Definitions for Terms Related to Driving Automation Systems</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p><b>Proven Autonomy</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></p>
+  <p>Calderhay Capital Group is a fictional composite. Industry facts are sourced; company figures are illustrative. Figures marked illustrative are examples, not measurements.</p>
+  <p>Proven Autonomy is an architecture concept, not a product or a standard.</p>
+</footer>
+</div>
+<script>
+(()=>{
+"use strict";
+/* ---------- data: every figure here is illustrative ---------- */
+const LVN=['Shadow','Draft','Supervised','Monitored','Exception-only','Delegated'];
+const REVIEW=['every case decided by a person','100% wait for a person','10% wait for a person, plus every flag','5% reviewed after it runs','2% reviewed after, plus a monthly review','0.5% reviewed after, never zero'];
+const HOURS=['staffed hours',[7,19],[7,19],[5,22],[0,24],[0,24]];
+const CTX={NY:'New York',LDN:'London',FRA:'Frankfurt',HKG:'Hong Kong',TYO:'Tokyo',SYD:'Sydney',LUX:'Luxembourg',DUB:'Dublin',ZRH:'Zurich',SGP:'Singapore',JNB:'Johannesburg',DXB:'Dubai',SAO:'São Paulo',MUM:'Mumbai',FEN:'Fenmarch',EU:'EU EMIR',UK:'UK EMIR',MIFIR:'EU MiFIR',CAT:'US CAT',ASIC:'Australia ASIC',NYDC:'New York data center',LNDC:'London data center',SGDC:'Singapore data center'};
+const CTXL={NY:'NY',LDN:'LDN',FRA:'FRA',HKG:'HKG',TYO:'TYO',SYD:'SYD',LUX:'LUX',DUB:'DUB',ZRH:'ZRH',SGP:'SGP',JNB:'JNB',DXB:'DXB',SAO:'SAO',MUM:'MUM',FEN:'FEN',EU:'EU',UK:'UK',MIFIR:'MiFIR',CAT:'CAT',ASIC:'ASIC',NYDC:'NY DC',LNDC:'LN DC',SGDC:'SG DC'};
+const LINES=[['IM','Investment Mgmt'],['MK','Markets'],['SS','Securities Services'],['WL','Wealth'],['PM','Private Markets'],['GF','Group functions'],['FEN','Fenmarch']];
+const NOT=null;
+const AG=[
+{id:'tb',tab:'Trade breaks',name:'Trade break repair agent',owner:'Head of Markets Operations',ownLine:'GF',ownName:'Group Operations',lines:['IM','MK','GF','FEN'],job:'Repairs the static data behind unsettled trades and re-matches allocations.',ctx:['NY','LDN','FRA','HKG','FEN'],cls:[
+ {id:'tb1',s:'Repair a settlement field',n:'Repair a settlement field on an unsettled trade',cap:4,lv:{NY:3,LDN:3,FRA:2,HKG:2,FEN:0},val:['proposes only','drafts; an analyst approves','up to $10m notional','up to $25m notional','up to $50m notional','up to $100m notional'],rate:['','40 an hour','120 an hour','300 an hour','600 an hour','any'],scope:'SSI and place-of-settlement fields only, read from the golden-source SSI store; reversible before settlement',win:'settles on the intended date, then 10 business days with no new break',map:1},
+ {id:'tb2',s:'Re-match an allocation',n:'Re-match an allocation to its block trade',cap:4,lv:{NY:3,LDN:2,FRA:2,HKG:1,FEN:NOT},val:['proposes only','drafts; an analyst approves','up to $5m an allocation','up to $20m','up to $40m','up to $80m'],rate:['','40 an hour','100 an hour','250 an hour','500 an hour','any'],scope:'allocations from the order system; quantities must add up to the block exactly',win:'settles on the intended date; no client query in 10 business days',map:1},
+ {id:'tb3',s:'Write off a cash break',n:'Write off a small residual cash break',cap:2,lv:{NY:2,LDN:2,FRA:1,HKG:1,FEN:NOT},val:['proposes only','drafts; a supervisor approves','up to $500 a break, $5,000 a day'],rate:['','20 an hour','60 an hour'],scope:'cash breaks older than 30 days, with the evidence attached',win:'month-end P&L review finds no reversal'},
+ {id:'tb4',s:'Amend price or quantity',n:'Amend a trade\'s price or quantity',cap:1,lv:{NY:1,LDN:1,FRA:1,HKG:1,FEN:NOT},val:['proposes only','drafts the amendment; middle office decides'],rate:['','30 an hour'],scope:'drafts the amendment and its evidence; never books it',win:'no client dispute in 30 days',map:1}]},
+{id:'sf',tab:'Settlement fails',name:'Settlement fails agent',owner:'Head of Settlements',ownLine:'GF',ownName:'Group Operations',lines:['IM','MK','SS','GF'],job:'Chases what stops a trade settling on T+1 and prepares the fixes.',ctx:['NY','LDN','FRA','HKG','TYO','SYD'],cls:[
+ {id:'sf1',s:'Chase a counterparty',n:'Chase a counterparty for a missing allocation or affirmation',cap:4,lv:{NY:4,LDN:3,FRA:3,HKG:2,TYO:2,SYD:2},val:['proposes only','drafts; an analyst sends','trades up to $25m','trades up to $50m','trades up to $100m','any trade size'],rate:['','40 an hour','150 an hour','400 an hour','900 an hour','any'],scope:'matching platform and recorded email only; trade, SSI and calendar data read-only',win:'the trade settles on its intended date',map:1},
+ {id:'sf2',s:'Request a partial',n:'Request partial settlement or shape a delivery',cap:3,lv:{NY:2,LDN:2,FRA:3,HKG:1,TYO:1,SYD:NOT},val:['proposes only','drafts; an analyst approves','up to $20m a delivery','up to $50m a delivery'],rate:['','20 an hour','60 an hour','150 an hour'],scope:'markets that allow partials; client opt-in on file',win:'the remaining quantity settles within 2 business days',map:1},
+ {id:'sf3',s:'Raise a borrow',n:'Raise a securities borrow to cover a fail',cap:2,lv:{NY:2,LDN:1,FRA:1,HKG:1,TYO:1,SYD:1},val:['proposes only','drafts; a person books it','up to $5m, 3-day term'],rate:['','10 an hour','30 an hour'],scope:'approved lenders and the agreed fee grid only',win:'returned on time, fee inside the grid',map:1},
+ {id:'sf4',s:'Allocate a CSDR penalty',n:'Allocate a CSDR cash penalty to the client or desk',cap:3,lv:{NY:NOT,LDN:NOT,FRA:2,HKG:NOT,TYO:NOT,SYD:NOT},val:['proposes only','drafts','up to $2,000 a penalty','up to $10,000 a penalty'],rate:['','50 an hour','200 an hour','500 an hour'],scope:'penalty reports from the depository; allocation rules on file',win:'the monthly penalty cycle closes with no dispute'}]},
+{id:'ca',tab:'Corporate actions',name:'Corporate-actions notice agent',owner:'Head of Asset Servicing',ownLine:'SS',ownName:'Securities Services',lines:['IM','SS','WL'],job:'Turns issuer and depository notices into events and tells holders in time.',ctx:['LUX','DUB','ZRH','SGP','JNB'],cls:[
+ {id:'ca1',s:'Record a notice',n:'Turn an issuer or depository notice into the event record',cap:4,lv:{LUX:3,DUB:3,ZRH:2,SGP:2,JNB:1},val:['proposes only','drafts; a specialist approves','mandatory events only','mandatory and voluntary events','any event type','any event type'],rate:['','30 an hour','80 an hour','200 an hour','400 an hour','any'],scope:'depository and issuer notices; writes the event record, never client positions',win:'the payment or entitlement lands as recorded',map:1},
+ {id:'ca2',s:'Notify holders',n:'Notify holders of an elective event and its deadline',cap:3,lv:{LUX:2,DUB:2,ZRH:2,SGP:1,JNB:1},val:['proposes only','drafts; a specialist sends','up to 500 holders an event','up to 5,000 holders an event'],rate:['','10 events a day','40 events a day','100 events a day'],scope:'approved templates; custody, fund and wealth holders from the position record',win:'no missed deadline or complaint by the payment date',map:1},
+ {id:'ca3',s:'Apply the default',n:'Apply the default option when no election arrives',cap:2,lv:{LUX:2,DUB:1,ZRH:1,SGP:1,JNB:1},val:['proposes only','drafts; a specialist approves','default as published, before the deadline'],rate:['','10 a day','40 a day'],scope:'the published default only; never where the client has a standing instruction',win:'payment date passes with no client claim'},
+ {id:'ca4',s:'Elect for a client',n:'Submit an election on a client\'s behalf',cap:1,lv:{LUX:1,DUB:1,ZRH:1,SGP:1,JNB:1},val:['proposes only','prepares it; the client or portfolio manager decides'],rate:['','as received'],scope:'prepares the instruction and the deadline; a person submits it',win:'the entitlement matches the instruction',map:1}]},
+{id:'ky',tab:'KYC refresh',name:'Institutional KYC refresh agent',owner:'Head of KYC Operations',ownLine:'GF',ownName:'Compliance',lines:['MK','SS','PM','GF','FEN'],job:'Keeps institutional client files current between periodic reviews.',ctx:['LDN','NY','LUX','SGP','DXB','FEN'],cls:[
+ {id:'ky1',s:'Request documents',n:'Request missing or expired documents from a client',cap:4,lv:{LDN:3,NY:3,LUX:2,SGP:2,DXB:1,FEN:1},val:['proposes only','drafts; an analyst approves','up to 200 requests a day','up to 600 a day','up to 1,500 a day','any'],rate:['','20 an hour','60 an hour','150 an hour','300 an hour','any'],scope:'approved templates; client contacts on file only',win:'document received and accepted at quality review within 30 days',map:1},
+ {id:'ky2',s:'Refresh registry data',n:'Refresh LEI and company-registry data in the client file',cap:4,lv:{LDN:3,NY:2,LUX:3,SGP:2,DXB:1,FEN:1},val:['proposes only','drafts; an analyst approves','LEI and registry fields','plus ownership from official registries','any registry field','any'],rate:['','30 an hour','100 an hour','250 an hour','500 an hour','any'],scope:'LEI and official registries only; never deletes data',win:'the next quality review finds no error, 60 days',map:1},
+ {id:'ky3',s:'Clear a screening alert',n:'Clear a name-screening alert as a false positive',cap:1,lv:{LDN:1,NY:1,LUX:1,SGP:1,DXB:1,FEN:0},val:['proposes only','prepares the case; an analyst decides'],rate:['','as received'],scope:'screening alerts with the list data read-only',win:'quality-assurance sample confirms, 90 days',map:1},
+ {id:'ky4',s:'Change a risk rating',n:'Change a client\'s risk rating',cap:1,lv:{LDN:1,NY:1,LUX:1,SGP:1,DXB:1,FEN:0},val:['proposes only','prepares the case; an analyst decides'],rate:['','as received'],scope:'drafts the rationale and evidence only',win:'quality-assurance sample confirms, 90 days'}]},
+{id:'rr',tab:'Reg reporting',name:'Regulatory reporting corrections agent',owner:'Head of Regulatory Reporting',ownLine:'GF',ownName:'Finance and Regulatory Reporting',lines:['IM','MK','GF'],job:'Fixes rejected and mismatched trade and transaction reports.',ctx:['EU','UK','MIFIR','CAT','ASIC'],cls:[
+ {id:'rr1',s:'Correct a rejected field',n:'Correct a rejected field and resubmit the report',cap:4,lv:{EU:3,UK:3,MIFIR:2,CAT:2,ASIC:2},val:['proposes only','drafts; an analyst submits','up to 300 corrections a day','up to 1,000 a day','up to 3,000 a day','any'],rate:['','30 an hour','80 an hour','200 an hour','400 an hour','any'],scope:'rejected reports only; fields mapped to the trade record',win:'accepted, and matched at the next reconciliation within 10 business days',map:1},
+ {id:'rr2',s:'Pair and match',n:'Pair and match reports with the counterparty\'s',cap:3,lv:{EU:2,UK:2,MIFIR:NOT,CAT:NOT,ASIC:1},val:['proposes only','drafts; an analyst approves','up to 500 pairs a day','up to 1,500 a day'],rate:['','40 an hour','100 an hour','250 an hour'],scope:'repository reconciliation files only',win:'the pair holds through two reconciliations',map:1},
+ {id:'rr3',s:'Backload a report',n:'Backload a late or missing report',cap:2,lv:{EU:2,UK:1,MIFIR:1,CAT:1,ASIC:1},val:['proposes only','drafts; an analyst submits','up to 50 reports a day'],rate:['','10 an hour','20 an hour'],scope:'gaps found by the completeness check',win:'accepted with no regulator query in 30 days'},
+ {id:'rr4',s:'Notify a regulator',n:'Tell a regulator about a reporting error',cap:1,lv:{EU:1,UK:1,MIFIR:1,CAT:1,ASIC:1},val:['proposes only','drafts the notice; Compliance sends it'],rate:['','as needed'],scope:'drafts the notification and its evidence only',win:'no follow-up query from the regulator',map:1}]},
+{id:'rb',tab:'Research briefs',name:'Research brief agent for advisers',owner:'Head of Advice Standards, Wealth',ownLine:'WL',ownName:'Wealth',lines:['WL'],job:'Summarizes house research for advisers. It never advises a client.',ctx:['LDN','ZRH','DXB','SGP','SAO','MUM'],cls:[
+ {id:'rb1',s:'Summarize research',n:'Summarize house research for an adviser\'s brief',cap:4,lv:{LDN:3,ZRH:3,DXB:2,SGP:2,SAO:1,MUM:1},val:['proposes only','drafts; the research desk approves','house research, advisers only','plus market commentary','any approved source','any'],rate:['','10 briefs a day','40 a day','120 a day','300 a day','any'],scope:'house research and approved data; advisers only, never clients',win:'no correction from the research desk in 14 days',map:1},
+ {id:'rb2',s:'Flag rated holdings',n:'Flag client holdings hit by a rating change, to the adviser',cap:3,lv:{LDN:2,ZRH:2,DXB:1,SGP:2,SAO:1,MUM:1},val:['proposes only','drafts; an adviser approves','up to 300 flags a day','up to 1,000 a day'],rate:['','20 an hour','60 an hour','150 an hour'],scope:'rating changes against advisers\' books, read-only',win:'the adviser confirms the flag was right within 14 days',map:1},
+ {id:'rb3',s:'Draft a client note',n:'Draft a client note for the adviser to send',cap:1,lv:{LDN:1,ZRH:1,DXB:1,SGP:1,SAO:1,MUM:1},val:['proposes only','drafts; the adviser edits, signs and sends'],rate:['','as asked'],scope:'suitability and the advice stay with the adviser',win:'compliance review sample, 30 days',map:1}]},
+{id:'mc',tab:'Margin calls',name:'Collateral margin-call agent',owner:'Head of Collateral Management',ownLine:'GF',ownName:'Treasury',lines:['IM','MK','GF','FEN'],job:'Calculates, issues and agrees margin calls inside agreed thresholds.',ctx:['NY','LDN','FRA','TYO','FEN'],cls:[
+ {id:'mc1',s:'Issue a margin call',n:'Issue a margin call inside the agreed threshold',cap:4,lv:{NY:3,LDN:3,FRA:2,TYO:2,FEN:0},val:['proposes only','drafts; an analyst sends','up to $5m a call','up to $20m a call','up to $50m a call','any'],rate:['','20 an hour','60 an hour','150 an hour','300 an hour','any'],scope:'agreements and thresholds on file; prices from the golden source',win:'call agreed and settled with no dispute in 5 business days',map:1},
+ {id:'mc2',s:'Agree a call',n:'Agree a counterparty\'s call within tolerance',cap:3,lv:{NY:2,LDN:2,FRA:2,TYO:1,FEN:NOT},val:['proposes only','drafts; an analyst agrees','difference under 2% and $1m','difference under 5% and $5m'],rate:['','20 an hour','60 an hour','150 an hour'],scope:'counterparty calls with the valuation evidence attached',win:'collateral moves on time with no later dispute',map:1},
+ {id:'mc3',s:'Substitute collateral',n:'Substitute collateral from the eligible schedule',cap:2,lv:{NY:1,LDN:1,FRA:1,TYO:1,FEN:NOT},val:['proposes only','drafts; an analyst approves','up to $10m a substitution'],rate:['','5 an hour','15 an hour'],scope:'eligible collateral schedule only',win:'no shortfall at the next valuation',map:1}]},
+{id:'it',tab:'IT operations',name:'IT operations agent',owner:'Head of Production Services',ownLine:'GF',ownName:'Technology',lines:['IM','MK','SS','WL','PM','GF'],job:'Keeps overnight batches, feeds and reference data running for every line.',ctx:['NYDC','LNDC','SGDC'],cls:[
+ {id:'it1',s:'Restart a batch job',n:'Restart a failed overnight batch job',cap:4,lv:{NYDC:4,LNDC:3,SGDC:3},val:['proposes only','drafts; an engineer runs it','one restart a job a night','two restarts','three restarts, any runbook job','any'],rate:['','5 an hour','10 an hour','20 an hour','40 an hour','any'],scope:'jobs in the runbook; never inside a settlement cut-off window',win:'job completes and downstream checks pass within 24 hours',map:1},
+ {id:'it2',s:'Fail over a feed',n:'Fail over a market-data feed handler',cap:3,lv:{NYDC:2,LNDC:2,SGDC:2},val:['proposes only','drafts; an engineer runs it','to the pre-approved standby only','to any approved standby'],rate:['','2 an hour','4 an hour','6 an hour'],scope:'pre-approved standby handlers only',win:'no stale prices downstream within 24 hours'},
+ {id:'it3',s:'Load a calendar update',n:'Load a holiday-calendar update into reference data',cap:2,lv:{NYDC:2,LNDC:2,SGDC:1},val:['proposes only','drafts; a data steward approves','signed notices; a person checks closures'],rate:['','as published','as published'],scope:'signed exchange and depository notices only; any new closure day waits for a person',win:'no mis-dated instruction or fail caused, 30 days',map:1},
+ {id:'it4',s:'Change an entitlement',n:'Change a production access entitlement',cap:1,lv:{NYDC:1,LNDC:1,SGDC:1},val:['proposes only','drafts; access management decides'],rate:['','as requested'],scope:'drafts the change and the approval trail only',win:'access review confirms, 90 days',map:1}]}
+];
+const AGI={};AG.forEach((a,i)=>{AGI[a.id]=i;a.cls.forEach(c=>{c.ag=a})});
+function cls(id){for(const a of AG)for(const c of a.cls)if(c.id===id)return c}
+let GRANTS=0,CTXS=new Set();AG.forEach(a=>a.cls.forEach(c=>a.ctx.forEach(x=>{if(c.lv[x]!=null){GRANTS++;CTXS.add(x)}})));
+
+/* ---------- beats ---------- */
+const BEATS=[
+ {ag:'sf',c:'sf1',x:'HKG',alt:'today',dur:8000,t:'Today: one yes at launch',p:'Each of Calderhay\'s agents went live with one approval for everything. Some wait for a person on every action, so analysts click approve thousands of times a night in a median four seconds. Others were given wide access because the queue was too long. Neither says which tasks an agent has earned, in which market, on which model.'},
+ {ag:'tb',c:'tb1',x:'LDN',dur:7500,t:'A mandate per task and market, enforced outside the agent',p:'The trade break repair agent\'s work splits into four action classes across five markets, each with its own card: a level, limits and an owner. The gateway checks every action against its card before it runs. Here a repair on a $40m trade meets the $10m cap at L2, is blocked and is recorded. The agent can\'t widen its card or argue with it.'},
+ {ag:'tb',c:'tb1',x:'LDN',dur:7500,t:'The ledger fills, and good news waits for the window',p:'Every repair goes into the Track Record Ledger. It counts as held only when the trade settles on its intended date and ten business days pass without a new break. Bad news counts the day it arrives. After 64 days London has 2,380 settled repairs, and 99.6% held up.'},
+ {ag:'tb',c:'tb1',x:'LDN',dur:8000,t:'Promotion: London repairs earn L3, with two signatures',p:'The weekly Promotion Board checks the L3 bar: 2,000 settled, 60 days, 99.5% held up, no high-severity incident. It recommends one level up. The Head of Markets Operations, EMEA and the Operational Risk Lead sign. The cap rises from $10m to $25m and reviews move to a 5% sample after the action runs. Frankfurt stays at L2 on its own record.'},
+ {ag:'sf',c:'sf1',x:'HKG',dur:8000,t:'The kill switch trips in Hong Kong, and only there',p:'A one-off market closure never reached the calendar behind the agent\'s Hong Kong context. It chased 46 counterparties to settle on a closed day, and 19 trades failed. The post-execution sample caught the pattern, and at 07:43:09 the severe-incident trigger dropped Hong Kong chasing from L3 to L2. Nobody had to sign. Every other market kept its level.'},
+ {ag:'rr',c:'rr1',x:'EU',dur:8500,t:'A new model version starts one level down',p:'The reporting corrections agent moves to a new model. EU EMIR corrections step down from L3 to L2, and the new version takes 5% of corrections as a canary for 14 days and 500 corrections, with three times the usual sampling. Its corrections are accepted and match at reconciliation, so L3 is restored. The old version\'s record was never handed over by default.'},
+ {ag:'ky',c:'ky1',x:'FEN',dur:8000,t:'Fenmarch\'s pages start blank',p:'The acquired private-credit manager joins the book with no mandates. The KYC refresh agent holds L3 in London for document requests; in Fenmarch it starts at L1, drafting while analysts approve, and name screening starts in shadow. Trust earned in one context doesn\'t transfer, and until Fenmarch\'s file reviews feed the ledger, nothing there can settle.'},
+ {ag:'ky',c:'ky1',x:'DXB',alt:'desk',dur:8000,t:'The Oversight Desk: are people still reading?',p:'Sampling never reaches zero: 10% wait for a person at L2, 5% are reviewed after at L3, 2% at L4 and 0.5% at L5. The desk watches review time and edit rate for every team. When KYC reviews in Dubai fell to a median 6 seconds with almost no edits, that evidence was weighted down and the review was redesigned to ask one specific question.'},
+ {ag:'tb',c:'tb1',x:'LDN',alt:'group',dur:9000,t:'The group, twelve months on',p:'Every mandate in the book now has a level earned in its own market, limits the agent can\'t widen and a named owner. Fewer actions wait for a person, every wide mandate carries two signatures, and every trip and canary is on the record. All numbers are illustrative.'}
+];
+const NB=BEATS.length;
+
+/* ---------- state ---------- */
+const cv=document.getElementById('book'), g=cv.getContext('2d');
+const rmq=matchMedia('(prefers-reduced-motion: reduce)');
+const S={beat:0,t:1,play:false,ag:'sf',focus:null,sel:null,frozen:{},kfocus:null,last:0};
+let C={},L=null,hits=[],scale=1,raf=0,dirty=true,started=false;
+const FS='"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif', FM='"Ubuntu Mono",ui-monospace,Consolas,monospace';
+
+function readColors(){
+  const cs=getComputedStyle(document.documentElement), v=n=>cs.getPropertyValue(n).trim();
+  C={bg:v('--bg'),paper:v('--paper'),paper2:v('--paper-2'),paper3:v('--paper-3'),sunk:v('--sunk'),line:v('--line'),line2:v('--line-2'),rule:v('--rule'),ink:v('--ink'),ink2:v('--ink-2'),muted:v('--muted'),faint:v('--faint'),navy:v('--navy'),navy2:v('--navy-2'),navyInk:v('--navy-ink'),red:v('--red'),red2:v('--red-2'),redSoft:v('--red-soft'),redInk:v('--red-ink'),ok:v('--ok'),okSoft:v('--ok-soft'),ver:v('--ver'),verSoft:v('--ver-soft'),gold:v('--gold'),goldSoft:v('--gold-soft'),sig:v('--sig'),
+    l:[v('--l0'),v('--l1'),v('--l2'),v('--l3'),v('--l4'),v('--l5')],dark:cs.getPropertyValue('color-scheme').includes('dark')};
+}
+
+/* level of one grant at the current beat (the story overrides) */
+function lvAt(c,x,b,t){
+  b=b==null?S.beat:b; t=t==null?S.t:t;
+  let l=c.lv[x]; if(l==null) return undefined;
+  if(x==='FEN'){ if(b<6) return 'blank'; if(b===6&&t<.35) return 'blank'; }
+  if(c.id==='tb1'&&x==='LDN'){ if(b<3) l=2; else if(b===3) l=t<.62?2:3; }
+  if(c.id==='sf1'&&x==='HKG'){ if(b<4) l=3; else if(b===4) l=t<.5?3:2; }
+  if(c.id==='rr1'&&x==='EU'){ if(b===5) l=(t>.22&&t<.86)?2:3; }
+  return l;
+}
+function markAt(c,x){
+  const b=S.beat,t=S.t;
+  if(c.id==='tb1'&&x==='LDN'&&(b>3||(b===3&&t>=.62))) return 'up';
+  if(c.id==='sf1'&&x==='HKG'&&(b>4||(b===4&&t>=.5))) return 'dn';
+  if(c.id==='rr1'&&x==='EU'&&b===5&&t>.22&&t<.86) return 'cv';
+  if(c.id==='rr1'&&x==='EU'&&(b>5||(b===5&&t>=.86))) return 'cvok';
+  if(S.frozen[c.id+'|'+x]) return 'fz';
+  return '';
+}
+
+/* ---------- canvas helpers ---------- */
+function F(w,s,m){g.font=w+' '+s+'px '+(m?FM:FS)}
+function wrap(t,mw){const ws=String(t).split(' '),out=[];let ln='';for(const w of ws){const tr=ln?ln+' '+w:w;if(g.measureText(tr).width>mw&&ln){out.push(ln);ln=w}else ln=tr}if(ln)out.push(ln);return out}
+function txt(t,x,y,col,al){g.fillStyle=col||C.ink;g.textAlign=al||'left';g.fillText(t,x,y);g.textAlign='left'}
+function lines(t,x,y,mw,lh,col,max){const ls=wrap(t,mw);const n=Math.min(ls.length,max||99);for(let i=0;i<n;i++){let s=ls[i];if(max&&i===n-1&&ls.length>n){while(g.measureText(s+'…').width>mw&&s.length)s=s.slice(0,-1);s+='…'}txt(s,x,y+i*lh,col)}return n}
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function box(x,y,w,h,r,fill,stroke,lw){rr(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||1;g.stroke()}}
+function line(x1,y1,x2,y2,col,lw,dash){g.beginPath();g.setLineDash(dash||[]);g.moveTo(x1,y1);g.lineTo(x2,y2);g.strokeStyle=col;g.lineWidth=lw||1;g.stroke();g.setLineDash([])}
+function hit(x,y,w,h,type,data){hits.push({x,y,w,h,type,data})}
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const seg=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rnd(seed){let s=seed||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+
+/* ---------- layout ---------- */
+function layout(){
+  const cw=cv.clientWidth||cv.parentNode.clientWidth||1000;
+  const ph=cw<760;
+  if(!ph){L={ph:false,W:1240,H:790,tabs:[],L:{x:56,y:72,w:528},R:{x:656,y:72,w:528},N:{x:656,y:500,w:528,h:250}};
+    AG.forEach((a,i)=>L.tabs.push({x:36+i*146,y:8,w:140,h:42}));}
+  else{L={ph:true,W:360,H:1480,tabs:[],R:{x:18,y:114,w:324},N:{x:18,y:492,w:324,h:236},L:{x:18,y:752,w:324}};
+    AG.forEach((a,i)=>L.tabs.push({x:8+(i%4)*86,y:8+Math.floor(i/4)*42,w:82,h:38}));}
+  scale=cw/L.W;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(cw*dpr);cv.height=Math.round(L.H*scale*dpr);
+  cv.style.height=(L.H*scale)+'px';
+  g.setTransform(scale*dpr,0,0,scale*dpr,0,0);
+}
+
+/* ---------- drawing ---------- */
+function draw(){
+  hits=[];
+  g.clearRect(0,0,L.W,L.H);
+  g.fillStyle=C.sunk;g.fillRect(0,0,L.W,L.H);
+  drawTabs();
+  // book
+  if(!L.ph){
+    box(18,48,1204,730,6,C.paper,C.line2,1.5);
+    // gutter shading
+    const gr=g.createLinearGradient(590,0,650,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.5,C.dark?'rgba(0,0,0,.45)':'rgba(18,31,58,.12)');gr.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=gr;g.fillRect(590,49,60,728);line(620,52,620,774,C.line2,1);
+    // ruled margin
+    line(44,60,44,766,C.redSoft,2);line(1196,60,1196,766,C.redSoft,2);
+  }else{
+    box(6,92,348,L.H-98,6,C.paper,C.line2,1.5);
+    line(18,L.N.y-14,342,L.N.y-14,C.line,1,[4,4]);
+    line(10,L.L.y-16,350,L.L.y-16,C.line2,1.5);
+  }
+  const B=BEATS[S.beat];
+  const agent=AG[AGI[S.ag]];
+  // right page: register or alternatives
+  if(B.alt==='today'&&!S.sel) drawToday(L.R);
+  else if(B.alt==='group'&&!S.sel) drawGroup(L.R);
+  else drawRegister(agent,L.R);
+  // notes
+  if(!(B.alt==='group'&&!S.sel)) drawNotes(L.N);
+  // left page
+  const f=S.sel||{c:B.c,x:B.x};
+  if(!S.sel&&B.alt==='today') drawLaunch(L.L);
+  else if(!S.sel&&B.alt==='desk') drawDesk(L.L);
+  else if(!S.sel&&B.alt==='group') drawOutcome(L.L);
+  else drawMandate(cls(f.c),f.x,L.L);
+  if(!L.ph){F(400,14,1);txt('Calderhay limits book · '+(S.beat+1)+' of '+NB,56,766,C.faint);txt('illustrative',1184,766,C.faint,'right');}
+}
+
+function drawTabs(){
+  AG.forEach((a,i)=>{const r=L.tabs[i],on=a.id===S.ag;
+    g.beginPath();const sk=6;g.moveTo(r.x,r.y+r.h+(L.ph?0:4));g.lineTo(r.x+sk,r.y+3);g.arcTo(r.x+sk,r.y,r.x+sk+3,r.y,3);g.lineTo(r.x+r.w-sk-3,r.y);g.arcTo(r.x+r.w-sk,r.y,r.x+r.w-sk,r.y+3,3);g.lineTo(r.x+r.w,r.y+r.h+(L.ph?0:4));g.closePath();
+    g.fillStyle=on?C.paper:C.paper3;g.fill();g.strokeStyle=on?C.ink:C.line2;g.lineWidth=on?1.6:1;g.stroke();
+    if(on){g.fillStyle=C.red;g.fillRect(r.x+sk+2,r.y,r.w-2*sk-4,3)}
+    F(on?800:600,L.ph?12.5:15);const ls=wrap(a.tab,r.w-14);
+    if(ls.length===1)txt(ls[0],r.x+r.w/2,r.y+r.h/2+5,on?C.ink:C.muted,'center');
+    else{F(on?800:600,L.ph?11.5:14);txt(ls[0],r.x+r.w/2,r.y+r.h/2-2,on?C.ink:C.muted,'center');txt(ls[1],r.x+r.w/2,r.y+r.h/2+12,on?C.ink:C.muted,'center')}
+    hit(r.x,r.y,r.w,r.h,'tab',a.id);
+  });
+}
+
+/* level meter: 6 notches, filled to level, notches above the ceiling struck */
+function meter(x,y,w,h,l,cap){const n=6,gap=2,sw=(w-gap*(n-1))/n;
+  for(let i=0;i<n;i++){const xx=x+i*(sw+gap);
+    if(i>cap){g.fillStyle=C.redSoft;g.fillRect(xx,y,sw,h);line(xx,y+h,xx+sw,y,C.red,1);}
+    else if(typeof l==='number'&&i<=l){g.fillStyle=C.l[l];g.fillRect(xx,y,sw,h)}
+    else{g.strokeStyle=C.line2;g.lineWidth=1;g.strokeRect(xx+.5,y+.5,sw-1,h-1)}}
+}
+
+function drawRegister(a,R){
+  const ph=L.ph,x0=R.x,w=R.w;let y=R.y;
+  F(800,ph?17:21);txt(a.name,x0,y+(ph?0:8));
+  F(400,ph?13:15,1);txt((ph?'':'Owner: ')+a.owner+' · '+a.cls.length+' classes × '+a.ctx.length+' markets',x0,y+(ph?20:32),C.muted);
+  const gy=y+(ph?34:50), rh=ph?72:78, hh=ph?30:42, rw=ph?88:150, n=a.ctx.length, cw=(w-rw)/n;
+  // column heads
+  a.ctx.forEach((x,i)=>{const cx=x0+rw+i*cw;F(700,ph?(n>5?13:14):17,1);txt(CTXL[x],cx+cw/2,gy+(ph?15:18),x==='FEN'?C.red:C.ink,'center');
+    if(!ph){F(400,n>5?11.5:12.5,1);const nm=CTX[x];txt(nm.length>12?nm.split(' ')[0]:nm,cx+cw/2,gy+35,C.muted,'center')}});
+  line(x0,gy+hh-2,x0+w,gy+hh-2,C.ink,1.5);
+  a.cls.forEach((c,ri)=>{const ry=gy+hh+ri*rh;
+    F(700,ph?12:14.5);lines(c.s,x0,ry+(ph?20:24),rw-8,ph?15:18,C.ink,ph?3:2);
+    F(400,ph?11.5:13,1);txt('ceiling L'+c.cap,x0,ry+rh-(ph?8:12),C.red);
+    line(x0,ry+rh,x0+w,ry+rh,C.line,1);
+    a.ctx.forEach((x,ci)=>{const cx=x0+rw+ci*cw,l=lvAt(c,x);drawCell(c,x,l,cx+3,ry+4,cw-6,rh-8,ph);});
+  });
+  // focus ring
+  const f=S.sel||{c:BEATS[S.beat].c,x:BEATS[S.beat].x};
+  const fc=cls(f.c);if(fc&&fc.ag===a){const ri=a.cls.indexOf(fc),ci=a.ctx.indexOf(f.x);if(ci>=0){const cx=x0+rw+ci*cw,ry=gy+hh+ri*rh;box(cx+1,ry+2,cw-2,rh-4,5,null,C.ink,2.5);}}
+  if(S.kfocus&&S.kfocus.a===a.id){const cx=x0+rw+S.kfocus.ci*cw,ry=gy+hh+S.kfocus.ri*rh;g.setLineDash([4,3]);box(cx,ry+1,cw,rh-2,5,null,C.red,2);g.setLineDash([])}
+}
+
+function drawCell(c,x,l,cx,cy,cw,ch,ph){
+  if(l===undefined){F(400,18,1);txt('–',cx+cw/2,cy+ch/2+6,C.faint,'center');return}
+  if(l==='blank'){g.setLineDash([4,3]);box(cx,cy,cw,ch,4,null,C.red,1.2);g.setLineDash([]);F(700,ph?10.5:12.5,1);txt('blank',cx+cw/2,cy+ch/2+4,C.red,'center');hit(cx,cy,cw,ch,'cell',{c:c.id,x});return}
+  const mk=markAt(c,x);
+  box(cx,cy,cw,ch,4,C.paper2,mk==='dn'||mk==='fz'?C.red:mk==='up'?C.gold:mk==='cv'?C.ver:C.line,mk&&mk!=='cvok'?2:1);
+  g.fillStyle=C.l[l];g.fillRect(cx,cy+3,3,ch-6);
+  F(700,ph?15:22,1);txt('L'+l,cx+(ph?6:10),cy+(ph?36:28),C.l[l]);
+  // switch indicator
+  const sx=cx+cw-(ph?7:13),sy=cy+(ph?8:13),sr=ph?3.5:6;
+  g.beginPath();g.arc(sx,sy,sr,0,7);g.fillStyle=mk==='dn'||mk==='fz'?C.red:mk==='cv'?C.ver:C.ok;g.fill();
+  F(800,ph?12:14,1);
+  if(mk==='up')txt('↑',sx,sy+(ph?16:21),C.gold,'center');
+  if(mk==='dn')txt('↓',sx,sy+(ph?16:21),C.red,'center');
+  if(mk==='cv'||mk==='cvok')txt('v',sx,sy+(ph?16:21),C.ver,'center');
+  meter(cx+(ph?5:9),cy+ch-(ph?14:18),cw-(ph?10:18),ph?6:8,l,c.cap);
+  hit(cx,cy,cw,ch,'cell',{c:c.id,x});
+}
+
+/* the guarded kill switch */
+function drawSwitch(x,y,w,h,state,p,ph){
+  box(x,y,w,h,6,C.paper2,C.line2,1.2);
+  F(700,ph?12:13.5,1);txt('KILL SWITCH',x+10,y+(ph?17:20),C.muted);
+  const bx=ph?x+14:x+18,by=ph?y+26:y+34,bw=52,bh=ph?52:70;
+  box(bx,by,bw,bh,6,C.paper3,C.ink2,1.2);
+  // lever slot
+  box(bx+bw/2-5,by+8,10,bh-16,5,C.dark?'#050a14':'#2a3956',null);
+  const down=state==='tripped'||state==='frozen'?1:0, k=state==='tripped'?ease(p):down;
+  const ly=by+12+(bh-36)*k;
+  box(bx+bw/2-11,ly,22,12,3,down?C.red:C.ok,C.ink,1);
+  // guard cover: closed when armed, lifted when tripped
+  g.save();g.globalAlpha=.38;
+  const ow=(bw+8)*(1-k)+((bw+8)*.42)*k, ox=bx+bw+4;
+  if(!down) box(bx-4,by-4,bw+8,bh+8,7,C.red,C.red,1.5);
+  else{g.beginPath();g.moveTo(ox,by-4);g.lineTo(ox+ow*(k<1?1:1)*(1),by-4+6*k);g.lineTo(ox+ow,by+bh+4-6*k);g.lineTo(ox,by+bh+4);g.closePath();g.fillStyle=C.red;g.fill();g.strokeStyle=C.red;g.lineWidth=1.5;g.stroke();
+    if(k<1){g.globalAlpha=.38*(1-k);box(bx-4,by-4,bw+8,bh+8,7,C.red,null)}}
+  g.restore();
+  if(!down){F(700,10.5,1);txt('GUARD',bx+bw/2,by+bh+16,C.red,'center')}
+  const tx=ph?bx+bw+(down?40:14):x+10, ty=ph?by+16:by+bh+(down?30:36);
+  F(800,ph?14:15,1);
+  const lab=state==='tripped'?'TRIPPED':state==='frozen'?'FROZEN':state==='canary'?'ARMED · CANARY':'ARMED';
+  txt(lab,tx,ty,state==='armed'?C.ok:state==='canary'?C.ver:C.red);
+  F(400,ph?12.5:13);
+  const sub=state==='tripped'?'fired by a trigger, no signature':state==='frozen'?'manual freeze from the desk':state==='canary'?'new version on 5% of traffic':'trips on its own when a trigger fires';
+  lines(sub,tx,ty+(ph?17:18),ph?w-(tx-x)-10:w-20,16,C.muted,2);
+  hit(bx-4,by-4,bw+8,bh+8,'switch',null);
+}
+
+function stats(c,x,l){
+  const b=S.beat,t=S.t,key=c.id+'|'+x;
+  const r=rnd(hash(key));
+  if(c.id==='tb1'&&x==='LDN'){const prog=b<1?0:b===1?.15:b===2?ease(seg(t,.05,.9)):1;
+    return {settled:Math.round(2380*Math.max(.12,prog)),held:prog<.2?'99.1%':'99.6%',pend:b===2?Math.round(214*(1-.4*prog)):190,edit:'1.6%',med:'52 s',days:Math.round(64*Math.max(.12,prog))}}
+  if(c.id==='sf1'&&x==='HKG'){return {settled:3124,held:b>=4&&t>.3||b>4?'98.9%':'99.7%',pend:61,edit:'1.1%',med:'38 s',days:142}}
+  if(c.id==='rr1'&&x==='EU'&&b===5){const k=seg(t,.22,.86);return {settled:Math.round(500*k),held:'99.8%',pend:Math.round(40*(1-k)),edit:'0.9%',med:'61 s',days:Math.round(14*k),canary:1}}
+  if(l==='blank'||x==='FEN'&&b<6) return {settled:0,held:'n/a',pend:0,edit:'n/a',med:'n/a',days:0};
+  if(x==='FEN') return {settled:0,held:'no feed yet',pend:l>=1?410:0,edit:'11%',med:'71 s',days:30};
+  const base=[600,900,1400,2600,6200,21000][l]||0;
+  return {settled:Math.round(base*(.8+r()*.6)),held:l===0?'n/a':(99+[0,0,.2,.55,.75,.92][l]+r()*.05).toFixed(1)+'%',pend:Math.round(40+r()*200),edit:l===0?'n/a':(0.6+r()*3).toFixed(1)+'%',med:Math.round(35+r()*40)+' s',days:Math.round(40+r()*200)};
+}
+
+function sigPath(x,y,w,seed,p){
+  const r=rnd(seed);const pts=[];const n=14;for(let i=0;i<=n;i++){pts.push([x+i*w/n,y-6-r()*16+(i%2?6:0)])}
+  g.beginPath();g.moveTo(pts[0][0],pts[0][1]);const m=Math.max(1,Math.floor(n*p));
+  for(let i=1;i<=m;i++){const a=pts[i-1],b=pts[i];g.quadraticCurveTo(a[0]+(b[0]-a[0])*.5,a[1]-10*(i%2?1:-1),b[0],b[1])}
+  g.strokeStyle=C.sig;g.lineWidth=2;g.lineCap='round';g.stroke();
+}
+
+function drawMandate(c,x,R){
+  const ph=L.ph,a=c.ag,x0=R.x,w=R.w,y=R.y,b=S.beat,t=S.t;
+  let l=lvAt(c,x);const mk=markAt(c,x);
+  const blank=l==='blank'||l===undefined;
+  // header
+  F(700,ph?13:14.5,1);txt('MANDATE '+c.id.toUpperCase()+' · '+CTXL[x].replace(' ',''),x0,y+12,C.muted);
+  txt(ph?'':'Calderhay Capital Group',x0+w,y+12,C.muted,'right');
+  line(x0,y+22,x0+w,y+22,C.ink,1.5);
+  // title
+  F(800,ph?18:22);const tl=lines(c.n,x0,y+(ph?48:54),w-(ph?92:150),ph?22:28,C.ink,ph?3:2);
+  F(500,ph?13.5:15.5);const sl=lines(a.name+' · '+CTX[x],x0,y+(ph?48:54)+tl*(ph?22:28)+(ph?2:6),w-(ph?92:150),ph?18:20,C.muted,2);
+  // stamp
+  const sw=ph?82:128,sh=ph?60:74,sx=x0+w-sw-2,sy=y+(ph?32:36);
+  g.save();g.translate(sx+sw/2,sy+sh/2);g.rotate(-.06);
+  if(blank){g.setLineDash([5,4]);box(-sw/2,-sh/2,sw,sh,5,null,C.red,2.5);g.setLineDash([]);F(800,ph?15:20,1);txt(l===undefined?'NOT HERE':'BLANK',0,ph?3:4,C.red,'center');F(400,ph?11:13,1);txt('no mandate yet',0,ph?18:24,C.red,'center')}
+  else{let col=C.l[l];if(b===3&&c.id==='tb1'&&x==='LDN'){const k=seg(t,.58,.7);g.globalAlpha=1;}
+    box(-sw/2,-sh/2,sw,sh,5,null,col,3);F(800,ph?26:36,1);txt('L'+l,0,ph?6:8,col,'center');F(700,ph?10.5:13,1);txt(LVN[l].toUpperCase(),0,ph?22:28,col,'center');}
+  g.restore();
+  // limits
+  let yy=Math.max(y+(ph?140:166),y+(ph?48:54)+tl*(ph?22:28)+(ph?2:6)+sl*(ph?18:20)+(ph?16:18));
+  F(700,ph?12:13.5,1);txt(ph?'LIMITS · ENFORCED BY THE GATEWAY':'LIMITS · ENFORCED BY THE GATEWAY, OUTSIDE THE AGENT',x0,yy,C.muted);
+  const lv=blank?0:l, bw=ph?w:w-160, bx=x0;
+  const rows=[['Value',c.val],['Rate',c.rate],['Hours',null]];
+  rows.forEach((rw,i)=>{const ry=yy+(ph?22:24)+i*(ph?42:46);
+    F(700,ph?13:14.5,1);txt(rw[0].toUpperCase(),bx,ry,C.muted);
+    let vtxt;if(rw[1]){vtxt=rw[1][Math.min(lv,rw[1].length-1)]||'n/a';}else{const h=HOURS[lv];vtxt=typeof h==='string'?h:(h[0]===0&&h[1]===24?'any time':String(h[0]).padStart(2,'0')+':00 to '+h[1]+':00 local');}
+    if(blank) vtxt='none granted';
+    F(600,ph?13.5:15.5);const vt=wrap(vtxt,bw-(ph?60:78))[0];txt(vt,bx+(ph?58:76),ry,C.ink);
+    const by=ry+(ph?8:9),bh=ph?9:11;
+    if(rw[1]){ // segmented bar L1..L5
+      const n=5,gp=3,sgw=(bw-gp*(n-1))/n;
+      for(let k=1;k<=5;k++){const xx=bx+(k-1)*(sgw+gp);
+        if(k>c.cap){g.fillStyle=C.redSoft;g.fillRect(xx,by,sgw,bh);for(let q=xx+4;q<xx+sgw;q+=8)line(q,by+bh,Math.min(q+6,xx+sgw),by,C.red,.8)}
+        else if(!blank&&k<=lv){g.fillStyle=C.l[lv];g.fillRect(xx,by,sgw,bh)}
+        else{g.strokeStyle=C.line2;g.lineWidth=1;g.strokeRect(xx+.5,by+.5,sgw-1,bh-1)}}
+      if(i===0){const cx=bx+c.cap*(sgw+gp)-gp/2;line(cx,by-4,cx,by+bh+4,C.red,2);}
+    }else{ // 24h strip
+      box(bx,by,bw,bh,2,C.paper3,C.line2,1);const h=HOURS[lv];
+      if(!blank&&typeof h!=='string'){g.fillStyle=C.l[lv];g.fillRect(bx+bw*h[0]/24,by,bw*(h[1]-h[0])/24,bh)}
+      F(400,11,1);[0,6,12,18,24].forEach(q=>{line(bx+bw*q/24,by+bh,bx+bw*q/24,by+bh+3,C.faint,1)});
+    }
+  });
+  // blocked attempt (beat 2)
+  if(b===1&&c.id==='tb1'&&x==='LDN'&&!S.sel){const ry=yy+(ph?22:24)+(ph?8:9);const n=5,gp=3,sgw=(bw-gp*(n-1))/n,capx=bx+2*(sgw+gp)-gp/2;
+    const k=seg(t,.12,.55),endx=bx+bw+(ph?0:30),px=endx-(endx-capx)*ease(k);
+    line(capx,ry-10,capx,ry+20,C.red,3);
+    if(k<1){box(px-4,ry-2,ph?60:74,16,3,C.red,null);F(700,ph?10.5:12,1);txt('$40m',px+4,ry+10,C.redInk)}
+    if(t>.55){const a2=seg(t,.55,.65);g.save();g.globalAlpha=a2;g.translate(bx+bw-(ph?86:112),ry+(ph?4:5));g.rotate(-.03);box(ph?-84:-100,-12,ph?168:200,25,4,C.paper,C.red,2.5);F(800,ph?11:13,1);txt('BLOCKED · $40m > $10m CAP',0,5,C.red,'center');g.restore()}
+  }
+  // review and scope
+  let ry2=yy+(ph?22:24)+3*(ph?42:46)+(ph?2:2);
+  F(700,ph?13:14.5,1);txt('REVIEW',bx,ry2,C.muted);F(600,ph?13.5:15.5);txt(blank?'every case decided by a person':REVIEW[lv],bx+(ph?58:76),ry2,C.ink);
+  F(400,ph?13:14.5);lines('Data and tools: '+c.scope,bx,ry2+(ph?20:24),ph?w:w-160,ph?17:19,C.ink2,ph?3:2);
+  // switch
+  let swState=mk==='dn'?'tripped':mk==='fz'?'frozen':mk==='cv'?'canary':'armed';
+  const swp=(b===4&&c.id==='sf1'&&x==='HKG')?seg(t,.44,.6):1;
+  if(blank) swState='armed';
+  if(ph) drawSwitch(x0,ry2+(ph?78:0),w,84,swState,swp,true);
+  else drawSwitch(x0+w-148,yy+10,148,196,swState,swp,false);
+  // ledger
+  let ly=ph?ry2+182:ry2+74;
+  F(700,ph?12:13.5,1);txt(ph?'TRACK RECORD LEDGER':'TRACK RECORD LEDGER · this card, current versions',x0,ly,C.muted);
+  const st=stats(c,x,l);
+  const cols=12,rows2=4,sq=ph?16:18,gp2=ph?4:5,gx=x0,gy=ly+10;
+  const r=rnd(hash(c.id+x+'sq'));
+  for(let i=0;i<cols*rows2;i++){const qx=gx+(i%cols)*(sq+gp2),qy=gy+Math.floor(i/cols)*(sq+gp2);
+    let s=blank?'none':'held';const rv=r();
+    if(!blank){ if(lv===0) s='shadow'; else if(i>=cols*rows2-6) s='pend'; else if(rv<.018) s='bad'; else if(rv<.03) s='amb'; }
+    if(c.id==='tb1'&&x==='LDN'&&b===2){const k=ease(seg(t,.05,.9));if(i/(cols*rows2)>k)s='pend';}
+    if(c.id==='tb1'&&x==='LDN'&&b<2){if(i>cols*rows2*.2)s='pend'}
+    if(c.id==='sf1'&&x==='HKG'&&(b>4||b===4&&t>.3)&&i>=cols*rows2-10&&i<cols*rows2-4) s='bad';
+    if(c.id==='rr1'&&x==='EU'&&b===5&&i>=cols*rows2-14) s=t>.22?(i/(cols*rows2)<.72+.28*seg(t,.22,.86)?'canary':'pend'):s;
+    if(x==='FEN'&&!blank) s=i<10?'pend':'none';
+    if(s==='held'){box(qx,qy,sq,sq,2,C.l[Math.max(1,lv)],null)}
+    else if(s==='shadow'){box(qx,qy,sq,sq,2,null,C.l[0],1.2);line(qx+3,qy+sq-3,qx+sq-3,qy+3,C.l[0],1)}
+    else if(s==='pend'){box(qx+.5,qy+.5,sq-1,sq-1,2,null,C.line2,1.2)}
+    else if(s==='bad'){box(qx,qy,sq,sq,2,C.red,null)}
+    else if(s==='amb'){box(qx,qy,sq,sq,2,C.paper3,C.faint,1);line(qx+3,qy+sq/2,qx+sq-3,qy+sq/2,C.faint,1.5)}
+    else if(s==='canary'){box(qx,qy,sq,sq,2,C.ver,null)}
+    else {g.setLineDash([2,3]);box(qx+.5,qy+.5,sq-1,sq-1,2,null,C.line,1);g.setLineDash([])}
+    if(s!=='none')hit(qx,qy,sq,sq,'sq',{c:c.id,x,i,s});
+  }
+  const sx2=ph?x0:gx+cols*(sq+gp2)+14, sy2=ph?gy+rows2*(sq+gp2)+16:gy+12;
+  const kv=[['Settled',st.canary?fmt(st.settled)+' of 500 (canary)':fmt(st.settled)],['Held up',st.held],['Window open',fmt(st.pend)]];
+  let wy;
+  if(ph){F(400,13);txt('Settled '+kv[0][1]+' · held up '+st.held+' · open '+fmt(st.pend),sx2,sy2,C.ink);wy=sy2+20}
+  else{kv.forEach((k,i)=>{F(700,13,1);txt(k[0].toUpperCase(),sx2,sy2+i*26,C.muted);F(600,15.5);txt(k[1],sx2+104,sy2+i*26,C.ink)});wy=gy+rows2*(sq+gp2)+20}
+  F(700,ph?12:13,1);txt('WINDOW',x0,wy,C.muted);F(400,ph?13:14.5);const wl=lines(c.win,x0+(ph?62:76),wy,w-(ph?62:76),ph?17:18,C.ink2,2);
+  // versions
+  let vy=wy+wl*(ph?17:18)+(ph?12:14);
+  const newv=c.id==='rr1'&&x==='EU'&&(b>5||b===5&&t>.22);
+  F(400,ph?12.5:14,1);txt('versions: model '+(newv?'m-2026.11':'m-2026.06')+' · prompt p-'+(20+hash(c.id)%30)+' · tools t-'+(4+hash(x)%9),x0,vy,newv?C.ver:C.muted);
+  // signatures
+  const sgY=vy+(ph?50:52), colW=(w-24)/2;
+  const sigP1=1,sigP2=(b===3&&c.id==='tb1'&&x==='LDN')?seg(t,.66,.92):1, sigP1b=(b===3&&c.id==='tb1'&&x==='LDN')?seg(t,.6,.8):1;
+  const needRisk=!blank&&lv>=3;
+  [[a.owner+(x==='LDN'&&a.id==='tb'?', EMEA':''),'Autonomy owner',!blank&&lv>=1,c.id==='tb1'&&x==='LDN'?sigP1b:sigP1],['Operational Risk Lead','Risk approver',needRisk,c.id==='tb1'&&x==='LDN'?sigP2:1]].forEach((s,i)=>{
+    const sx=x0+i*(colW+24);
+    if(s[2]&&s[3]>0) sigPath(sx+4,sgY,colW-30,hash(s[0]),s[3]);
+    line(sx,sgY+4,sx+colW,sgY+4,C.ink,1.3);
+    F(700,ph?11.5:13,1);txt(s[1].toUpperCase(),sx,sgY+(ph?20:22),C.muted);
+    F(500,ph?12:14);lines(s[2]?s[0]:(i===1&&!blank?'not needed below L3':'not signed'),sx,sgY+(ph?36:41),colW,ph?15:17,s[2]?C.ink:C.faint,2);
+  });
+  // promotion stamp-change flash (beat 4)
+  if(b===3&&c.id==='tb1'&&x==='LDN'&&t>.62&&t<.95&&!S.sel){g.save();g.globalAlpha=1-seg(t,.8,.95);F(800,ph?14:16,1);txt('PROMOTED · L2 → L3',x0+w-(ph?4:6),y+(ph?110:132),C.gold,'right');g.restore()}
+}
+
+/* right-page notes, per beat */
+function drawNotes(N){
+  const ph=L.ph,b=S.beat,t=S.t,x0=N.x,w=N.w;let y=N.y;
+  if(S.sel){ // explore: legend
+    F(700,ph?12:13.5,1);txt('EXPLORING',x0,y,C.muted);F(400,ph?13.5:15);
+    lines('Click any card to open its mandate on the '+(ph?'lower':'left')+' page, a ledger square for the event behind it, or the kill switch to see how a manual freeze works. Use the beat buttons to return to the story.',x0,y+24,w,ph?19:21,C.ink2,6);return}
+  const head=s=>{F(700,ph?12:13.5,1);txt(s,x0,y,C.muted);line(x0,y+8,x0+w,y+8,C.line2,1)};
+  if(b===0){head('APPROVALS CLICKED TODAY · ALL AGENTS');
+    const k=ease(seg(t,0,.8));F(800,ph?34:44,1);txt(fmt(18412*Math.max(k,rmq.matches?1:k)),x0,y+(ph?50:62),C.red);
+    F(500,ph?13:15);txt('median review 4 s · edited 0.3%',x0+(ph?0:190),y+(ph?72:56),C.ink2);
+    // histogram of review seconds
+    const hb=[38,30,14,7,4,3,2,1,1,0.5],hx=x0,hy=y+(ph?178:206),hw=w,hh=ph?82:110,bwid=hw/hb.length;
+    hb.forEach((v,i)=>{const bh=hh*v/38*Math.max(.05,k);g.fillStyle=i<5?C.red:C.l[0];g.fillRect(hx+i*bwid+3,hy-bh,bwid-6,bh)});
+    line(hx,hy,hx+hw,hy,C.ink,1.2);F(400,ph?11.5:13,1);['1s','2s','3s','4s','5s','6s','8s','10s','20s','60s'].forEach((s,i)=>txt(s,hx+i*bwid+bwid/2,hy+(ph?14:16),C.muted,'center'));
+    F(500,ph?12:13.5);txt('seconds spent per approval (share of clicks)',x0+(ph?0:190),y+(ph?94:80),C.muted);return}
+  if(b===1){head('THE AGENT NEVER CHECKS ITS OWN LIMITS');
+    const bxw=ph?92:140,gap=(w-3*bxw)/2,by=y+(ph?30:40),bh=ph?64:76;
+    [['AI agent','proposes'],['Gateway','checks the card'],['Settlement','systems']].forEach((s,i)=>{const bx=x0+i*(bxw+gap);
+      box(bx,by,bxw,bh,5,i===1?C.navy2:C.paper2,i===1?C.navy2:C.line2,1.5);F(800,ph?13:16);txt(s[0],bx+bxw/2,by+(ph?27:32),i===1?C.navyInk:C.ink,'center');F(400,ph?11.5:13.5);txt(s[1],bx+bxw/2,by+(ph?46:54),i===1?C.navyInk:C.muted,'center');
+      if(i<2){const ax=bx+bxw+4,ay=by+bh/2;line(ax,ay,ax+gap-8,ay,i===1&&t>.5?C.red:C.ink,2);g.beginPath();g.moveTo(ax+gap-8,ay-5);g.lineTo(ax+gap-2,ay);g.lineTo(ax+gap-8,ay+5);g.fillStyle=C.ink;g.fill();}});
+    if(t>.5){const bx=x0+2*(bxw+gap)-gap/2;F(800,ph?20:24,1);txt('✕',bx,by+bh/2+8,C.red,'center')}
+    F(400,ph?13:15);lines('Value, rate, hours, data scope and reversibility are checked before anything runs. Blocked attempts are written to the ledger as blocked-by-envelope; 20 in 7 days trips the switch.',x0,by+bh+(ph?26:34),w,ph?18:21,C.ink2,4);
+    F(700,ph?13:15,1);txt('blocked this week: '+(t>.6?3:2)+' of 20',x0,by+bh+(ph?110:122),C.red);return}
+  if(b===2){head('A REPAIR COUNTS AS HELD ONLY AFTER ITS WINDOW');
+    const tx=x0+8,tw=w-16,ty=y+(ph?70:84);line(tx,ty,tx+tw,ty,C.ink,2);
+    const marks=[[0,'trade date'],[.12,'T+1 settles'],[1,'+10 business days']];
+    marks.forEach(m=>{const mx=tx+tw*m[0];line(mx,ty-8,mx,ty+8,C.ink,2);F(600,ph?11.5:13.5);txt(m[1],mx,m[0]===.12?ty-(ph?16:18):ty+(ph?26:28),C.ink2,m[0]===0?'left':m[0]===1?'right':'center')});
+    const k=seg(t,.05,.95),mx=tx+tw*((k*3)%1);g.beginPath();g.arc(mx,ty,7,0,7);g.fillStyle=C.l[2];g.fill();
+    // bad news early
+    const bx=tx+tw*.3;line(bx,ty-22,bx,ty,C.red,2);F(700,ph?11.5:13,1);txt('bad news counts at once',bx+6,ty-(ph?18:22),C.red);
+    F(800,ph?28:36,1);txt(fmt(2380*ease(k)),x0,ty+(ph?74:88),C.ink);F(500,ph?13:15);txt('repairs settled in London · day '+Math.round(64*ease(k))+' of 64',x0+(ph?0:132),ty+(ph?94:83),C.muted);
+    F(400,ph?12.5:14);lines('Squares on the mandate: filled = held after the window; outlined = window still open; red = bad news.',x0,ty+(ph?118:118),w,ph?17:19,C.ink2,3);return}
+  if(b===3){head('PROMOTION BOARD · WEEKLY · LONDON REPAIRS');
+    const rows=[['Settled actions','2,380','≥ 2,000'],['Days at L2','64','≥ 60'],['Held up','99.6%','≥ 99.5%'],['High-severity incidents','0','none'],['Edits · median review','1.6% · 52 s','real reading']];
+    rows.forEach((r,i)=>{const ry=y+(ph?28:34)+i*(ph?24:28),ok=t>.08+i*.1;F(500,ph?13:15);txt(r[0],x0,ry,C.ink2);F(700,ph?13.5:15.5,1);txt(r[1],x0+(ph?150:230),ry,C.ink);F(400,ph?12:14,1);if(!ph)txt(r[2],x0+340,ry,C.muted);
+      if(ok){F(800,ph?14:16);txt('✓',x0+w-6,ry,C.ok,'right')}});
+    const ry=y+(ph?28:34)+5*(ph?24:28)+(ph?4:8);
+    if(t>.55){F(800,ph?14:16);txt('Recommendation: promote one level',x0,ry,C.gold)}
+    if(t>.66){F(500,ph?12.5:14);lines('Signed by the Head of Markets Operations, EMEA and the Operational Risk Lead. Effective Monday 06:00 London.',x0,ry+(ph?20:24),w,ph?17:19,C.ink2,3)}
+    return}
+  if(b===4){head('TRIP LOG · SETTLEMENT FAILS AGENT · HONG KONG');
+    const ev=[['Tue 18:05','46 chases confirm settlement on a closed day'],['Wed 07:38','sample and fails spike flag the pattern'],['07:43:09','severe-incident trigger fires: L3 → L2'],['review by','Fri, with a calendar check in the gateway']];
+    ev.forEach((e,i)=>{const ry=y+(ph?28:34)+i*(ph?32:30),on=t>.1+i*.18;if(!on)return;F(700,ph?12.5:14.5,1);txt(e[0],x0,ry,i===2?C.red:C.ink);F(500,ph?12.5:14.5);lines(e[1],x0+(ph?78:96),ry,w-(ph?78:96),ph?15:17,C.ink2,2)});
+    if(t>.62){const ry=y+(ph?160:162);F(700,ph?12:13.5,1);txt('SAME MINUTE, OTHER MARKETS',x0,ry,C.muted);const o=[['NY','L4',4],['LDN','L3',3],['FRA','L3',3],['TYO','L2',2],['SYD','L2',2]];const cw=w/5;
+      o.forEach((m,i)=>{const cx=x0+i*cw;box(cx+2,ry+10,cw-6,ph?40:46,4,C.paper2,C.line,1);F(700,ph?12:14,1);txt(m[0],cx+cw/2-1,ry+(ph?26:28),C.ink,'center');F(800,ph?14:17,1);txt(m[1],cx+cw/2-1,ry+(ph?44:50),C.l[m[2]],'center')});
+      F(500,ph?12:14);txt('unchanged: their evidence is their own',x0,ry+(ph?66:76),C.ink2)}
+    return}
+  if(b===5){head('VERSION CHANGE · EU EMIR CORRECTIONS');
+    F(600,ph?13:15,1);txt('m-2026.06',x0,y+(ph?32:38),C.muted);txt('→',x0+(ph?78:96),y+(ph?32:38),C.ink);txt('m-2026.11',x0+(ph?100:124),y+(ph?32:38),C.ver);
+    const k=seg(t,.22,.86);const by=y+(ph?50:58),bw=w;box(x0,by,bw,ph?16:20,3,C.paper3,C.line2,1);g.fillStyle=C.ver;g.fillRect(x0,by,bw*k,ph?16:20);
+    F(700,ph?12:13.5,1);txt('canary '+Math.round(14*k)+' of 14 days · '+fmt(500*k)+' of 500 corrections',x0,by+(ph?34:42),C.ink);
+    F(400,ph?12.5:14.5);lines('Level held one step down at L2 during the canary; 5% of traffic, sampling tripled to 30% before it runs. Repository acceptance 99.8%, no re-rejections.',x0,by+(ph?56:68),w,ph?17:20,C.ink2,4);
+    if(t>.86){F(800,ph?14:16);txt('Criteria of L3 met · L3 restored',x0,by+(ph?136:150),C.ok)}
+    return}
+  if(b===6){head('TRUST DOESN\'T TRANSFER');
+    const cw=(w-16)/2,by=y+(ph?24:30),bh=ph?90:110;
+    [['LDN · Request documents',3,'1 year of settled evidence'],['FEN · Request documents',t>.35?1:'blank','day 1; drafts only']].forEach((m,i)=>{const bx=x0+i*(cw+16);
+      if(m[1]==='blank'){g.setLineDash([5,4]);box(bx,by,cw,bh,5,null,C.red,1.5);g.setLineDash([])}else box(bx,by,cw,bh,5,C.paper2,C.line2,1.2);
+      F(700,ph?11.5:13.5,1);lines(m[0],bx+10,by+(ph?18:22),cw-20,ph?14:16,C.ink,2);
+      F(800,ph?26:32,1);txt(m[1]==='blank'?'blank':'L'+m[1],bx+10,by+(ph?66:78),m[1]==='blank'?C.red:C.l[m[1]]);
+      F(400,ph?11.5:13);txt(m[2],bx+10,by+bh-(ph?8:10),C.muted)});
+    F(400,ph?12.5:14.5);lines('Fenmarch\'s file reviews don\'t feed the ledger yet, so no outcome can settle there. No outcome feed, no climb.',x0,by+bh+(ph?22:28),w,ph?17:20,C.ink2,3);return}
+  if(b===7){head('REVIEW COVERAGE · LAST 14 DAYS');
+    F(800,ph?30:38,1);txt('96%',x0,y+(ph?44:52),C.ok);F(500,ph?13:15);lines('of required sampled reviews done. Below 90% a class drops to L2.',x0+(ph?72:96),y+(ph?32:36),w-(ph?72:96),ph?17:19,C.ink2,3);
+    F(700,ph?12:13.5,1);txt('HAND-OVER RATE',x0,y+(ph?86:104),C.muted);F(500,ph?13:15);txt('3.1%, steady: the agent isn\'t dodging hard cases',x0,y+(ph?106:126),C.ink2);
+    F(400,ph?12.5:14);lines('Samples are stratified: rare, high-value and new cases are over-represented, and the desk samples what the agent declined as well as what it did.',x0,y+(ph?130:156),w,ph?17:19,C.ink2,3);return}
+}
+
+/* beat 1 alternatives */
+function drawToday(R){
+  const ph=L.ph,x0=R.x,w=R.w;let y=R.y;
+  F(800,ph?17:21);txt('The book on launch day',x0,y+(ph?0:8));
+  F(400,ph?13:15,1);txt('one mandate per agent · no markets · no limits',x0,y+(ph?20:32),C.muted);
+  const rh=ph?36:44,gy=y+(ph?36:50);
+  AG.forEach((a,i)=>{const ry=gy+i*rh,fat=i%3===1;
+    line(x0,ry+rh,x0+w,ry+rh,C.line,1);
+    F(700,ph?12.5:15);txt(ph?a.tab:a.name.replace(' agent','').replace(' for advisers',''),x0,ry+(ph?22:27),C.ink);
+    const tx=x0+w-(ph?120:170),tw=ph?118:166;
+    box(tx,ry+(ph?7:9),tw,rh-(ph?14:18),3,fat?C.red:null,C.red,1.6);
+    F(800,ph?11:13.5,1);txt(fat?'FULL ACCESS':'APPROVE EACH ONE',tx+tw/2,ry+rh/2+(ph?4:5),fat?C.redInk:C.red,'center');
+    hit(x0,ry,w,rh,'tab',a.id)});
+}
+function drawLaunch(R){
+  const ph=L.ph,x0=R.x,w=R.w,y=R.y;
+  F(700,ph?13:14.5,1);txt('MANDATE 0001',x0,y+12,C.muted);txt(ph?'':'signed once, at launch',x0+w,y+12,C.muted,'right');line(x0,y+22,x0+w,y+22,C.ink,1.5);
+  F(800,ph?20:26);txt('Settlement fails agent',x0,y+(ph?50:60));
+  const rows=[['Actions','all'],['Markets','all 15 countries'],['Value','no cap written'],['Rate','no cap written'],['Hours','any'],['Data','anything its login reaches'],['Evidence','a demo, once'],['Kill switch','none on the card']];
+  rows.forEach((r,i)=>{const ry=y+(ph?84:100)+i*(ph?30:36);F(700,ph?13:15,1);txt(r[0].toUpperCase(),x0,ry,C.muted);F(600,ph?14:16.5);lines(r[1],x0+(ph?96:150),ry,w-(ph?96:150),18,i>=2&&i!==4&&i!==6?C.red:C.ink,1);line(x0,ry+(ph?10:12),x0+w,ry+(ph?10:12),C.line,1,[2,3])});
+  const sy=y+(ph?84:100)+8*(ph?30:36)+(ph?40:44);
+  F(400,ph?13:15);lines('The same card covers chasing a counterparty, raising a borrow and allocating a penalty, in every market, on every model version the vendor ships. When something goes wrong in one market, the only lever is switching the whole agent off.',x0,sy,w,ph?18:22,C.ink2,6);
+  g.save();g.translate(x0+w-(ph?70:110),ph?sy+130:y+62);g.rotate(-.1);box(ph?-62:-92,-22,ph?124:184,44,4,C.paper,C.red,3);F(800,ph?13:17,1);txt('NO LIMITS ON FILE',0,ph?5:6,C.red,'center');g.restore();
+  // the only lever today: one switch for the whole agent
+  const ly=sy+(ph?96:118),lh=ph?78:96;
+  if(!ph){box(x0,ly,w,lh,6,C.paper2,C.line2,1.2);
+    F(700,13.5,1);txt('THE ONLY LEVER TODAY',x0+16,ly+24,C.muted);
+    F(800,18);txt('Whole agent: on or off',x0+16,ly+52,C.ink);F(400,14);txt('every action, every market, at once',x0+16,ly+74,C.muted);
+    const tx=x0+w-150,ty=ly+30;box(tx,ty,128,40,20,C.ok,null);g.beginPath();g.arc(tx+108,ty+20,16,0,7);g.fillStyle=C.paper;g.fill();F(800,14,1);txt('ON',tx+20,ty+25,C.paper);}
+  hit(x0,y,w,ph?420:560,'tab','sf');
+}
+function drawDesk(R){
+  const ph=L.ph,x0=R.x,w=R.w,y=R.y;
+  F(700,ph?13:14.5,1);txt('OVERSIGHT DESK',x0,y+12,C.muted);txt(ph?'':'sampling floor and reviewer evidence',x0+w,y+12,C.muted,'right');line(x0,y+22,x0+w,y+22,C.ink,1.5);
+  F(800,ph?18:22);txt('Sampling never reaches zero',x0,y+(ph?50:58));
+  const fl=[[1,100,'100% before it runs'],[2,10,'10% before, plus flags'],[3,5,'5% after it runs'],[4,2,'2% after, plus monthly'],[5,.5,'0.5% after, never zero']];
+  const bx=x0+(ph?40:50),bw=w-(ph?40:50);
+  fl.forEach((f,i)=>{const ry=y+(ph?72:84)+i*(ph?32:36);F(700,ph?14:16,1);txt('L'+f[0],x0,ry+(ph?14:16),C.l[f[0]]);
+    const k=Math.sqrt(f[1]/100);box(bx,ry,bw,ph?20:22,3,C.paper2,C.line,1);g.fillStyle=C.l[f[0]];g.fillRect(bx,ry,Math.max(4,bw*k),ph?20:22);
+    F(600,ph?12:14);txt(f[2],bx+Math.max(4,bw*k)+8>bx+bw-150?bx+8:bx+Math.max(4,bw*k)+8,ry+(ph?14:16),bx+Math.max(4,bw*k)+8>bx+bw-150?C.paper:C.ink)});
+  let ty=y+(ph?72:84)+5*(ph?32:36)+(ph?26:34);
+  F(800,ph?16:20);txt('Are people still reading?',x0,ty);
+  const teams=[['Settlements · Hong Kong',41,2.4],['Corporate actions · Luxembourg',48,3.1],['Reg reporting · Frankfurt',63,4],['KYC · Dubai',6,.2],['Margin calls · New York',55,2.8]];
+  F(700,ph?11.5:13,1);txt('MEDIAN REVIEW',x0+(ph?150:270),ty+(ph?22:26),C.muted);txt('EDITS',x0+w,ty+(ph?22:26),C.muted,'right');
+  teams.forEach((tm,i)=>{const ry=ty+(ph?42:50)+i*(ph?28:32),bad=tm[1]<10;
+    if(bad){box(x0-6,ry-(ph?18:20),w+12,ph?26:30,4,C.redSoft,C.red,1.2)}
+    F(600,ph?12.5:15);lines(tm[0],x0,ry,ph?140:250,16,C.ink,1);
+    const mx=x0+(ph?150:270),mw=ph?110:170;g.fillStyle=bad?C.red:C.l[2];g.fillRect(mx,ry-(ph?10:11),mw*Math.min(1,tm[1]/70),ph?10:12);
+    F(700,ph?12.5:14,1);txt(tm[1]+' s',mx+mw*Math.min(1,tm[1]/70)+6,ry,bad?C.red:C.ink);txt(tm[2].toFixed(1)+'%',x0+w,ry,bad?C.red:C.ink,'right')});
+  const ny=ty+(ph?42:50)+5*(ph?28:32)+(ph?8:10);
+  F(500,ph?12.5:14.5);const dl=lines('Dubai\'s 6-second approvals count as weak evidence. The review now asks one question: does the document match the registry?',x0,ny,w,ph?17:20,C.red,3);
+  const fy=ny+dl*(ph?17:20)+(ph?18:28);line(x0,fy-(ph?12:16),x0+w,fy-(ph?12:16),C.line,1);
+  F(800,ph?14:17);txt('One control freezes any card',x0,fy+(ph?4:6),C.ink);
+  F(400,ph?12.5:14.5);lines('A reviewer who sees something wrong freezes one action class in one market at once. The agent keeps working everywhere else, and unfreezing goes through the promotion path.',x0,fy+(ph?24:30),w,ph?17:20,C.ink2,4);
+}
+function drawOutcome(R){
+  const ph=L.ph,x0=R.x,w=R.w,y=R.y;
+  F(700,ph?13:14.5,1);txt('THE GROUP · MONTH 12',x0,y+12,C.muted);txt('illustrative',x0+w,y+12,C.muted,'right');line(x0,y+22,x0+w,y+22,C.ink,1.5);
+  let hi=0;AG.forEach(a=>a.cls.forEach(c=>a.ctx.forEach(x=>{const l=lvAt(c,x);if(typeof l==='number'&&l>=3)hi++})));
+  const figs=[['21,300 → 6,900','actions waiting for a person each day'],['2 h 40 → 18 min','median wait for an approval'],['0 → '+hi+' of '+GRANTS,'mandates at L3 or above, each with two signatures'],['1,412 · 0','attempts blocked by envelope · actions run outside a mandate'],['7','automatic demotions, all reviewed by their deadline'],['5 · 4','model canaries run · prior levels restored']];
+  figs.forEach((f,i)=>{const ry=y+(ph?56:66)+i*(ph?72:94);F(800,ph?22:30,1);txt(f[0],x0,ry,i===3?C.red:C.ink);F(500,ph?13:15.5);lines(f[1],x0,ry+(ph?22:28),w,ph?17:20,C.ink2,2);line(x0,ry+(ph?46:58),x0+w,ry+(ph?46:58),C.line,1)});
+}
+function drawGroup(R){
+  const ph=L.ph,x0=R.x,w=R.w;let y=R.y;
+  F(800,ph?17:21);txt('The whole book at a glance',x0,y+(ph?0:8));
+  F(400,ph?13:15,1);txt(GRANTS+' mandates · '+AG.length+' agents · '+CTXS.size+' contexts',x0,y+(ph?20:32),C.muted);
+  const gy=y+(ph?40:58),rh=ph?(ph?60:0):70;
+  AG.forEach((a,i)=>{const ry=gy+i*(ph?62:72);
+    F(700,ph?12.5:15);txt(a.name.replace(' agent','').replace(' for advisers',''),x0,ry+(ph?2:4),C.ink);
+    const sq=ph?11:14,gp=ph?3:4;let k=0;const per=ph?24:34;
+    a.cls.forEach(c=>a.ctx.forEach(x=>{const l=lvAt(c,x);if(l===undefined)return;const qx=x0+(k%per)*(sq+gp),qy=ry+10+Math.floor(k/per)*(sq+gp);
+      const mk=markAt(c,x);box(qx,qy,sq,sq,2,typeof l==='number'?C.l[l]:null,mk==='dn'?C.red:mk==='up'?C.gold:x==='FEN'?C.red:null,mk||x==='FEN'?2:1);
+      hit(qx,qy,sq,sq,'cell',{c:c.id,x});k++}));
+    hit(x0,ry-14,w,16,'tab',a.id);
+  });
+  const ly=gy+AG.length*(ph?62:72)-(ph?4:6);
+  F(400,ph?12:13.5);let lx=x0;[0,1,2,3,4].forEach(l=>{box(lx,ly-10,12,12,2,C.l[l],null);txt('L'+l,lx+16,ly,C.ink2);lx+=ph?44:56});
+  box(lx,ly-10,12,12,2,null,C.red,2);txt('tripped or Fenmarch',lx+16,ly,C.ink2);
+}
+
+/* ---------- inspector ---------- */
+const insp=document.getElementById('insp');
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function showCard(cid,x){const c=cls(cid),a=c.ag,l=lvAt(c,x),st=stats(c,x,l);
+  if(l===undefined){insp.innerHTML='<span class="k">'+esc(a.name)+'</span><h4>'+esc(c.n)+'</h4><p>The agent doesn\'t do this work in '+esc(CTX[x])+'. No card, no authority.</p>';return}
+  if(l==='blank'){insp.innerHTML='<span class="k">'+esc(a.name)+' · '+esc(CTX[x])+'</span><h4>'+esc(c.n)+'</h4><p>Blank page. Fenmarch joined the book with no mandates; nothing runs here until the autonomy owner writes a card and grants L0 or L1.</p>';return}
+  const lv=l,h=HOURS[lv];const hrs=typeof h==='string'?h:(h[0]===0&&h[1]===24?'any time':String(h[0]).padStart(2,'0')+':00 to '+h[1]+':00 local');
+  insp.innerHTML='<span class="k">'+esc(a.name)+' · '+esc(CTX[x])+'</span><h4>'+esc(c.n)+'</h4><dl>'+
+   '<dt>Level</dt><dd>L'+lv+' '+LVN[lv]+(S.frozen[cid+'|'+x]?' · frozen':'')+'</dd><dt>Ceiling</dt><dd>L'+c.cap+'</dd>'+
+   '<dt>Envelope</dt><dd>'+esc((c.val[Math.min(lv,c.val.length-1)]||'')+'; '+(c.rate[Math.min(lv,c.rate.length-1)]||'')+'; '+hrs)+'</dd>'+
+   '<dt>Review</dt><dd>'+esc(REVIEW[lv])+'</dd><dt>Data</dt><dd>'+esc(c.scope)+'</dd><dt>Window</dt><dd>'+esc(c.win)+'</dd>'+
+   '<dt>Owner</dt><dd>'+esc(a.owner)+(lv>=3?'; co-signed by the Operational Risk Lead':'')+'</dd>'+
+   '<dt>Evidence</dt><dd>'+fmt(st.settled)+' settled · held up '+esc(st.held)+' · edits '+esc(st.edit)+' · median review '+esc(st.med)+'</dd></dl>';}
+function showSq(d){const c=cls(d.c);const n=hash(d.c+d.x+d.i)%900000+100000;
+  const m={held:['outcome-verified · held','The action ran inside its envelope and its window closed with nothing bad reported: '+c.win+'.'],pend:['executed · window open','It ran; it counts as held only when the window closes. Bad news would count the day it arrived.'],bad:['outcome-verified · bad','A bad outcome, counted the day it was known. Enough of these, or one severe incident, trips the switch.'],amb:['outcome-verified · ambiguous','The result is unclear. Ambiguous outcomes are reported apart and never counted as good.'],canary:['executed · canary','Run by the new model version on 5% of traffic, with three times the usual sampling.'],shadow:['proposed · shadow','At L0 the agent only proposes; people decide and the proposal is compared with what they did.']}[d.s]||['entry',''];
+  insp.innerHTML='<span class="k">Ledger entry · ev-2026-'+n+'</span><h4>'+esc(m[0])+'</h4><p>'+esc(c.n)+' · '+esc(CTX[d.x])+'</p><p>'+esc(m[1])+'</p><p class="mono" style="color:var(--muted)">prev hash '+(hash(String(n))%0xffffff).toString(16).padStart(6,'0')+'… · append-only</p>';}
+function showAgent(id){const a=AG[AGI[id]];insp.innerHTML='<span class="k">Agent · owner: '+esc(a.owner)+'</span><h4>'+esc(a.name)+'</h4><p>'+esc(a.job)+'</p><p>'+a.cls.length+' action classes in '+a.ctx.length+' contexts: '+a.ctx.map(x=>esc(CTX[x])).join(', ')+'. Click a card to open its mandate.</p>';}
+function showSwitch(){const f=S.sel||{c:BEATS[S.beat].c,x:BEATS[S.beat].x};const key=f.c+'|'+f.x;
+  if(!S.sel){insp.innerHTML='<span class="k">Kill switch</span><h4>Trips on its own</h4><p>Demotion triggers fire without a signature: a high-severity incident, more than 1% bad outcomes in 30 days, drift, 20 blocked attempts in 7 days, or reviews not done. Open a card to try a manual freeze.</p>';return}
+  S.frozen[key]=!S.frozen[key];
+  insp.innerHTML='<span class="k">Oversight Desk · manual freeze</span><h4>'+(S.frozen[key]?'Frozen at its level':'Unfreeze requested')+'</h4><p>'+(S.frozen[key]?'Anyone on the desk can freeze one card at once; the agent keeps working everywhere else. Click again to see what unfreezing takes.':'Unfreezing goes through the normal promotion path, with evidence and named approvers. In this demo the freeze is lifted.')+'</p>';dirty=true;}
+
+/* ---------- input ---------- */
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)/scale,py=(e.clientY-r.top)/scale;
+  let h=null;for(let i=hits.length-1;i>=0;i--){const q=hits[i];if(px>=q.x&&px<=q.x+q.w&&py>=q.y&&py<=q.y+q.h){h=q;break}}
+  if(!h)return;pause();
+  if(h.type==='tab'){S.ag=h.data;const a=AG[AGI[h.data]];const fc=a.cls[0];const fx=a.ctx.find(x=>lvAt(fc,x)!==undefined)||a.ctx[0];S.sel={c:fc.id,x:fx};setAgentBtns();showAgent(h.data)}
+  else if(h.type==='cell'){S.sel={c:h.data.c,x:h.data.x};S.ag=cls(h.data.c).ag.id;setAgentBtns();showCard(h.data.c,h.data.x)}
+  else if(h.type==='sq'){showSq(h.data)}
+  else if(h.type==='switch'){showSwitch()}
+  dirty=true;});
+cv.addEventListener('keydown',e=>{const a=AG[AGI[S.ag]];let k=S.kfocus&&S.kfocus.a===a.id?S.kfocus:{a:a.id,ri:0,ci:0};
+  const mv={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowDown:[1,0],ArrowUp:[-1,0]}[e.key];
+  if(mv){e.preventDefault();k={a:a.id,ri:Math.max(0,Math.min(a.cls.length-1,k.ri+mv[0])),ci:Math.max(0,Math.min(a.ctx.length-1,k.ci+mv[1]))};S.kfocus=k;pause();if(BEATS[S.beat].alt&&!S.sel){S.sel={c:a.cls[k.ri].id,x:a.ctx[k.ci]}}dirty=true}
+  else if((e.key==='Enter'||e.key===' ')&&S.kfocus){e.preventDefault();const c=a.cls[S.kfocus.ri],x=a.ctx[S.kfocus.ci];S.sel={c:c.id,x};showCard(c.id,x);dirty=true}});
+
+/* ---------- controls ---------- */
+const bPlay=document.getElementById('bPlay'),bPrev=document.getElementById('bPrev'),bNext=document.getElementById('bNext'),beatsEl=document.getElementById('beats');
+const capN=document.getElementById('capN'),capT=document.getElementById('capT'),capP=document.getElementById('capP');
+BEATS.forEach((b,i)=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.textContent=i+1;bt.setAttribute('aria-label','Beat '+(i+1)+': '+b.t);bt.addEventListener('click',()=>{pause();go(i,rmq.matches?1:0);if(!rmq.matches)play()});li.appendChild(bt);beatsEl.appendChild(li)});
+const agEl=document.getElementById('agents');
+AG.forEach(a=>{const bt=document.createElement('button');bt.type='button';bt.textContent=a.tab;bt.dataset.id=a.id;bt.setAttribute('aria-pressed','false');bt.addEventListener('click',()=>{pause();S.ag=a.id;const fc=a.cls[0];S.sel={c:fc.id,x:a.ctx.find(x=>lvAt(fc,x)!==undefined)||a.ctx[0]};S.kfocus=null;setAgentBtns();showAgent(a.id);dirty=true});agEl.appendChild(bt)});
+function setAgentBtns(){agEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===S.ag?'true':'false'))}
+function go(i,t){S.beat=(i+NB)%NB;S.t=t==null?0:t;S.sel=null;S.kfocus=null;S.ag=BEATS[S.beat].ag;setAgentBtns();caption();dirty=true;
+  insp.innerHTML='<span class="k">Explore</span><h4>Click the book</h4><p>Open an agent from the tabs, click any card for its mandate and evidence, a ledger square for the event behind it, or the kill switch. On a keyboard, focus the book and use the arrow keys, then Enter.</p>';}
+function caption(){const b=BEATS[S.beat];capN.textContent='Beat '+(S.beat+1)+' of '+NB;capT.textContent=b.t;capP.textContent=b.p;
+  beatsEl.querySelectorAll('button').forEach((bt,i)=>bt.setAttribute('aria-current',i===S.beat?'step':'false'))}
+function play(){if(rmq.matches){S.t=1;dirty=true;return}S.play=true;bPlay.textContent='Pause';if(S.t>=1&&S.beat===NB-1)go(0,0);S.last=performance.now();loop()}
+function pause(){S.play=false;bPlay.textContent='Play'}
+bPlay.addEventListener('click',()=>{S.play?pause():(S.sel=null,play())});
+bPrev.addEventListener('click',()=>{pause();go(S.beat-1,1)});
+bNext.addEventListener('click',()=>{pause();go(S.beat+1,1)});
+
+function loop(){cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+function tick(now){
+  if(S.play){const dt=Math.min(100,now-S.last);S.last=now;S.t+=dt/BEATS[S.beat].dur;
+    if(S.t>=1){if(S.beat<NB-1){S.beat++;S.t=0;S.ag=BEATS[S.beat].ag;S.sel=null;setAgentBtns();caption()}else{S.t=1;pause()}}dirty=true}
+  if(dirty){draw();dirty=false}
+  raf=requestAnimationFrame(tick);
+}
+
+/* ---------- static HTML built from the same data ---------- */
+function buildWF(){const el=document.getElementById('wf');let h='<div class="wf-h" role="row"><div role="columnheader">Agent</div>'+LINES.map(l=>'<div role="columnheader"'+(l[0]==='FEN'?' class="fen"':'')+'>'+l[1]+'</div>').join('')+'<div role="columnheader">Markets</div></div>';
+  AG.forEach(a=>{h+='<div class="wf-r" role="row"><div class="wf-n" role="cell"><b>'+esc(a.name)+'</b><span>'+esc(a.job)+' '+a.cls.length+' action classes. Owned by '+esc(a.ownName)+'.</span><span class="ln">'+LINES.filter(l=>a.lines.includes(l[0])).map(l=>l[1]).join(' · ')+'</span></div>';
+    LINES.forEach((l,i)=>{const on=a.lines.includes(l[0]);const prev=i>0&&a.lines.includes(LINES[i-1][0]),next=i<LINES.length-1&&a.lines.includes(LINES[i+1][0]);
+      const c=['wf-c'];if(on){c.push('on');if(!prev)c.push('rs');if(!next)c.push('re');if(l[0]==='FEN')c.push('fen');if(l[0]===a.ownLine)c.push('own')}
+      h+='<div class="'+c.join(' ')+'" role="cell" aria-label="'+l[1]+': '+(on?(l[0]===a.ownLine?'yes, owner':'yes'):'no')+'"></div>'});
+    h+='<div class="wf-x" role="cell">'+a.ctx.map(x=>'<em'+(x==='FEN'?' class="f"':'')+' title="'+esc(CTX[x])+'">'+CTXL[x]+'</em>').join('')+'</div></div>'});
+  el.innerHTML=h;}
+function buildMap(){const el=document.getElementById('amap');let h='<div class="am-h" role="row"><div role="columnheader">Agent</div><div role="columnheader">Action class</div><div role="columnheader">Ceiling</div><div role="columnheader">Today by market · envelope at its highest level</div></div>';
+  let rows=0;
+  AG.forEach(a=>{let first=true;a.cls.filter(c=>c.map).forEach(c=>{rows++;
+    let hi=0;const chips=a.ctx.map(x=>{const l=lvAt(c,x,NB-1,1);if(l===undefined)return'';if(typeof l==='number')hi=Math.max(hi,l);
+      const mk=(c.id==='tb1'&&x==='LDN')?' up':(c.id==='sf1'&&x==='HKG')?' dn':(c.id==='rr1'&&x==='EU')?' cv':x==='FEN'?' fen':'';
+      return '<span class="chip'+mk+'">'+CTXL[x]+' <i style="background:var(--l'+l+')'+(l===5?';color:var(--bg)':'')+'">L'+l+'</i></span>'}).join('');
+    const p2=n=>String(n).padStart(2,'0'),h2=HOURS[hi],hrs=typeof h2==='string'?h2:(h2[0]===0&&h2[1]===24?'any time':p2(h2[0])+':00 to '+p2(h2[1])+':00 local');
+    const env=hi<=1?(c.val[Math.min(hi,c.val.length-1)])+'; '+REVIEW[hi]:(c.val[Math.min(hi,c.val.length-1)])+'; '+c.scope+'; '+REVIEW[hi]+'; '+hrs;
+    h+='<div class="am-r'+(first?' first':'')+'" role="row"><div class="am-a'+(first?'':' rep')+'" role="cell">'+esc(a.name)+'<small>'+esc(a.owner)+'</small></div><div class="am-c" role="cell">'+esc(c.n)+'</div><div class="am-cap" role="cell"><span>L'+c.cap+'</span></div><div class="am-v" role="cell"><div class="am-l">'+chips+'</div><div class="am-e" style="margin-top:6px">'+esc(env)+'</div></div></div>';first=false})});
+  el.innerHTML=h;el.dataset.rows=rows;}
+
+/* ---------- theme, resize, start ---------- */
+function reTheme(){readColors();dirty=true}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',reTheme);
+new MutationObserver(reTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+document.getElementById('themeBtn').addEventListener('click',()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark'});
+let rzT=0;new ResizeObserver(()=>{clearTimeout(rzT);rzT=setTimeout(()=>{layout();dirty=true},60)}).observe(cv.parentNode);
+rmq.addEventListener('change',()=>{if(rmq.matches){pause();S.t=1;dirty=true}});
+
+buildWF();buildMap();readColors();layout();go(0,1);loop();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{dirty=true});
+if(!rmq.matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&!started){started=true;go(0,0);play();io.disconnect()}})},{threshold:.35});io.observe(cv)}
+})();
+</script>
+
+</body>
+</html>

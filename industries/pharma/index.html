@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy Pharma</title>
+<meta name="description" content="A pharma group&#x27;s AI agents on Proven Autonomy: case intake, batch-record review prep, deviation triage, submissions, supplier checks and medical information, each earning its level per task and per site, drawn as cleanroom grades and gowning badges. Batch certification stays with the Qualified Person. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/industries/pharma/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy Pharma">
+<meta property="og:description" content="A pharma group&#x27;s AI agents on Proven Autonomy: case intake, batch-record review prep, deviation triage, submissions, supplier checks and medical information, each earning its level per task and per site, drawn as cleanroom grades and gowning badges. Batch certification stays with the Qualified Person. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/industries/pharma/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/industries/pharma/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Lexend:wght@300;400;500;600;700&display=swap">
+<style>
+/* Visual world: cleanroom grades and gowning qualification.
+   Each action class in each context is a gowning badge. The room it may enter is its level:
+   viewing gallery (L0), Grade D (L1), Grade C (L2), Grade B (L3), Grade A (L4), isolator (L5, not granted).
+   Pale HEPA blues for the grades, pressure arrows between rooms, QA ink for signatures,
+   red for withdrawn access, amber for requalification after a model change. */
+:root{
+  --bg:#F1F5F6; --stage:#F8FBFB; --paper:#FFFFFF; --paper-2:#F4F8F9; --wash:#E4ECEF; --line:#C8D6DB; --line-2:#93A9B2; --wall:#3B5662;
+  --ink:#0B2530; --muted:#45606B; --faint:#66808A;
+  --gal:#E8ECEE; --glass:#BFE0EA; --gD:#EEF6F7; --gC:#DDEFF3; --gB:#CBE7EE; --gA:#B3DDE8; --iso:#E3EAEE; --flow:#6FAFC4;
+  --l0:#E0E6E9; --l0t:#2F434C; --l1:#CBE9F0; --l1t:#0C3B4A; --l2:#8CCFDF; --l2t:#05313E; --l3:#2B87A6; --l3t:#FFFFFF; --l4:#16648A; --l4t:#FFFFFF; --l5:#0D3D5F; --l5t:#FFFFFF;
+  --down:#BE3329; --down-soft:#F9E0DC; --sign:#2E3D9C; --sign-soft:#E3E6F7; --ver:#94590A; --ver-soft:#F6EAD2; --ok:#1D7646; --ok-soft:#DBF0E3;
+  --press:#3F8AA3; --cap:#53636C; --btn:#0B2530; --btn-t:#FFFFFF; --focus:#2E3D9C; --hl:#BEE5EE;
+  --f-body:"Lexend",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"Inconsolata",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#08151A; --stage:#0B1B21; --paper:#0F2229; --paper-2:#12282F; --wash:#173038; --line:#24414A; --line-2:#3D5E68; --wall:#8CB2BE;
+    --ink:#E2EEF1; --muted:#9AB3BB; --faint:#7894A0;
+    --gal:#0D1C21; --glass:#1F4A57; --gD:#10252C; --gC:#122D36; --gB:#153540; --gA:#1A414E; --iso:#13262D; --flow:#4A8FA3;
+    --l0:#22333A; --l0t:#B0C2C8; --l1:#173C46; --l1t:#B4E3EE; --l2:#23687A; --l2t:#E5F7FB; --l3:#48AACA; --l3t:#03161C; --l4:#80CDE3; --l4t:#03161C; --l5:#BCE9F4; --l5t:#03161C;
+    --down:#F07B70; --down-soft:#3A1F1C; --sign:#A6B1FF; --sign-soft:#1D2347; --ver:#EAB859; --ver-soft:#3A2D12; --ok:#6FD49D; --ok-soft:#14301F;
+    --press:#72B6CB; --cap:#A5B4BB; --btn:#E2EEF1; --btn-t:#08151A; --focus:#A6B1FF; --hl:#1E4C59;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08151A; --stage:#0B1B21; --paper:#0F2229; --paper-2:#12282F; --wash:#173038; --line:#24414A; --line-2:#3D5E68; --wall:#8CB2BE;
+  --ink:#E2EEF1; --muted:#9AB3BB; --faint:#7894A0;
+  --gal:#0D1C21; --glass:#1F4A57; --gD:#10252C; --gC:#122D36; --gB:#153540; --gA:#1A414E; --iso:#13262D; --flow:#4A8FA3;
+  --l0:#22333A; --l0t:#B0C2C8; --l1:#173C46; --l1t:#B4E3EE; --l2:#23687A; --l2t:#E5F7FB; --l3:#48AACA; --l3t:#03161C; --l4:#80CDE3; --l4t:#03161C; --l5:#BCE9F4; --l5t:#03161C;
+  --down:#F07B70; --down-soft:#3A1F1C; --sign:#A6B1FF; --sign-soft:#1D2347; --ver:#EAB859; --ver-soft:#3A2D12; --ok:#6FD49D; --ok-soft:#14301F;
+  --press:#72B6CB; --cap:#A5B4BB; --btn:#E2EEF1; --btn-t:#08151A; --focus:#A6B1FF; --hl:#1E4C59;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.62 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.wrap{max-width:1280px;margin:0 auto}
+a{color:var(--sign);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+h1,h2,h3{margin:0;font-family:var(--f-body);text-wrap:balance}
+p{margin:0 0 14px}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font:600 .86rem/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mut{color:var(--muted)}
+sup{line-height:0}
+sup a{text-decoration:none;font:700 .74rem var(--f-mono);padding:0 2px}
+
+/* top */
+.top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;padding-block:16px;border-bottom:1px solid var(--line)}
+.top .brand{font-weight:600;letter-spacing:-.01em}
+.top .brand span{color:var(--muted);font-weight:400}
+.top nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:.92rem}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+.tbtn{font:500 .85rem var(--f-body);background:transparent;color:var(--ink);border:1px solid var(--line-2);border-radius:999px;padding:6px 14px;cursor:pointer}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 56px;padding-block:clamp(32px,6vw,72px) clamp(28px,4vw,48px);align-items:start}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.7rem);font-weight:600;line-height:1.06;letter-spacing:-.03em;margin:14px 0 22px}
+.hero h1 .hl{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 .06em}
+.deck{font-size:clamp(1.08rem,1.5vw,1.24rem);line-height:1.55;max-width:42em;font-weight:300}
+.deck strong{font-weight:500}
+.answer{margin-top:22px;padding:18px 20px;border:1px solid var(--line);border-left:5px solid var(--l3);background:var(--paper);border-radius:4px 12px 12px 4px;max-width:44em}
+.tag{display:inline-block;margin-top:8px;font:700 .95rem var(--f-mono);color:var(--l4);letter-spacing:.02em}
+.credit{margin-top:20px;font-weight:500}
+.fict{font-size:.92rem;color:var(--muted);margin-top:6px}
+.plates{display:grid;gap:12px}
+.plate{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px 14px 20px;position:relative;display:grid;gap:2px}
+.plate::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:6px 0 0 6px;background:var(--l2)}
+.plate:nth-child(2)::before{background:var(--l3)}
+.plate:nth-child(3)::before{background:var(--ver)}
+.plate:nth-child(4)::before{background:var(--down)}
+.plate .fig{font:700 clamp(1.7rem,2.8vw,2.3rem)/1.05 var(--f-mono);letter-spacing:-.01em}
+.plate .lab{font-size:.98rem;line-height:1.4}
+.plate .src{font:500 .82rem var(--f-mono);color:var(--muted)}
+
+section{padding-block:clamp(36px,6vw,72px);border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:end;margin-bottom:28px}
+.sh h2{font-size:clamp(1.7rem,3.2vw,2.55rem);font-weight:600;line-height:1.1;letter-spacing:-.02em;margin-top:8px}
+.sh p{margin:0;color:var(--muted)}
+
+/* workforce: value chain */
+.chain{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.chain::before{content:"";position:absolute;left:8px;right:8px;top:21px;height:2px;background:var(--line-2)}
+.chain::after{content:"";position:absolute;right:2px;top:15px;border:7px solid transparent;border-left:10px solid var(--line-2)}
+.stn{min-width:0;display:flex;flex-direction:column;gap:12px}
+.stn-h{position:relative;z-index:1;display:flex;flex-direction:column;gap:2px;padding-top:0}
+.stn-h b{align-self:flex-start;background:var(--bg);padding-right:10px;font:700 .86rem/42px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.stn-h b::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--l3);margin-right:8px;vertical-align:-1px}
+.stn-h small{color:var(--muted);font-size:.86rem;line-height:1.35}
+.agc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.agc h3{font-size:1.08rem;font-weight:600;line-height:1.25}
+.agc .own{font-size:.84rem;color:var(--muted);line-height:1.35}
+.agc ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.9rem;line-height:1.35}
+.agc li{display:flex;gap:8px;justify-content:space-between;align-items:baseline}
+.agc li span:first-child{min-width:0}
+.capc{font:700 .76rem var(--f-mono);color:var(--cap);border:1px solid var(--line-2);border-radius:5px;padding:0 5px;white-space:nowrap}
+.ctxr{display:flex;flex-wrap:wrap;gap:4px;padding-top:8px;border-top:1px dashed var(--line)}
+.lc{display:inline-block;min-width:2.6em;padding:1px 6px;border-radius:5px;font:700 .82rem/1.5 var(--f-mono);text-align:center;white-space:nowrap}
+.lc0{background:var(--l0);color:var(--l0t);box-shadow:inset 0 0 0 1px var(--line-2)}
+.lc1{background:var(--l1);color:var(--l1t)}
+.lc2{background:var(--l2);color:var(--l2t)}
+.lc3{background:var(--l3);color:var(--l3t)}
+.lc4{background:var(--l4);color:var(--l4t)}
+.lc5{background:var(--l5);color:var(--l5t)}
+.lcn{color:var(--faint);background:transparent}
+.ctxr .lc b{font-weight:500;opacity:.85;margin-right:4px}
+.wfnote{margin-top:16px;color:var(--muted);font-size:.92rem}
+
+/* signature stage */
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:12px}
+.pbtn{font:600 .92rem var(--f-body);background:var(--btn);color:var(--btn-t);border:0;border-radius:999px;padding:9px 18px;cursor:pointer;min-width:96px}
+.gbtn{font:500 .9rem var(--f-body);background:var(--paper);color:var(--ink);border:1px solid var(--line-2);border-radius:999px;padding:8px 14px;cursor:pointer}
+.beats{display:flex;flex-wrap:wrap;gap:6px}
+.beats button{font:500 .84rem var(--f-body);background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer;position:relative;overflow:hidden}
+.beats button b{font-family:var(--f-mono);font-weight:700;margin-right:6px;color:var(--faint)}
+.beats button[aria-current="step"]{color:var(--ink);border-color:var(--ink);background:var(--paper)}
+.beats button[aria-current="step"] b{color:var(--l3)}
+.beats button .pr{position:absolute;left:0;bottom:0;height:3px;background:var(--l3);width:0}
+.stagebox{background:var(--stage);border:1px solid var(--line);border-radius:14px;padding:6px;overflow:hidden}
+#stage{position:relative;width:100%}
+#cv{display:block;width:100%;cursor:default;touch-action:manipulation}
+.under{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 28px;margin-top:16px}
+.cap{min-width:0}
+.cap h3{font-size:1.22rem;font-weight:600;margin-bottom:6px}
+.cap h3 span{font:700 .9rem var(--f-mono);color:var(--l3);margin-right:8px}
+.cap p{margin:0;color:var(--ink)}
+.det{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:.95rem;line-height:1.5}
+.det h4{margin:0 0 6px;font-size:1rem;font-weight:600}
+.det dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0 0}
+.det dt{font:700 .82rem/1.6 var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.det dd{margin:0}
+.explore{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;align-items:center}
+.explore .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.explore .grp>span{font:700 .82rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
+.chip{font:500 .86rem var(--f-body);background:var(--paper);color:var(--ink);border:1px solid var(--line-2);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:.88rem;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:22px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px;margin-top:26px;font-size:.95rem;color:var(--muted)}
+.notes p{margin:0}
+.notes strong{color:var(--ink);font-weight:600}
+
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pain{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.pain .pt{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.pain .pt b{font:700 1.3rem/1.1 var(--f-mono);color:var(--l4)}
+.pain .pt span{font:600 .82rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.pain h3{font-size:1.14rem;font-weight:600;line-height:1.3}
+.pain p{margin:0;font-size:.97rem}
+.pain .wp{margin-top:auto;padding:10px 12px;background:var(--paper-2);border-left:3px solid var(--l3);border-radius:2px 8px 8px 2px;font-size:.95rem}
+.pain .wp b{font-weight:600}
+
+/* autonomy map */
+.amap{width:100%;border-collapse:separate;border-spacing:0;font-size:.93rem;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.amap th,.amap td{padding:8px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+.amap thead th{font:700 .8rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;background:var(--paper-2);position:sticky;top:0}
+.amap td.c{text-align:center;width:4.4rem}
+.amap tr.ag td{background:var(--wash);font-weight:600;font-size:.95rem}
+.amap tr.ag td small{font-weight:400;color:var(--muted);margin-left:8px}
+.amap td.env{color:var(--muted);font-size:.88rem;line-height:1.4;min-width:15rem}
+.amap .cl{font-weight:500}
+.amap tr:last-child td{border-bottom:0}
+.mapnote{margin-top:12px;font-size:.9rem;color:var(--muted)}
+.ctxlab{display:none}
+
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.story{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.story .kind{font:700 .84rem var(--f-mono);text-transform:uppercase;letter-spacing:.05em}
+.story.pro .kind{color:var(--sign)} .story.dem .kind{color:var(--down)} .story.new .kind{color:var(--l4)}
+.story h3{font-size:1.16rem;font-weight:600;line-height:1.3}
+.story .mv{font:700 .95rem var(--f-mono)}
+.story ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.story li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:10px;font-size:.93rem;line-height:1.45}
+.story li b{font:700 .86rem/1.6 var(--f-mono);color:var(--muted)}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+.ev div{background:var(--paper-2);border-radius:8px;padding:8px 10px}
+.ev small{display:block;font-size:.8rem;color:var(--muted)}
+.ev strong{font:700 1.2rem var(--f-mono)}
+.story .sig{font-size:.88rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin-top:auto}
+
+/* people, edges */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.role{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.role h3{font-size:1.06rem;font-weight:600}
+.role .rt{font:600 .8rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:2px 0 8px}
+.role p{margin:0;font-size:.95rem}
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.edge{border-top:3px solid var(--ink);padding-top:12px;min-width:0}
+.edge h3{font-size:1.02rem;font-weight:600;line-height:1.3;margin-bottom:6px}
+.edge p{margin:0;font-size:.93rem;color:var(--muted)}
+.related{padding:20px 0;border-top:1px solid var(--line);margin:0;font-size:1rem}
+
+/* cta */
+.cta{background:var(--ink);color:var(--bg);border-radius:16px;padding:clamp(24px,4vw,48px);border-top:0;margin-block:16px}
+.cta .eyebrow{color:var(--bg);opacity:.75}
+.cta h2{font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:10px 0 14px}
+.cta>p{max-width:46em;opacity:.92}
+.pilot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.pilot div{border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);border-radius:10px;padding:14px;min-width:0}
+.pilot b{display:block;font:700 .86rem var(--f-mono);opacity:.8;margin-bottom:2px}
+.pilot h3{font-size:1rem;font-weight:600;margin-bottom:6px}
+.pilot p{font-size:.9rem;margin:0;opacity:.9}
+.lnk{display:inline-block;background:var(--bg);color:var(--ink);font-weight:600;text-decoration:none;border-radius:999px;padding:12px 22px}
+.lnk .nw{white-space:nowrap}
+.cta .fine{font-size:.88rem;opacity:.75;margin:12px 0 0}
+.cta .fine a{color:var(--bg)}
+.cta a:focus-visible{outline-color:var(--bg)}
+
+/* sources, footer */
+.src ol{margin:0;padding-left:1.6em;display:grid;gap:6px;font-size:.92rem;columns:2;column-gap:40px}
+.src li{break-inside:avoid;margin-bottom:6px}
+.src li::marker{font-family:var(--f-mono);font-weight:700;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:22px;font-size:.9rem;color:var(--muted)}
+footer p{margin:0 0 6px}
+
+@media (max-width:1100px){
+  .chain{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .chain::before,.chain::after{display:none}
+  .edges{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .hero,.sh,.under,.notes{grid-template-columns:minmax(0,1fr)}
+  .pains,.stories,.people{grid-template-columns:minmax(0,1fr)}
+  .pilot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .src ol{columns:1}
+}
+@media (max-width:760px){
+  .chain{grid-template-columns:minmax(0,1fr);padding-left:18px}
+  .chain::before{display:block;left:5px;right:auto;top:10px;bottom:10px;width:2px;height:auto}
+  .stn-h b{background:transparent;line-height:1.6}
+  .stn-h b::before{position:absolute;left:-19px;top:5px}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  /* map becomes cards */
+  .amap,.amap tbody,.amap tr,.amap td{display:block;width:100%}
+  .amap thead{display:none}
+  .amap{border:0;background:transparent}
+  .amap tr.ag td{border-radius:8px;margin-top:14px;border:0}
+  .amap tr.row{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin-top:8px;padding:10px 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 4px}
+  .amap tr.row td{border:0;padding:0;width:auto}
+  .amap tr.row td.cl{grid-column:1/-1;font-weight:600}
+  .amap tr.row td.c{text-align:center;width:auto}
+  .amap tr.row td.c .ctxlab{display:block;font:600 .72rem var(--f-mono);color:var(--muted);text-transform:uppercase}
+  .amap tr.row td.cp{grid-column:1/-1;font-size:.88rem}
+  .amap tr.row td.cp::before{content:"Ceiling ";font:700 .78rem var(--f-mono);color:var(--muted);text-transform:uppercase}
+  .amap tr.row td.env{grid-column:1/-1;min-width:0}
+  .amap .lc{min-width:0;width:100%}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .pilot{grid-template-columns:minmax(0,1fr)}
+  .stagebox{padding:3px;border-radius:12px}
+  .beats button{padding:6px 8px}
+  .beats button span{display:none}
+  .story li{grid-template-columns:4.6rem minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Proven Autonomy</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../../explore/">Explore</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<header class="top">
+  <div class="brand">Proven Autonomy <span>· Pharmaceuticals</span></div>
+  <nav aria-label="Proven Autonomy">
+    <a href="https://muthu4all.github.io/proven-autonomy/architecture/">Architecture</a>
+    <a href="https://muthu4all.github.io/proven-autonomy/spec/">Spec</a>
+    <a href="https://muthu4all.github.io/proven-autonomy/industries/">Industries</a>
+    <button class="tbtn" id="themeBtn" type="button">Theme</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="eyebrow">Proven Autonomy · a pharma group's agent workforce</div>
+    <h1>Europe's draft GMP rule keeps generative AI out of critical work. <span class="hl">Your agents are already in the building.</span></h1>
+    <p class="deck">The draft EU GMP Annex 22, consulted on until 7 October 2025, says dynamic and probabilistic models such as large language models should not be used in critical GMP applications.<sup><a href="#s2">2</a></sup><sup><a href="#s3">3</a></sup> The work keeps growing anyway: EudraVigilance processed <strong>1,765,581</strong> case safety reports in 2025.<sup><a href="#s1">1</a></sup> So pharma groups let AI agents draft batch reviews, deviations, case reports and submissions. Then someone clicks Approve on every draft, or an agent gets one broad permission at launch. Neither tells an inspector what the agent has earned.</p>
+    <div class="answer">
+      <p style="margin:0">Proven Autonomy treats an agent the way a sterile plant treats a person at the gowning room door. It qualifies for one room at a time, at one site at a time, on outcomes that have settled, inside limits enforced outside the agent. It loses access automatically the moment the evidence turns. Certifying a batch and judging a patient's case stay with people.</p>
+      <span class="tag">Proven per task. Scoped. Revocable.</span>
+    </div>
+    <p class="credit">An architecture concept by Muthukumar Subramanian · Agentic AI Architect</p>
+    <p class="fict">Halvorne Pharmaceuticals and Osmira Bio are fictional composites. Industry facts are sourced; company figures are illustrative.</p>
+  </div>
+  <div class="plates" aria-label="Industry figures">
+    <div class="plate"><span class="fig">1,765,581</span><span class="lab">individual case safety reports processed in EudraVigilance in 2025</span><span class="src">EMA annual report <sup><a href="#s1">1</a></sup></span></div>
+    <div class="plate"><span class="fig">202,820</span><span class="lab">pairs of possible duplicate reports EMA assessed in the same year</span><span class="src">EMA annual report <sup><a href="#s1">1</a></sup></span></div>
+    <div class="plate"><span class="fig">7 Oct 2025</span><span class="lab">consultation closed on draft Annex 22 (AI), revised Annex 11 and Chapter 4; the final text is still being drafted</span><span class="src">European Commission, EMA <sup><a href="#s2">2</a></sup><sup><a href="#s3">3</a></sup></span></div>
+    <div class="plate"><span class="fig">116</span><span class="lab">FDA Form 483 citations in FY2024 for not investigating discrepancies, 21 CFR 211.192</span><span class="src">RAPS, March 2026 <sup><a href="#s6">6</a></sup></span></div>
+  </div>
+</div>
+
+<section id="workforce" aria-labelledby="wf-h">
+  <div class="sh">
+    <div><div class="eyebrow">01 · The agent workforce</div><h2 id="wf-h">Seven agents along the value chain, from trial site to patient</h2></div>
+    <p>Halvorne runs Specialty Medicines, Vaccines and Established Brands, with plants in Ireland, Belgium, Germany, Puerto Rico, Singapore, Brazil and Japan, and bought Osmira Bio, a Boston biotech, in 2026. Each agent does several kinds of work, and each kind earns its own level in each context. The pills show the highest level an agent holds there today.</p>
+  </div>
+  <div class="chain" id="wf"></div>
+  <p class="wfnote">Contexts: <b>EU</b> Ireland, Belgium and Germany plants, EU safety hub · <b>US</b> Puerto Rico plant and the US affiliate · <b>JP</b> Japan plant and affiliate · <b>SG</b> Singapore vaccines plant · <b>BR</b> Brazil plant and affiliate · <b>OB</b> Osmira Bio, acquired 2026. Levels and contexts are illustrative.</p>
+</section>
+
+<section id="plan" aria-labelledby="pl-h">
+  <div class="sh">
+    <div><div class="eyebrow">02 · The signature animation · nine beats</div><h2 id="pl-h">Every task carries a gowning badge, room by room, site by site</h2></div>
+    <p>The rooms are levels: the viewing gallery is L0, Grade D is L1, Grade C is L2, Grade B is L3, Grade A is L4. Follow the case intake agent through a promotion, a withdrawn badge, a new model and an acquisition. Then open any agent, a context, a badge, a room or a ledger line.</p>
+  </div>
+  <div class="ctrl">
+    <button class="pbtn" id="playBtn" type="button">Play</button>
+    <button class="gbtn" id="prevBtn" type="button" aria-label="Previous beat">← Prev</button>
+    <button class="gbtn" id="nextBtn" type="button" aria-label="Next beat">Next →</button>
+    <div class="beats" id="beats" role="group" aria-label="Beats"></div>
+  </div>
+  <div class="stagebox"><div id="stage"><canvas id="cv" tabindex="0" role="img" aria-label="A cleanroom floor plan. Rooms stand for autonomy levels: viewing gallery L0, Grade D L1, Grade C L2, Grade B L3, Grade A L4 and a locked isolator L5. Badges for each action class in each context move between rooms as they are promoted or demoted. A locked person-only room holds the decisions no agent may take. A panel below shows the ledger, the Promotion Board record, the Oversight Desk and the outcome."></canvas></div></div>
+  <div class="under">
+    <div class="cap" aria-live="polite"><h3 id="capH"></h3><p id="capP"></p></div>
+    <div class="det" id="det"><h4>Explore</h4><p style="margin:0">Click a badge, a room, a ledger line or the locked door. Pick another agent or a context below.</p></div>
+  </div>
+  <div class="explore">
+    <div class="grp" id="agBtns"><span>Agent</span></div>
+    <div class="grp" id="ctxBtns"><span>Context</span></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--l0);box-shadow:inset 0 0 0 1px var(--line-2)"></i>L0 Shadow</span>
+    <span><i style="background:var(--l1)"></i>L1 Draft</span>
+    <span><i style="background:var(--l2)"></i>L2 Supervised</span>
+    <span><i style="background:var(--l3)"></i>L3 Monitored</span>
+    <span><i style="background:var(--l4)"></i>L4 Exception-only</span>
+    <span><i style="background:transparent;border:2px solid var(--sign)"></i>Signed promotion</span>
+    <span><i style="background:transparent;border:2px solid var(--down)"></i>Withdrawn automatically</span>
+    <span><i style="background:transparent;border:2px solid var(--ver)"></i>Requalifying on a canary</span>
+    <span><i style="background:transparent;border:2px dashed var(--ink)"></i>Osmira Bio context</span>
+  </div>
+  <div class="notes">
+    <p><strong>Where the metaphor comes from.</strong> EU GMP Annex 1, in operation since 25 August 2023, keeps unsupervised access to Grade A and B areas for people who have passed a gowning assessment, reassessed at least once a year, and asks for a pressure difference of at least 10 pascals, as a guidance value, between rooms of different grades.<sup><a href="#s17">17</a></sup> Proven Autonomy borrows the habit for AI agents: qualification per room and per site, requalification when something changes, and access withdrawn the moment the evidence turns. The rooms are a picture. None of these agents touches a physical process.</p>
+    <p><strong>Not the same as other level schemes.</strong> The L0 to L5 numbering looks like the SAE J3016 driving-automation levels,<sup><a href="#s18">18</a></sup> which classify a vehicle feature. The FDA's draft credibility framework assesses one AI model for one context of use by its influence and the consequence of a wrong decision.<sup><a href="#s10">10</a></sup> Proven Autonomy works one layer up: a level belongs to one action class in one context, is earned from verified outcomes, is tied to the model and prompt versions that earned it, and can be withdrawn automatically. See the <a href="https://muthu4all.github.io/proven-autonomy/architecture/">architecture definition</a>.</p>
+  </div>
+</section>
+
+<section id="pains" aria-labelledby="pa-h">
+  <div class="sh">
+    <div><div class="eyebrow">03 · Industry context · 2024 to 2027</div><h2 id="pa-h">Where agents are being held back in pharma right now</h2></div>
+    <p>Ten pressures a head of quality, a QPPV, a head of regulatory affairs or a CIO will recognize. Some are reasons to move faster. Most decide where a person has to stay in the loop, whatever the track record says.</p>
+  </div>
+  <div class="pains">
+    <article class="pain">
+      <div class="pt"><b>7 Oct 2025</b><span>draft Annex 22</span></div>
+      <h3>Generative AI kept out of critical GMP work</h3>
+      <p>The draft EU GMP Annex 22 on artificial intelligence, consulted on with revised Annex 11 and Chapter 4 until 7 October 2025, says dynamic, adaptive and probabilistic models such as large language models should not be used in critical GMP applications.<sup><a href="#s2">2</a></sup><sup><a href="#s3">3</a></sup> Industry asked for a risk-based line instead. EMA held an expert workshop on 30 June 2026, and the final text was still being drafted at the time of writing.<sup><a href="#s3">3</a></sup></p>
+      <p class="wp"><b>With Proven Autonomy:</b> every GMP class at Halvorne prepares and flags; none decides. Anything that drafts a GMP record is capped at L2, and the batch certification pack at L1. If the final annex draws the line elsewhere, the ceilings change in the policy, never in an agent's prompt.</p>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>"Biggest issue"</b><span>FDA, August 2024</span></div>
+      <h3>Data integrity, and the record behind every agent action</h3>
+      <p>An FDA compliance officer told a 2024 conference that data integrity is "the biggest issue" investigators find at drug and API firms.<sup><a href="#s4">4</a></sup> The draft revised Chapter 4 brings ALCOA++ principles for static and dynamic data and a life cycle approach to documentation.<sup><a href="#s5">5</a></sup></p>
+      <p class="wp"><b>With Proven Autonomy:</b> every proposal, decision, envelope check and outcome is one event in an append-only, hash-chained ledger, with the reviewer, the versions and the time. The agents read GMP systems. None edits a record in place.</p>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>116</b><span>Form 483 citations, FY2024</span></div>
+      <h3>Investigations that stop too early</h3>
+      <p>Not thoroughly investigating discrepancies, 21 CFR 211.192, was cited 116 times on FDA Form 483s in FY2024, second only to not following written procedures at 184.<sup><a href="#s6">6</a></sup></p>
+      <p class="wp"><b>With Proven Autonomy:</b> the deviation agent drafts the record and finds related past deviations and CAPAs, at up to L3. Proposing minor, major or critical is capped at L1. Root cause and product impact stay with the investigator and QA.</p>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>Each batch</b><span>Directive 2001/83/EC, Article 51</span></div>
+      <h3>A Qualified Person certifies every batch</h3>
+      <p>In the EU, the Qualified Person must certify in a register or equivalent document that each production batch meets the rules, and the register stays open to inspectors for at least five years.<sup><a href="#s7">7</a></sup> EU GMP Annex 16 sets out how certification and batch release work.<sup><a href="#s8">8</a></sup></p>
+      <p class="wp"><b>With Proven Autonomy:</b> assembling the certification pack is an action class capped at L1 in every context. Certifying is the locked room on the plan: no agent badge opens it, whatever the record shows.</p>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>1.77M</b><span>case reports in 2025</span></div>
+      <h3>Pharmacovigilance volume, and duplicates inside it</h3>
+      <p>EudraVigilance processed 1,765,581 individual case safety reports in 2025, and EMA assessed 202,820 pairs of possible duplicates.<sup><a href="#s1">1</a></sup> A duplicate missed or wrongly merged distorts the safety picture for every company and regulator reading it.</p>
+      <p class="wp"><b>With Proven Autonomy:</b> duplicate flags earned L3 in the EU on a 60-day verification window that waits for follow-up reports, because a follow-up can show two patients where the agent saw one. Merges stay reversible for 90 days.</p>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>15 days</b><span>expedited reporting</span></div>
+      <h3>The reporting clock never stops for an agent</h3>
+      <p>Serious and unexpected adverse experiences must reach the FDA no later than 15 calendar days after the company first learns of them.<sup><a href="#s9">9</a></sup> In the EU, marketing authorization holders submit serious suspected reactions to EudraVigilance within 15 days, and non-serious ones from the Union within 90.<sup><a href="#s7">7</a></sup></p>
+      <p class="wp"><b>With Proven Autonomy:</b> the seriousness and expectedness draft is capped at L1, so a safety physician decides and a person owns the clock. The gateway hands any case to a person when fewer than five days remain (an illustrative envelope rule).</p>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>Jan 2025</b><span>FDA draft guidance</span></div>
+      <h3>Credibility for each context of use</h3>
+      <p>The FDA's draft guidance on AI that supports regulatory decisions for drugs and biologics sets a seven-step, risk-based credibility framework. Model risk combines model influence and decision consequence. The draft leaves out AI used only for operational efficiencies, such as drafting a submission, when patient safety, drug quality and study results aren't affected.<sup><a href="#s10">10</a></sup></p>
+      <p class="wp"><b>With Proven Autonomy:</b> severity and ceilings follow the same logic. Fixing eCTD bookmarks and hyperlinks can reach L4 because the authority's validator checks every one. Dispatching to an authority gateway stays at L1, and so does anything that shapes evidence.</p>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>14 Jan 2026</b><span>FDA and EMA</span></div>
+      <h3>Life cycle management for every model change</h3>
+      <p>The FDA and EMA published ten joint principles of good AI practice in drug development, including a risk-based approach, a clear context of use and life cycle management.<sup><a href="#s11">11</a></sup><sup><a href="#s12">12</a></sup> EMA's reflection paper on AI across the medicinal product life cycle was published in September 2024,<sup><a href="#s13">13</a></sup> and the GAMP 5 second edition added an AI and machine learning appendix in 2022.<sup><a href="#s14">14</a></sup></p>
+      <p class="wp"><b>With Proven Autonomy:</b> trust belongs to versions. A new model drops each grant above L1 by one level and runs a canary with three times the sampling. Change control and the ledger show what was requalified, on what evidence, and when.</p>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>23 Jul 2025</b><span>ICH E6(R3) in the EU</span></div>
+      <h3>Risk-based quality in trials</h3>
+      <p>The revised good clinical practice guideline's principles and Annex 1 took effect in the EU on 23 July 2025, and Annex 2 follows on 15 January 2027.<sup><a href="#s15">15</a></sup> Monitoring is expected to go where the risk is, across every site and every CRO.</p>
+      <p class="wp"><b>With Proven Autonomy:</b> visit packs run at L3 in the EU and US, read-only on CTMS and EDC. Follow-up letters to sites stay at L2 or below, so a monitor reads every flagged letter before it goes.</p>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>$300bn</b><span>loses exclusivity, 2025 to 2030</span></div>
+      <h3>Deals bring new sites, new systems and no track record</h3>
+      <p>Evaluate estimates that more than $300 billion of prescription drug revenue loses exclusivity between 2025 and 2030.<sup><a href="#s16">16</a></sup> Groups answer with acquisitions, and each one brings its own quality system, safety database, CDMOs and habits.</p>
+      <p class="wp"><b>With Proven Autonomy:</b> context doesn't transfer by default. Osmira Bio's contexts started in the viewing gallery at L0, and each one climbs on its own settled outcomes.</p>
+    </article>
+  </div>
+</section>
+
+<section id="map" aria-labelledby="am-h">
+  <div class="sh">
+    <div><div class="eyebrow">04 · The autonomy map · December 2026 (illustrative)</div><h2 id="am-h">Twenty-two action classes, six contexts, every ceiling</h2></div>
+    <p>Today's level for each class in each context, the ceiling it can never pass, and its envelope in a line. A dash means the agent doesn't do that work there. Group policy caps every class at L4; six classes are capped at L1 because a person must decide.</p>
+  </div>
+  <table class="amap" id="amap">
+    <thead><tr><th scope="col">Action class</th><th scope="col">EU</th><th scope="col">US</th><th scope="col">JP</th><th scope="col">SG</th><th scope="col">BR</th><th scope="col">OB</th><th scope="col">Ceiling</th><th scope="col">Envelope, enforced outside the agent</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="mapnote">Verification windows run from 14 days (eCTD navigation fixes) to 90 days (batch-record checks and certification packs). Every number on this map is illustrative.</p>
+</section>
+
+<section id="stories" aria-labelledby="st-h">
+  <div class="sh">
+    <div><div class="eyebrow">05 · Three stories, step by step</div><h2 id="st-h">One promotion, one withdrawn badge, one new site</h2></div>
+    <p>The first two follow the case intake agent, because a safety team feels both its value and its risk every day. The third follows batch-record review into the acquired company. Dates and numbers are illustrative; the rules they follow are the architecture's.</p>
+  </div>
+  <div class="stories">
+    <article class="story pro">
+      <div class="kind">Promotion · signed</div>
+      <h3>Duplicate flags, EU case intake</h3>
+      <div class="mv">L2 → L3 <span class="mut">Grade C to Grade B</span></div>
+      <ol>
+        <li><b>12 Jan 2026</b><span>At L2. The agent links possible duplicates; low-similarity links and 10% of the rest wait for a case processor.</span></li>
+        <li><b>60-day window</b><span>Each link counts only after 60 days, because follow-up reports can show two patients where the agent saw one. 2,412 links settle; 9 came back and counted the day they did.</span></li>
+        <li><b>Reviews</b><span>Case processors edited 1.4% of sampled links at a median 38 seconds each: people were reading.</span></li>
+        <li><b>17 Jun</b><span>The Promotion Board finds the L3 bar met: 2,000 settled over 60 days, 97% upheld, 99.5% held up, no high-severity incident. It attaches a replayable ledger query.</span></li>
+        <li><b>22 Jun 06:00</b><span>L3 takes effect. Merges run alone, stay reversible for 90 days, and 5% are reviewed after they run.</span></li>
+      </ol>
+      <div class="ev"><div><small>Settled links</small><strong>2,412</strong></div><div><small>Held up</small><strong>99.6%</strong></div><div><small>Edited on review</small><strong>1.4%</strong></div><div><small>Median review</small><strong>38 s</strong></div></div>
+      <p class="sig">Signed by the Head of Global Case Management (autonomy owner) and the EU QPPV, the qualified person responsible for pharmacovigilance (risk approver).</p>
+    </article>
+    <article class="story dem">
+      <div class="kind">Automatic demotion · no signature</div>
+      <h3>MedDRA coding, Brazil</h3>
+      <div class="mv">L2 → L1 <span class="mut">badge withdrawn from Grade C</span></div>
+      <ol>
+        <li><b>22 Sep</b><span>A patient-support program in Brazil changes its intake form. Symptoms now arrive in a field the agent's mapping reads as medical history.</span></li>
+        <li><b>3 Oct 10:20</b><span>The 10% pre-run sample catches four events coded as history. An analyst traces 23 affected cases over nine days, two of them serious, and logs a high-severity incident.</span></li>
+        <li><b>10:20:41</b><span>The severe-incident trigger fires. Brazil coding drops to L1 at once: every coding decision waits for a person. EU, US and Japan coding keep L2 on their own evidence.</span></li>
+        <li><b>Same day</b><span>The safety team recodes all 23 cases; both serious ones are corrected and submitted inside their 15-day clock.</span></li>
+        <li><b>By 10 Oct</b><span>The owner adds an envelope rule: the gateway refuses intake from any form whose field map changed until the mapping is re-approved. Brazil climbs back only on 1,000 fresh settled cases over 30 days.</span></li>
+      </ol>
+      <div class="ev"><div><small>Cases affected</small><strong>23</strong></div><div><small>Serious among them</small><strong>2</strong></div><div><small>Time to demote</small><strong>&lt; 1 s</strong></div><div><small>Other contexts changed</small><strong>none</strong></div></div>
+      <p class="sig">Fired by the severe-incident trigger. Reviewed within seven days by the Head of Safety Operations, Brazil.</p>
+    </article>
+    <article class="story new">
+      <div class="kind">New context · starts outside</div>
+      <h3>Batch-record exceptions at Osmira Bio</h3>
+      <div class="mv">L0 → L1 <span class="mut">gallery to Grade D</span></div>
+      <ol>
+        <li><b>Jul 2026</b><span>Osmira's antibody OB-301 is made at a CDMO with its own electronic batch records. Same agent, model and prompt as at the Cork plant, which holds L3. Osmira starts at L0: the agent flags silently and QA reviews as before.</span></li>
+        <li><b>3 weeks</b><span>612 record steps in shadow, 79% agreement against an 85% bar. The CDMO records manual interventions in a comment field the agent ignored.</span></li>
+        <li><b>2 weeks</b><span>The comment field becomes a context parameter. A second shadow run: 530 steps, 90% agreement.</span></li>
+        <li><b>1 Oct</b><span>L1 Draft. QA approves every flag; edits run at 8%. With a few batches a month, Osmira may stay at L1 for a long time, and that's a correct result.</span></li>
+      </ol>
+      <div class="ev"><div><small>Shadow run 1</small><strong>79%</strong></div><div><small>Shadow run 2</small><strong>90%</strong></div><div><small>Cork level carried over</small><strong>none</strong></div><div><small>Edit rate at L1</small><strong>8%</strong></div></div>
+      <p class="sig">Signed by Osmira Bio's Head of Quality, autonomy owner for the new context. Trust earned in Cork and Singapore didn't transfer.</p>
+    </article>
+  </div>
+</section>
+
+<section id="people" aria-labelledby="pe-h">
+  <div class="sh">
+    <div><div class="eyebrow">06 · The people side</div><h2 id="pe-h">Who signs, who reviews, who runs the machinery</h2></div>
+    <p>Some of these titles are new and still settling across the industry. The responsibilities are what matter, and most of them sit with people who already own the process. Liability stays with Halvorne at every level.</p>
+  </div>
+  <div class="people">
+    <div class="role"><h3>Promotion Board</h3><div class="rt">meets weekly and after every incident</div><p>The autonomy owner of each class, with a risk approver who co-signs from L3 up: the EU QPPV for safety classes, the site Head of Quality or a Qualified Person for GMP classes, the computerized-system validation lead whenever data scope widens. Internal audit can replay any decision from the ledger.</p></div>
+    <div class="role"><h3>Autonomy owners</h3><div class="rt">one per action class, per context</div><p>The Head of Global Case Management owns case intake classes; site Heads of Quality own batch-record and deviation classes; the Head of Regulatory Operations owns publishing. They set contexts, envelopes and ceilings, and review every automatic demotion by its deadline.</p></div>
+    <div class="role"><h3>Oversight Desk reviewers</h3><div class="rt">case processors · QA reviewers · publishers · monitors</div><p>The people who decide at L0 and L1 and review samples above. Their review time and edit rate keep the evidence honest; they are never used to rank them. Japan's five-second reviews were treated as weak evidence and the review was redesigned to ask one question.</p></div>
+    <div class="role"><h3>AI Agent Manager</h3><div class="rt">a title still settling</div><p>Looks after a group of agents the way a team lead looks after people: watches the Oversight Desk, makes sure sampled reviews happen, investigates demotions, and proposes new action classes with their owners.</p></div>
+    <div class="role"><h3>AgentOps Engineer</h3><div class="rt">runs the machinery</div><p>Operates the gateway that enforces envelopes, the hash-chained ledger, outcome feeds from the safety database, QMS, LIMS and eCTD validator, and the canaries that run whenever a model or prompt changes, under change control.</p></div>
+    <div class="role"><h3>Forward deployed engineer</h3><div class="rt">an engineer embedded with the business team</div><p>Sits with a case-processing team, a plant's QA office or an acquired company for the first weeks, turns real work into action classes, contexts and verification windows, then hands over. Osmira's CDMO comment field was found this way.</p></div>
+  </div>
+</section>
+
+<section id="edges" aria-labelledby="ed-h">
+  <div class="sh">
+    <div><div class="eyebrow">07 · Edges, honestly</div><h2 id="ed-h">Where this is hard in a pharma group</h2></div>
+    <p>Proven Autonomy makes the evidence easier to produce. It doesn't make anyone GMP or GVP compliant by itself, and some classes will never climb.</p>
+  </div>
+  <div class="edges">
+    <div class="edge"><h3>Outcomes settle slowly</h3><p>A batch-record check is proven wrong by a stability failure or a complaint months later. A coded case is proven wrong by a signal review. Windows of 60 to 90 days slow every promotion, and ambiguous outcomes are never counted as good.</p></div>
+    <div class="edge"><h3>Rare but severe</h3><p>One missed serious case or one bad batch outweighs thousands of good actions. Sampling leans toward serious cases and unusual batches, and one high-severity incident demotes at once.</p></div>
+    <div class="edge"><h3>Some doors never open</h3><p>Batch certification, seriousness and causality, supplier approval and answers on unapproved uses stay with named people by law or by Halvorne policy. The ceiling is the answer, and the agent's job there is a better file.</p></div>
+    <div class="edge"><h3>Every change is a change control</h3><p>Version-aware trust fits validation habits, and it also costs: a model upgrade means canaries, extra sampling and evidence in many contexts at once. Model changes need planning like any validated system change.</p></div>
+    <div class="edge"><h3>Reviewers are scarce and tire</h3><p>QA reviewers and case processors are the bottleneck already. If sampled reviews go undone, a class falls back to L2 and more work returns to them. Reviews have to be short and ask one specific question.</p></div>
+  </div>
+</section>
+
+<p class="related">Same company, the other architecture: how Compile-Once builds the capsules these agents call. <a href="https://muthu4all.github.io/compile-once-enterprise/industries/pharma/">Halvorne on the Compile-Once Enterprise</a></p>
+
+<section class="cta" aria-labelledby="cta-h">
+  <div class="eyebrow">For pharma and life-sciences leaders</div>
+  <h2 id="cta-h">Which of your agents should be at L3 by next year?</h2>
+  <p>Bring one agent you already run, or plan to. Together we can split it into action classes and contexts, set the ceilings your QPs, safety physicians and validation team need, and see what evidence each step would take.</p>
+  <div class="pilot">
+    <div><b>Weeks 1–2</b><h3>One agent, one context</h3><p>Say case intake for the EU. Define 3 to 5 action classes with owners, ceilings and verification windows, and write the envelopes into the gateway, under change control.</p></div>
+    <div><b>Weeks 3–4</b><h3>Shadow and the ledger</h3><p>Run at L0. Start the hash-chained ledger and the outcome feeds: follow-up reports, recodes, QA reversals.</p></div>
+    <div><b>Weeks 5–6</b><h3>Drafts and a sampling floor</h3><p>Move the strongest classes to L1. Measure approval time and edit rates per reviewer team, and set the sampling floor for the next level.</p></div>
+    <div><b>Weeks 7–8</b><h3>A first Promotion Board</h3><p>Look at settled outcomes, blocked-by-envelope counts and review quality. Hold, or promote one class one level, with two named signatures.</p></div>
+  </div>
+  <a class="lnk" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on <span class="nw">LinkedIn ↗</span></a>
+  <p class="fine">An illustrative pilot shape. Results depend on your systems, your data and your quality and safety policies. <a href="https://muthu4all.github.io/proven-autonomy/architecture/">Read the architecture</a></p>
+</section>
+
+<section class="src" id="sources" aria-labelledby="so-h">
+  <div class="sh">
+    <div><div class="eyebrow">Sources</div><h2 id="so-h">Every figure, regulation and date</h2></div>
+    <p>Checked December 2026. Company names, people and all Halvorne and Osmira figures are illustrative.</p>
+  </div>
+  <ol>
+    <li id="s1">European Medicines Agency, <a href="https://www.ema.europa.eu/en/documents/report/2025-annual-report-eudravigilance-european-parliament-council-commission_en.pdf">2025 Annual Report on EudraVigilance for the European Parliament, the Council and the Commission</a> (EMA/371010/2025): 1,765,581 ICSRs in 2025; 202,820 duplicate couples assessed.</li>
+    <li id="s2">European Commission, <a href="https://health.ec.europa.eu/consultations/stakeholders-consultation-eudralex-volume-4-good-manufacturing-practice-guidelines-chapter-4-annex_en">Stakeholders' consultation on EudraLex Volume 4: Chapter 4, Annex 11 and new Annex 22</a>, 7 July to 7 October 2025.</li>
+    <li id="s3">European Medicines Agency, <a href="https://www.ema.europa.eu/en/events/good-manufacturing-practice-multistakeholder-workshop-expert-contributions-artificial-intelligence-guidance-development-annex-22">GMP multistakeholder workshop: expert contributions to AI guidance development (Annex 22)</a>, 30 June and 1 July 2026.</li>
+    <li id="s4">RAPS, <a href="https://www.raps.org/resource/fda-official-data-integrity-is-biggest-issue-for.html">Data integrity is "biggest issue" for drug, API firms during inspections, FDA official says</a>, 6 August 2024.</li>
+    <li id="s5">ECA Academy, <a href="https://www.gmp-compliance.org/gmp-news/ema-chapter-4-new-requirements-for-gmp-documentation">EMA: Chapter 4, new requirements for GMP documentation?</a>, 30 July 2025.</li>
+    <li id="s6">RAPS, <a href="https://www.raps.org/news-and-articles/news-articles/2026/3/fda-official-details-top-gmp-violations-cited-in-i">FDA official details top GMP violations cited in inspection reports</a>, 9 March 2026.</li>
+    <li id="s7">EUR-Lex, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02001L0083-20250101">Directive 2001/83/EC, consolidated text</a>: Article 51 (QP certification of each batch), Article 104 (QPPV), Article 107 (15 and 90 days).</li>
+    <li id="s8">European Commission, <a href="https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en">EudraLex Volume 4, EU GMP guidelines</a>, including Annex 16, Certification by a Qualified Person and batch release.</li>
+    <li id="s9">eCFR, <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-B/section-314.80">21 CFR 314.80, Postmarketing reporting of adverse drug experiences</a>.</li>
+    <li id="s10">US FDA, <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-use-artificial-intelligence-support-regulatory-decision-making-drug-and-biological">Considerations for the Use of Artificial Intelligence to Support Regulatory Decision-Making for Drug and Biological Products</a>, draft guidance, January 2025 (docket FDA-2024-D-4689).</li>
+    <li id="s11">FDA and EMA, <a href="https://www.ema.europa.eu/en/documents/other/guiding-principles-good-ai-practice-drug-development_en.pdf">Guiding principles of good AI practice in drug development</a>, January 2026.</li>
+    <li id="s12">RAPS, <a href="https://www.raps.org/resource/ema-fda-issue-joint-ai-guiding-principles-for-drug.html">EMA, FDA issue joint AI guiding principles for drug development</a>, 14 January 2026.</li>
+    <li id="s13">European Medicines Agency, <a href="https://www.ema.europa.eu/en/use-artificial-intelligence-ai-medicinal-product-lifecycle-scientific-guideline">Reflection paper on the use of artificial intelligence in the medicinal product lifecycle</a>, first published 30 September 2024.</li>
+    <li id="s14">ISPE Pharmaceutical Engineering, <a href="https://ispe.org/pharmaceutical-engineering/january-february-2023/what-you-need-know-about-gampr-5-guide-2nd-edition">What you need to know about the GAMP 5 Guide, 2nd Edition</a> (published July 2022).</li>
+    <li id="s15">European Medicines Agency, <a href="https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline">ICH E6 Good clinical practice, scientific guideline</a>: E6(R3) principles and Annex 1 effective 23 July 2025; Annex 2 from 15 January 2027.</li>
+    <li id="s16">Evaluate, <a href="https://www.evaluate.com/thought-leadership/portfolio-tactics-to-scale-the-300bn-patent-cliff/">Portfolio tactics to scale the $300bn patent cliff</a>, October 2025.</li>
+    <li id="s17">European Commission, <a href="https://health.ec.europa.eu/system/files/2022-08/20220825_gmp-an1_en_0.pdf">EudraLex Volume 4, Annex 1: Manufacture of Sterile Medicinal Products</a> (2022; in operation from 25 August 2023): paragraphs 4.14 and 7.4 to 7.5.</li>
+    <li id="s18">SAE International, <a href="https://saemobilus.sae.org/content/j3016_202104">J3016: Taxonomy and definitions for terms related to driving automation systems</a>.</li>
+  </ol>
+</section>
+
+<footer>
+  <p>Proven Autonomy · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></p>
+  <p>Figures marked illustrative are examples, not measurements. Halvorne Pharmaceuticals and Osmira Bio are fictional composites. Industry facts are sourced; company figures are illustrative.</p>
+  <p>Proven Autonomy is an architecture concept, not a product or a standard. Text: CC BY 4.0 · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a></p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- data (all company data illustrative) ---------- */
+var CTX=[
+ {id:"EU",name:"EU",full:"EU plants and safety hub",note:"Plants in Ireland, Belgium and Germany, the EU safety hub and EudraVigilance reporting. The EU QPPV and the plants' Qualified Persons sit here."},
+ {id:"US",name:"US",full:"US",note:"The Puerto Rico plant and the US affiliate. Serious, unexpected cases reach the FDA within 15 calendar days."},
+ {id:"JP",name:"Japan",full:"Japan",note:"Plant and affiliate, reporting to the PMDA. Case intake for Singapore runs through this desk."},
+ {id:"SG",name:"Singapore",full:"Singapore",note:"The vaccines plant, supplying 60 markets."},
+ {id:"BR",name:"Brazil",full:"Brazil",note:"Established Brands plant and affiliate, reporting to ANVISA, with Portuguese-language intake from patient-support programs."},
+ {id:"OB",name:"Osmira",full:"Osmira Bio",note:"Acquired in 2026: a Boston biotech with one Phase 3 antibody, OB-301, made at a CDMO, plus its own quality system and safety database. Trust from the group didn't transfer."}
+];
+var LV=[
+ {code:"L0",name:"Shadow",zone:"Viewing gallery",title:"VIEWING GALLERY",short:"Behind glass: proposes, people decide",samp:"every case",sampL:"Every case decided by a person",entry:"Class defined, envelope written, owner named",who:"Autonomy owner"},
+ {code:"L1",name:"Draft",zone:"Grade D",title:"GRADE D",short:"Drafts; a person approves each one",samp:"100% before",sampL:"100% reviewed before it runs",entry:"500 shadow cases over 14 days; 85% agreement",who:"Autonomy owner"},
+ {code:"L2",name:"Supervised",zone:"Grade C",title:"GRADE C",short:"Acts; flags and 10% wait for a person",samp:"10% + flags",sampL:"10% before it runs, plus every flag",entry:"1,000 settled over 30 days; 95% unedited; 99% held up",who:"Autonomy owner"},
+ {code:"L3",name:"Monitored",zone:"Grade B",title:"GRADE B",short:"Acts alone; 5% reviewed after",samp:"5% after",sampL:"5% reviewed after it runs",entry:"2,000 settled over 60 days; 97% upheld; 99.5% held up; no high-severity incident",who:"Autonomy owner and a risk approver, both named"},
+ {code:"L4",name:"Exception-only",zone:"Grade A",title:"GRADE A",short:"Exceptions only; 2% sampled",samp:"2% + monthly",sampL:"2% after it runs, plus a monthly review",entry:"5,000 settled over 90 days; 98% upheld; 99.7% held up",who:"Autonomy owner and a risk approver, both named"},
+ {code:"L5",name:"Delegated",zone:"Isolator",title:"ISOLATOR",short:"Not granted at Halvorne",samp:"0.5%, never 0",sampL:"0.5% after it runs, never zero",entry:"20,000 settled over 180 days; 99.9% held up",who:"Owner, risk approver and an executive sponsor"}
+];
+var ST_N={clin:["Clinical trials","3 CROs, sites in 30 countries"],reg:["Regulatory affairs","Licenses in 70 markets"],plant:["Plants and quality","QA at every site, QPs in the EU"],supply:["Suppliers and materials","120 API and pack suppliers"],safety:["Safety and medical","Global safety hub, local officers"]};
+var AG=[
+{id:"mon",name:"Monitoring visit prep",fn:"Clinical operations",st:"clin",owner:"Head of Clinical Operations",lock:"Protocol and subject-safety decisions stay with the clinical team.",cls:[
+ {id:"pack",s:"Visit pack",name:"Build the monitoring visit pack",lv:[3,3,2,null,2,1],cap:3,win:"30 days",bad:"The monitor reworks the pack, or an issue it missed turns up at the visit",env:"Read-only on CTMS and EDC; no contact with sites or subjects"},
+ {id:"letter",s:"Site letter",name:"Draft the follow-up letter to the site",lv:[2,2,1,null,1,1],cap:2,win:"30 days",bad:"The site disputes a finding, or the monitor rewrites the letter",env:"Drafts from visit notes; flagged letters and 10% wait for the monitor"},
+ {id:"sched",s:"Scheduling",name:"Schedule visits within the monitoring plan",lv:[3,3,2,null,2,1],cap:3,win:"45 days",bad:"A visit falls outside the plan, or the site rebooks it",env:"Inside the plan's visit frequency; the site confirms every date"}]},
+{id:"reg",name:"Submission publishing",fn:"Regulatory affairs",st:"reg",owner:"Head of Regulatory Operations",lock:"Dispatch to an authority stays with the regulatory lead.",cls:[
+ {id:"tech",s:"Navigation",name:"Fix eCTD bookmarks, hyperlinks and PDF settings",lv:[4,4,3,3,2,1],cap:4,win:"14 days",bad:"A technical rejection or validation error at the authority",env:"Navigation and PDF settings only; document content is locked"},
+ {id:"build",s:"Assembly",name:"Assemble modules and lifecycle operations",lv:[3,2,2,2,1,1],cap:3,win:"30 days",bad:"A wrong lifecycle operation or misplaced document, found by the publisher or the authority",env:"Builds in staging only; a publisher checks before dispatch"},
+ {id:"send",s:"Dispatch",name:"Prepare the dispatch to the authority gateway",lv:[1,1,1,1,1,1],cap:1,win:"14 days",bad:"Any error found at dispatch",env:"Prepares the package; the regulatory lead presses send"}]},
+{id:"brr",name:"Batch record review prep",fn:"Quality, every plant",st:"plant",owner:"Site Head of Quality",lock:"Certifying a batch stays with the Qualified Person (EU) or QA.",cls:[
+ {id:"exc",s:"Exceptions",name:"Flag exceptions in executed batch records",lv:[3,2,2,3,2,1],cap:3,win:"90 days",bad:"An exception it missed is found later by QA, the QP or an inspector",env:"Read-only on MES and LIMS; flags only; 5% of clean records re-reviewed at L3"},
+ {id:"rec",s:"LIMS match",name:"Cross-check batch records against LIMS results",lv:[3,3,2,2,1,0],cap:3,win:"90 days",bad:"A mismatch found later in review, stability testing or a complaint",env:"Read-only; every mismatch opens a QA task; never edits a record"},
+ {id:"pack",s:"Release pack",name:"Assemble the batch certification pack",lv:[1,1,1,1,1,1],cap:1,win:"90 days",bad:"The QP or QA sends the pack back",env:"Assembles the evidence; a QP (EU) or QA (elsewhere) certifies every batch"}]},
+{id:"dev",name:"Deviation triage",fn:"Quality, every plant",st:"plant",owner:"Site Head of Quality",lock:"Classification, root cause and product impact stay with QA.",cls:[
+ {id:"draft",s:"Drafting",name:"Draft the deviation record from alarms and shift notes",lv:[2,2,1,2,1,null],cap:2,win:"30 days",bad:"The owner rewrites the record, or facts change in the investigation",env:"Draft fields only; the owner confirms within one business day; never closes"},
+ {id:"cls",s:"Classify",name:"Propose minor, major or critical",lv:[1,1,1,1,1,1],cap:1,win:"30 days",bad:"QA changes the proposed classification",env:"Proposal only; QA classifies every deviation"},
+ {id:"hist",s:"History",name:"Find related past deviations and CAPAs",lv:[3,3,3,3,2,1],cap:3,win:"30 days",bad:"The investigator finds a relevant past event the search missed",env:"Read-only search across every site's quality system; results logged"}]},
+{id:"sup",name:"Supplier document checks",fn:"Supplier quality",st:"supply",owner:"Head of Supplier Quality",lock:"Approving a supplier or releasing a material stays with Quality.",cls:[
+ {id:"coa",s:"CoA check",name:"Check certificates of analysis against specifications",lv:[3,3,2,3,2,1],cap:3,win:"60 days",bad:"A QC retest disagrees, or a supplier deviation surfaces later",env:"Read-only; anything out of specification goes to QC; no release decision"},
+ {id:"exp",s:"Expiry",name:"Track certificate expiry and request renewals",lv:[4,4,3,4,3,2],cap:4,win:"30 days",bad:"A certificate lapses unnoticed, or a request goes to the wrong contact",env:"Emails approved supplier contacts only; no change to supplier status"},
+ {id:"file",s:"Approval file",name:"Prepare the supplier approval file",lv:[1,1,1,1,1,1],cap:1,win:"90 days",bad:"Quality sends the file back",env:"Drafts the file; Quality approves every supplier"}]},
+{id:"pv",name:"Case intake",fn:"Pharmacovigilance",st:"safety",owner:"Head of Global Case Management",lock:"Seriousness, causality and the 15-day clock stay with the safety physician.",cls:[
+ {id:"dup",s:"Duplicates",name:"Flag possible duplicate cases",lv:[3,2,2,null,2,1],cap:3,win:"60 days",bad:"A follow-up shows two patients, or a missed duplicate is found later",env:"Links and merges, never deletes; merges reversible for 90 days"},
+ {id:"code",s:"Coding",name:"Code reported events in MedDRA",lv:[2,2,2,null,1,1],cap:2,win:"30 days",bad:"A reviewer or quality check recodes an event",env:"Suggests terms; every serious case reviewed before submission"},
+ {id:"fup",s:"Follow-ups",name:"Request follow-up information from reporters",lv:[3,3,2,null,2,null],cap:3,win:"45 days",bad:"The reporter complains, or the request asked for the wrong data",env:"Non-serious cases only; approved templates; at most three requests per case"},
+ {id:"ser",s:"Seriousness",name:"Draft the seriousness and expectedness assessment",lv:[1,1,1,null,1,1],cap:1,win:"30 days",bad:"The safety physician changes the assessment",env:"Draft only; the safety physician decides; a person owns the 15-day clock"}]},
+{id:"med",name:"Medical information drafts",fn:"Medical affairs",st:"safety",owner:"Head of Medical Information",lock:"Answers on unapproved uses are signed by a medical information specialist.",cls:[
+ {id:"std",s:"Standard",name:"Draft replies from approved standard responses",lv:[2,2,1,2,1,null],cap:2,win:"30 days",bad:"The specialist rewrites the reply, or the requester comes back confused",env:"Approved standard responses only, on-label; the specialist sends"},
+ {id:"off",s:"Off-label",name:"Draft replies to unsolicited questions on unapproved uses",lv:[1,1,1,1,1,null],cap:1,win:"30 days",bad:"The specialist changes the reply",env:"Draft only; a medical information specialist signs every reply"},
+ {id:"route",s:"AE routing",name:"Spot adverse events and complaints in enquiries",lv:[3,3,2,3,2,null],cap:3,win:"30 days",bad:"An adverse event or complaint is found later in a closed enquiry",env:"Routes to PV or Quality within one business day; never closes an enquiry"}]}
+];
+var AGI={}; AG.forEach(function(a){AGI[a.id]=a;});
+var CTXI={}; CTX.forEach(function(c,i){CTXI[c.id]=i;});
+
+/* group totals */
+var GROUP=[0,0,0,0,0,0], NCLS=0, CAP1=0;
+AG.forEach(function(a){a.cls.forEach(function(c){NCLS++; if(c.cap===1)CAP1++; c.lv.forEach(function(v){if(v!==null)GROUP[v]++;});});});
+
+function lcSpan(v){return v===null?'<span class="lc lcn">—</span>':'<span class="lc lc'+v+'">L'+v+'</span>';}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+/* ---------- workforce map ---------- */
+(function(){
+ var wf=document.getElementById("wf"), html="";
+ ["clin","reg","plant","supply","safety"].forEach(function(sid){
+  html+='<div class="stn"><div class="stn-h"><b>'+ST_N[sid][0]+'</b><small>'+ST_N[sid][1]+'</small></div>';
+  AG.filter(function(a){return a.st===sid;}).forEach(function(a){
+   html+='<div class="agc"><h3>'+esc(a.name)+'</h3><div class="own">'+esc(a.fn)+' · owner: '+esc(a.owner)+'</div><ul>';
+   a.cls.forEach(function(c){html+='<li><span>'+esc(c.name)+'</span><span class="capc">cap L'+c.cap+'</span></li>';});
+   html+='</ul><div class="ctxr">';
+   CTX.forEach(function(x,i){var m=null; a.cls.forEach(function(c){if(c.lv[i]!==null&&(m===null||c.lv[i]>m))m=c.lv[i];});
+    html+=m===null?'<span class="lc lcn"><b>'+x.id+'</b>—</span>':'<span class="lc lc'+m+'"><b>'+x.id+'</b>L'+m+'</span>';});
+   html+='</div></div>';
+  });
+  html+='</div>';
+ });
+ wf.innerHTML=html;
+})();
+
+/* ---------- autonomy map ---------- */
+(function(){
+ var tb=document.querySelector("#amap tbody"), h="";
+ AG.forEach(function(a){
+  h+='<tr class="ag"><td colspan="9">'+esc(a.name)+'<small>'+esc(a.fn)+' · '+esc(a.owner)+'</small></td></tr>';
+  a.cls.forEach(function(c){
+   h+='<tr class="row"><td class="cl">'+esc(c.name)+'</td>';
+   c.lv.forEach(function(v,i){h+='<td class="c"><span class="ctxlab">'+CTX[i].id+'</span>'+lcSpan(v)+'</td>';});
+   h+='<td class="cp c">'+lcSpan(c.cap)+'</td><td class="env">'+esc(c.env)+' · window '+esc(c.win)+'</td></tr>';
+  });
+ });
+ tb.innerHTML=h;
+})();
+
+/* ---------- story states (case intake agent) ---------- */
+var BASE={"dup|EU":2,"dup|US":2,"dup|JP":2,"dup|BR":2,"code|EU":2,"code|US":2,"code|JP":2,"code|BR":2,"fup|EU":3,"fup|US":3,"fup|JP":2,"fup|BR":2,"ser|EU":1,"ser|US":1,"ser|JP":1,"ser|BR":1};
+function ext(a,b){var o={},k;for(k in a)o[k]=a[k];for(k in b)o[k]=b[k];return o;}
+var ST={today:null,defined:BASE};
+ST.promoted=ext(BASE,{"dup|EU":3});
+ST.demoted=ext(ST.promoted,{"code|BR":1});
+ST.vdrop=(function(){var o={};for(var k in ST.demoted){var v=ST.demoted[k];o[k]=v>=2?v-1:v;}return o;})();
+ST.osm0=ext(ST.demoted,{"dup|OB":0,"code|OB":0,"ser|OB":1});
+ST.osm=ext(ST.demoted,{"dup|OB":1,"code|OB":1,"ser|OB":1});
+
+var BEATS=[
+ {b:"Today",h:"One yes at launch",c:"The case intake agent was approved once, for every task in every country, on model v4. One badge opens every room. Case processors click Approve about 2,140 times a day at a median 4 seconds each, and nobody can say which tasks the agent has earned. (Illustrative.)",dur:7600,keys:[[0,"today"]],panel:"launch"},
+ {b:"Classes",h:"Split the work, badge each task",c:"Its work becomes four action classes in four contexts, each a badge for one room. Every level has an envelope written into the gateway outside the agent: data, rate, hours, reversibility, and what waits for a person. Seriousness is capped at L1 behind the locked door.",dur:8400,keys:[[0,"today"],[0.5,"defined"]],panel:"env"},
+ {b:"Ledger",h:"Outcomes settle, then count",c:"Every action is written to the Track Record Ledger. A duplicate link counts as held only after its 60-day window, because a follow-up report can show two patients. Bad news counts the day it arrives, and a blocked attempt is recorded too.",dur:9000,keys:[[0,"defined"]],panel:"ledger"},
+ {b:"Promotion",h:"Qualification, signed by name",c:"EU duplicate flags settle 2,412 links at 99.6%. The Promotion Board recommends L3; the Head of Global Case Management and the EU QPPV sign. Only then does the badge pass the airlock into Grade B.",dur:9200,keys:[[0,"defined"],[0.72,"defined"],[0.92,"promoted"]],panel:"board"},
+ {b:"Demotion",h:"Access withdrawn in one room",c:"In Brazil, a changed intake form makes the agent code symptoms as medical history. A sampled review catches it, and the severe-incident trigger moves Brazil coding to L1 in under a second, with no signature. EU, US and Japan coding keep L2.",dur:8000,keys:[[0,"promoted"],[0.3,"promoted"],[0.37,"demoted"]],panel:"demote"},
+ {b:"New model",h:"A new model requalifies",c:"Model v5 arrives. Every case intake grant above L1 drops one level, and a canary runs on 5% of traffic with three times the sampling for at least 14 days and 500 actions. Levels come back only when the canary meets the old bar.",dur:9400,keys:[[0,"demoted"],[0.18,"vdrop"],[0.76,"vdrop"],[0.92,"demoted"]],panel:"version"},
+ {b:"Osmira",h:"The acquired company starts outside",c:"Osmira Bio joins with its own safety database and a Phase 3 antibody. Same agent, same model, no inherited trust: its badges start in the viewing gallery at L0 and earn L1 on their own shadow record.",dur:8600,keys:[[0,"demoted"],[0.18,"osm0"],[0.62,"osm0"],[0.84,"osm"]],panel:"osmira"},
+ {b:"Oversight",h:"Settle plates never leave the room",c:"Sampling never reaches zero at any level, like the settle plates that stay in a cleanroom. The Oversight Desk shows review time and edit rates: Japan's 5-second reviews count as weak evidence, so the review is redesigned to ask one question.",dur:8400,keys:[[0,"osm"]],panel:"desk"},
+ {b:"Outcome",h:"The whole group, one plan",c:"Seven agents, 22 action classes, six contexts. The big numbers count grants in each room across the whole group in December 2026. Every figure here is illustrative.",dur:8000,keys:[[0,"osm"]],panel:"outcome"}
+];
+
+/* ---------- canvas ---------- */
+var cv=document.getElementById("cv"), g=cv.getContext("2d"), box=document.getElementById("stage");
+var K={}, TOK=["bg","stage","paper","paper-2","wash","line","line-2","wall","ink","muted","faint","gal","glass","gD","gC","gB","gA","iso","flow","l0","l0t","l1","l1t","l2","l2t","l3","l3t","l4","l4t","l5","l5t","down","down-soft","sign","sign-soft","ver","ver-soft","ok","ok-soft","press","cap"];
+function readTok(){var cs=getComputedStyle(document.documentElement);TOK.forEach(function(t){K[t]=cs.getPropertyValue("--"+t).trim();});}
+var FB="Lexend, system-ui, sans-serif", FM="Inconsolata, ui-monospace, Consolas, monospace";
+function F(w,s,m){return w+" "+s+"px "+(m?FM:FB);}
+function clamp(v,a,b){return v<a?a:v>b?b:v;}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function T(s,x,y,f,c,al,bl){g.font=f;g.fillStyle=c;g.textAlign=al||"left";g.textBaseline=bl||"alphabetic";g.fillText(s,x,y);}
+function fit(s,w){if(g.measureText(s).width<=w)return s;while(s.length>1&&g.measureText(s+"…").width>w)s=s.slice(0,-1);return s+"…";}
+function wrapT(s,x,y,w,lh,max){var ws=s.split(" "),line="",n=0;for(var i=0;i<ws.length;i++){var t=line?line+" "+ws[i]:ws[i];if(g.measureText(t).width>w&&line){if(max&&n===max-1){g.fillText(fit(line+" "+ws.slice(i).join(" "),w),x,y+n*lh);return n+1;}g.fillText(line,x,y+n*lh);n++;line=ws[i];}else line=t;}if(line){g.fillText(line,x,y+n*lh);n++;}return n;}
+function lvBg(v){return K["l"+v];} function lvFg(v){return K["l"+v+"t"];}
+
+var LY=null, HITS=[], CACHE={};
+function mkLayout(){
+ var w=Math.max(300,Math.floor(box.clientWidth)), o={W:w,wide:w>=1100,gap:6};
+ var gap=6,pad=o.wide?14:8; CACHE={};
+ if(o.wide){
+  o.bw=140;o.bh=30;o.fs=13;var bw=o.bw,bh=o.bh;
+  var x0=pad,tot=w-2*pad;
+  o.gal={x:x0,y:pad,w:tot,h:76};
+  var ry=o.gal.y+o.gal.h+18,rh=7*bh+6*gap+86,al=42;
+  var avail=tot-2*al,dw=Math.round(avail*0.31);
+  o.D={x:x0,y:ry,w:dw,h:rh};o.AL1={x:x0+dw,y:ry,w:al,h:rh};
+  o.C={x:o.AL1.x+al,y:ry,w:dw,h:rh};o.AL2={x:o.C.x+dw,y:ry,w:al,h:rh};
+  o.B={x:o.AL2.x+al,y:ry,w:avail-2*dw,h:rh};
+  var b3=bw+56;o.B3={x:o.B.x,y:ry,w:b3,h:rh};
+  o.A={x:o.B.x+b3+6,y:ry+16,w:o.B.w-b3-20,h:3*bh+2*gap+60};
+  o.I={x:o.A.x,y:o.A.y+o.A.h+14,w:o.A.w,h:ry+rh-(o.A.y+o.A.h+14)-16};
+  var by=ry+rh+18,ph=212,lw=Math.round(tot*0.67);
+  o.P={x:x0,y:by,w:lw,h:ph};o.Q={x:x0+lw+16,y:by,w:tot-lw-16,h:ph};
+  o.H=by+ph+pad;
+  o.Z=[{lv:0,r:o.gal,c:{x:o.gal.x+330,y:o.gal.y+Math.round((o.gal.h-bh)/2),w:o.gal.w-346}},
+   {lv:1,r:o.D,c:{x:o.D.x+14,y:o.D.y+76,w:o.D.w-28}},
+   {lv:2,r:o.C,c:{x:o.C.x+14,y:o.C.y+76,w:o.C.w-28}},
+   {lv:3,r:o.B3,c:{x:o.B.x+16,y:o.B.y+76,w:bw}},
+   {lv:4,r:o.A,c:{x:o.A.x+12,y:o.A.y+56,w:o.A.w-24}},
+   {lv:5,r:o.I,c:{x:o.I.x+12,y:o.I.y+52,w:o.I.w-24}}];
+ } else {
+  o.bh=28;var bh=o.bh,x0=pad,tot=w-2*pad,ip=12;
+  var cols=Math.max(2,Math.floor((tot-2*ip+gap)/(138+gap)));
+  o.bw=Math.min(176,Math.floor((tot-2*ip-(cols-1)*gap)/cols));o.fs=12.5;o.cols=cols;
+  var rows=function(n){return Math.ceil(n/cols)*(bh+gap)-gap;};
+  var y=pad;
+  o.P={x:x0,y:y,w:tot,h:340};y+=340+12;o.doorX=x0+Math.round(tot*0.66);
+  o.gal={x:x0,y:y,w:tot,h:60+rows(4)+12};y+=o.gal.h+14;
+  o.D={x:x0,y:y,w:tot,h:64+rows(14)+14};y+=o.D.h;
+  o.AL1={x:x0,y:y,w:tot,h:36};y+=36;
+  o.C={x:x0,y:y,w:tot,h:64+rows(10)+14};y+=o.C.h;
+  o.AL2={x:x0,y:y,w:tot,h:36};y+=36;
+  var b3h=64+rows(6)+12,ah=60+rows(4)+12,ih=74;
+  o.B={x:x0,y:y,w:tot,h:b3h+ah+12+ih+12};
+  o.B3={x:x0,y:y,w:tot,h:b3h};
+  o.A={x:x0+ip,y:y+b3h,w:tot-2*ip,h:ah};
+  o.I={x:x0+ip,y:o.A.y+ah+12,w:tot-2*ip,h:ih};
+  y+=o.B.h+14;
+  o.Q={x:x0,y:y,w:tot,h:194};y+=194;
+  o.H=y+pad;
+  o.Z=[{lv:0,r:o.gal,c:{x:o.gal.x+ip,y:o.gal.y+60,w:tot-2*ip}},
+   {lv:1,r:o.D,c:{x:o.D.x+ip,y:o.D.y+64,w:tot-2*ip}},
+   {lv:2,r:o.C,c:{x:o.C.x+ip,y:o.C.y+64,w:tot-2*ip}},
+   {lv:3,r:o.B3,c:{x:o.B.x+ip,y:o.B.y+64,w:tot-2*ip}},
+   {lv:4,r:o.A,c:{x:o.A.x+12,y:o.A.y+60,w:o.A.w-24}},
+   {lv:5,r:o.I,c:{x:o.I.x+12,y:o.I.y+52,w:o.I.w-24}}];
+ }
+ LY=o;
+ var dpr=Math.min(2,window.devicePixelRatio||1);
+ cv.width=Math.round(o.W*dpr);cv.height=Math.round(o.H*dpr);cv.style.height=o.H+"px";
+ g.setTransform(dpr,0,0,dpr,0,0);
+}
+
+/* ---------- placement ---------- */
+function keyMeta(agent,k){var p=k.split("|"),a=AGI[agent],ci=0,c=null;for(var i=0;i<a.cls.length;i++)if(a.cls[i].id===p[0]){c=a.cls[i];ci=i;}return {cls:c,ci:ci,ctx:p[1],xi:CTXI[p[1]]};}
+function slot(lv,i){var z=LY.Z[lv],c=z.c,bw=LY.bw,bh=LY.bh,gap=LY.gap;var cols=Math.max(1,Math.floor((c.w+gap)/(bw+gap)));return {x:c.x+(i%cols)*(bw+gap),y:c.y+Math.floor(i/cols)*(bh+gap)};}
+function place(agent,levels,name){
+ var ck=name?agent+":"+name:null; if(ck&&CACHE[ck])return CACHE[ck];
+ var by=[[],[],[],[],[],[]],k;for(k in levels)by[levels[k]].push(k);
+ var pos={};by.forEach(function(arr,lv){arr.sort(function(a,b){var ma=keyMeta(agent,a),mb=keyMeta(agent,b);return (ma.ci*10+ma.xi)-(mb.ci*10+mb.xi);});arr.forEach(function(k,i){var s=slot(lv,i);pos[k]={x:s.x,y:s.y,lv:lv};});});
+ if(ck)CACHE[ck]=pos;return pos;
+}
+function agentLevels(agent){var a=AGI[agent],o={};a.cls.forEach(function(c){c.lv.forEach(function(v,i){if(v!==null)o[c.id+"|"+CTX[i].id]=v;});});return o;}
+function door(a,b){var o=LY,lo=Math.min(a,b),hi=Math.max(a,b);
+ if(o.wide){var my=o.D.y+o.D.h/2;
+  if(lo===0)return {x:o.D.x+o.D.w/2,y:o.D.y-6};
+  if(lo===1&&hi===2)return {x:o.AL1.x+o.AL1.w/2,y:my};
+  if(lo===2&&hi===3)return {x:o.AL2.x+o.AL2.w/2,y:my};
+  if(lo===1)return {x:o.AL2.x,y:my};
+  return {x:o.A.x,y:o.A.y+o.A.h/2};}
+ var cx=o.doorX;
+ if(lo===0)return {x:o.W/2,y:o.D.y};
+ if(lo===1&&hi===2)return {x:cx,y:o.AL1.y+18};
+ if(lo===2)return {x:cx,y:o.AL2.y+18};
+ if(lo===1)return {x:cx,y:o.AL1.y+18};
+ return {x:cx,y:o.A.y};}
+
+function frame(agent,sa,sb,t){
+ var la=ST[sa],lb=ST[sb],pa=la?place(agent,la,sa):{},pb=lb?place(agent,lb,sb):{};
+ var keys={},k,out=[],bw=LY.bw,bh=LY.bh;for(k in pa)keys[k]=1;for(k in pb)keys[k]=1;
+ var idx=0;
+ for(k in keys){var A=pa[k],B=pb[k],m=keyMeta(agent,k),b={key:k,label:m.cls.s,ctx:m.ctx,meta:m,agent:agent};
+  if(A&&B){
+   if(A.lv===B.lv){b.x=A.x+(B.x-A.x)*t;b.y=A.y+(B.y-A.y)*t;b.lv=A.lv;}
+   else{var d=door(A.lv,B.lv),cx=d.x-bw/2,cy=d.y-bh/2,u=1-t;b.x=u*u*A.x+2*u*t*cx+t*t*B.x;b.y=u*u*A.y+2*u*t*cy+t*t*B.y;b.lv=t<.5?A.lv:B.lv;b.moving=t>0&&t<1;}
+   b.alpha=1;
+  } else if(B){var st=(m.ci*4+m.xi)*0.035;b.alpha=clamp((t-st)/0.35,0,1);b.x=B.x;b.y=B.y+(1-b.alpha)*8;b.lv=B.lv;}
+  else{b.alpha=1-t;b.x=A.x;b.y=A.y;b.lv=A.lv;}
+  out.push(b);idx++;}
+ return {badges:out,master:sa==="today"?(sb==="today"?1:1-t):0};
+}
+
+/* ---------- state ---------- */
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+var S={beat:0,p:1,playing:false,mode:"story",agent:"pv",ctx:null,sel:null,hold:0};
+
+function interp(){
+ var bt=BEATS[S.beat],ks=bt.keys,p=S.p,i=0;
+ while(i<ks.length-1&&p>=ks[i+1][0])i++;
+ if(i>=ks.length-1)return frame("pv",ks[ks.length-1][1],ks[ks.length-1][1],1);
+ var a=ks[i],b=ks[i+1],t=clamp((p-a[0])/(b[0]-a[0]),0,1);
+ return frame("pv",a[1],b[1],ease(t));
+}
+
+/* ---------- drawing ---------- */
+function zoneFill(lv){return K[["gal","gD","gC","gB","gA","iso"][lv]];}
+function chip(x,y,text,bg,fg,right,mono,sz){g.font=F(700,sz||12.5,mono!==false);var w=g.measureText(text).width+14;var X=right?x-w:x;rr(X,y,w,22,6);g.fillStyle=bg;g.fill();T(text,X+w/2,y+11.5,F(700,sz||12.5,mono!==false),fg,"center","middle");return w;}
+function zoneHead(z){
+ var r=z.r,L=LV[z.lv],x=r.x+14,y=r.y+26;
+ var title=L.title;g.font=F(600,15);var tw=g.measureText(title).width;
+ var chipT=L.code+" "+L.name;g.font=F(700,12.5,true);var cw=g.measureText(chipT).width+14;
+ var right=(z.lv===0&&LY.wide)?x+tw+12+cw:r.x+r.w-12;
+ if(tw+cw+44>r.w)chipT=L.code;
+ T(title,x,y,F(600,15),K.ink);
+ if(z.lv===0&&LY.wide){chip(x+tw+12,y-16,chipT,lvBg(0),lvFg(0),false);}
+ else chip(r.x+r.w-12,r.y+10,chipT,lvBg(z.lv),lvFg(z.lv),true);
+ g.font=F(400,13);g.fillStyle=K.muted;g.textAlign="left";g.textBaseline="alphabetic";
+ var maxW=(z.lv===0&&LY.wide)?300:(z.lv===5&&!LY.wide?r.w-70:r.w-28);
+ if(LY.wide&&z.lv===3)wrapT(L.short,x,y+21,maxW,16,2);else g.fillText(fit(L.short,maxW),x,y+21);
+}
+function glassWall(x1,x2,y){g.lineWidth=7;g.strokeStyle=K.wall;g.beginPath();g.moveTo(x1,y);g.lineTo(x2,y);g.stroke();
+ for(var x=x1+22;x+44<x2-10;x+=64){g.strokeStyle=K.glass;g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x+44,y);g.stroke();}}
+function arrow(x,y,dir,len){g.strokeStyle=K.press;g.fillStyle=K.press;g.lineWidth=2.5;g.beginPath();
+ if(dir==="l"){g.moveTo(x+len/2,y);g.lineTo(x-len/2+8,y);g.stroke();g.beginPath();g.moveTo(x-len/2,y);g.lineTo(x-len/2+10,y-7);g.lineTo(x-len/2+10,y+7);g.closePath();g.fill();}
+ else{g.moveTo(x,y+len/2);g.lineTo(x,y-len/2+8);g.stroke();g.beginPath();g.moveTo(x,y-len/2);g.lineTo(x-7,y-len/2+10);g.lineTo(x+7,y-len/2+10);g.closePath();g.fill();}}
+function airlock(r,vertical){
+ rr(r.x,r.y,r.w,r.h,2);g.fillStyle=K.wash;g.fill();
+ if(vertical){ // wide: narrow column between rooms
+  var my=r.y+r.h/2;
+  g.fillStyle=K.wash;g.fillRect(r.x-3,my-32,r.w+6,64);
+  g.strokeStyle=K.wall;g.lineWidth=1.5;
+  g.beginPath();g.moveTo(r.x,my-32);g.arc(r.x,my-32,22,Math.PI/2,Math.PI/2-0.9,true);g.stroke();
+  g.beginPath();g.moveTo(r.x+r.w,my+32);g.arc(r.x+r.w,my+32,22,-Math.PI/2,-Math.PI/2-0.9,true);g.stroke();
+  arrow(r.x+r.w/2,my-78,"l",28);
+  g.save();g.translate(r.x+r.w/2+5,r.y+r.h-24);g.rotate(-Math.PI/2);T("AIRLOCK  ≥10 Pa",0,0,F(700,12,true),K.muted,"left","middle");g.restore();
+ } else {
+  var mx=LY.doorX;
+  g.fillStyle=K.wash;g.fillRect(mx-30,r.y-3,60,r.h+6);
+  g.strokeStyle=K.wall;g.lineWidth=1.5;g.beginPath();g.moveTo(mx-30,r.y);g.arc(mx-30,r.y,18,0,0.9);g.stroke();
+  arrow(r.x+r.w-28,r.y+r.h/2,"u",26);
+  T("AIRLOCK · ≥10 Pa",r.x+14,r.y+r.h/2+1,F(700,12.5,true),K.muted,"left","middle");
+ }
+}
+function padlock(x,y,s,col){g.strokeStyle=col;g.lineWidth=2.4;g.beginPath();g.arc(x,y-s*0.15,s*0.32,Math.PI,0);g.stroke();rr(x-s*0.45,y-s*0.15,s*0.9,s*0.7,3);g.fillStyle=col;g.fill();}
+function drawPlan(focusAgent,dimRooms){
+ var o=LY;g.fillStyle=K.stage;g.fillRect(0,0,o.W,o.H);
+ // gallery
+ rr(o.gal.x,o.gal.y,o.gal.w,o.gal.h,10);g.fillStyle=K.gal;g.fill();g.setLineDash([6,5]);g.strokeStyle=K["line-2"];g.lineWidth=1.2;g.stroke();g.setLineDash([]);
+ // rooms
+ [[o.D,1],[o.C,2],[o.B,3]].forEach(function(x){g.fillStyle=zoneFill(x[1]);g.fillRect(x[0].x,x[0].y,x[0].w,x[0].h);});
+ g.strokeStyle=K.wall;g.lineWidth=3;
+ [o.D,o.C,o.B].forEach(function(r){g.strokeRect(r.x,r.y,r.w,r.h);});
+ airlock(o.AL1,o.wide);airlock(o.AL2,o.wide);
+ if(o.wide){glassWall(o.D.x,o.D.x+o.D.w,o.D.y);glassWall(o.C.x,o.C.x+o.C.w,o.C.y);glassWall(o.B.x,o.B.x+o.B.w,o.B.y);}
+ else glassWall(o.D.x,o.D.x+o.D.w,o.D.y);
+ // gallery door into D
+ var gx=o.wide?o.D.x+o.D.w/2:o.W/2;g.fillStyle=K.gal;g.fillRect(gx-26,o.D.y-6,52,10);g.strokeStyle=K.wall;g.lineWidth=1.5;g.beginPath();g.moveTo(gx-26,o.D.y);g.arc(gx-26,o.D.y,20,0,0.9);g.stroke();
+ // grade A zone with unidirectional airflow
+ rr(o.A.x,o.A.y,o.A.w,o.A.h,6);g.fillStyle=K.gA;g.fill();g.strokeStyle=K.flow;g.lineWidth=2;g.stroke();
+ g.save();rr(o.A.x,o.A.y,o.A.w,o.A.h,6);g.clip();g.strokeStyle=K.flow;g.globalAlpha=.35;g.lineWidth=1;g.setLineDash([3,7]);
+ for(var ax=o.A.x+10;ax<o.A.x+o.A.w;ax+=16){g.beginPath();g.moveTo(ax,o.A.y+44);g.lineTo(ax,o.A.y+o.A.h);g.stroke();}g.restore();g.setLineDash([]);
+ // isolator
+ rr(o.I.x,o.I.y,o.I.w,o.I.h,14);g.fillStyle=K.iso;g.fill();g.strokeStyle=K.wall;g.lineWidth=2;g.stroke();
+ if(o.wide)for(var gp=0;gp<2;gp++){var cx=o.I.x+o.I.w-62-gp*30,cy=o.I.y+o.I.h-20;g.beginPath();g.arc(cx,cy,10,0,Math.PI*2);g.strokeStyle=K["line-2"];g.lineWidth=2;g.stroke();}
+ if(o.wide)padlock(o.I.x+o.I.w-24,o.I.y+o.I.h-18,18,K.cap);
+ else{g.font=F(700,12.5,true);var lcw=g.measureText(LV[5].code+" "+LV[5].name).width+14;padlock(o.I.x+o.I.w-12-lcw-18,o.I.y+22,16,K.cap);}
+ o.Z.forEach(zoneHead);
+ // person-only room
+ var Q=o.Q;g.save();rr(Q.x,Q.y,Q.w,Q.h,8);g.fillStyle=K.paper;g.fill();g.clip();g.strokeStyle=K.wash;g.lineWidth=6;
+ for(var hx=Q.x-Q.h;hx<Q.x+Q.w;hx+=18){g.beginPath();g.moveTo(hx,Q.y+Q.h);g.lineTo(hx+Q.h,Q.y);g.stroke();}g.restore();
+ rr(Q.x,Q.y,Q.w,Q.h,8);g.strokeStyle=K.wall;g.lineWidth=3;g.stroke();
+ g.fillStyle=K.paper;g.fillRect(Q.x+14,Q.y+12,Q.w-28,Q.h-24);
+ padlock(Q.x+34,Q.y+40,26,K.down);
+ T("PERSON ONLY",Q.x+60,Q.y+36,F(700,15,true),K.ink);
+ var a=AGI[focusAgent];g.font=F(500,13.5);g.fillStyle=K.ink;g.textAlign="left";g.textBaseline="alphabetic";
+ var n=wrapT(a.lock,Q.x+60,Q.y+60,Q.w-80,18,3);
+ g.font=F(400,12.5);g.fillStyle=K.muted;var n2=wrapT("No agent badge opens this door, whatever its record.",Q.x+60,Q.y+60+n*18+4,Q.w-80,16,2);
+ var cy2=Q.y+60+n*18+n2*16+22;T("CAPPED AT L1 BY POLICY",Q.x+60,cy2,F(700,12,true),K.muted);
+ var cx2=Q.x+60,cy3=cy2+8;a.cls.forEach(function(c){if(c.cap!==1)return;g.font=F(700,12.5,true);var w2=g.measureText(c.s).width+14;if(cx2+w2>Q.x+Q.w-20){cx2=Q.x+60;cy3+=26;}chip(cx2,cy3,c.s,lvBg(1),lvFg(1),false,true);cx2+=w2+6;});
+ HITS.push({t:"lock",x:Q.x,y:Q.y,w:Q.w,h:Q.h});
+ o.Z.forEach(function(z){HITS.push({t:"room",lv:z.lv,x:z.r.x,y:z.r.y,w:z.r.w,h:z.r.h});});
+}
+function badge(b,ring,dim){
+ if(b.alpha<=0.01)return;var bw=LY.bw,bh=LY.bh;
+ g.save();g.globalAlpha=b.alpha*(dim?0.22:1);
+ if(ring){rr(b.x-4,b.y-4,bw+8,bh+8,10);g.lineWidth=3;g.strokeStyle=ring;g.stroke();}
+ rr(b.x,b.y,bw,bh,7);g.fillStyle=lvBg(b.lv);g.fill();
+ if(b.lv===0||b.ctx==="OB"){g.lineWidth=1.6;g.strokeStyle=K.ink;if(b.ctx==="OB")g.setLineDash([4,3]);g.stroke();g.setLineDash([]);}
+ var fg=lvFg(b.lv);g.font=F(700,LY.fs+1,true);var cw=g.measureText(b.ctx).width;
+ T(b.ctx,b.x+bw-9,b.y+bh/2+1,F(700,LY.fs+1,true),fg,"right","middle");
+ g.font=F(500,LY.fs);g.fillStyle=fg;g.textAlign="left";g.textBaseline="middle";g.fillText(fit(b.label,bw-cw-24),b.x+9,b.y+bh/2+1);
+ g.restore();
+ if(b.alpha>0.5)HITS.push({t:"badge",x:b.x,y:b.y,w:bw,h:bh,b:b});
+}
+function master(alpha){
+ if(alpha<=0.01)return;var o=LY,x,y,w,h;
+ if(o.wide){x=o.C.x+30;w=o.B.x+o.B.w-30-x;y=o.D.y+o.D.h/2-56;h=112;}else{x=o.C.x+12;w=o.C.w-24;y=o.C.y+66;h=170;}
+ g.save();g.globalAlpha=alpha;rr(x,y,w,h,12);g.fillStyle=K.ink;g.fill();
+ T("CASE INTAKE AGENT",x+20,y+32,F(700,14,true),K.bg);
+ chip(x+w-18,y+14,"ALL ROOMS",K.down,K.paper,true);
+ g.fillStyle=K.bg;g.textAlign="left";g.textBaseline="alphabetic";
+ if(o.wide){g.font=F(600,24);g.fillText(fit("Every task · every country · every room",w-40),x+20,y+64);g.font=F(400,14);g.fillText(fit("Approved once at launch on model v4. No classes, no envelope, no ledger.",w-40),x+20,y+92);}
+ else{g.font=F(600,19);var n=wrapT("Every task · every country · every room",x+20,y+62,w-40,24,2);g.font=F(400,13.5);wrapT("Approved once at launch on model v4. No classes, no envelope, no ledger.",x+20,y+70+n*24,w-40,18,3);}
+ g.restore();
+}
+/* panel helpers */
+function pframe(title,right){var P=LY.P;rr(P.x,P.y,P.w,P.h,12);g.fillStyle=K.paper;g.fill();g.strokeStyle=K.line;g.lineWidth=1.2;g.stroke();
+ g.font=F(700,13,true);title=fit(title,P.w-32);T(title,P.x+16,P.y+25,F(700,13,true),K.muted);if(right&&P.w>620)T(right,P.x+P.w-16,P.y+25,F(600,13,true),K.faint,"right");
+ g.strokeStyle=K.line;g.lineWidth=1;g.beginPath();g.moveTo(P.x+16,P.y+36);g.lineTo(P.x+P.w-16,P.y+36);g.stroke();}
+var SCH={held:["HELD UP","ok-soft","ok"],reversed:["REVERSED","down-soft","down"],blocked:["BLOCKED","down-soft","down"],open:["WINDOW OPEN","wash","muted"],incident:["INCIDENT","down","paper"],level:["LEVEL CHANGE","sign-soft","sign"],version:["VERSION","ver-soft","ver"],keeps:["KEEPS L2","ok-soft","ok"],signed:["SIGNED","sign-soft","sign"]};
+function stChip(x,y,st,right){var s=SCH[st];return chip(x,y,s[0],K[s[1]],K[s[2]],right,true,12);}
+function ledger(rows,summary){
+ var P=LY.P,wide=LY.wide,y0=P.y+46;
+ rows.forEach(function(r,i){if(r.a<=0.01)return;g.save();g.globalAlpha=r.a;
+  if(wide){var y=y0+i*31,mid=y+13;
+   T(r.seq,P.x+16,mid,F(600,13.5,true),K.faint,"left","middle");
+   T(r.time,P.x+76,mid,F(500,13.5,true),K.muted,"left","middle");
+   g.font=F(600,13.5);var lab=fit(r.label,138);T(lab,P.x+140,mid,F(600,13.5),K.ink,"left","middle");
+   g.font=F(400,13.5);g.fillStyle=K.muted;g.fillText(fit(r.what,P.w-292-(r.win?214:132)),P.x+292,mid);
+   if(r.win){var bx=P.x+P.w-204,bw2=60;rr(bx,mid-3,bw2,6,3);g.fillStyle=K.wash;g.fill();if(r.f>0){rr(bx,mid-3,Math.max(6,bw2*r.f),6,3);g.fillStyle=r.st==="reversed"?K.down:K.l3;g.fill();}T(r.win+" d",bx+bw2+6,mid,F(600,12.5,true),K.faint,"left","middle");}
+   stChip(P.x+P.w-16,mid-11,r.st,true);
+   HITS.push({t:"row",x:P.x,y:y,w:P.w,h:28,r:r});
+  } else {var y=y0+i*56;
+   T(r.seq,P.x+14,y+12,F(600,13,true),K.faint,"left","middle");
+   g.font=F(600,13.5);T(fit(r.label,P.w-180),P.x+70,y+12,F(600,13.5),K.ink,"left","middle");
+   stChip(P.x+P.w-14,y+1,r.st,true);
+   g.font=F(400,13);g.fillStyle=K.muted;g.textAlign="left";g.textBaseline="middle";g.fillText(fit(r.what,P.w-(r.win?110:28)),P.x+14,y+36);
+   if(r.win){var bx2=P.x+P.w-88,bw3=56;rr(bx2,y+33,bw3,6,3);g.fillStyle=K.wash;g.fill();if(r.f>0){rr(bx2,y+33,Math.max(6,bw3*r.f),6,3);g.fillStyle=r.st==="reversed"?K.down:K.l3;g.fill();}T(r.win+"d",bx2+bw3+5,y+36,F(600,12,true),K.faint,"left","middle");}
+   HITS.push({t:"row",x:P.x,y:y,w:P.w,h:50,r:r});
+  }
+  g.restore();});
+ if(summary){g.font=F(500,13.5);g.fillStyle=K.ink;g.textAlign="left";g.textBaseline="alphabetic";wrapT(summary,P.x+16,P.y+P.h-(wide?14:51),P.w-32,17,wide?2:3);}
+}
+var BASEROWS=[
+ {seq:"41 187",time:"09:14",label:"Duplicates · EU",what:"Linked a follow-up report to its master case; merge reversible for 90 days",win:60,st:"held",k:"dup|EU"},
+ {seq:"41 188",time:"09:15",label:"Coding · US",what:"Coded three reported events in MedDRA; the reviewer changed none",win:30,st:"held",k:"code|US"},
+ {seq:"41 189",time:"09:17",label:"Duplicates · JP",what:"Linked two reports; a follow-up on day 9 showed two patients",win:60,st:"reversed",day:9,k:"dup|JP"},
+ {seq:"41 190",time:"09:20",label:"Duplicates · EU",what:"Tried to delete a report: refused by the gateway, not by the agent",win:0,st:"blocked",k:"dup|EU"}
+];
+function rowsAt(p){return BASEROWS.map(function(r,i){var a0=i*0.11,a=clamp((p-a0)/0.08,0,1),f=r.win?clamp((p-a0-0.06)/0.55,0,1):0,st=r.st;
+ if(r.st==="held"&&f<1)st="open";if(r.st==="reversed"){f=Math.min(f,r.day/r.win+0.001);st=f>=r.day/r.win?"reversed":"open";}
+ return ext(r,{a:a,f:f,st:st});});}
+function sig(x,y,w,prog,seed){if(prog<=0)return;g.save();g.strokeStyle=K.sign;g.lineWidth=2;g.lineCap="round";g.lineJoin="round";g.beginPath();var n=120;
+ for(var i=0;i<=n*prog;i++){var t=i/n,a=t*Math.PI*(9+seed*2),xx=x+t*w*0.92+Math.cos(a)*5*(1-t*0.5),yy=y-Math.sin(a)*8*(0.55+0.45*Math.sin(t*3+seed))+t*3;if(i===0)g.moveTo(xx,yy);else g.lineTo(xx,yy);}
+ if(prog>=1){g.moveTo(x-4,y+6);g.quadraticCurveTo(x+w*0.5,y+2,x+w*0.98,y+5);}g.stroke();g.restore();}
+function stat(x,y,num,lab,col,sz,mw){T(num,x,y,F(700,sz||28,true),col||K.ink);g.font=F(400,13);g.fillStyle=K.muted;g.textAlign="left";if(mw)wrapT(lab,x,y+19,mw,16,2);else g.fillText(lab,x,y+19);}
+function kv(rows,x,y,w,colN,rowH,labW){var acc=y;
+ rows.forEach(function(r,i){var c=i%colN,ro=Math.floor(i/colN),cw=(w-(colN-1)*24)/colN,X=x+c*(cw+24),Y=colN===1?acc:y+ro*rowH;
+  T(r[0].toUpperCase(),X,Y+12,F(700,12.5,true),K.muted);
+  g.font=F(400,13.5);g.fillStyle=K.ink;g.textAlign="left";g.textBaseline="alphabetic";var n=wrapT(r[1],X+labW,Y+13,cw-labW,17,2);acc+=n*17+9;});
+}
+function drawEnv(agent,k,alpha){
+ var P=LY.P,m=keyMeta(agent,k),c=m.cls,lvMap=agentLevels(agent),lv=(S.mode==="story"&&agent==="pv"&&k==="dup|EU")?2:lvMap[k];
+ g.save();g.globalAlpha=alpha;pframe(LY.wide?"ENVELOPE · ENFORCED BY THE GATEWAY, OUTSIDE THE AGENT":"ENVELOPE · OUTSIDE THE AGENT","illustrative");
+ T(c.s+" · "+m.ctx+" · "+LV[lv].code+" "+LV[lv].name,P.x+16,P.y+60,F(600,16),K.ink);
+ var rows;
+ if(S.mode==="story"&&agent==="pv"&&k==="dup|EU")rows=[["Data","Case database: link and merge; never delete"],["Rate","200 links an hour"],["Hours","Case-processing hours, CET"],["Undo","Merges reversible for 90 days"],["Waits","Low-similarity links and a 10% sample wait for a person"],["Window","60 days: waits for follow-up reports"]];
+ else rows=[["Envelope",c.env],["Window",c.win],["Bad means",c.bad],["Ceiling",LV[c.cap].code+" "+LV[c.cap].name],["Sampling",LV[lv].sampL],["Owner",AGI[agent].owner]];
+ if(LY.wide)kv(rows,P.x+16,P.y+76,P.w-32,2,42,96);else kv(rows,P.x+16,P.y+76,P.w-32,1,36,86);
+ g.restore();
+}
+function drawPanel(kind,p){
+ var P=LY.P,wide=LY.wide;
+ if(kind==="launch"){pframe("LAUNCH DECISION · 2025","illustrative");
+  var tx=P.x+16,tw=wide?P.w*0.5:P.w-32;
+  g.font=F(600,16);g.fillStyle=K.ink;g.textAlign="left";g.textBaseline="alphabetic";g.fillText("One approval, for everything, forever",tx,P.y+62);
+  g.font=F(400,13.5);g.fillStyle=K.muted;var n=wrapT("No action classes, no envelope outside the agent, no outcome feed. Every draft waits for a click, so the clicks get fast.",tx,P.y+84,tw,18,3);
+  var sx=wide?P.x+P.w*0.56:tx,sy=wide?P.y+76:P.y+84+n*18+22,gap=wide?(P.w*0.44-16)/3:(P.w-32)/3;
+  stat(sx,sy,"2,140","approvals today",K.ink,wide?30:24,gap-10);stat(sx+gap,sy,"4 s","median review",K.down,wide?30:24,gap-10);stat(sx+gap*2,sy,"0.2%","edited",K.ink,wide?30:24,gap-10);
+  var ty=wide?P.y+P.h-30:P.y+P.h-28,tn=Math.floor((P.w-32)/14),shown=Math.floor(tn*clamp(p*1.3,0,1));
+  g.strokeStyle=K.ok;g.lineWidth=2;for(var i=0;i<shown;i++){var cx=P.x+16+i*14;g.beginPath();g.moveTo(cx,ty);g.lineTo(cx+3,ty+4);g.lineTo(cx+9,ty-4);g.stroke();}
+  return;}
+ if(kind==="env"){pframe("ENVELOPE","");var a=clamp((p-0.5)/0.15,0,1);if(a<1){g.font=F(400,13.5);g.fillStyle=K.muted;g.textAlign="left";g.fillText("Writing the envelopes into the gateway…",P.x+16,P.y+62);}drawEnv("pv","dup|EU",a);return;}
+ if(kind==="ledger"){pframe("TRACK RECORD LEDGER · APPEND-ONLY, HASH-CHAINED","case intake · March 2026");
+  var e=ease(clamp((p-0.45)/0.5,0,1));
+  ledger(rowsAt(p),"Duplicates · EU at L2: "+Math.round(2412*e).toLocaleString("en-US")+" links settled, "+(e>0?"99.6%":"…")+" held up. Bad news counts the day it arrives.");return;}
+ if(kind==="board"){pframe("PROMOTION BOARD · QUALIFICATION RECORD","17 Jun 2026");
+  var a2=clamp(p/0.08,0,1),cnt=ease(clamp((p-0.06)/0.28,0,1));g.save();g.globalAlpha=a2;
+  T("Duplicates · EU · L2 → L3",P.x+16,P.y+64,F(600,17),K.ink);
+  g.font=F(400,13);g.fillStyle=K.muted;g.textAlign="left";wrapT("Recommended by the Promotion Board. A replayable ledger query is attached.",P.x+16,P.y+82,wide?P.w*0.55:P.w-32,16,2);
+  var st=[[Math.round(2412*cnt).toLocaleString("en-US"),"settled links"],[(99.6*cnt).toFixed(1)+"%","held up"],[(1.4*cnt).toFixed(1)+"%","edited on review"],[Math.round(38*cnt)+" s","median review"]];
+  var sx=P.x+16,sy=wide?P.y+136:P.y+140;
+  st.forEach(function(s,i){var X=wide?sx+i*((P.w*0.6)/4):sx+(i%2)*((P.w-32)/2),Y=wide?sy:sy+Math.floor(i/2)*54;stat(X,Y,s[0],s[1],K.ink,wide?26:22);});
+  var gx=wide?P.x+P.w*0.64:P.x+16,gw=wide?P.w*0.36-32:P.w-32,g1=wide?P.y+84:P.y+262,g2=wide?P.y+148:P.y+312;
+  [[g1,"Head of Global Case Management · owner",0.36,0.5,0],[g2,"EU QPPV · risk approver",0.5,0.62,1.4]].forEach(function(s){
+   var pr=clamp((p-s[2])/(s[3]-s[2]),0,1);sig(gx+6,s[0]-12,Math.min(150,gw*0.6),pr,s[4]);
+   g.strokeStyle=K["line-2"];g.lineWidth=1;g.beginPath();g.moveTo(gx,s[0]);g.lineTo(gx+gw,s[0]);g.stroke();
+   T(s[1],gx,s[0]+15,F(500,12.5),K.muted);});
+  if(p>0.62)stChip(P.x+P.w-16,wide?P.y+44:P.y+46,"signed",true);
+  g.restore();return;}
+ if(kind==="demote"){pframe("TRACK RECORD LEDGER · AUTOMATIC DEMOTION","3 Oct 2026");
+  var R=[{seq:"52 903",time:"10:20",label:"Coding · BR",what:"Sampled review: symptoms coded as medical history",st:"reversed",a0:0.08,k:"code|BR"},
+   {seq:"52 904",time:"10:20",label:"Coding · BR",what:"Severe-incident trigger: L2 → L1 at once, no signature",st:"incident",a0:0.3,k:"code|BR"},
+   {seq:"52 905",time:"10:20",label:"Coding · EU",what:"No change: EU evidence is its own",st:"keeps",a0:0.45,k:"code|EU"},
+   {seq:"52 906",time:"10:20",label:"Coding · JP",what:"No change: Japan evidence is its own",st:"keeps",a0:0.5,k:"code|JP"}];
+  ledger(R.map(function(r){return ext(r,{a:clamp((p-r.a0)/0.06,0,1)});}),p>0.6?"Review by 10 Oct · Head of Safety Operations, Brazil. Time to demote: under a second.":"");return;}
+ if(kind==="version"){pframe("VERSION CHANGE · MODEL V4 → V5","prompt and tools unchanged");
+  g.font=F(600,wide?16:14.5);g.fillStyle=K.ink;g.textAlign="left";g.textBaseline="alphabetic";var vn=wrapT("Grants above L1 drop one level, never below L1",P.x+16,P.y+62,P.w-32,19,2);
+  var f=clamp((p-0.22)/0.52,0,1),bx=P.x+16,bw=P.w-32,by=P.y+(wide?96:96+vn*19);
+  T("CANARY · 5% OF TRAFFIC · 3× SAMPLING",bx,by-10,F(700,12.5,true),K.ver);
+  rr(bx,by,bw,14,7);g.fillStyle=K.wash;g.fill();if(f>0){rr(bx,by,Math.max(14,bw*f),14,7);g.fillStyle=K.ver;g.fill();}
+  T("day "+Math.round(14*f)+" of 14 · "+Math.round(520*f)+" of 500 actions",bx,by+34,F(600,14,true),K.ink);
+  g.font=F(500,13.5);g.textAlign="left";g.textBaseline="alphabetic";
+  if(p>0.78){g.fillStyle=K.ok;wrapT("Canary met the prior bar: levels restored",bx,by+64,bw,18,2);}
+  else if(p>0.2){g.fillStyle=K.ver;wrapT("Requalifying: sampled three times as often while the canary runs",bx,by+64,bw,18,2);}
+  g.font=F(400,13);g.fillStyle=K.muted;g.textAlign="left";g.textBaseline="alphabetic";
+  wrapT("Ledger 55 120 · version-change · v4 → v5 · reset applied to every grant above L1 · change control CC-2026-118",P.x+16,P.y+P.h-(wide?14:34),P.w-32,17,2);
+  return;}
+ if(kind==="osmira"){pframe("TRACK RECORD LEDGER · NEW CONTEXT","Osmira Bio · 2026");
+  var R2=[{seq:"57 310",time:"1 Jul",label:"Duplicates · OB",what:"Context created at L0: EU and US evidence does not transfer",st:"level",a0:0.12,k:"dup|OB"},
+   {seq:"57 311",time:"1 Jul",label:"Seriousness · OB",what:"Created at L1, its ceiling: the safety physician decides",st:"level",a0:0.2,k:"ser|OB"},
+   {seq:"59 804",time:"29 Jul",label:"Duplicates · OB",what:"L0 → L1 on 540 shadow cases, 88% agreement",st:"signed",a0:0.64,k:"dup|OB"},
+   {seq:"59 805",time:"29 Jul",label:"Coding · OB",what:"L0 → L1 on 512 shadow cases, 86% agreement",st:"signed",a0:0.7,k:"code|OB"}];
+  ledger(R2.map(function(r){return ext(r,{a:clamp((p-r.a0)/0.06,0,1)});}),p>0.72?"Signed by Osmira Bio's Head of Drug Safety, autonomy owner for the new context.":"");return;}
+ if(kind==="desk"){pframe(LY.wide?"OVERSIGHT DESK · CASE INTAKE REVIEWERS · LAST 14 DAYS":"OVERSIGHT DESK · LAST 14 DAYS","illustrative");
+  var D=[["EU case processors","L3 · 5% after","38 s","1.4%","READING"],["US case processors","L2 · 10% before","41 s","1.1%","READING"],["Japan case processors","L2 · 10% before","5 s","0.1%","WEAK EVIDENCE"],["Brazil case processors","L1 · every case","52 s","6.2%","READING"]];
+  D.forEach(function(d,i){var a3=clamp((p-i*0.1)/0.1,0,1);g.save();g.globalAlpha=a3;var weak=d[4]!=="READING";
+   if(wide){var y=P.y+60+i*31;T(d[0],P.x+16,y,F(600,13.5),K.ink,"left","middle");T(d[1],P.x+230,y,F(500,13.5,true),K.muted,"left","middle");
+    T("median "+d[2],P.x+400,y,F(600,13.5,true),weak?K.down:K.ink,"left","middle");T("edited "+d[3],P.x+520,y,F(600,13.5,true),weak?K.down:K.ink,"left","middle");
+    chip(P.x+P.w-16,y-11,d[4],weak?K["down-soft"]:K["ok-soft"],weak?K.down:K.ok,true,true,12);}
+   else{var y2=P.y+56+i*50;T(d[0],P.x+14,y2,F(600,13.5),K.ink,"left","middle");chip(P.x+P.w-14,y2-11,d[4]==="READING"?"READING":"WEAK",weak?K["down-soft"]:K["ok-soft"],weak?K.down:K.ok,true,true,12);
+    T(d[1]+" · "+d[2]+" · edited "+d[3],P.x+14,y2+22,F(500,13,true),weak?K.down:K.muted,"left","middle");}
+   g.restore();});
+  if(p>0.45){g.font=F(500,13.5);g.fillStyle=K.ink;g.textAlign="left";g.textBaseline="alphabetic";wrapT("Required samples completed: 96%. Below 90% for 14 days, a class drops to L2.",P.x+16,P.y+P.h-(wide?14:30),P.w-32,17,2);}
+  return;}
+ if(kind==="outcome"){pframe("ACROSS THE GROUP · DECEMBER 2026","illustrative");
+  var O=[["2,140 → 610","case intake approvals a day"],["4 s → 36 s","median review time"],["3","automatic demotions in 2026, each under a second"],[String(CAP1),"classes capped at L1 by policy"]];
+  g.font=F(600,wide?16:14.5);g.fillStyle=K.ink;g.textAlign="left";g.textBaseline="alphabetic";
+  var on=wrapT(AG.length+" agents · "+NCLS+" action classes · "+CTX.length+" contexts · "+GROUP.reduce(function(a,b){return a+b;},0)+" grants",P.x+16,P.y+62,P.w-32,19,2);
+  g.font=F(400,13);g.fillStyle=K.muted;wrapT(wide?"Each grant is one action class in one context, tied to the model and prompt versions that earned it.":"Each grant: one action class, one context, tied to the versions that earned it.",P.x+16,P.y+P.h-(wide?14:34),P.w-32,17,2);
+  O.forEach(function(s,i){var a4=clamp((p-i*0.1)/0.12,0,1);g.save();g.globalAlpha=a4;
+   var X=wide?P.x+16+i*((P.w-32)/4):P.x+16+(i%2)*((P.w-32)/2),Y=wide?P.y+118:P.y+102+on*19+Math.floor(i/2)*82;
+   T(s[0],X,Y,F(700,wide?28:22,true),i===2?K.down:K.ink);g.font=F(400,13);g.fillStyle=K.muted;g.textAlign="left";wrapT(s[1],X,Y+20,wide?(P.w-32)/4-16:(P.w-32)/2-12,16,3);g.restore();});
+  return;}
+}
+function explorePanel(){
+ var P=LY.P;
+ if(S.sel&&S.sel.t==="badge"){drawEnv(S.agent,S.sel.b.key,1);return;}
+ var a=AGI[S.agent],lv=agentLevels(S.agent);pframe((LY.wide?"TRACK RECORD LEDGER · ":"LEDGER · ")+a.name.toUpperCase(),"sample lines, illustrative");
+ var rows=[],st=["held","open","held","held"];
+ a.cls.forEach(function(c,ci){if(rows.length>=4)return;var xi=c.lv.findIndex(function(v){return v!==null;});if(xi<0)return;
+  var n=String(61200+ci*7);rows.push({seq:n.slice(0,2)+" "+n.slice(2),time:"11:0"+ci,label:c.s+" · "+CTX[xi].id,what:c.name,win:parseInt(c.win,10),f:st[ci]==="open"?0.4:1,st:st[ci],a:1,k:c.id+"|"+CTX[xi].id});});
+ ledger(rows,"Click a badge to see its envelope, window and owner.");
+}
+function plates(){
+ LY.Z.forEach(function(z){var r=z.r,cx=r.x+r.w-26,cy=r.y+r.h-24;if(z.lv===0&&LY.wide){cx=r.x+r.w-24;cy=r.y+r.h/2;}
+  if(z.lv===3){cx=r.x+r.w-26;}if(z.lv===5&&LY.wide){cy=r.y+76;}
+  g.beginPath();g.arc(cx,cy,14,0,Math.PI*2);g.fillStyle=K.paper;g.fill();g.strokeStyle=K["line-2"];g.lineWidth=1.5;g.stroke();
+  g.beginPath();g.arc(cx,cy,9,0,Math.PI*2);g.fillStyle=K.flow;g.globalAlpha=.45;g.fill();g.globalAlpha=1;
+  g.font=F(700,13,true);var t=LV[z.lv].samp,tw=g.measureText(t).width;rr(cx-22-tw-10,cy-12,tw+12,24,6);g.fillStyle=K.paper;g.fill();
+  T(t,cx-22,cy+1,F(700,13,true),K.ink,"right","middle");});
+}
+function counts(){
+ LY.Z.forEach(function(z){var r=z.r,v=GROUP[z.lv],n=String(v),compact=!LY.wide||z.lv>=4;
+  var lab=compact?(v===1?"grant":"grants"):(v===1?"grant, whole group":"grants, whole group");
+  var big=compact?20:44,stacked=LY.wide&&z.lv===3;
+  g.font=F(700,big,true);var nw=g.measureText(n).width;g.font=F(500,13);var lw=g.measureText(lab).width;
+  var bw=stacked?Math.max(nw,lw)+22:nw+lw+(compact?26:32),bh=compact?28:(stacked?big+34:big+16),x,y;
+  if(compact){var L=LV[z.lv],ct=L.code+" "+L.name;g.font=F(600,15);var tw=g.measureText(L.title).width;g.font=F(700,12.5,true);var cw=g.measureText(ct).width+14;if(tw+cw+44>r.w)cw=g.measureText(L.code).width+14;bw=Math.max(bw,cw+8);x=r.x+r.w-bw-8;y=r.y+6;}else if(z.lv===0){x=r.x+r.w-bw-14;y=r.y+(r.h-bh)/2;}else{x=r.x+12;y=r.y+r.h-bh-12;}
+  rr(x,y,bw,bh,7);g.fillStyle=K.paper;g.fill();g.strokeStyle=K.line;g.lineWidth=1;g.stroke();
+  if(stacked){T(n,x+11,y+big+4,F(700,big,true),K.ink);T(lab,x+11,y+big+24,F(500,13),K.muted);}
+  else{var ix=compact?9:11;T(n,x+ix,y+bh/2+2,F(700,big,true),K.ink,"left","middle");T(lab,x+ix+nw+(compact?7:10),y+bh/2+1,F(500,13),K.muted,"left","middle");}});
+}
+function draw(){
+ if(!LY)return;HITS=[];
+ var story=S.mode==="story",bt=BEATS[S.beat],p=S.p,focus=story?"pv":S.agent;
+ drawPlan(focus);
+ var fr;
+ if(story)fr=interp();else{var lv=agentLevels(S.agent),pos=place(S.agent,lv,"x");fr={master:0,badges:Object.keys(pos).map(function(k){var m=keyMeta(S.agent,k);return {key:k,label:m.cls.s,ctx:m.ctx,meta:m,agent:S.agent,x:pos[k].x,y:pos[k].y,lv:pos[k].lv,alpha:1};})};}
+ var vd={};if(story&&S.beat===5){for(var k in ST.demoted)if(ST.vdrop[k]!==ST.demoted[k])vd[k]=1;}
+ var outcome=story&&S.beat===8;
+ fr.badges.forEach(function(b){
+  var ring=null,dim=false;
+  if(story){
+   if(S.beat===3&&b.key==="dup|EU"&&p>0.05)ring=K.sign;
+   if(S.beat===4){if(b.key==="code|BR"&&p>0.26)ring=K.down;else if(/^code\|(EU|US|JP)$/.test(b.key)&&p>0.45)ring=K.ok;}
+   if(S.beat===5&&vd[b.key]&&p>0.16&&p<0.9)ring=K.ver;
+   if(S.beat===6&&(b.key==="dup|OB"||b.key==="code|OB")&&p>0.62)ring=K.sign;
+   if(outcome)dim=true;
+  }
+  if(S.ctx&&b.ctx!==S.ctx)dim=true;
+  if(S.sel&&S.sel.t==="badge"&&S.sel.b.key===b.key&&S.sel.b.agent===b.agent)ring=K.ink;
+  badge(b,ring,dim);
+ });
+ master(fr.master);
+ if(!outcome&&fr.master<0.5){var occ=[0,0,0,0,0,0];fr.badges.forEach(function(b){if(b.alpha>0.3)occ[b.lv]++;});
+  [0,4].forEach(function(lv){if(occ[lv])return;var c=LY.Z[lv].c;g.font=F(400,13);g.fillStyle=K.faint;g.textAlign="left";g.textBaseline="middle";
+   g.textBaseline="alphabetic";wrapT(lv===0?"Empty: none of this agent's tasks is in shadow":"Empty: none of this agent's tasks is at L4",c.x,c.y+LY.bh/2+4,c.w,17,2);});}
+ if(story){
+  if(S.beat===4&&p>0.26&&p<0.6){var bb=null;fr.badges.forEach(function(b){if(b.key==="code|BR")bb=b;});if(bb){var pulse=1-clamp((p-0.26)/0.34,0,1);g.save();g.globalAlpha=pulse*0.6;rr(bb.x-10,bb.y-10,LY.bw+20,LY.bh+20,14);g.strokeStyle=K.down;g.lineWidth=5;g.stroke();g.restore();}}
+  if(S.beat===7)plates();
+  if(outcome)counts();
+  if(S.sel&&S.sel.t==="badge")drawEnv("pv",S.sel.b.key,1);else drawPanel(bt.panel,p);
+ } else explorePanel();
+}
+
+/* ---------- controls ---------- */
+var playBtn=document.getElementById("playBtn"),beatsEl=document.getElementById("beats"),capH=document.getElementById("capH"),capP=document.getElementById("capP"),det=document.getElementById("det");
+BEATS.forEach(function(b,i){var el=document.createElement("button");el.type="button";el.innerHTML="<b>"+(i+1)+"</b><span>"+b.b+"</span><i class=\"pr\"></i>";el.setAttribute("aria-label","Beat "+(i+1)+": "+b.b);el.addEventListener("click",function(){goBeat(i,true);});beatsEl.appendChild(el);});
+var beatBtns=beatsEl.querySelectorAll("button");
+function syncUI(){
+ beatBtns.forEach(function(b,i){var cur=S.mode==="story"&&i===S.beat;if(cur)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");b.querySelector(".pr").style.width=(S.mode==="story"?(i<S.beat?100:i===S.beat?S.p*100:0):0)+"%";});
+ playBtn.textContent=S.playing?"Pause":(S.mode==="story"&&S.beat===BEATS.length-1&&S.p>=1?"Replay":"Play");
+ agBtns.forEach(function(b){b.setAttribute("aria-pressed",S.mode==="explore"&&b.dataset.a===S.agent?"true":"false");});
+ ctxBtns.forEach(function(b){b.setAttribute("aria-pressed",S.ctx===b.dataset.c?"true":"false");});
+}
+function setCaption(){
+ if(S.mode==="story"){var b=BEATS[S.beat];capH.innerHTML="<span>"+(S.beat+1)+"/9</span>"+b.h;capP.textContent=b.c;}
+ else{var a=AGI[S.agent];capH.innerHTML="<span>Explore</span>"+esc(a.name);capP.textContent=a.fn+". Owner: "+a.owner+". Badges sit in the room each action class has earned in each context today (illustrative). Press Play or pick a beat to return to the story.";}
+}
+function goBeat(i,user){if(user)started=true;S.mode="story";S.sel=null;S.beat=clamp(i,0,BEATS.length-1);S.p=(S.playing&&!reduce.matches)?0:1;S.hold=0;setCaption();syncUI();draw();}
+function setPlaying(v){S.playing=v&&!reduce.matches;if(S.playing&&S.mode!=="story"){S.mode="story";S.sel=null;setCaption();}syncUI();}
+playBtn.addEventListener("click",function(){started=true;
+ if(reduce.matches){goBeat(S.mode==="story"?(S.beat+1)%BEATS.length:0);return;}
+ if(S.playing){setPlaying(false);return;}
+ if(S.mode!=="story"||(S.beat===BEATS.length-1&&S.p>=1)){S.mode="story";S.beat=0;S.p=0;}
+ else if(S.p>=1){S.beat=Math.min(S.beat+1,BEATS.length-1);S.p=0;}
+ S.sel=null;setCaption();setPlaying(true);});
+document.getElementById("prevBtn").addEventListener("click",function(){goBeat((S.mode==="story"?S.beat:1)-1);});
+document.getElementById("nextBtn").addEventListener("click",function(){goBeat((S.mode==="story"?S.beat:-1)+1);});
+var agWrap=document.getElementById("agBtns"),ctxWrap=document.getElementById("ctxBtns");
+AG.forEach(function(a){var b=document.createElement("button");b.type="button";b.className="chip";b.dataset.a=a.id;b.textContent=a.name;b.setAttribute("aria-pressed","false");
+ b.addEventListener("click",function(){started=true;S.playing=false;S.mode="explore";S.agent=a.id;S.sel=null;setCaption();syncUI();draw();showAgent(a);});agWrap.appendChild(b);});
+CTX.forEach(function(c){var b=document.createElement("button");b.type="button";b.className="chip";b.dataset.c=c.id;b.textContent=c.id===c.name?c.id:c.id+" · "+c.name;b.setAttribute("aria-pressed","false");
+ b.addEventListener("click",function(){S.ctx=S.ctx===c.id?null:c.id;syncUI();draw();if(S.ctx)showCtx(c);});ctxWrap.appendChild(b);});
+var agBtns=agWrap.querySelectorAll("button"),ctxBtns=ctxWrap.querySelectorAll("button");
+
+function dl(rows){return "<dl>"+rows.map(function(r){return "<dt>"+r[0]+"</dt><dd>"+r[1]+"</dd>";}).join("")+"</dl>";}
+function showAgent(a){det.innerHTML="<h4>"+esc(a.name)+"</h4>"+dl([["Function",esc(a.fn)],["Owner",esc(a.owner)],["Classes",a.cls.map(function(c){return esc(c.name)+" (cap L"+c.cap+")";}).join("; ")],["Person only",esc(a.lock)]]);}
+function showCtx(c){det.innerHTML="<h4>"+c.id+" · "+esc(c.full)+"</h4><p style=\"margin:0\">"+esc(c.note)+"</p>"+dl([["Rule","Trust earned in one context never carries over to another by default."]]);}
+function showBadge(b){var c=b.meta.cls,a=AGI[b.agent];det.innerHTML="<h4>"+esc(c.name)+" · "+b.ctx+"</h4>"+dl([["Level",LV[b.lv].code+" "+LV[b.lv].name+" ("+LV[b.lv].zone+")"],["Ceiling","L"+c.cap],["Envelope",esc(c.env)],["Window",esc(c.win)],["Bad means",esc(c.bad)],["Owner",esc(a.owner)]]);}
+function showRoom(lv){var L=LV[lv];det.innerHTML="<h4>"+L.zone+" · "+L.code+" "+L.name+"</h4>"+dl([["Meaning",L.short],["Sampling",L.sampL],["Entry",L.entry+" (illustrative)"],["Approves",L.who]]);}
+function showLock(){var a=AGI[S.mode==="story"?"pv":S.agent];det.innerHTML="<h4>Person-only room</h4><p style=\"margin:0\">"+esc(a.lock)+" The ceiling sits in the autonomy policy, and the gateway refuses any agent action of that kind, whatever its track record.</p>";}
+function showRow(r){det.innerHTML="<h4>Ledger "+r.seq+"</h4>"+dl([["Class",esc(r.label)],["Event",esc(r.what)],["Status",SCH[r.st][0].toLowerCase()],["Window",r.win?r.win+" days":"none"],["Chain","each line carries the previous line's hash; corrections are new lines"]]);}
+
+function at(e){var rc=cv.getBoundingClientRect();return {x:e.clientX-rc.left,y:e.clientY-rc.top};}
+function hitAt(pt){for(var i=HITS.length-1;i>=0;i--){var h=HITS[i];if(pt.x>=h.x&&pt.x<=h.x+h.w&&pt.y>=h.y&&pt.y<=h.y+h.h){if(h.t==="room"){var best=null;HITS.forEach(function(q){if(q.t==="room"&&pt.x>=q.x&&pt.x<=q.x+q.w&&pt.y>=q.y&&pt.y<=q.y+q.h&&(!best||q.w*q.h<best.w*best.h))best=q;});return best;}return h;}}return null;}
+cv.addEventListener("click",function(e){var h=hitAt(at(e));if(!h)return;
+ if(h.t==="badge"){S.sel=h;if(S.playing)setPlaying(false);showBadge(h.b);}
+ else if(h.t==="room"){S.sel=null;showRoom(h.lv);}
+ else if(h.t==="lock"){S.sel=null;showLock();}
+ else if(h.t==="row"){S.sel=null;showRow(h.r);}
+ draw();});
+cv.addEventListener("mousemove",function(e){var h=hitAt(at(e));cv.style.cursor=h&&h.t!=="room"?"pointer":"default";});
+cv.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){goBeat((S.mode==="story"?S.beat:-1)+1);e.preventDefault();}else if(e.key==="ArrowLeft"){goBeat((S.mode==="story"?S.beat:1)-1);e.preventDefault();}else if(e.key===" "){playBtn.click();e.preventDefault();}});
+
+var last=0;
+function tick(ts){
+ var dt=last?Math.min(64,ts-last):16;last=ts;
+ if(S.playing){
+  var bt=BEATS[S.beat];
+  if(S.p<1){S.p=Math.min(1,S.p+dt/bt.dur);draw();syncUI();}
+  else{S.hold+=dt;if(S.hold>1500){if(S.beat<BEATS.length-1){S.beat++;S.p=0;S.hold=0;setCaption();draw();syncUI();}else{S.playing=false;syncUI();}}}
+ }
+ requestAnimationFrame(tick);
+}
+
+/* ---------- theme, resize, start ---------- */
+var root=document.documentElement,themeBtn=document.getElementById("themeBtn"),sysDark=window.matchMedia("(prefers-color-scheme: dark)");
+function curDark(){var t=root.getAttribute("data-theme");return t?t==="dark":sysDark.matches;}
+function labelTheme(){themeBtn.textContent=curDark()?"Light theme":"Dark theme";}
+themeBtn.addEventListener("click",function(){root.setAttribute("data-theme",curDark()?"light":"dark");});
+new MutationObserver(function(){labelTheme();readTok();draw();}).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+if(sysDark.addEventListener)sysDark.addEventListener("change",function(){labelTheme();readTok();draw();});
+if(reduce.addEventListener)reduce.addEventListener("change",function(){if(reduce.matches){S.playing=false;S.p=1;syncUI();draw();}});
+labelTheme();readTok();mkLayout();setCaption();syncUI();draw();
+var rw=box.clientWidth;
+if(window.ResizeObserver)new ResizeObserver(function(){if(Math.abs(box.clientWidth-rw)>1){rw=box.clientWidth;mkLayout();draw();}}).observe(box);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){CACHE={};draw();});
+var started=false;
+if(window.IntersectionObserver&&!reduce.matches){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!started){started=true;S.mode="story";S.beat=0;S.p=0;setCaption();setPlaying(true);}});},{threshold:0.3}).observe(cv);}
+requestAnimationFrame(tick);
+})();
+</script>
+
+</body>
+</html>

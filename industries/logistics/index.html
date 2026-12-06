@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy Logistics</title>
+<meta name="description" content="A logistics group&#x27;s AI agents on Proven Autonomy: customs declarations, dangerous-goods checks, freight audit, dock appointments, slotting, claims and shipment exceptions, each earning its level per task and per port, drawn as pilotage exemption certificates. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/industries/logistics/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy Logistics">
+<meta property="og:description" content="A logistics group&#x27;s AI agents on Proven Autonomy: customs declarations, dangerous-goods checks, freight audit, dock appointments, slotting, claims and shipment exceptions, each earning its level per task and per port, drawn as pilotage exemption certificates. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/industries/logistics/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/industries/logistics/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Victor+Mono:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#EDF1F4; --bg2:#E3E9EE; --surface:#F8FAFB; --surface2:#EEF2F5; --paper:#FBFCFD; --cert:#F7F3E6;
+  --ink:#0E1E33; --muted:#46566B; --faint:#66768A; --line:#C8D1DB; --line2:#A9B5C3;
+  --sea:#D3E6F1; --sea2:#EFF6FA; --land:#E6D9B8; --land-ink:#6F5F38; --chart:#1C3A5E; --contour:#86AAC4;
+  --magenta:#A3206F; --brass:#8E6A18; --brass2:#C29A41; --buoy-r:#C2312B; --buoy-g:#1E7B4A;
+  --l0:#7A8592; --l1:#A3206F; --l2:#B0680A; --l3:#1D4F91; --l4:#0E7470; --l5:#8E6A18; --seal-ink:#FFFFFF;
+  --down:#C8312B; --ver:#6447C4; --sign:#1B3A8A; --ok:#1E7B4A; --hull:#1C3A5E; --hull-ink:#F3F6F9; --hull-chip:rgba(255,255,255,.14);
+  --hi:#E8C766; --hi-ink:#0E1E33; --btn:#0E1E33; --btn-ink:#F8FAFB; --focus:#1B3A8A; --cta:#0F2440; --cta-ink:#EEF3F8; --cta-muted:#AFC0D3;
+  --f-d:"Spectral",Georgia,"Times New Roman",serif;
+  --f-m:"Victor Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#08121F; --bg2:#0C1828; --surface:#0F1D30; --surface2:#14253B; --paper:#0B1929; --cert:#122238;
+    --ink:#E6EDF5; --muted:#A6B4C5; --faint:#8494A8; --line:#21344B; --line2:#344A63;
+    --sea:#0E253A; --sea2:#0A1B2C; --land:#28323C; --land-ink:#A9B2BA; --chart:#9DC0E6; --contour:#36607F;
+    --magenta:#E879BF; --brass:#DDB65C; --brass2:#E9C878; --buoy-r:#F2645C; --buoy-g:#43C783;
+    --l0:#8C97A5; --l1:#E879BF; --l2:#F2A93E; --l3:#7AA4EC; --l4:#36BFB8; --l5:#DDB65C; --seal-ink:#08121F;
+    --down:#FF6B5E; --ver:#A994F7; --sign:#A9C1FF; --ok:#43C783; --hull:#1A3352; --hull-ink:#E6EDF5; --hull-chip:rgba(255,255,255,.10);
+    --hi:#DDB65C; --hi-ink:#08121F; --btn:#E6EDF5; --btn-ink:#08121F; --focus:#A9C1FF; --cta:#11253D; --cta-ink:#E6EDF5; --cta-muted:#A6B4C5;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08121F; --bg2:#0C1828; --surface:#0F1D30; --surface2:#14253B; --paper:#0B1929; --cert:#122238;
+  --ink:#E6EDF5; --muted:#A6B4C5; --faint:#8494A8; --line:#21344B; --line2:#344A63;
+  --sea:#0E253A; --sea2:#0A1B2C; --land:#28323C; --land-ink:#A9B2BA; --chart:#9DC0E6; --contour:#36607F;
+  --magenta:#E879BF; --brass:#DDB65C; --brass2:#E9C878; --buoy-r:#F2645C; --buoy-g:#43C783;
+  --l0:#8C97A5; --l1:#E879BF; --l2:#F2A93E; --l3:#7AA4EC; --l4:#36BFB8; --l5:#DDB65C; --seal-ink:#08121F;
+  --down:#FF6B5E; --ver:#A994F7; --sign:#A9C1FF; --ok:#43C783; --hull:#1A3352; --hull-ink:#E6EDF5; --hull-chip:rgba(255,255,255,.10);
+  --hi:#DDB65C; --hi-ink:#08121F; --btn:#E6EDF5; --btn-ink:#08121F; --focus:#A9C1FF; --cta:#11253D; --cta-ink:#E6EDF5; --cta-muted:#A6B4C5;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--f-d);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 32px}
+.w{max-width:1240px;margin:0 auto}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
+h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:700;letter-spacing:-.008em}
+h2{font-size:clamp(29px,3.5vw,44px);line-height:1.1;max-width:24ch}
+h3{font-size:21px;line-height:1.25;font-weight:600}
+p{margin:0 0 14px}
+sup{font:600 .6em/0 var(--f-m);vertical-align:.55em;margin-left:1px}
+sup a{text-decoration:none;color:var(--muted)}
+.mono{font-family:var(--f-m)}
+.kick{font:500 12.5px/1.4 var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.kick b{font-weight:600;color:var(--ink);border:1.5px solid var(--brass);color:var(--brass);border-radius:3px;padding:1px 7px;letter-spacing:.04em}
+section{padding-block:clamp(52px,7vw,92px) 0}
+.lead{font-size:19px;color:var(--muted);max-width:70ch;margin-top:16px}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px;border-bottom:1px solid var(--line)}
+.brand{font:600 16px/1.3 var(--f-d)}
+.brand span{color:var(--muted);font-weight:500}
+.tbtn{white-space:nowrap;flex:none;font:500 13px/1 var(--f-m);background:transparent;color:var(--ink);border:1.5px solid var(--line2);border-radius:4px;padding:9px 13px;cursor:pointer}
+.tbtn:hover{border-color:var(--ink)}
+
+/* hero */
+.hero{padding-block:clamp(40px,6vw,76px) 0}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero-row>*{min-width:0}
+.hero h1{font-size:clamp(38px,5vw,66px);line-height:1.04;font-weight:700;letter-spacing:-.02em;max-width:18ch}
+.hero h1 .u{text-decoration:underline;text-decoration-color:var(--brass2);text-decoration-thickness:.14em;text-underline-offset:.12em;text-decoration-skip-ink:none}
+.hero h1 .h1b{display:block;font-weight:500;color:var(--muted);margin-top:.32em;font-size:.56em;line-height:1.16;letter-spacing:-.005em}
+.deck{font-size:19px;margin:26px 0 0;max-width:62ch}
+.answer{margin-top:22px;padding:18px 0 0;border-top:2px solid var(--ink);max-width:62ch}
+.answer p{font-size:20px;font-weight:500;margin:0}
+.answer .tag{display:block;font:700 23px/1.2 var(--f-d);margin-top:10px}
+.credit{margin-top:18px;font:600 16px/1.5 var(--f-d)}
+.note{font-size:15px;color:var(--muted);margin-top:4px}
+.plan{margin:0}
+.plan svg{width:100%;height:auto;display:block;border:1px solid var(--line2);background:var(--paper)}
+.plan figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.5}
+.readings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:44px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.rd{padding:16px 16px 18px 0;border-right:1px solid var(--line);min-width:0}
+.rd+.rd{padding-left:16px}
+.rd:last-child{border-right:0}
+.rd b{display:block;font:600 27px/1.1 var(--f-m);letter-spacing:-.02em;margin-bottom:6px}
+.rd span{font-size:15px;line-height:1.4;color:var(--muted);display:block}
+
+/* workforce berth plan */
+.berth{margin-top:34px;border:1px solid var(--line2);background:var(--paper);padding:0 0 10px}
+.bhead,.brow{display:grid;grid-template-columns:minmax(300px,1.9fr) repeat(7,minmax(0,1fr));column-gap:0}
+.bc{grid-row:1;align-self:stretch;border-left:1px dashed var(--line)}
+.bc.in{background:var(--surface2)}
+.bhead{border-bottom:5px solid var(--brass2);background:var(--surface2)}
+.bhead>span{padding:12px 10px 10px;font:500 12.5px/1.25 var(--f-m);color:var(--muted);border-left:1px dashed var(--line2);min-width:0}
+.bhead .bq{border-left:0;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;align-self:end}
+.bhead b{display:block;font:700 15px/1.2 var(--f-m);color:var(--ink);margin-bottom:3px}
+.brow{position:relative;border-bottom:1px solid var(--line);align-items:center;min-height:78px;background:var(--paper)}
+.brow:last-child{border-bottom:0}
+.blab{grid-column:1;grid-row:1;padding:11px 14px 11px 16px;min-width:0}
+.blab b{display:block;font:600 17.5px/1.25 var(--f-d)}
+.blab span{display:block;font-size:15px;line-height:1.35;color:var(--muted);margin-top:1px}
+.blab em{display:block;font:500 12px/1.4 var(--f-m);font-style:normal;color:var(--faint);margin-top:5px}
+.blab .mini{display:none}
+.hull{grid-column:var(--s)/var(--e);grid-row:1;margin:10px 6px;min-height:58px;position:relative;z-index:1;background:var(--hull);color:var(--hull-ink);
+  clip-path:polygon(0 12%,3% 0,calc(100% - 30px) 0,100% 50%,calc(100% - 30px) 100%,3% 100%,0 88%);
+  padding:8px 38px 8px 14px;display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}
+.hno{font:600 11px/1 var(--f-m);letter-spacing:.03em;opacity:.8;white-space:nowrap}
+.hcx{display:flex;flex-wrap:wrap;gap:4px}
+.hull .cx{background:var(--hull-chip);border-color:transparent;color:var(--hull-ink)}
+.hull .cx.rut{border:1.5px dashed var(--hull-ink);background:transparent}
+.cx{display:inline-block;font:600 12px/1 var(--f-m);padding:4px 6px;border:1.5px solid var(--line2);border-radius:3px;background:var(--surface);color:var(--ink);white-space:nowrap}
+.cx.rut{border-style:dashed}
+.funcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:0;border:1px solid var(--line2);border-top:0;background:var(--surface2)}
+.funcs div{padding:14px 16px;border-left:1px solid var(--line);min-width:0;font-size:15.5px;line-height:1.45;color:var(--muted)}
+.funcs div:first-child{border-left:0}
+.funcs b{display:block;font:600 12.5px/1.3 var(--f-m);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.fnote{font-size:15.5px;color:var(--muted);margin-top:12px;max-width:90ch}
+
+/* stage */
+.why{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);margin-top:18px;align-items:start}
+.why>*{min-width:0}
+.why p{font-size:18px;color:var(--muted)}
+.legend{display:grid;grid-template-columns:1fr;gap:7px}
+.lg{display:flex;align-items:center;gap:10px;font-size:16px;line-height:1.25}
+.lg i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--f-m);font-style:normal;color:var(--seal-ink)}
+.lg small{display:block;font:500 12px/1.2 var(--f-m);color:var(--faint)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin-top:26px;align-items:stretch}
+.stage>*{min-width:0}
+#harb{width:100%;display:block;touch-action:manipulation;cursor:pointer}
+.panel{background:var(--surface);border:1px solid var(--line2);padding:18px 18px 16px;font-size:16px;line-height:1.5;min-width:0;overflow:hidden}
+.panel h4{font:700 20px/1.2 var(--f-d);margin:0 0 6px}
+.panel .pk{font:600 11.5px/1.3 var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin:0 0 8px}
+.panel p{margin:0 0 10px}
+.panel table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 10px}
+.panel td,.panel th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.panel th{font:600 11.5px/1.3 var(--f-m);color:var(--faint);letter-spacing:.04em;text-transform:uppercase}
+.panel td.n{font-family:var(--f-m);white-space:nowrap;text-align:right}
+.panel td.k{font:500 12.5px/1.35 var(--f-m);color:var(--muted);width:38%}
+.big{font:700 38px/1 var(--f-m);letter-spacing:-.02em;display:block;margin:4px 0 4px}
+.led{list-style:none;margin:6px 0 10px;padding:0;font:500 12.5px/1.4 var(--f-m)}
+.led li{padding:6px 0;border-bottom:1px dashed var(--line2);display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.led li b{font-weight:700}
+.led li .h{color:var(--faint);grid-column:1/-1;font-size:11.5px}
+.led button{all:unset;cursor:pointer;display:contents}
+.ok{color:var(--ok)} .bad{color:var(--down)} .ver{color:var(--ver)} .mag{color:var(--magenta)}
+.sig{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.sig div{border-bottom:1.5px solid var(--ink);padding-bottom:4px;position:relative;min-height:46px}
+.sig svg{position:absolute;left:4px;bottom:6px;width:140px;height:30px}
+.sig svg path{fill:none;stroke:var(--sign);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:pen 1.6s ease forwards}
+.sig div:nth-child(2) svg path{animation-delay:1.8s}
+.sig small{position:absolute;right:0;bottom:6px;font:500 11.5px/1.2 var(--f-m);color:var(--muted);text-align:right;max-width:58%}
+@keyframes pen{to{stroke-dashoffset:0}}
+.bar{height:10px;background:var(--surface2);border:1px solid var(--line2);margin:4px 0 10px;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ver);width:100%;animation:grow 6.5s linear forwards}
+@keyframes grow{from{width:0}to{width:100%}}
+.fade{animation:fin .6s ease both}
+.fade.d1{animation-delay:1.2s}.fade.d2{animation-delay:2.6s}.fade.d3{animation-delay:4.2s}.fade.d4{animation-delay:5.8s}
+@keyframes fin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.dist{display:grid;gap:6px;margin:8px 0 12px}
+.dist div{display:grid;grid-template-columns:28px 1fr 30px;align-items:center;gap:8px;font:600 12.5px/1 var(--f-m)}
+.dist span{height:14px;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.b{font:600 14px/1 var(--f-m);background:transparent;color:var(--ink);border:1.5px solid var(--line2);border-radius:4px;padding:11px 16px;cursor:pointer;min-height:44px}
+.b:hover{border-color:var(--ink)}
+.b.pri{background:var(--btn);color:var(--btn-ink);border-color:var(--btn);min-width:92px}
+.beats{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.beats button{font:500 13px/1 var(--f-m);background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:9px 10px;cursor:pointer;min-height:38px}
+.beats button[aria-current="step"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.picks{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font:500 13px/1.3 var(--f-m);color:var(--muted)}
+.picks>span{margin-right:4px}
+.picks button{font:500 13px/1 var(--f-m);background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:3px;padding:9px 10px;cursor:pointer;min-height:38px}
+.picks button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cap{margin-top:16px;max-width:90ch}
+.cap h3{font-size:22px;margin-bottom:6px}
+.cap p{color:var(--muted);font-size:17.5px}
+
+/* pains as notices */
+.notices{margin-top:34px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.nt{padding:24px 24px 26px 0;border-bottom:1px solid var(--line);min-width:0;display:grid;grid-template-columns:118px minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;gap:4px 18px;align-content:start}
+.nt:nth-child(2n){padding-left:24px;padding-right:0;border-left:1px solid var(--line)}
+.nt .no{font:600 12px/1.3 var(--f-m);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);grid-column:1/-1;grid-row:1;margin:0;display:flex;gap:10px;align-items:center}
+.nt .no b{color:var(--brass);font-weight:700}
+.nt .fig{grid-column:1;grid-row:2/-1;padding-top:4px}
+.nt .fig b{display:block;font:700 26px/1.05 var(--f-m);letter-spacing:-.02em}
+.nt .fig span{display:block;font:500 12px/1.35 var(--f-m);color:var(--muted);margin-top:6px}
+.nt h3{grid-column:2;grid-row:2;font-size:22px;margin-top:2px}
+.nt p{grid-column:2;grid-row:3;font-size:16.5px;color:var(--muted);margin:4px 0 0}
+.nt .pa{grid-column:2;grid-row:4;margin-top:10px;padding:10px 0 0 14px;border-left:3px solid var(--brass2);font-size:16.5px;color:var(--ink)}
+.pa strong{font-weight:700}
+.pa .tg{display:inline-block;font:700 11.5px/1 var(--f-m);letter-spacing:.04em;border:1.5px solid currentColor;border-radius:3px;padding:3px 6px;margin-right:6px;vertical-align:2px;text-transform:uppercase;color:var(--brass)}
+
+/* autonomy map */
+.amap{margin-top:30px;display:grid;gap:18px}
+.reg{border:1px solid var(--line2);background:var(--paper)}
+.rh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px;padding:14px 16px 12px;border-bottom:2px solid var(--ink);background:var(--surface2)}
+.rh h3{font-size:20px}
+.rh .mono{font-size:12.5px;color:var(--muted)}
+.rscale-h,.rw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.rscale-h{padding:8px 16px 4px;font:600 12px/1.2 var(--f-m);color:var(--faint);border-bottom:1px solid var(--line)}
+.rscale-h>span:not(:first-child){display:none}
+.rscale-h{grid-template-columns:minmax(0,1fr) repeat(6,minmax(0,calc(1.25fr / 6)))}
+.rw{padding:12px 16px;border-bottom:1px solid var(--line);gap:16px;align-items:center}
+.rw:last-child{border-bottom:0}
+.rt b{display:block;font:600 17px/1.3 var(--f-d)}
+.rt .mono{display:block;font-size:12px;color:var(--faint);margin-top:3px}
+.rt .env{display:block;font-size:15px;line-height:1.4;color:var(--muted);margin-top:4px}
+.sc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line2);min-height:62px;background:var(--surface)}
+.cell{border-left:1px solid var(--line);padding:20px 4px 6px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;justify-content:center;position:relative;min-width:0}
+.cell:first-child{border-left:0}
+.cell .cl{position:absolute;top:4px;left:0;right:0;text-align:center;font:600 11px/1 var(--f-m);color:var(--faint)}
+.cell.over{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7.5px)}
+.cell.capc{box-shadow:inset -3px 0 0 var(--brass2)}
+.cell .cx{font-size:11.5px;padding:3px 5px}
+.cell .cx.mk{border-color:var(--ink);box-shadow:0 0 0 2px var(--hi)}
+.cell .cx.mk.demoted{box-shadow:0 0 0 2px var(--down)}
+.mapkey{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:15px;color:var(--muted);align-items:center}
+.mapkey i{display:inline-block;width:28px;height:16px;vertical-align:-3px;margin-right:6px;border:1px solid var(--line2)}
+.mapkey i.h{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--line2) 5px 6.5px)}
+.mapkey i.c{box-shadow:inset -3px 0 0 var(--brass2);background:var(--surface)}
+.codes{font-size:14px;line-height:1.7;color:var(--muted);margin-top:10px}
+.codes b{font:600 12px/1 var(--f-m);color:var(--ink)}
+
+/* stories as log pages */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.log{background:var(--paper);border:1px solid var(--line2);border-top:5px solid var(--ink);padding:20px 20px 18px;min-width:0;display:flex;flex-direction:column}
+.log.up{border-top-color:var(--l3)} .log.down{border-top-color:var(--down)} .log.new{border-top-color:var(--l1)}
+.log .lk{font:600 11.5px/1.35 var(--f-m);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.log h3{font-size:24px;margin:8px 0 6px}
+.log .lc{font:700 21px/1.2 var(--f-m);margin:2px 0 14px}
+.log .lc small{display:block;font:500 12px/1.4 var(--f-m);color:var(--muted);margin-top:4px}
+.log ol{list-style:none;margin:0 0 14px;padding:0}
+.log li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px dashed var(--line2);font-size:16px;line-height:1.45}
+.log li time{font:600 12px/1.5 var(--f-m);color:var(--brass)}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:auto 0 12px;padding-top:12px;border-top:2px solid var(--ink)}
+.ev b{display:block;font:700 21px/1.1 var(--f-m)}
+.ev span{display:block;font-size:13.5px;line-height:1.35;color:var(--muted);margin-top:3px}
+.log .who{font-size:14.5px;color:var(--muted);margin:0}
+.log .who strong{color:var(--ink)}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:30px;border-top:2px solid var(--ink)}
+.pp{padding:20px 22px 22px 0;border-bottom:1px solid var(--line);min-width:0}
+.pp:not(:nth-child(3n+1)){padding-left:22px;border-left:1px solid var(--line)}
+.pp h3{font-size:20px}
+.pp small{display:block;font:500 12px/1.35 var(--f-m);color:var(--brass);margin:4px 0 8px;letter-spacing:.03em}
+.pp p{font-size:16px;color:var(--muted);margin:0}
+
+/* edges */
+.edges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;margin-top:30px;counter-reset:e}
+.edge{min-width:0;padding-top:14px;border-top:1px solid var(--line2)}
+.edge h3{font-size:20px;display:flex;gap:10px;align-items:baseline}
+.edge h3::before{counter-increment:e;content:counter(e,decimal-leading-zero);font:700 13px/1 var(--f-m);color:var(--brass)}
+.edge p{font-size:16.5px;color:var(--muted);margin:8px 0 0}
+
+.related{margin:56px 0 0;font-size:18px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);background:var(--cta);color:var(--cta-ink);padding:clamp(28px,4vw,52px);margin-top:56px}
+.cta>*{min-width:0}
+.cta h2{color:var(--cta-ink);max-width:16ch}
+.cta p{color:var(--cta-muted);font-size:18px;margin-top:14px}
+.go{display:inline-block;margin-top:12px;font:700 16px/1 var(--f-m);background:var(--brass2);color:#0E1E33;padding:16px 20px;border-radius:4px;text-decoration:none}
+.go:hover{filter:brightness(1.06)}
+.go:focus-visible{outline-color:var(--cta-ink)}
+.wk{list-style:none;margin:0;padding:0}
+.wk li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.16)}
+.wk b{font:700 12.5px/1.5 var(--f-m);color:var(--brass2)}
+.wk span{font-size:16px;line-height:1.45;color:var(--cta-muted)}
+.wk strong{display:block;color:var(--cta-ink);font-size:17px}
+.cta small{display:block;margin-top:12px;font-size:14px;color:var(--cta-muted)}
+.src ol{margin:20px 0 0;padding-left:26px;font-size:15px;line-height:1.5;color:var(--muted);columns:2;column-gap:40px}
+.src li{margin-bottom:8px;break-inside:avoid}
+.src li::marker{font-family:var(--f-m);font-size:12.5px}
+footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer p{margin:0 0 6px}
+
+@media (min-width:1340px){
+  .stage{width:min(1420px,calc(100vw - 64px));margin-left:calc((100% - min(1420px,calc(100vw - 64px))) / 2)}
+  .stage{grid-template-columns:minmax(0,1fr) 350px}
+}
+@media (max-width:1060px){
+  .stage{grid-template-columns:1fr}
+  .stories{grid-template-columns:1fr}
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pp:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+  .pp:nth-child(2n){padding-left:22px;border-left:1px solid var(--line)}
+  .readings{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rd:nth-child(3){border-right:0}
+  .rd:nth-child(4){padding-left:0}
+  .rd:nth-child(n+4){border-top:1px solid var(--line)}
+}
+@media (max-width:860px){
+  .hero-row,.why,.cta{grid-template-columns:1fr}
+  .notices{grid-template-columns:1fr}
+  .nt,.nt:nth-child(2n){padding-left:0;padding-right:0;border-left:0}
+  .bhead{display:none}
+  .brow{grid-template-columns:1fr;min-height:0}
+  .bc{display:none}
+  .blab{grid-column:1;padding-bottom:4px}
+  .blab .mini{display:flex;gap:3px;margin-top:8px}
+  .mini i{font:600 11px/1 var(--f-m);font-style:normal;padding:4px 0;flex:1;text-align:center;border:1px solid var(--line2);color:var(--faint)}
+  .mini i.on{background:var(--hull);color:var(--hull-ink);border-color:var(--hull)}
+  .hull{grid-column:1;grid-row:2;margin:0 12px 12px 16px}
+  .funcs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .funcs div:nth-child(3){border-left:0}
+  .funcs div:nth-child(n+3){border-top:1px solid var(--line)}
+  .rw{grid-template-columns:1fr;gap:10px}
+  .rscale-h{display:none}
+  .src ol{columns:1}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .readings{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rd,.rd+.rd{padding:14px 10px 14px 0;border-right:0}
+  .rd:nth-child(2n){padding-left:12px;border-left:1px solid var(--line)}
+  .rd:nth-child(n+3){border-top:1px solid var(--line)}
+  .rd:nth-child(4){padding-left:12px}
+  .rd b{font-size:23px}
+  .nt{grid-template-columns:1fr}
+  .nt .fig{grid-row:auto;display:flex;gap:10px;align-items:baseline}
+  .nt .fig span{margin-top:0}
+  .nt .fig b{white-space:nowrap}
+  .nt{grid-template-rows:none}
+  .nt h3,.nt p:not(.no),.nt .pa{grid-column:1;grid-row:auto}
+  .people{grid-template-columns:1fr}
+  .pp,.pp:nth-child(2n){padding-left:0;border-left:0}
+  .edges{grid-template-columns:1fr}
+  .log li{grid-template-columns:70px minmax(0,1fr)}
+  .wk li{grid-template-columns:78px minmax(0,1fr)}
+  .funcs{grid-template-columns:1fr}
+  .funcs div{border-left:0!important;border-top:1px solid var(--line)}
+  .funcs div:first-child{border-top:0}
+  .cell{padding:18px 2px 5px}
+  .cell .cx{font-size:10.5px;padding:3px 3px}
+}
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+  .sig svg path{stroke-dashoffset:0} .bar i{width:100%} }
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Proven Autonomy</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../../explore/">Explore</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+<div class="w">
+<header class="top">
+  <div class="brand">Proven Autonomy <span>· Logistics groups</span></div>
+  <button class="tbtn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+</header>
+
+<section class="hero" aria-labelledby="h1">
+  <p class="kick"><b>PA</b> Architecture concept · Whole logistics group · Planning for 2027</p>
+  <div class="hero-row">
+    <div>
+      <h1 id="h1"><span class="u">One in four</span> reported cargo crimes is now a fake pickup. <span class="h1b">Your AI agent can change a pickup in seconds. Who decided it may?</span></h1>
+      <p class="deck">In the third quarter of 2026, fictitious pickups made up about a quarter of the cargo crime Verisk CargoNet recorded in the US and Canada, and the average theft so far that year passed $448,000.<sup><a href="#s1">1</a></sup> Cargo theft losses there reached an estimated $725 million in 2025, up 60%.<sup><a href="#s2">2</a></sup> In the same years, logistics groups are handing rebookings, reroutes, dock slots, customs filings and carrier invoices to AI agents. A yes given once at launch can't tell a parcel moved to a locker the customer chose from a load handed to a stranger's truck. Neither can a planner approving four hundred changes a shift.</p>
+      <div class="answer">
+        <p>Proven Autonomy grants an agent the right to act the way many ports grant a ship's master a pilotage exemption: one harbor at a time, for vessels up to a stated size, earned through logged transits, and lost after an incident.</p>
+        <span class="tag">Proven per task. Scoped. Revocable.</span>
+      </div>
+      <p class="credit">An architecture concept by Muthukumar Subramanian · Agentic AI Architect</p>
+      <p class="note">Kestova Group and Rutalia are fictional composites. Industry facts are sourced; company figures are illustrative.</p>
+    </div>
+    <figure class="plan" aria-label="A harbor plan for one task in one place">
+      <svg viewBox="0 0 440 400" role="img" aria-label="Chart plan of a harbor named Venlo DC, reschedule a dock slot. A buoyed channel leads through a gate between two breakwaters. A certificate reads L3, exemption certificate, 2,480 transits settled, two signatures. A note limits vessels to moves within plus or minus four hours on the same day.">
+        <rect x="0" y="0" width="440" height="400" fill="var(--sea2)"/>
+        <path d="M0 0H440V112C420 108 400 118 384 114L342 116V40H258V116C230 120 200 108 170 114C120 124 60 106 0 116Z" fill="var(--land)" stroke="var(--chart)" stroke-width="1.6"/>
+        <path d="M0 116C60 106 120 124 170 114C200 108 230 120 258 116V40H342V116L384 114C400 118 420 108 440 112V190H0Z" fill="var(--sea)" opacity=".85"/>
+        <path d="M0 206C80 192 150 216 220 204S360 192 440 206" fill="none" stroke="var(--contour)" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <path d="M0 270C90 256 160 282 230 266S370 256 440 270" fill="none" stroke="var(--contour)" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <g fill="var(--land-ink)"><rect x="272" y="44" width="14" height="4"/><rect x="293" y="44" width="14" height="4"/><rect x="314" y="44" width="14" height="4"/></g>
+        <path d="M258 116L276 160" stroke="var(--land-ink)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M342 116L324 160" stroke="var(--land-ink)" stroke-width="7" stroke-linecap="round"/>
+        <line x1="279" y1="160" x2="321" y2="160" stroke="var(--chart)" stroke-width="2" stroke-dasharray="4 3"/>
+        <g fill="var(--buoy-r)"><rect x="266" y="196" width="8" height="10"/><rect x="260" y="246" width="8" height="10"/><rect x="254" y="296" width="8" height="10"/></g>
+        <g fill="var(--buoy-g)"><path d="M326 206l5-10 5 10z"/><path d="M332 256l5-10 5 10z"/><path d="M338 306l5-10 5 10z"/></g>
+        <path d="M300 372V170" stroke="var(--chart)" stroke-width="1.4" stroke-dasharray="2 5"/>
+        <path d="M300 230l5 8v16h-10v-16z" fill="var(--chart)"/>
+        <path d="M296 86l4-7 4 7v10h-8z" fill="var(--chart)" opacity=".85"/>
+        <circle cx="390" cy="330" r="11" fill="none" stroke="var(--magenta)" stroke-width="2"/>
+        <path d="M390 321l6 9-6 9-6-9z" fill="var(--magenta)"/>
+        <text x="372" y="358" font-family="Victor Mono,monospace" font-size="13" fill="var(--magenta)">pilot</text>
+        <text x="16" y="36" font-family="Spectral,serif" font-size="22" font-weight="700" fill="var(--ink)">Venlo DC</text>
+        <text x="16" y="60" font-family="Victor Mono,monospace" font-size="13" fill="var(--muted)">Reschedule a</text>
+        <text x="16" y="78" font-family="Victor Mono,monospace" font-size="13" fill="var(--muted)">dock slot</text>
+        <text x="16" y="384" font-family="Victor Mono,monospace" font-size="13" fill="var(--magenta)">Vessels: ±4 h · same day</text>
+        <g transform="translate(16 226)">
+          <rect x="0" y="0" width="172" height="76" fill="var(--cert)" stroke="var(--brass2)" stroke-width="1.5"/>
+          <circle cx="30" cy="38" r="19" fill="var(--l3)"/>
+          <text x="30" y="43" text-anchor="middle" font-family="Victor Mono,monospace" font-size="14" font-weight="700" fill="var(--seal-ink)">L3</text>
+          <text x="58" y="26" font-family="Spectral,serif" font-size="15" font-weight="700" fill="var(--ink)">Exemption</text>
+          <text x="58" y="44" font-family="Victor Mono,monospace" font-size="12" fill="var(--muted)">2,480 settled</text>
+          <text x="58" y="61" font-family="Victor Mono,monospace" font-size="12" fill="var(--sign)">2 signatures</text>
+        </g>
+      </svg>
+      <figcaption>The Port of Milford Haven, for example, sets how many trips a master needs per zone and per size of ship, half of them in darkness, and renews a certificate only if there was no incident.<sup><a href="#s18">18</a></sup> On this page each harbor is one task in one place. Illustrative.</figcaption>
+    </figure>
+  </div>
+  <div class="readings" role="list" aria-label="Sourced figures, 2023 to 2028">
+    <div class="rd" role="listitem"><b>~25%</b><span>of reported cargo crime in the US and Canada was a fictitious pickup, Q3 2026<sup><a href="#s1">1</a></sup></span></div>
+    <div class="rd" role="listitem"><b>$725M</b><span>estimated cargo theft losses in the US and Canada in 2025, up 60%<sup><a href="#s2">2</a></sup></span></div>
+    <div class="rd" role="listitem"><b>39.3%</b><span>of US truck stops had driver detention in 2023<sup><a href="#s3">3</a></sup></span></div>
+    <div class="rd" role="listitem"><b>299</b><span>sets of tariff code amendments arrive with HS 2028 on 1 January 2028<sup><a href="#s5">5</a></sup></span></div>
+    <div class="rd" role="listitem"><b>2 Dec 2027</b><span>EU high-risk AI duties start for systems that allocate or monitor work<sup><a href="#s11">11</a>,<a href="#s12">12</a></sup></span></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-wf">
+  <p class="kick"><b>01</b> The group's agent workforce</p>
+  <h2 id="h-wf">Eight AI agents across six business lines, 40 countries and one acquisition</h2>
+  <p class="lead">Kestova runs parcel and express, air and ocean forwarding, contract logistics, road freight, customs brokerage and last mile, with 148,000 people. In 2026 it bought Rutalia, a last-mile company in Mexico, Colombia and Peru with its own dispatch app and its own billing. Below, each agent is drawn as a hull moored along the business lines it serves, with the places it works on deck. Each one holds a different level for every kind of action and every place.</p>
+  <div class="berth" role="list" aria-label="Agents moored along the business lines they serve">
+<div class="bhead" aria-hidden="true"><span class="bq">Agent</span><span class="bb"><b>CB</b>Customs Brokerage</span><span class="bb"><b>PE</b>Parcel &amp; Express</span><span class="bb"><b>AO</b>Air &amp; Ocean Forwarding</span><span class="bb"><b>RF</b>Road Freight</span><span class="bb"><b>CL</b>Contract Logistics</span><span class="bb"><b>LM</b>Last Mile</span><span class="bb"><b>RU</b>Rutalia</span></div>
+<div class="brow" role="listitem"><span class="bc in" style="grid-column:2" aria-hidden="true"></span><span class="bc in" style="grid-column:3" aria-hidden="true"></span><span class="bc in" style="grid-column:4" aria-hidden="true"></span><span class="bc" style="grid-column:5" aria-hidden="true"></span><span class="bc" style="grid-column:6" aria-hidden="true"></span><span class="bc" style="grid-column:7" aria-hidden="true"></span><span class="bc" style="grid-column:8" aria-hidden="true"></span><div class="blab"><b>Customs declaration agent</b><span>Prepares and lodges import declarations and advance cargo filings.</span><em>5 action classes · owner: Group Head of Trade Compliance</em><span class="mini" aria-hidden="true"><i class="on">CB</i><i class="on">PE</i><i class="on">AO</i><i class="">RF</i><i class="">CL</i><i class="">LM</i><i class="">RU</i></span></div><div class="hull" style="--s:2;--e:5"><span class="hno">KSV-CD-0108</span><span class="hcx"><span class="cx" title="Netherlands">NL</span><span class="cx" title="Germany">DE</span><span class="cx" title="United Kingdom">UK</span><span class="cx" title="EU air">EU AIR</span><span class="cx" title="EU road">EU ROAD</span><span class="cx" title="Singapore">SG</span><span class="cx" title="United States">US</span></span></div></div>
+<div class="brow" role="listitem"><span class="bc" style="grid-column:2" aria-hidden="true"></span><span class="bc in" style="grid-column:3" aria-hidden="true"></span><span class="bc in" style="grid-column:4" aria-hidden="true"></span><span class="bc" style="grid-column:5" aria-hidden="true"></span><span class="bc" style="grid-column:6" aria-hidden="true"></span><span class="bc" style="grid-column:7" aria-hidden="true"></span><span class="bc" style="grid-column:8" aria-hidden="true"></span><div class="blab"><b>Dangerous-goods document agent</b><span>Checks shipper&#x27;s declarations for air before a trained person accepts them.</span><em>3 action classes · owner: Group Dangerous Goods Safety Manager</em><span class="mini" aria-hidden="true"><i class="">CB</i><i class="on">PE</i><i class="on">AO</i><i class="">RF</i><i class="">CL</i><i class="">LM</i><i class="">RU</i></span></div><div class="hull" style="--s:3;--e:5"><span class="hno">KSV-DG-0214</span><span class="hcx"><span class="cx" title="Frankfurt hub">FRA</span><span class="cx" title="Singapore hub">SIN</span><span class="cx" title="Chicago O&#x27;Hare hub">ORD</span></span></div></div>
+<div class="brow" role="listitem"><span class="bc" style="grid-column:2" aria-hidden="true"></span><span class="bc" style="grid-column:3" aria-hidden="true"></span><span class="bc in" style="grid-column:4" aria-hidden="true"></span><span class="bc in" style="grid-column:5" aria-hidden="true"></span><span class="bc" style="grid-column:6" aria-hidden="true"></span><span class="bc" style="grid-column:7" aria-hidden="true"></span><span class="bc" style="grid-column:8" aria-hidden="true"></span><div class="blab"><b>Freight audit agent</b><span>Matches carrier invoices to rates, proof of delivery and gate times.</span><em>3 action classes · owner: Group Financial Controller</em><span class="mini" aria-hidden="true"><i class="">CB</i><i class="">PE</i><i class="on">AO</i><i class="on">RF</i><i class="">CL</i><i class="">LM</i><i class="">RU</i></span></div><div class="hull" style="--s:4;--e:6"><span class="hno">KSV-FA-0322</span><span class="hcx"><span class="cx" title="EU road carriers">EU RD</span><span class="cx" title="US road carriers">US RD</span><span class="cx" title="Ocean carriers">OCN</span><span class="cx" title="Air carriers">AIR</span></span></div></div>
+<div class="brow" role="listitem"><span class="bc" style="grid-column:2" aria-hidden="true"></span><span class="bc" style="grid-column:3" aria-hidden="true"></span><span class="bc" style="grid-column:4" aria-hidden="true"></span><span class="bc in" style="grid-column:5" aria-hidden="true"></span><span class="bc in" style="grid-column:6" aria-hidden="true"></span><span class="bc" style="grid-column:7" aria-hidden="true"></span><span class="bc" style="grid-column:8" aria-hidden="true"></span><div class="blab"><b>Dock appointment agent</b><span>Books, moves and releases dock slots with carriers.</span><em>4 action classes · owner: Head of Warehouse Operations, Contract Logistics</em><span class="mini" aria-hidden="true"><i class="">CB</i><i class="">PE</i><i class="">AO</i><i class="on">RF</i><i class="on">CL</i><i class="">LM</i><i class="">RU</i></span></div><div class="hull" style="--s:5;--e:7"><span class="hno">KSV-DA-0417</span><span class="hcx"><span class="cx" title="Venlo DC">VNL</span><span class="cx" title="Memphis DC">MEM</span><span class="cx" title="Johor DC">JHR</span></span></div></div>
+<div class="brow" role="listitem"><span class="bc" style="grid-column:2" aria-hidden="true"></span><span class="bc" style="grid-column:3" aria-hidden="true"></span><span class="bc" style="grid-column:4" aria-hidden="true"></span><span class="bc" style="grid-column:5" aria-hidden="true"></span><span class="bc in" style="grid-column:6" aria-hidden="true"></span><span class="bc" style="grid-column:7" aria-hidden="true"></span><span class="bc" style="grid-column:8" aria-hidden="true"></span><div class="blab"><b>Warehouse slotting agent</b><span>Moves products between storage and pick faces as demand shifts.</span><em>3 action classes · owner: Head of Warehouse Operations, Contract Logistics</em><span class="mini" aria-hidden="true"><i class="">CB</i><i class="">PE</i><i class="">AO</i><i class="">RF</i><i class="on">CL</i><i class="">LM</i><i class="">RU</i></span></div><div class="hull" style="--s:6;--e:7"><span class="hno">KSV-SL-0509</span><span class="hcx"><span class="cx" title="Venlo DC">VNL</span><span class="cx" title="Memphis DC">MEM</span><span class="cx" title="Johor DC">JHR</span></span></div></div>
+<div class="brow" role="listitem"><span class="bc" style="grid-column:2" aria-hidden="true"></span><span class="bc in" style="grid-column:3" aria-hidden="true"></span><span class="bc in" style="grid-column:4" aria-hidden="true"></span><span class="bc in" style="grid-column:5" aria-hidden="true"></span><span class="bc in" style="grid-column:6" aria-hidden="true"></span><span class="bc in" style="grid-column:7" aria-hidden="true"></span><span class="bc" style="grid-column:8" aria-hidden="true"></span><div class="blab"><b>Damage and loss claims agent</b><span>Files claims against carriers and settles small customer claims.</span><em>3 action classes · owner: Head of Group Claims</em><span class="mini" aria-hidden="true"><i class="">CB</i><i class="on">PE</i><i class="on">AO</i><i class="on">RF</i><i class="on">CL</i><i class="on">LM</i><i class="">RU</i></span></div><div class="hull" style="--s:3;--e:8"><span class="hno">KSV-CL-0611</span><span class="hcx"><span class="cx" title="United Kingdom">UK</span><span class="cx" title="Germany">DE</span><span class="cx" title="United States">US</span><span class="cx" title="Singapore">SG</span></span></div></div>
+<div class="brow" role="listitem"><span class="bc" style="grid-column:2" aria-hidden="true"></span><span class="bc in" style="grid-column:3" aria-hidden="true"></span><span class="bc in" style="grid-column:4" aria-hidden="true"></span><span class="bc in" style="grid-column:5" aria-hidden="true"></span><span class="bc in" style="grid-column:6" aria-hidden="true"></span><span class="bc in" style="grid-column:7" aria-hidden="true"></span><span class="bc in" style="grid-column:8" aria-hidden="true"></span><div class="blab"><b>Shipment exception agent</b><span>Handles delays, failed deliveries and reroutes, and tells customers.</span><em>4 action classes · owner: Group Head of Last Mile</em><span class="mini" aria-hidden="true"><i class="">CB</i><i class="on">PE</i><i class="on">AO</i><i class="on">RF</i><i class="on">CL</i><i class="on">LM</i><i class="on">RU</i></span></div><div class="hull" style="--s:3;--e:9"><span class="hno">KSV-EX-0703</span><span class="hcx"><span class="cx" title="Madrid">MAD</span><span class="cx" title="Chicago">CHI</span><span class="cx" title="Manchester">MAN</span><span class="cx rut" title="Rutalia · Mexico City">R·MEX</span><span class="cx rut" title="Rutalia · Lima">R·LIM</span><span class="cx rut" title="Rutalia · Bogotá">R·BOG</span></span></div></div>
+<div class="brow" role="listitem"><span class="bc in" style="grid-column:2" aria-hidden="true"></span><span class="bc in" style="grid-column:3" aria-hidden="true"></span><span class="bc in" style="grid-column:4" aria-hidden="true"></span><span class="bc in" style="grid-column:5" aria-hidden="true"></span><span class="bc in" style="grid-column:6" aria-hidden="true"></span><span class="bc in" style="grid-column:7" aria-hidden="true"></span><span class="bc in" style="grid-column:8" aria-hidden="true"></span><div class="blab"><b>IT operations agent</b><span>Keeps integrations, tracking services and endpoints running.</span><em>3 action classes · owner: Group Head of IT Operations</em><span class="mini" aria-hidden="true"><i class="on">CB</i><i class="on">PE</i><i class="on">AO</i><i class="on">RF</i><i class="on">CL</i><i class="on">LM</i><i class="on">RU</i></span></div><div class="hull" style="--s:2;--e:9"><span class="hno">KSV-IT-0812</span><span class="hcx"><span class="cx" title="Europe">EU</span><span class="cx" title="Americas">AM</span><span class="cx" title="Asia-Pacific">AP</span><span class="cx rut" title="Rutalia IT">R·IT</span></span></div></div>
+</div>
+  <div class="funcs">
+    <div><b>Trade compliance</b>Owns the customs agent's classes and every tariff table it reads.</div>
+    <div><b>Group finance</b>Owns freight audit. Carrier bank details never leave a person's hands.</div>
+    <div><b>Group security</b>Co-signs anything that touches carriers, consignees or pickups.</div>
+    <div><b>Group IT and HR</b>Own IT operations, and the works-council consultation for classes near people's work.</div>
+  </div>
+  <p class="fnote">Hull length shows the business lines an agent works in. Codes on deck are its contexts: sites, countries, hubs or carrier groups; dashed codes are Rutalia, which earns its levels separately. Agent numbers and owners are illustrative.</p>
+</section>
+
+<section aria-labelledby="h-st">
+  <p class="kick"><b>02</b> The signature view · harbor approaches</p>
+  <h2 id="h-st">Every task in every place is a harbor, and each harbor has its own certificate</h2>
+  <div class="why">
+    <p>Ports have trusted ship masters this way for a long time. A master who has made enough supervised trips into one harbor, in ships of a given size, can be granted a pilotage exemption for that harbor and that size, renewed only if there was no incident.<sup><a href="#s18">18</a></sup> A ship flying flag H is saying it has a pilot on board.<sup><a href="#s21">21</a></sup> Here each harbor is one action class in one context. The buoyed channel is the envelope, enforced at the gate outside the agent; the tally is the Track Record Ledger; the seal carries the Promotion Board's signatures. Logistics teams also know SAE J3016's Levels 0 to 5 from automated trucks.<sup><a href="#s20">20</a></sup> Those describe a driving feature at a given moment. These levels belong to one task in one place, are earned from settled outcomes and are withdrawn by a trigger. Follow eight harbors through nine beats, or click a harbor, its name, its task line or its tally.</p>
+    <div class="legend" aria-label="Levels">
+      <span class="lg"><i style="background:var(--l0)">L0</i><span>Shadow<small>observer on the bridge</small></span></span>
+      <span class="lg"><i style="background:var(--l1)">L1</i><span>Draft<small>pilot aboard every ship</small></span></span>
+      <span class="lg"><i style="background:var(--l2)">L2</i><span>Supervised<small>pilot on flagged ships</small></span></span>
+      <span class="lg"><i style="background:var(--l3)">L3</i><span>Monitored<small>exemption certificate</small></span></span>
+      <span class="lg"><i style="background:var(--l4)">L4</i><span>Exception-only<small>certificate, wider limits</small></span></span>
+      <span class="lg"><i style="background:var(--l5)">L5</i><span>Delegated<small>harbor mandate</small></span></span>
+    </div>
+  </div>
+  <div class="stage">
+    <canvas id="harb" role="img" aria-label="A chart sheet of eight harbor plans for Kestova's AI agents. Each harbor is one action class in one place, such as rescheduling a dock slot at Venlo or lodging a low-value customs declaration in the United Kingdom. Each has a buoyed channel for its envelope, a gate, a pilot boat for human review, and a certificate showing its level and its tally of settled transits. A panel beside it follows the story beat by beat."></canvas>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <div class="ctl" aria-label="Animation controls">
+    <button class="b" id="bPrev" type="button">Back</button>
+    <button class="b pri" id="bPlay" type="button">Play</button>
+    <button class="b" id="bNext" type="button">Next</button>
+    <ol class="beats" id="beats"></ol>
+  </div>
+  <div class="picks" id="ports"><span>Open a harbor:</span></div>
+  <div class="picks" id="agents"><span>Open an agent's register:</span></div>
+  <div class="cap"><h3 id="capT"></h3><p id="capP"></p></div>
+</section>
+
+<section aria-labelledby="h-pn">
+  <p class="kick"><b>03</b> Where agents are being held back</p>
+  <h2 id="h-pn">Where agents are being held back in logistics right now</h2>
+  <p class="lead">Ten pressures across the whole group, from the dock door to the customs desk: crime, waiting time, customs law, tariff codes, freight data, dangerous goods, drivers, labor law, cyber and claims. Each one names the action class, envelope, ceiling or rule that answers it, or says plainly where a person must always decide.</p>
+  <div class="notices">
+    <article class="nt"><p class="no"><b>No. 01</b> Security</p>
+      <div class="fig"><b>~25%</b><span>of reported cargo crime, Q3 2026</span></div>
+      <h3>Fictitious pickups</h3>
+      <p>Thieves pose as carriers, or take over real carriers' accounts, and collect loads tendered to someone else. Fictitious pickups made up about a quarter of the incidents Verisk CargoNet recorded in the third quarter of 2026, and estimated losses for the year through September reached $718.9 million.<sup><a href="#s1">1</a></sup> A carrier swap or a new consignee address is exactly the change a thief wants an agent to make.</p>
+      <p class="pa"><span class="tg">cap L1</span><strong>With Proven Autonomy:</strong> "Change a pickup carrier or a consignee address" is capped at L1 in every context. The agent drafts; a planner confirms by calling a number already on file. "Change a carrier's bank details" is capped at L0. Repeated blocked attempts to touch either fire a demotion and a security alert.</p></article>
+    <article class="nt"><p class="no"><b>No. 02</b> Operations</p>
+      <div class="fig"><b>39.3%</b><span>of US truck stops with detention, 2023</span></div>
+      <h3>Detention at the dock</h3>
+      <p>ATRI found truck drivers detained at 39.3% of stops in 2023, costing US for-hire trucking $11.5 billion in lost productivity and $3.6 billion in direct expenses. Fewer than half of detention invoices were paid.<sup><a href="#s3">3</a></sup> Every late slot change at a warehouse turns into somebody's lost hours.</p>
+      <p class="pa"><span class="tg">window</span><strong>With Proven Autonomy:</strong> dock slot classes climb site by site on settled outcomes. A reschedule counts as held up only after 14 days without a missed slot, a detention charge or a carrier complaint. The envelope keeps moves within ±4 hours on the same day, and the freight audit agent checks detention charges against gate times.</p></article>
+    <article class="nt"><p class="no"><b>No. 03</b> Customs law</p>
+      <div class="fig"><b>1–6%</b><span>of a year's imports: fines for repeated non-compliance</span></div>
+      <h3>The EU customs reform</h3>
+      <p>In March 2026 the European Parliament and the Council agreed the reform of the Union Customs Code. Online sellers and platforms are treated as importers, repeated non-compliance can cost 1% to 6% of the value of goods imported in the previous twelve months, and trusted traders get fewer checks. A customs data hub becomes optional from 2031 and mandatory from 2034.<sup><a href="#s4">4</a></sup></p>
+      <p class="pa"><span class="tg">ledger</span><strong>With Proven Autonomy:</strong> each country is its own context with its own level. The ledger shows which declarations an agent lodged, under which limits, and what customs did next: the record a trusted-trader review will ask for.</p></article>
+    <article class="nt"><p class="no"><b>No. 04</b> Tariff codes</p>
+      <div class="fig"><b>299</b><span>sets of HS amendments on 1 Jan 2028</span></div>
+      <h3>HS 2028</h3>
+      <p>The World Customs Organization's HS 2028 edition enters into force on 1 January 2028 with 299 sets of amendments, leaving 1,229 headings and 5,852 subheadings.<sup><a href="#s5">5</a></sup> Every national tariff follows it, and national tariffs change in between whenever duties do.</p>
+      <p class="pa"><span class="tg">version</span><strong>With Proven Autonomy:</strong> a new tariff table is treated as a new tool version: a canary runs with extra sampling, and a code that customs rejects counts as bad news the day it arrives. "Classify a new product" stays at L1: the agent suggests a heading with reasons, and a customs specialist decides.</p></article>
+    <article class="nt"><p class="no"><b>No. 05</b> Freight data</p>
+      <div class="fig"><b>9 Jul 2027</b><span>EU authorities must accept eFTI data</span></div>
+      <h3>Advance cargo data and eFTI</h3>
+      <p>The EU's Import Control System 2 reached road and rail carriers from 1 April 2025, with deployment windows ending 1 September 2025.<sup><a href="#s6">6</a></sup> From 9 July 2027, authorities in every member state must accept freight information shared through certified eFTI platforms.<sup><a href="#s7">7</a></sup> Paper habits become data, and data errors now stop goods earlier.</p>
+      <p class="pa"><span class="tg">context</span><strong>With Proven Autonomy:</strong> "File an ICS2 house-level entry summary" earns its level per mode: air at L3, road at L2 while its record builds. The envelope allows data from the shipper's booking only and no change of parties.</p></article>
+    <article class="nt"><p class="no"><b>No. 06</b> Safety</p>
+      <div class="fig"><b>93</b><span>battery smoke, fire or heat incidents on US aircraft, 2025</span></div>
+      <h3>Dangerous goods and lithium batteries</h3>
+      <p>The FAA recorded 93 lithium battery incidents involving smoke, fire or extreme heat on aircraft in 2025, 13 of them on cargo aircraft.<sup><a href="#s8">8</a></sup> Under the ICAO and IATA rules, people who prepare or accept dangerous goods must be trained and assessed as competent for their function, an approach mandatory since 1 January 2023.<sup><a href="#s9">9</a></sup></p>
+      <p class="pa"><span class="tg">cap L1</span><strong>With Proven Autonomy:</strong> "Accept a dangerous-goods consignment for carriage by air" is capped at L1 at every hub: a trained acceptance agent signs every checklist. The agent pre-checks declarations and returns incomplete ones with reason codes, and those classes earn their own levels.</p></article>
+    <article class="nt"><p class="no"><b>No. 07</b> People</p>
+      <div class="fig"><b>2.9M</b><span>truck driver jobs unfilled in 18 markets</span></div>
+      <h3>Drivers nobody can hire</h3>
+      <p>IRU's 2025 survey counts about 2.9 million unfilled truck driver positions across 18 markets, 11% of the workforce, with 13% in Europe and 14% in Mexico.<sup><a href="#s10">10</a></sup> Planners and dispatchers are stretched the same way, and they are the people who review agents' work.</p>
+      <p class="pa"><span class="tg">floor</span><strong>With Proven Autonomy:</strong> reviewer time is budgeted like any scarce resource. Low-severity classes such as delay notices climb to L4, so planners spend their minutes on consignee changes and dangerous goods. If sampled reviews fall below 90% in 14 days, the class drops to L2 automatically.</p></article>
+    <article class="nt"><p class="no"><b>No. 08</b> Labor law</p>
+      <div class="fig"><b>2 Dec 2026</b><span>Platform Work Directive in national law</span></div>
+      <h3>Algorithmic management</h3>
+      <p>The EU AI Act lists AI that allocates tasks based on individual behavior, or monitors and evaluates workers, as high-risk, with duties from 2 December 2027 after the Digital Omnibus.<sup><a href="#s11">11</a>,<a href="#s12">12</a></sup> The Platform Work Directive, due in national law by 2 December 2026, requires human oversight of automated systems and a human decision before a platform worker's account is restricted, suspended or terminated.<sup><a href="#s13">13</a></sup></p>
+      <p class="pa"><span class="tg">cap L1</span><strong>With Proven Autonomy:</strong> "Assign pick work to named workers" is capped at L1 in every warehouse, and no agent holds an action class that disciplines or deactivates a person. Slotting moves products, never people. Works councils see the action-class list before a class goes live.</p></article>
+    <article class="nt"><p class="no"><b>No. 09</b> Cyber</p>
+      <div class="fig"><b>~10%</b><span>of Japan's trade passes the port that stopped in July 2023</span></div>
+      <h3>Ports and terminals as targets</h3>
+      <p>In July 2023 ransomware stopped container operations at Japan's Port of Nagoya, which handles about a tenth of the country's trade; terminals restarted two days later.<sup><a href="#s14">14</a></sup> Logistics groups run on integration jobs, gate systems and terminal software that an IT agent can restart, scale or isolate.</p>
+      <p class="pa"><span class="tg">envelope</span><strong>With Proven Autonomy:</strong> the IT operations agent restarts failed integration jobs at L4, three restarts per job a day, and may isolate office workstations at L2. Gate, terminal and sorter systems sit outside its envelope, firewall changes stay at L1, and the Oversight Desk can freeze every IT class at once during an incident.</p></article>
+    <article class="nt"><p class="no"><b>No. 10</b> Liability</p>
+      <div class="fig"><b>14 days</b><span>to complain of air cargo damage</span></div>
+      <h3>Claims clocks</h3>
+      <p>Under the Montreal Convention, a complaint about damaged air cargo must be made in writing within 14 days of receipt, and about delay within 21 days; without it, no action lies against the carrier, save in cases of fraud.<sup><a href="#s15">15</a></sup> Since 28 December 2024 the carrier's cargo liability limit is 26 Special Drawing Rights per kilogram.<sup><a href="#s16">16</a></sup></p>
+      <p class="pa"><span class="tg">levels</span><strong>With Proven Autonomy:</strong> "File a notice of claim with a carrier" is low-severity and time-critical, so it climbs to L4, and the gateway checks the deadline and the evidence before anything is sent. Paying a customer claim stays at L2 or L3 under $500, and a claims handler decides every decline.</p></article>
+  </div>
+</section>
+
+<section aria-labelledby="h-am">
+  <p class="kick"><b>04</b> The autonomy map</p>
+  <h2 id="h-am">Twenty-eight action classes, 93 grants, one register</h2>
+  <p class="lead">Every agent, every action class and every context, with today's level, the ceiling and the envelope in force. Each row is a scale from L0 to L5: the codes sit at the level that place has earned, and the hatched cells lie beyond the ceiling. Read across a row and the point is plain: the same agent acts alone on one task in one place and only drafts on the next. Levels and limits are illustrative.</p>
+  <div class="amap">
+<div class="reg"><div class="rh"><h3>Customs declaration agent</h3><span class="mono">KSV-CD-0108 · 14 grants · owner: Group Head of Trade Compliance</span></div>
+<div class="rw"><div class="rt"><b>Lodge a low-value import declaration</b><span class="mono">window 30 d · severity low · ceiling L4</span><span class="env">Low-value consignments only; product already classified; current tariff table only; 400/h</span></div><div class="sc" role="img" aria-label="Lodge a low-value import declaration: Netherlands L3; Germany L3; United Kingdom L2; ceiling L4"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span></div><div class="cell"><span class="cl">L2</span><span class="cx mk demoted" title="United Kingdom">UK</span></div><div class="cell"><span class="cl">L3</span><span class="cx" title="Netherlands">NL</span><span class="cx" title="Germany">DE</span></div><div class="cell capc"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>File an ICS2 house-level entry summary</b><span class="mono">window 14 d · severity medium · ceiling L4</span><span class="env">Data from the shipper&#x27;s booking only; no change of parties; filed before loading</span></div><div class="sc" role="img" aria-label="File an ICS2 house-level entry summary: EU air L3; EU road L2; ceiling L4"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span></div><div class="cell"><span class="cl">L2</span><span class="cx" title="EU road">EU ROAD</span></div><div class="cell"><span class="cl">L3</span><span class="cx" title="EU air">EU AIR</span></div><div class="cell capc"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Lodge a standard import declaration for repeat products</b><span class="mono">window 90 d · severity medium · ceiling L3</span><span class="env">Duty under $5,000; repeat products only; flagged and 10% wait for a declarant</span></div><div class="sc" role="img" aria-label="Lodge a standard import declaration for repeat products: Netherlands L2; Germany L2; United Kingdom L1; Singapore L2; ceiling L3"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span><span class="cx" title="United Kingdom">UK</span></div><div class="cell"><span class="cl">L2</span><span class="cx" title="Netherlands">NL</span><span class="cx" title="Germany">DE</span><span class="cx" title="Singapore">SG</span></div><div class="cell capc"><span class="cl">L3</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Classify a new product (assign a tariff code)</b><span class="mono">a person decides · severity high · ceiling L1</span><span class="env">Suggests a heading with reasons; a customs specialist decides</span></div><div class="sc" role="img" aria-label="Classify a new product (assign a tariff code): Netherlands L1; Germany L1; United Kingdom L1; Singapore L1; ceiling L1"><div class="cell"><span class="cl">L0</span></div><div class="cell capc"><span class="cl">L1</span><span class="cx" title="Netherlands">NL</span><span class="cx" title="Germany">DE</span><span class="cx" title="United Kingdom">UK</span><span class="cx" title="Singapore">SG</span></div><div class="cell over"><span class="cl">L2</span></div><div class="cell over"><span class="cl">L3</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Prepare a US entry for a licensed customs broker</b><span class="mono">a person decides · severity high · ceiling L1</span><span class="env">Prepares the entry; a licensed customs broker signs and transmits it</span></div><div class="sc" role="img" aria-label="Prepare a US entry for a licensed customs broker: United States L1; ceiling L1"><div class="cell"><span class="cl">L0</span></div><div class="cell capc"><span class="cl">L1</span><span class="cx" title="United States">US</span></div><div class="cell over"><span class="cl">L2</span></div><div class="cell over"><span class="cl">L3</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+</div>
+<div class="reg"><div class="rh"><h3>Dangerous-goods document agent</h3><span class="mono">KSV-DG-0214 · 9 grants · owner: Group Dangerous Goods Safety Manager</span></div>
+<div class="rw"><div class="rt"><b>Pre-check a shipper&#x27;s declaration for missing or inconsistent fields</b><span class="mono">window 30 d · severity medium · ceiling L3</span><span class="env">Read-only; writes findings to the acceptance checklist</span></div><div class="sc" role="img" aria-label="Pre-check a shipper&#x27;s declaration for missing or inconsistent fields: Frankfurt hub L3; Singapore hub L2; Chicago O'Hare hub L2; ceiling L3"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span></div><div class="cell"><span class="cl">L2</span><span class="cx" title="Singapore hub">SIN</span><span class="cx" title="Chicago O&#x27;Hare hub">ORD</span></div><div class="cell capc"><span class="cl">L3</span><span class="cx" title="Frankfurt hub">FRA</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Return an incomplete declaration to the shipper with reasons</b><span class="mono">window 14 d · severity low · ceiling L3</span><span class="env">Approved reason codes only; copies the acceptance desk</span></div><div class="sc" role="img" aria-label="Return an incomplete declaration to the shipper with reasons: Frankfurt hub L2; Singapore hub L2; Chicago O'Hare hub L1; ceiling L3"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span><span class="cx" title="Chicago O&#x27;Hare hub">ORD</span></div><div class="cell"><span class="cl">L2</span><span class="cx" title="Frankfurt hub">FRA</span><span class="cx" title="Singapore hub">SIN</span></div><div class="cell capc"><span class="cl">L3</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Accept a dangerous-goods consignment for carriage by air</b><span class="mono">a person decides · severity critical · ceiling L1</span><span class="env">A trained acceptance agent signs every checklist</span></div><div class="sc" role="img" aria-label="Accept a dangerous-goods consignment for carriage by air: Frankfurt hub L1; Singapore hub L1; Chicago O'Hare hub L1; ceiling L1"><div class="cell"><span class="cl">L0</span></div><div class="cell capc"><span class="cl">L1</span><span class="cx" title="Frankfurt hub">FRA</span><span class="cx" title="Singapore hub">SIN</span><span class="cx" title="Chicago O&#x27;Hare hub">ORD</span></div><div class="cell over"><span class="cl">L2</span></div><div class="cell over"><span class="cl">L3</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+</div>
+<div class="reg"><div class="rh"><h3>Freight audit agent</h3><span class="mono">KSV-FA-0322 · 10 grants · owner: Group Financial Controller</span></div>
+<div class="rw"><div class="rt"><b>Match a carrier invoice to the contract rate and proof of delivery</b><span class="mono">window 60 d · severity low · ceiling L5</span><span class="env">Exact match to contract rate and POD; up to $25,000 per invoice</span></div><div class="sc" role="img" aria-label="Match a carrier invoice to the contract rate and proof of delivery: EU road carriers L4; US road carriers L3; Ocean carriers L3; Air carriers L3; ceiling L5"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span></div><div class="cell"><span class="cl">L2</span></div><div class="cell"><span class="cl">L3</span><span class="cx" title="US road carriers">US RD</span><span class="cx" title="Ocean carriers">OCN</span><span class="cx" title="Air carriers">AIR</span></div><div class="cell"><span class="cl">L4</span><span class="cx" title="EU road carriers">EU RD</span></div><div class="cell capc"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Approve a detention or waiting-time charge</b><span class="mono">window 60 d · severity medium · ceiling L3</span><span class="env">Gate times confirm the wait; contract free-time rules; up to $600</span></div><div class="sc" role="img" aria-label="Approve a detention or waiting-time charge: EU road carriers L2; US road carriers L2; Ocean carriers L1; ceiling L3"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span><span class="cx" title="Ocean carriers">OCN</span></div><div class="cell"><span class="cl">L2</span><span class="cx" title="EU road carriers">EU RD</span><span class="cx" title="US road carriers">US RD</span></div><div class="cell capc"><span class="cl">L3</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Change a carrier&#x27;s bank details</b><span class="mono">a person decides · severity critical · ceiling L0</span><span class="env">Shadow only; finance verifies every change by callback</span></div><div class="sc" role="img" aria-label="Change a carrier&#x27;s bank details: EU road carriers L0; US road carriers L0; Ocean carriers L0; ceiling L0"><div class="cell capc"><span class="cl">L0</span><span class="cx" title="EU road carriers">EU RD</span><span class="cx" title="US road carriers">US RD</span><span class="cx" title="Ocean carriers">OCN</span></div><div class="cell over"><span class="cl">L1</span></div><div class="cell over"><span class="cl">L2</span></div><div class="cell over"><span class="cl">L3</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+</div>
+<div class="reg"><div class="rh"><h3>Dock appointment agent</h3><span class="mono">KSV-DA-0417 · 12 grants · owner: Head of Warehouse Operations, Contract Logistics</span></div>
+<div class="rw"><div class="rt"><b>Book an inbound slot from a carrier request</b><span class="mono">window 14 d · severity low · ceiling L5</span><span class="env">Open doors only; within the site&#x27;s daily plan; 300/h</span></div><div class="sc" role="img" aria-label="Book an inbound slot from a carrier request: Venlo DC L4; Memphis DC L3; Johor DC L3; ceiling L5"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span></div><div class="cell"><span class="cl">L2</span></div><div class="cell"><span class="cl">L3</span><span class="cx" title="Memphis DC">MEM</span><span class="cx" title="Johor DC">JHR</span></div><div class="cell"><span class="cl">L4</span><span class="cx" title="Venlo DC">VNL</span></div><div class="cell capc"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Reschedule a booked dock slot</b><span class="mono">window 14 d · severity low · ceiling L4</span><span class="env">Within ±4 hours on the same day; carrier confirms; no dangerous or chilled loads</span></div><div class="sc" role="img" aria-label="Reschedule a booked dock slot: Venlo DC L3; Memphis DC L2; Johor DC L2; ceiling L4"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span></div><div class="cell"><span class="cl">L2</span><span class="cx" title="Memphis DC">MEM</span><span class="cx" title="Johor DC">JHR</span></div><div class="cell"><span class="cl">L3</span><span class="cx mk promoted" title="Venlo DC">VNL</span></div><div class="cell capc"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Release a no-show slot to the waiting queue</b><span class="mono">window 7 d · severity low · ceiling L4</span><span class="env">45 minutes after slot start; trucks already on site only</span></div><div class="sc" role="img" aria-label="Release a no-show slot to the waiting queue: Venlo DC L3; Memphis DC L3; Johor DC L2; ceiling L4"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span></div><div class="cell"><span class="cl">L2</span><span class="cx" title="Johor DC">JHR</span></div><div class="cell"><span class="cl">L3</span><span class="cx" title="Venlo DC">VNL</span><span class="cx" title="Memphis DC">MEM</span></div><div class="cell capc"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Assign a dangerous-goods or chilled load to a door</b><span class="mono">a person decides · severity high · ceiling L1</span><span class="env">Proposes a door; the shift lead decides</span></div><div class="sc" role="img" aria-label="Assign a dangerous-goods or chilled load to a door: Venlo DC L1; Memphis DC L1; Johor DC L1; ceiling L1"><div class="cell"><span class="cl">L0</span></div><div class="cell capc"><span class="cl">L1</span><span class="cx" title="Venlo DC">VNL</span><span class="cx" title="Memphis DC">MEM</span><span class="cx" title="Johor DC">JHR</span></div><div class="cell over"><span class="cl">L2</span></div><div class="cell over"><span class="cl">L3</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+</div>
+<div class="reg"><div class="rh"><h3>Warehouse slotting agent</h3><span class="mono">KSV-SL-0509 · 8 grants · owner: Head of Warehouse Operations, Contract Logistics</span></div>
+<div class="rw"><div class="rt"><b>Move fast-moving products to pick faces</b><span class="mono">window 30 d · severity low · ceiling L4</span><span class="env">Up to 40 moves a night; outside picking hours; reversible</span></div><div class="sc" role="img" aria-label="Move fast-moving products to pick faces: Venlo DC L3; Memphis DC L2; Johor DC L2; ceiling L4"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span></div><div class="cell"><span class="cl">L2</span><span class="cx" title="Memphis DC">MEM</span><span class="cx" title="Johor DC">JHR</span></div><div class="cell"><span class="cl">L3</span><span class="cx" title="Venlo DC">VNL</span></div><div class="cell capc"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Re-slot a client&#x27;s seasonal range</b><span class="mono">window 30 d · severity medium · ceiling L3</span><span class="env">Client-approved range list; 10% of moves wait for a supervisor</span></div><div class="sc" role="img" aria-label="Re-slot a client&#x27;s seasonal range: Venlo DC L2; Memphis DC L1; ceiling L3"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span><span class="cx" title="Memphis DC">MEM</span></div><div class="cell"><span class="cl">L2</span><span class="cx" title="Venlo DC">VNL</span></div><div class="cell capc"><span class="cl">L3</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Assign pick work to named workers</b><span class="mono">a person decides · severity high · ceiling L1</span><span class="env">Proposes zone workloads; supervisors assign people</span></div><div class="sc" role="img" aria-label="Assign pick work to named workers: Venlo DC L1; Memphis DC L1; Johor DC L1; ceiling L1"><div class="cell"><span class="cl">L0</span></div><div class="cell capc"><span class="cl">L1</span><span class="cx" title="Venlo DC">VNL</span><span class="cx" title="Memphis DC">MEM</span><span class="cx" title="Johor DC">JHR</span></div><div class="cell over"><span class="cl">L2</span></div><div class="cell over"><span class="cl">L3</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+</div>
+<div class="reg"><div class="rh"><h3>Damage and loss claims agent</h3><span class="mono">KSV-CL-0611 · 12 grants · owner: Head of Group Claims</span></div>
+<div class="rw"><div class="rt"><b>File a notice of claim with a carrier inside the deadline</b><span class="mono">window 30 d · severity low · ceiling L5</span><span class="env">Inside the convention or contract deadline; photos and POD attached</span></div><div class="sc" role="img" aria-label="File a notice of claim with a carrier inside the deadline: United Kingdom L4; Germany L4; United States L3; Singapore L3; ceiling L5"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span></div><div class="cell"><span class="cl">L2</span></div><div class="cell"><span class="cl">L3</span><span class="cx" title="United States">US</span><span class="cx" title="Singapore">SG</span></div><div class="cell"><span class="cl">L4</span><span class="cx" title="United Kingdom">UK</span><span class="cx" title="Germany">DE</span></div><div class="cell capc"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Pay a customer claim within the liability limit</b><span class="mono">window 90 d · severity medium · ceiling L3</span><span class="env">Up to $500; inside the liability limit; not for repeat claimants</span></div><div class="sc" role="img" aria-label="Pay a customer claim within the liability limit: United Kingdom L3; Germany L2; United States L2; Singapore L1; ceiling L3"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span><span class="cx" title="Singapore">SG</span></div><div class="cell"><span class="cl">L2</span><span class="cx" title="Germany">DE</span><span class="cx" title="United States">US</span></div><div class="cell capc"><span class="cl">L3</span><span class="cx" title="United Kingdom">UK</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Decline a claim</b><span class="mono">a person decides · severity high · ceiling L1</span><span class="env">Prepares the file and reasons; a claims handler decides</span></div><div class="sc" role="img" aria-label="Decline a claim: United Kingdom L1; Germany L1; United States L1; Singapore L1; ceiling L1"><div class="cell"><span class="cl">L0</span></div><div class="cell capc"><span class="cl">L1</span><span class="cx" title="United Kingdom">UK</span><span class="cx" title="Germany">DE</span><span class="cx" title="United States">US</span><span class="cx" title="Singapore">SG</span></div><div class="cell over"><span class="cl">L2</span></div><div class="cell over"><span class="cl">L3</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+</div>
+<div class="reg"><div class="rh"><h3>Shipment exception agent</h3><span class="mono">KSV-EX-0703 · 18 grants · owner: Group Head of Last Mile</span></div>
+<div class="rw"><div class="rt"><b>Send a delay notice with a new ETA</b><span class="mono">window 7 d · severity low · ceiling L5</span><span class="env">Approved templates; ETA from the tracking feed only; any hour</span></div><div class="sc" role="img" aria-label="Send a delay notice with a new ETA: Madrid L4; Chicago L4; Manchester L3; Rutalia · Mexico City L1; Rutalia · Lima L1; ceiling L5"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span><span class="cx rut" title="Rutalia · Mexico City">R·MEX</span><span class="cx rut" title="Rutalia · Lima">R·LIM</span></div><div class="cell"><span class="cl">L2</span></div><div class="cell"><span class="cl">L3</span><span class="cx" title="Manchester">MAN</span></div><div class="cell"><span class="cl">L4</span><span class="cx" title="Madrid">MAD</span><span class="cx" title="Chicago">CHI</span></div><div class="cell capc"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Rebook a failed delivery attempt</b><span class="mono">window 14 d · severity low · ceiling L4</span><span class="env">Next two delivery days; same address; customer confirms by link</span></div><div class="sc" role="img" aria-label="Rebook a failed delivery attempt: Madrid L3; Chicago L3; Manchester L2; Rutalia · Mexico City L1; Rutalia · Bogotá L1; Rutalia · Lima L1; ceiling L4"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span><span class="cx rut" title="Rutalia · Mexico City">R·MEX</span><span class="cx rut" title="Rutalia · Bogotá">R·BOG</span><span class="cx rut mk new" title="Rutalia · Lima">R·LIM</span></div><div class="cell"><span class="cl">L2</span><span class="cx" title="Manchester">MAN</span></div><div class="cell"><span class="cl">L3</span><span class="cx" title="Madrid">MAD</span><span class="cx" title="Chicago">CHI</span></div><div class="cell capc"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Redirect a parcel to a pickup point the customer chose</b><span class="mono">window 14 d · severity medium · ceiling L3</span><span class="env">Customer&#x27;s verified account only; group lockers and points; 10% pre-check</span></div><div class="sc" role="img" aria-label="Redirect a parcel to a pickup point the customer chose: Madrid L2; Chicago L2; Manchester L2; ceiling L3"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span></div><div class="cell"><span class="cl">L2</span><span class="cx" title="Madrid">MAD</span><span class="cx" title="Chicago">CHI</span><span class="cx" title="Manchester">MAN</span></div><div class="cell capc"><span class="cl">L3</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Change a pickup carrier or a consignee address</b><span class="mono">a person decides · severity high · ceiling L1</span><span class="env">Drafts the change; a planner confirms by calling a number already on file</span></div><div class="sc" role="img" aria-label="Change a pickup carrier or a consignee address: Madrid L1; Chicago L1; Manchester L1; Rutalia · Mexico City L1; ceiling L1"><div class="cell"><span class="cl">L0</span></div><div class="cell capc"><span class="cl">L1</span><span class="cx" title="Madrid">MAD</span><span class="cx" title="Chicago">CHI</span><span class="cx" title="Manchester">MAN</span><span class="cx rut" title="Rutalia · Mexico City">R·MEX</span></div><div class="cell over"><span class="cl">L2</span></div><div class="cell over"><span class="cl">L3</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+</div>
+<div class="reg"><div class="rh"><h3>IT operations agent</h3><span class="mono">KSV-IT-0812 · 10 grants · owner: Group Head of IT Operations</span></div>
+<div class="rw"><div class="rt"><b>Restart a failed EDI or API integration job</b><span class="mono">window 1 d · severity low · ceiling L5</span><span class="env">Three restarts per job a day; no data replays; any hour</span></div><div class="sc" role="img" aria-label="Restart a failed EDI or API integration job: Europe L4; Americas L4; Asia-Pacific L3; Rutalia IT L1; ceiling L5"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span><span class="cx rut" title="Rutalia IT">R·IT</span></div><div class="cell"><span class="cl">L2</span></div><div class="cell"><span class="cl">L3</span><span class="cx" title="Asia-Pacific">AP</span></div><div class="cell"><span class="cl">L4</span><span class="cx" title="Europe">EU</span><span class="cx" title="Americas">AM</span></div><div class="cell capc"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Isolate an office workstation flagged by security tools</b><span class="mono">window 1 d · severity medium · ceiling L3</span><span class="env">Office endpoints only; never gate, terminal or sorter systems</span></div><div class="sc" role="img" aria-label="Isolate an office workstation flagged by security tools: Europe L2; Americas L2; Asia-Pacific L2; ceiling L3"><div class="cell"><span class="cl">L0</span></div><div class="cell"><span class="cl">L1</span></div><div class="cell"><span class="cl">L2</span><span class="cx" title="Europe">EU</span><span class="cx" title="Americas">AM</span><span class="cx" title="Asia-Pacific">AP</span></div><div class="cell capc"><span class="cl">L3</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+<div class="rw"><div class="rt"><b>Change a firewall or access rule</b><span class="mono">a person decides · severity high · ceiling L1</span><span class="env">Drafts the change; a security engineer approves it</span></div><div class="sc" role="img" aria-label="Change a firewall or access rule: Europe L1; Americas L1; Asia-Pacific L1; ceiling L1"><div class="cell"><span class="cl">L0</span></div><div class="cell capc"><span class="cl">L1</span><span class="cx" title="Europe">EU</span><span class="cx" title="Americas">AM</span><span class="cx" title="Asia-Pacific">AP</span></div><div class="cell over"><span class="cl">L2</span></div><div class="cell over"><span class="cl">L3</span></div><div class="cell over"><span class="cl">L4</span></div><div class="cell over"><span class="cl">L5</span></div></div></div>
+</div>
+  </div>
+  <div class="mapkey">
+    <span><i class="h"></i>beyond the ceiling: no record lifts it</span>
+    <span><i class="c"></i>the ceiling</span>
+    <span><span class="cx mk">VNL</span> <span class="cx mk demoted">UK</span> <span class="cx mk">R·LIM</span> changed in the stories below</span>
+    <span><span class="cx rut">R·LIM</span> dashed: Rutalia</span>
+  </div>
+  <p class="codes"><b>NL</b> Netherlands · <b>DE</b> Germany · <b>UK</b> United Kingdom · <b>EU AIR</b> EU air · <b>EU ROAD</b> EU road · <b>SG</b> Singapore · <b>US</b> United States · <b>FRA</b> Frankfurt hub · <b>SIN</b> Singapore hub · <b>ORD</b> Chicago O&#x27;Hare hub · <b>EU RD</b> EU road carriers · <b>US RD</b> US road carriers · <b>OCN</b> Ocean carriers · <b>AIR</b> Air carriers · <b>VNL</b> Venlo DC · <b>MEM</b> Memphis DC · <b>JHR</b> Johor DC · <b>MAD</b> Madrid · <b>CHI</b> Chicago · <b>MAN</b> Manchester · <b>R·MEX</b> Rutalia · Mexico City · <b>R·LIM</b> Rutalia · Lima · <b>R·BOG</b> Rutalia · Bogotá · <b>EU</b> Europe · <b>AM</b> Americas · <b>AP</b> Asia-Pacific · <b>R·IT</b> Rutalia IT. Window: days until an outcome counts as held up. "A person decides": no window, because the agent never acts alone. US entries are transacted under a licensed customs broker.<sup><a href="#s17">17</a></sup></p>
+</section>
+
+<section aria-labelledby="h-sto">
+  <p class="kick"><b>05</b> Three stories</p>
+  <h2 id="h-sto">A certificate earned, a hazard in the channel, a harbor that starts with a pilot aboard</h2>
+  <div class="stories">
+    <article class="log up">
+      <p class="lk">Promotion · reschedule a booked dock slot · Venlo DC</p>
+      <h3>The certificate is signed</h3>
+      <p class="lc">L2 → L3<small>signed Friday 16 October, effective Monday 06:00</small></p>
+      <ol>
+        <li><time>Days 1–63</time><span>The agent rescheduled slots at L2. Flagged changes and a 10% sample waited for a dock planner before the carrier was told.</span></li>
+        <li><time>Each move</time><span>A reschedule counted as held up only after 14 days without a missed slot, a detention charge or a carrier complaint.</span></li>
+        <li><time>Week 10</time><span>The Promotion Board compared the record with the L3 thresholds and recommended one level up, with a replayable ledger query attached.</span></li>
+        <li><time>Mon 06:00</time><span>Two named people signed. Review moved from 10% before the change to 5% after it. The ±4 hour limit stayed.</span></li>
+      </ol>
+      <div class="ev">
+        <div><b>2,480</b><span>settled reschedules (needed 2,000)</span></div>
+        <div><b>99.6%</b><span>held up (needed 99.5%)</span></div>
+        <div><b>1.8%</b><span>of drafts edited by planners</span></div>
+        <div><b>38 s</b><span>median review, so the approvals were read</span></div>
+      </div>
+      <p class="who">Signed by <strong>Head of Warehouse Operations, Contract Logistics</strong> (autonomy owner) and <strong>Operations Risk Lead</strong> (risk approver). Illustrative.</p>
+    </article>
+    <article class="log down">
+      <p class="lk">Automatic demotion · low-value import declaration · United Kingdom</p>
+      <h3>A hazard in the channel</h3>
+      <p class="lc">L3 → L2<small>at 07:42 on Monday 9 November, no signature</small></p>
+      <ol>
+        <li><time>Fri</time><span>A UK tariff update split one heading into new commodity codes. The agent's UK tariff table loaded a day late.</span></li>
+        <li><time>Sat–Sun</time><span>Customs held or rejected 63 declarations. Bad news counts the day it is known, even with the 30-day window still open.</span></li>
+        <li><time>Mon 07:42</time><span>Verified bad outcomes passed 1% over 30 days. The trigger fired and UK low-value declarations dropped to L2 at once.</span></li>
+        <li><time>Same day</time><span>The Netherlands and Germany kept L3: their records are their own. Tariff table loads now count as a tool version change, with a canary.</span></li>
+      </ol>
+      <div class="ev">
+        <div><b>1.4%</b><span>verified bad over 30 days (limit 1%)</span></div>
+        <div><b>63</b><span>declarations held or rejected, of 4,500</span></div>
+        <div><b>0 min</b><span>between the trigger and the new level</span></div>
+        <div><b>16 Nov</b><span>review deadline for people</span></div>
+      </div>
+      <p class="who">Reviewed afterward by <strong>Head of Customs, UK</strong> and <strong>Trade Compliance Risk Lead</strong>. L3 comes back only on fresh evidence. Illustrative.</p>
+    </article>
+    <article class="log new">
+      <p class="lk">New context · rebook a failed delivery · Rutalia Lima</p>
+      <h3>A new harbor, pilot aboard</h3>
+      <p class="lc">Madrid L3 · Lima L1<small>since September, same agent and model</small></p>
+      <ol>
+        <li><time>Sep</time><span>Rutalia's Lima operation moved failed-delivery rebooking onto the group's exception agent.</span></li>
+        <li><time>Same week</time><span>Its dispatch app, address formats and customers are new. Madrid's L3 for rebooking doesn't carry over.</span></li>
+        <li><time>Weeks 1–6</time><span>The agent drafts each rebooking and a Rutalia dispatcher approves it. A forward deployed engineer, who works inside the business team, sets the windows with Lima.</span></li>
+        <li><time>Week 6</time><span>The board holds: drafts look good, but few rebookings have settled yet. Good news waits for its window.</span></li>
+      </ol>
+      <div class="ev">
+        <div><b>1,920</b><span>drafts approved so far</span></div>
+        <div><b>95.1%</b><span>approved without edits</span></div>
+        <div><b>540</b><span>settled (L2 needs 1,000 over 30 days)</span></div>
+        <div><b>~4 wks</b><span>until the board can consider L2</span></div>
+      </div>
+      <p class="who">Owner: <strong>Group Head of Last Mile</strong>, with <strong>Rutalia's Head of Operations, Peru</strong> as reviewer lead. Illustrative.</p>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="h-pp">
+  <p class="kick"><b>06</b> The people side</p>
+  <h2 id="h-pp">Who signs, who reviews, who runs the machinery</h2>
+  <p class="lead">Liability stays with Kestova at every level. The ladder changes who reviews and when; it never changes who is accountable. Some of these titles are new and still settling. The responsibilities are what matter.</p>
+  <div class="people">
+    <div class="pp"><h3>Autonomy owners</h3><small>one per action class</small><p>The leader who already owns the process: the Head of Warehouse Operations for dock slots and slotting, the Group Head of Trade Compliance for customs, the Group Head of Last Mile for exceptions, the Group Financial Controller for carrier invoices. They define contexts, envelopes and ceilings and sign promotions.</p></div>
+    <div class="pp"><h3>Risk approvers</h3><small>second line</small><p>Operations, trade compliance, finance and security risk leads co-sign every promotion to L3 and above and own one severity scale, so a missed slot in Johor weighs the same as one in Memphis.</p></div>
+    <div class="pp"><h3>Promotion Board</h3><small>weekly, and after every incident</small><p>The policy engine recommends. The meeting adds the dangerous-goods safety manager for anything near hazardous cargo, the data protection officer for changes of data scope, and Group Security for anything touching carriers, consignees or bank details.</p></div>
+    <div class="pp"><h3>Oversight Desk reviewers</h3><small>dock planners, declarants, dispatchers</small><p>In Venlo, Memphis and Johor, Rotterdam and Manchester, Madrid and Lima. They decide at L0 and L1 and review samples above. Their edit rate and review time keep the evidence honest; they are never used to rank people.</p></div>
+    <div class="pp"><h3>Licensed brokers and DG staff</h3><small>the owners of signatures</small><p>US entries go out under a licensed customs broker,<sup><a href="#s17">17</a></sup> and dangerous goods are accepted by trained, assessed staff. The agents bring them complete files; they sign.</p></div>
+    <div class="pp"><h3>AI Agent Manager</h3><small>a title still settling</small><p>Manages the group's agents the way a shift manager runs a dock: watches the Desk, makes sure sampled reviews happen, investigates every demotion before its deadline, proposes new action classes.</p></div>
+    <div class="pp"><h3>AgentOps engineers</h3><small>run the machinery</small><p>They run the gateway that enforces envelopes, the hash-chained ledger, the outcome feeds from warehouse, transport, customs and claims systems, and the canaries for every model, prompt and tariff-table version.</p></div>
+    <div class="pp"><h3>Forward deployed engineer</h3><small>an engineer who works inside the business team</small><p>For Rutalia's first months one sits with the Lima dispatch team, turning real work into action classes, contexts and verification windows, then hands over to AgentOps.</p></div>
+    <div class="pp"><h3>Works councils and internal audit</h3><small>consulted, and replaying</small><p>Works councils see every class that touches people's work before it goes live. Internal audit replays any decision from the ledger: who allowed the agent to do what, on what evidence, under which limits, and what happened next.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ed">
+  <p class="kick"><b>07</b> Edges, honestly</p>
+  <h2 id="h-ed">Where this gets hard in logistics</h2>
+  <div class="edges">
+    <div class="edge"><h3>Outcomes arrive late</h3><p>Customs can query a declaration long after release, and a damage claim can surface weeks after delivery. A window counts what is known when it closes; later findings still count as bad news the day they arrive, and the window gets longer when they do.</p></div>
+    <div class="edge"><h3>Partners carry out the agent's decisions</h3><p>Subcontracted hauliers and couriers drive the rebookings and slot changes. Their scans and gate times are the outcome feed. Where a partner sends no data, the class can't earn evidence, which is a correct result, and contracts have to fix it.</p></div>
+    <div class="edge"><h3>Rare but severe</h3><p>One fake pickup or one mis-declared battery shipment outweighs thousands of good slot changes. Those classes sit under ceilings in plain sight, and no track record lifts them.</p></div>
+    <div class="edge"><h3>Peak season</h3><p>Peak, Lunar New Year and tariff deadlines bring weeks of volume no review team can match. Coverage drops below 90% and classes fall to L2 just as volume peaks. That is the rule working. Plan surge reviewers ahead, and treat peak weeks as a context of their own.</p></div>
+    <div class="edge"><h3>Work that touches people</h3><p>Slotting, dock and pick classes sit close to how people work. In many countries works councils or unions must be consulted first, and the EU treats task allocation and worker monitoring as high-risk. Those decisions stay with supervisors.</p></div>
+  </div>
+</section>
+
+<p class="related">Same company, the other architecture: <a href="https://muthu4all.github.io/compile-once-enterprise/industries/logistics/">how Compile-Once builds the capsules these agents call</a>.</p>
+
+<section class="cta" aria-labelledby="h-cta">
+  <div>
+    <h2 id="h-cta">Which of your agents should be at L3 by next year?</h2>
+    <p>Bring one agent you already run, or plan to. In eight weeks we can split it into action classes and contexts, put its limits in a gateway, and start a record that a Promotion Board, a customs authority and an auditor can all read.</p>
+    <a class="go" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn →</a>
+  </div>
+  <div>
+    <ol class="wk">
+      <li><b>WEEKS 1–2</b><span><strong>One agent, one site</strong>For example dock appointments at one distribution center. Define 3 to 5 action classes, their verification windows, severities and ceilings, and name each owner.</span></li>
+      <li><b>WEEKS 3–4</b><span><strong>Envelopes outside the agent</strong>Time windows, rates, load types, data scope and reversibility in the gateway. Start the hash-chained ledger and run at L0 in shadow.</span></li>
+      <li><b>WEEKS 5–6</b><span><strong>Drafts and a sampling floor</strong>Move to L1 drafts. Outcome feeds from the warehouse system, the gate and carrier invoices close each window.</span></li>
+      <li><b>WEEKS 7–8</b><span><strong>The first Promotion Board</strong>Measure approval time, edit rates, settled outcomes and blocked attempts. Hold, promote or demote, with named approvers.</span></li>
+    </ol>
+    <small>An illustrative pilot shape, adjusted to your systems and authorities. Proven Autonomy is an architecture concept, not a product or a standard.</small>
+  </div>
+</section>
+
+<section class="src" aria-labelledby="h-src">
+  <p class="kick"><b>08</b> Sources</p>
+  <h2 id="h-src" style="font-size:28px;max-width:none">Sources, checked December 2026</h2>
+  <ol>
+    <li id="s1">FleetOwner, "Verisk CargoNet reports higher cargo theft losses despite fewer incidents" (9 Nov 2026): fictitious pickups about 25% of reported Q3 2026 activity; losses through September $718.9 million; average $448,456. <a href="https://www.fleetowner.com/safety/news/55417063/cargo-theft-losses-rise-39-as-fictitious-pickups-remain-a-threat-to-trucking">fleetowner.com</a></li>
+    <li id="s2">Verisk, "Cargo theft losses surge to estimated $725 million in 2025, Verisk CargoNet analysis reveals" (Jan 2026). <a href="https://www.verisk.com/company/newsroom/cargo-theft-losses-surge-to-estimated-%24725-million-in-2025-verisk-cargonet-analysis-reveals/">verisk.com</a></li>
+    <li id="s3">American Transportation Research Institute, "New Research Documents Substantial Financial and Safety Impacts from Truck Driver Detention" (Sep 2024). <a href="https://truckingresearch.org/2024/09/new-research-documents-substantial-financial-and-safety-impacts-from-truck-driver-detention/">truckingresearch.org</a></li>
+    <li id="s4">European Parliament, "Deal reached on Union Customs Code reform" (26 Mar 2026). <a href="https://www.europarl.europa.eu/news/en/press-room/20260323IPR38815/deal-reached-on-union-customs-code-reform">europarl.europa.eu</a></li>
+    <li id="s5">World Customs Organization, "HS 2028 Amendments: Adapting the Harmonized System to Global Priorities and Trade Evolution" (Jan 2026), and "Amendments effective from 1 January 2028". <a href="https://www.wcoomd.org/en/media/newsroom/2026/january/hs-2028-amendments-adapting-the-harmonized-system-to-global-priorities-and-trade-evolution.aspx">wcoomd.org</a> · <a href="https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2028-edition/amendments-effective-from-1-january-2028.aspx">wcoomd.org</a></li>
+    <li id="s6">European Commission, Taxation and Customs Union, "EU Import Control System 2 (ICS2) extends to rail and road transportation from April 2025" (3 Feb 2025). <a href="https://taxation-customs.ec.europa.eu/news/eu-import-control-system-2-ics2-extends-rail-and-road-transportation-april-2025-2025-02-03_en">taxation-customs.ec.europa.eu</a></li>
+    <li id="s7">European Commission, Mobility and Transport, "eFTI Regulation" (application from 9 July 2027). <a href="https://transport.ec.europa.eu/transport-themes/logistics-and-multimodal-transport/efti-regulation_en">transport.ec.europa.eu</a></li>
+    <li id="s8">Lion Technology, summary of FAA data, "FAA: 93 lithium battery air incidents in 2025" (Feb 2026); FAA, "Lithium Battery Incidents". <a href="https://lion.com/lion-news/february-2026/faa-93-lithium-battery-air-incidents-in-2025">lion.com</a> · <a href="https://www.faa.gov/hazmat/resources/lithium_batteries/incidents">faa.gov</a></li>
+    <li id="s9">IATA Knowledge Hub, "What you need to know about the competency-based approach to dangerous goods training and assessment" (mandatory from 1 January 2023). <a href="https://www.iata.org/en/publications/newsletters/iata-knowledge-hub/what-you-need-to-know-about-the-competency-based-approach-to-dangerous-goods-training-and-assessment/">iata.org</a></li>
+    <li id="s10">IRU, "Global Driver Shortage Report 2025" (Jun 2026), and its intelligence briefing preview (country rates). <a href="https://www.iru.org/node/18747">iru.org</a> · <a href="https://www.iru.org/sites/default/files/2026-06/IRU%20Intelligence%20Briefing%20preview%20-%20Global%20Driver%20Shortage%20Report%202025.pdf">iru.org (PDF)</a></li>
+    <li id="s11">EU AI Act, Annex III, point 4 (employment, workers management). <a href="https://artificialintelligenceact.eu/annex/3/">artificialintelligenceact.eu</a></li>
+    <li id="s12">Lewis Silkin, "The Digital Omnibus on AI enters into force today" (27 Jul 2026): Annex III obligations from 2 December 2027. <a href="https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today">lewissilkin.com</a></li>
+    <li id="s13">EUR-Lex summary, "Working conditions in platform work", Directive (EU) 2024/2831 (transposition by 2 December 2026). <a href="https://eur-lex.europa.eu/EN/legal-content/summary/working-conditions-in-platform-work.html">eur-lex.europa.eu</a></li>
+    <li id="s14">The Maritime Executive, "Ransomware attack stops container operations at Japan's Nagoya port" (5 Jul 2023). <a href="https://maritime-executive.com/article/ransomware-attack-stops-container-operations-japan-s-nagoya-port">maritime-executive.com</a></li>
+    <li id="s15">Convention for the Unification of Certain Rules for International Carriage by Air (Montreal, 1999), Article 31, as scheduled in Canada's Carriage by Air Act. <a href="https://laws-lois.justice.gc.ca/eng/AnnualStatutes/2001_31/FullText.html">laws-lois.justice.gc.ca</a></li>
+    <li id="s16">ICAO, "International air travel liability limits set to increase, enhancing customer compensation" (2024): cargo limit 26 SDR per kilogram from 28 December 2024. <a href="https://www.icao.int/news/international-air-travel-liability-limits-set-increase-enhancing-customer-compensation-0">icao.int</a></li>
+    <li id="s17">19 U.S. Code § 1641, Customs brokers (Legal Information Institute). <a href="https://www.law.cornell.edu/uscode/text/19/1641">law.cornell.edu</a></li>
+    <li id="s18">Port of Milford Haven, "Pilotage Exemption Certificate Requirements". <a href="https://www.mhpa.co.uk/media/zp4diylt/pec-requirements.pdf">mhpa.co.uk (PDF)</a></li>
+    <li id="s19">Anthropic Engineering, "Claude Code auto mode" (Mar 2026): users accepted 93% of permission prompts. <a href="https://www.anthropic.com/engineering/claude-code-auto-mode">anthropic.com</a></li>
+    <li id="s20">SAE International, J3016_202104: Taxonomy and definitions for terms related to driving automation systems for on-road motor vehicles. <a href="https://saemobilus.sae.org/content/j3016_202104">saemobilus.sae.org</a></li>
+    <li id="s21">International Code of Signals, single-letter signals (G: I require a pilot; H: I have a pilot on board), US edition Pub. 102. <a href="https://www.dco.uscg.mil/Portals/9/NMC/pdfs/examinations/01_international_code_of_signals_pub_102_2005_ed.pdf">dco.uscg.mil (PDF)</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p><b>Proven Autonomy</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all">linkedin.com/in/muthu4all</a></p>
+  <p>Kestova Group and Rutalia are fictional composites. Industry facts are sourced; company figures are illustrative. Figures marked illustrative are examples, not measurements.</p>
+  <p><a href="https://muthu4all.github.io/proven-autonomy/architecture/">Read the architecture</a> · <a href="https://muthu4all.github.io/proven-autonomy/spec/">The specification</a> · <a href="https://muthu4all.github.io/">Architecture Atlas</a></p>
+</footer>
+</div>
+<script>
+(()=>{
+'use strict';
+const D={"agents":[{"id":"customs","name":"Customs declaration agent","short":"Customs","tag":"CUSTOMS","no":"KSV-CD-0108","job":"Prepares and lodges import declarations and advance cargo filings.","owner":"Group Head of Trade Compliance","risk":"Trade Compliance Risk Lead","classes":[{"n":"Lodge a low-value import declaration","s":"Low-value declaration","win":30,"sev":"low","cap":4,"lv":{"NL":3,"DE":3,"UK":2},"env":"Low-value consignments only; product already classified; current tariff table only; 400/h"},{"n":"File an ICS2 house-level entry summary","s":"ICS2 entry summary","win":14,"sev":"medium","cap":4,"lv":{"EUA":3,"EUR":2},"env":"Data from the shipper's booking only; no change of parties; filed before loading"},{"n":"Lodge a standard import declaration for repeat products","s":"Standard declaration","win":90,"sev":"medium","cap":3,"lv":{"NL":2,"DE":2,"UK":1,"SG":2},"env":"Duty under $5,000; repeat products only; flagged and 10% wait for a declarant"},{"n":"Classify a new product (assign a tariff code)","s":"Classify a product","win":null,"sev":"high","cap":1,"lv":{"NL":1,"DE":1,"UK":1,"SG":1},"env":"Suggests a heading with reasons; a customs specialist decides"},{"n":"Prepare a US entry for a licensed customs broker","s":"US entry","win":null,"sev":"high","cap":1,"lv":{"US":1},"env":"Prepares the entry; a licensed customs broker signs and transmits it"}]},{"id":"dg","name":"Dangerous-goods document agent","short":"Dangerous goods","tag":"DG","no":"KSV-DG-0214","job":"Checks shipper's declarations for air before a trained person accepts them.","owner":"Group Dangerous Goods Safety Manager","risk":"Aviation Safety Risk Lead","classes":[{"n":"Pre-check a shipper's declaration for missing or inconsistent fields","s":"Pre-check a declaration","win":30,"sev":"medium","cap":3,"lv":{"FRA":3,"SIN":2,"ORD":2},"env":"Read-only; writes findings to the acceptance checklist"},{"n":"Return an incomplete declaration to the shipper with reasons","s":"Return to shipper","win":14,"sev":"low","cap":3,"lv":{"FRA":2,"SIN":2,"ORD":1},"env":"Approved reason codes only; copies the acceptance desk"},{"n":"Accept a dangerous-goods consignment for carriage by air","s":"Accept DG for air","win":null,"sev":"critical","cap":1,"lv":{"FRA":1,"SIN":1,"ORD":1},"env":"A trained acceptance agent signs every checklist"}]},{"id":"audit","name":"Freight audit agent","short":"Freight audit","tag":"AUDIT","no":"KSV-FA-0322","job":"Matches carrier invoices to rates, proof of delivery and gate times.","owner":"Group Financial Controller","risk":"Finance Risk Lead","classes":[{"n":"Match a carrier invoice to the contract rate and proof of delivery","s":"Match an invoice","win":60,"sev":"low","cap":5,"lv":{"EURD":4,"USRD":3,"OCN":3,"AIR":3},"env":"Exact match to contract rate and POD; up to $25,000 per invoice"},{"n":"Approve a detention or waiting-time charge","s":"Approve detention","win":60,"sev":"medium","cap":3,"lv":{"EURD":2,"USRD":2,"OCN":1},"env":"Gate times confirm the wait; contract free-time rules; up to $600"},{"n":"Change a carrier's bank details","s":"Bank details","win":null,"sev":"critical","cap":0,"lv":{"EURD":0,"USRD":0,"OCN":0},"env":"Shadow only; finance verifies every change by callback"}]},{"id":"dock","name":"Dock appointment agent","short":"Dock appointments","tag":"DOCK","no":"KSV-DA-0417","job":"Books, moves and releases dock slots with carriers.","owner":"Head of Warehouse Operations, Contract Logistics","risk":"Operations Risk Lead","classes":[{"n":"Book an inbound slot from a carrier request","s":"Book a slot","win":14,"sev":"low","cap":5,"lv":{"VNL":4,"MEM":3,"JHR":3},"env":"Open doors only; within the site's daily plan; 300/h"},{"n":"Reschedule a booked dock slot","s":"Reschedule a slot","win":14,"sev":"low","cap":4,"lv":{"VNL":3,"MEM":2,"JHR":2},"env":"Within ±4 hours on the same day; carrier confirms; no dangerous or chilled loads"},{"n":"Release a no-show slot to the waiting queue","s":"Release a no-show","win":7,"sev":"low","cap":4,"lv":{"VNL":3,"MEM":3,"JHR":2},"env":"45 minutes after slot start; trucks already on site only"},{"n":"Assign a dangerous-goods or chilled load to a door","s":"Assign a special load","win":null,"sev":"high","cap":1,"lv":{"VNL":1,"MEM":1,"JHR":1},"env":"Proposes a door; the shift lead decides"}]},{"id":"slot","name":"Warehouse slotting agent","short":"Slotting","tag":"SLOTTING","no":"KSV-SL-0509","job":"Moves products between storage and pick faces as demand shifts.","owner":"Head of Warehouse Operations, Contract Logistics","risk":"Operations Risk Lead","classes":[{"n":"Move fast-moving products to pick faces","s":"Move fast movers","win":30,"sev":"low","cap":4,"lv":{"VNL":3,"MEM":2,"JHR":2},"env":"Up to 40 moves a night; outside picking hours; reversible"},{"n":"Re-slot a client's seasonal range","s":"Seasonal re-slot","win":30,"sev":"medium","cap":3,"lv":{"VNL":2,"MEM":1},"env":"Client-approved range list; 10% of moves wait for a supervisor"},{"n":"Assign pick work to named workers","s":"Assign pick work","win":null,"sev":"high","cap":1,"lv":{"VNL":1,"MEM":1,"JHR":1},"env":"Proposes zone workloads; supervisors assign people"}]},{"id":"claims","name":"Damage and loss claims agent","short":"Claims","tag":"CLAIMS","no":"KSV-CL-0611","job":"Files claims against carriers and settles small customer claims.","owner":"Head of Group Claims","risk":"Claims Risk Lead","classes":[{"n":"File a notice of claim with a carrier inside the deadline","s":"Notice of claim","win":30,"sev":"low","cap":5,"lv":{"UK":4,"DE":4,"US":3,"SG":3},"env":"Inside the convention or contract deadline; photos and POD attached"},{"n":"Pay a customer claim within the liability limit","s":"Pay a customer claim","win":90,"sev":"medium","cap":3,"lv":{"UK":3,"DE":2,"US":2,"SG":1},"env":"Up to $500; inside the liability limit; not for repeat claimants"},{"n":"Decline a claim","s":"Decline a claim","win":null,"sev":"high","cap":1,"lv":{"UK":1,"DE":1,"US":1,"SG":1},"env":"Prepares the file and reasons; a claims handler decides"}]},{"id":"exc","name":"Shipment exception agent","short":"Exceptions","tag":"EXCEPTIONS","no":"KSV-EX-0703","job":"Handles delays, failed deliveries and reroutes, and tells customers.","owner":"Group Head of Last Mile","risk":"Customer Operations Risk Lead","classes":[{"n":"Send a delay notice with a new ETA","s":"Delay notice","win":7,"sev":"low","cap":5,"lv":{"MAD":4,"CHI":4,"MAN":3,"RMX":1,"RLM":1},"env":"Approved templates; ETA from the tracking feed only; any hour"},{"n":"Rebook a failed delivery attempt","s":"Rebook a delivery","win":14,"sev":"low","cap":4,"lv":{"MAD":3,"CHI":3,"MAN":2,"RMX":1,"RBG":1,"RLM":1},"env":"Next two delivery days; same address; customer confirms by link"},{"n":"Redirect a parcel to a pickup point the customer chose","s":"Redirect to a pickup point","win":14,"sev":"medium","cap":3,"lv":{"MAD":2,"CHI":2,"MAN":2},"env":"Customer's verified account only; group lockers and points; 10% pre-check"},{"n":"Change a pickup carrier or a consignee address","s":"Change carrier or consignee","win":null,"sev":"high","cap":1,"lv":{"MAD":1,"CHI":1,"MAN":1,"RMX":1},"env":"Drafts the change; a planner confirms by calling a number already on file"}]},{"id":"it","name":"IT operations agent","short":"IT operations","tag":"IT OPS","no":"KSV-IT-0812","job":"Keeps integrations, tracking services and endpoints running.","owner":"Group Head of IT Operations","risk":"CISO's delegate","classes":[{"n":"Restart a failed EDI or API integration job","s":"Restart an integration","win":1,"sev":"low","cap":5,"lv":{"EU":4,"AM":4,"AP":3,"RUT":1},"env":"Three restarts per job a day; no data replays; any hour"},{"n":"Isolate an office workstation flagged by security tools","s":"Isolate a workstation","win":1,"sev":"medium","cap":3,"lv":{"EU":2,"AM":2,"AP":2},"env":"Office endpoints only; never gate, terminal or sorter systems"},{"n":"Change a firewall or access rule","s":"Firewall change","win":null,"sev":"high","cap":1,"lv":{"EU":1,"AM":1,"AP":1},"env":"Drafts the change; a security engineer approves it"}]}],"ctx":{"VNL":["Venlo DC","Venlo distribution center, Netherlands. Contract logistics for e-commerce clients; 46 dock doors.",false],"MEM":["Memphis DC","Memphis distribution center, United States. Contract logistics and road freight cross-dock.",false],"JHR":["Johor DC","Johor distribution center, Malaysia. Regional fulfillment for Southeast Asia.",false],"NL":["Netherlands","Customs Brokerage, Netherlands. Air and parcel imports through the Amsterdam and Rotterdam gateways.",false],"DE":["Germany","Customs Brokerage, Germany. Parcel and air imports, mainly through the Frankfurt hub.",false],"UK":["United Kingdom","Customs Brokerage, United Kingdom. Its own tariff since 2021, so its tariff tables change on their own calendar.",false],"SG":["Singapore","Singapore. Regional hub for customs, claims and forwarding in Asia-Pacific.",false],"US":["United States","United States. Customs business for others is transacted under a licensed customs broker.",false],"EUA":["EU air","ICS2 house-level filings for air consignments into the EU.",false],"EUR":["EU road","ICS2 house-level filings for road consignments into the EU, live since 2025.",false],"MAD":["Madrid","Kestova Last Mile, Madrid metro area. Vans, bikes and lockers.",false],"CHI":["Chicago","Parcel & Express and Road Freight, Chicago. Pickups tendered to own and subcontracted carriers.",false],"MAN":["Manchester","Kestova Last Mile and Parcel, Manchester.",false],"RMX":["Rutalia · Mexico City","Rutalia, Mexico City. The acquired last-mile company: its own dispatch app and billing. Starts on its own evidence.",true],"RBG":["Rutalia · Bogotá","Rutalia, Bogotá. Joined the group's agents in October.",true],"RLM":["Rutalia · Lima","Rutalia, Lima. The first Rutalia city on the exception agent, from September. Same agent and model as Madrid; new dispatch app, address formats and customers.",true],"EURD":["EU road carriers","Invoices from road hauliers and subcontractors in the EU.",false],"USRD":["US road carriers","Invoices from US truckload and less-than-truckload carriers.",false],"OCN":["Ocean carriers","Ocean carrier invoices, including demurrage and detention.",false],"AIR":["Air carriers","Airline cargo invoices.",false],"FRA":["Frankfurt hub","Air hub, Frankfurt. Dangerous-goods acceptance desk.",false],"SIN":["Singapore hub","Air hub, Singapore Changi. Dangerous-goods acceptance desk.",false],"ORD":["Chicago O'Hare hub","Air hub, Chicago O'Hare. Dangerous-goods acceptance desk.",false],"EU":["Europe","IT operations for European data centers and sites.",false],"AM":["Americas","IT operations for the Americas.",false],"AP":["Asia-Pacific","IT operations for Asia-Pacific.",false],"RUT":["Rutalia IT","Rutalia's own systems, being connected to group IT.",true]},"short":{"RMX":"R·MEX","RBG":"R·BOG","RLM":"R·LIM","EURD":"EU RD","USRD":"US RD","RUT":"R·IT","EUA":"EU AIR","EUR":"EU ROAD"},"dist":[3,36,26,20,8,0],"ngrant":93,"nclass":28};
+const AG={}; D.agents.forEach(a=>AG[a.id]=a);
+const LVN=['Shadow','Draft','Supervised','Monitored','Exception-only','Delegated'];
+const GLOSS=['Observer on the bridge','Pilot aboard every ship','Pilot on flagged ships','Exemption certificate','Certificate, wider limits','Harbor mandate'];
+const SHORTG=['Observer','Pilot aboard','Pilot if flagged','Exemption','Wider limits','Mandate'];
+const PORTS=[
+ {id:'vnl',a:'dock',c:1,x:'VNL',title:'Venlo DC',note:'±4 h · same day',settled:2480,pend:212,seed:.11},
+ {id:'mem',a:'dock',c:1,x:'MEM',title:'Memphis DC',note:'±4 h · same day',settled:1610,pend:188,seed:.47},
+ {id:'nl',a:'customs',c:0,x:'NL',title:'Netherlands',note:'low value · classified',settled:9820,pend:640,seed:.73},
+ {id:'uk',a:'customs',c:0,x:'UK',title:'United Kingdom',note:'low value · classified',settled:4500,pend:410,seed:.29},
+ {id:'fra',a:'dg',c:2,x:'FRA',title:'Frankfurt hub',note:'trained person signs',lock:1,seed:.61},
+ {id:'mad',a:'exc',c:1,x:'MAD',title:'Madrid',note:'2 days · same address',settled:6240,pend:530,seed:.05},
+ {id:'lim',a:'exc',c:1,x:'RLM',title:'Rutalia · Lima',note:'2 days · same address',settled:540,pend:380,seed:.83,rut:1},
+ {id:'chi',a:'exc',c:3,x:'CHI',title:'Chicago',note:'callback to a known number',lock:1,seed:.37},
+];
+const LEDGER={
+ vnl:[['204188','executed','+2 h move, carrier confirmed','ok'],['204117','blocked-by-envelope','+9 h move refused (time window)','bad'],['203960','outcome-verified','held up after 14 days','ok'],['203912','sampled-review','upheld in 41 s','ok'],['201004','level-change','L2 → L3, two signatures','ver']],
+ mem:[['118442','executed','+1 h move, carrier confirmed','ok'],['118430','decided','approved in 4 s, no edit','bad'],['118377','outcome-verified','held up after 14 days','ok'],['117902','version-change','model v4 → v5, canary 5%','ver'],['117650','sampled-review','upheld in 6 s','ok']],
+ nl:[['990215','executed','declaration lodged, released','ok'],['990188','outcome-verified','held up after 30 days','ok'],['990102','sampled-review','upheld in 52 s','ok'],['989877','blocked-by-envelope','unclassified product refused','bad'],['989640','outcome-verified','held up after 30 days','ok']],
+ uk:[['450933','incident','customs rejected: retired code','bad'],['450930','outcome-verified','held by customs','bad'],['450921','level-change','L3 → L2, automatic','bad'],['450874','version-change','tariff table loaded late','ver'],['450512','outcome-verified','held up after 30 days','ok']],
+ fra:[['311207','proposed','pre-check complete, 0 gaps','ok'],['311205','decided','trained agent signed acceptance','ok'],['311190','decided','acceptance refused: label missing','bad'],['311172','proposed','pre-check complete, 1 gap','ok'],['311160','decided','trained agent signed acceptance','ok']],
+ mad:[['624018','executed','rebooked for Thursday, confirmed','ok'],['623990','outcome-verified','delivered first time','ok'],['623951','sampled-review','upheld in 47 s','ok'],['623902','executed','rebooked for Friday, confirmed','ok'],['623870','outcome-verified','held up after 14 days','ok']],
+ lim:[['5410','proposed','rebooking drafted','ok'],['5408','decided','dispatcher approved, address edited','bad'],['5401','decided','dispatcher approved, no edit','ok'],['5396','outcome-verified','delivered, held up','ok'],['5390','decided','dispatcher approved, no edit','ok']],
+ chi:[['771304','proposed','consignee change drafted','ok'],['771302','decided','planner called number on file: confirmed','ok'],['771288','blocked-by-envelope','carrier swap without callback refused','bad'],['771270','decided','planner rejected: caller unknown','bad'],['771255','proposed','pickup carrier change drafted','ok']],
+};
+const BEATS=[
+ {s:'Today',t:'Today: one yes at launch',d:8200,p:'The exception, dock and customs agents each went live on one decision. Either every move waits for a planner’s click and the clicks stop meaning anything, or the agent holds one broad permission for every harbor and every vessel. In one published case, users accepted 93% of permission prompts.'},
+ {s:'Harbors',t:'Harbors, channels and a gate',d:8600,p:'Each harbor is one action class in one context. The channel buoys mark its envelope: time limits, rates, load types, data and reversibility. The gate enforces it outside the agent, so a nine-hour slot move at Venlo is turned back and logged as blocked-by-envelope.'},
+ {s:'Record',t:'The transit log fills',d:9000,p:'Every action lands in the Track Record Ledger. A slot change counts as held up only after 14 days without a missed slot, a detention charge or a carrier complaint. Hollow marks are waiting for their window; bad news counts the day it arrives.'},
+ {s:'Promotion',t:'Promotion: Venlo earns its certificate',d:9600,p:'Venlo’s reschedules meet the L3 thresholds. The Promotion Board attaches the evidence; the Head of Warehouse Operations and the Operations Risk Lead sign. One level only, effective Monday 06:00. The pilot boat stays at its mooring and 5% are reviewed after the change.'},
+ {s:'Demotion',t:'Automatic demotion in one country',d:9200,p:'A UK tariff update split a heading, and the agent’s UK tariff table loaded a day late. Customs held or rejected 63 declarations. Verified bad outcomes passed 1% over 30 days, so UK low-value declarations drop to L2 at once, with no signature. The Netherlands keeps L3.'},
+ {s:'Version',t:'New model, new canary',d:9200,p:'The dock agent moves to model v5. Its grants step down one level, never below L1, while a 5% canary runs with triple sampling. After 14 days and 500 actions the canary meets the prior levels’ criteria and the levels return. Customs and exception grants are untouched.'},
+ {s:'Rutalia',t:'Rutalia: a new harbor starts with a pilot aboard',d:8800,p:'Rutalia’s Lima operation joins the exception agent. Same agent, same model, but a new dispatch app, new address formats and new customers. Madrid rebooks at L3; Lima starts at L1, and every rebooking waits for a Rutalia dispatcher.'},
+ {s:'Desk',t:'The Oversight Desk: is anyone still reading?',d:9400,p:'Sampling never reaches zero: ringed ships are reviewed after the fact. The Desk shows each team’s edit rate and review time. Memphis approvals fell to a 4-second median with no edits, so they count as weak evidence and the review is redesigned. Dangerous-goods acceptance and consignee changes stay locked at L1.'},
+ {s:'Outcome',t:'Twelve months across the group',d:9600,p:'Illustrative: '+D.ngrant+' grants across eight agents and '+D.nclass+' action classes. '+(D.dist[1]+D.dist[2])+' sit at L1 or L2, where people see drafts or samples before anything runs; '+(D.dist[3]+D.dist[4]+D.dist[5])+' have earned L3 or above. Every tariff classification, dangerous-goods acceptance and consignee change is still decided by a person.'},
+];
+const FOCUS=[null,['vnl'],null,['vnl'],['uk','nl'],['vnl','mem'],['lim','mad'],null,null];
+
+const cv=document.getElementById('harb'), cx=cv.getContext('2d');
+const panel=document.getElementById('panel');
+const rmq=matchMedia('(prefers-reduced-motion: reduce)');
+let beat=0,t=0,playing=false,last=0,raf=0,inView=false,userPaused=false,clock=2300,sel=null,hits=[],hover=null;
+let W=0,H=0,DPR=1,L=null,C={};
+const TOK=['paper','cert','ink','muted','faint','line','line2','sea','sea2','land','land-ink','chart','contour','magenta','brass','brass2','buoy-r','buoy-g','l0','l1','l2','l3','l4','l5','seal-ink','down','ver','sign','ok','hi','surface','surface2'];
+function readTok(){const cs=getComputedStyle(document.documentElement);TOK.forEach(k=>C[k]=cs.getPropertyValue('--'+k).trim()||'#888');}
+const FD='Spectral, Georgia, serif', FM='"Victor Mono", ui-monospace, Consolas, monospace';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=v=>{v=clamp(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;};
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const lerp=(a,b,u)=>a+(b-a)*u;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const frac=v=>v-Math.floor(v);
+function prog(){return rmq.matches?1:clamp(t/BEATS[beat].d);}
+const lvc=l=>C['l'+l];
+
+/* drawing helpers */
+function F(sz,w,f){cx.font=`${w} ${sz}px ${f}`;}
+function T(s,x,y,sz,w,f,col,al='left',bl='alphabetic'){F(sz,w,f);cx.fillStyle=col;cx.textAlign=al;cx.textBaseline=bl;cx.fillText(s,x,y);}
+function tw(s,sz,w,f){F(sz,w,f);return cx.measureText(s).width;}
+function fit(s,maxW,sz,w,f){F(sz,w,f);if(cx.measureText(s).width<=maxW)return s;let o=s;while(o.length>2&&cx.measureText(o+'…').width>maxW)o=o.slice(0,-1);return o.trim()+'…';}
+function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();}
+function fillR(x,y,w,h,r,c){rr(x,y,w,h,r);cx.fillStyle=c;cx.fill();}
+function strokeR(x,y,w,h,r,c,lw=1,dash){rr(x,y,w,h,r);cx.strokeStyle=c;cx.lineWidth=lw;cx.setLineDash(dash||[]);cx.stroke();cx.setLineDash([]);}
+function line(x1,y1,x2,y2,c,lw=1,dash){cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.strokeStyle=c;cx.lineWidth=lw;cx.setLineDash(dash||[]);cx.stroke();cx.setLineDash([]);}
+function alpha(a,fn){cx.save();cx.globalAlpha*=a;fn();cx.restore();}
+function hit(x,y,w,h,o){hits.push(Object.assign({x,y,w,h},o));}
+function lockIcon(x,y,s,c){cx.save();cx.strokeStyle=c;cx.fillStyle=c;cx.lineWidth=Math.max(1.6,s*.15);cx.beginPath();cx.arc(x+s/2,y+s*.42,s*.27,Math.PI,0);cx.stroke();fillR(x+s*.12,y+s*.42,s*.76,s*.58,2,c);cx.restore();}
+function chipT(s,x,y,col,bg,sz=11.5,al='left'){const w=tw(s,sz,700,FM)+12,h=sz+9;const x0=al==='right'?x-w:al==='center'?x-w/2:x;fillR(x0,y,w,h,3,bg);T(s,x0+6,y+h/2+1,sz,700,FM,col,'left','middle');return w;}
+function hull(x,y,len,wd,ang,fill,stroke){cx.save();cx.translate(x,y);cx.rotate(ang);cx.beginPath();cx.moveTo(0,-len/2);cx.quadraticCurveTo(wd/2,-len/4,wd/2,len*.18);cx.lineTo(wd/2,len/2);cx.lineTo(-wd/2,len/2);cx.lineTo(-wd/2,len*.18);cx.quadraticCurveTo(-wd/2,-len/4,0,-len/2);cx.closePath();if(fill){cx.fillStyle=fill;cx.fill();}if(stroke){cx.strokeStyle=stroke;cx.lineWidth=2;cx.stroke();}cx.restore();}
+function flagH(x,y,s){cx.fillStyle='#FFFFFF';cx.fillRect(x,y,s*.5,s*.75);cx.fillStyle='#C2312B';cx.fillRect(x+s*.5,y,s*.5,s*.75);cx.strokeStyle=C.ink;cx.lineWidth=.8;cx.strokeRect(x,y,s,s*.75);line(x,y,x,y+s*1.5,C.ink,1);}
+
+/* state of each harbor at a beat */
+function st(i,b,p){
+  const P=PORTS[i]; const o={lv:null,launch:false,hidden:false,canary:false,cp:0,hazard:0,down:0,blocked:0,lock:!!P.lock,promo:0,ring:false,weak:false,reveal:1,fresh:false,old:false};
+  if(sel&&sel.kind==='port'&&b===8){}
+  if(b===0){o.launch=true;if(P.id==='lim')o.hidden=true;return o;}
+  if(P.id==='lim'&&b<6){o.hidden=true;return o;}
+  let lv=AG[P.a].classes[P.c].lv[P.x];
+  if(P.id==='vnl'){lv=b<3?2:(b===3?(p<.56?2:3):3);if(b===3)o.promo=seg(p,.3,.8);}
+  if(P.id==='uk'){lv=b<4?3:(b===4?(p<.52?3:2):2);if(b===4){o.hazard=seg(p,.1,.28);o.down=seg(p,.52,.66);}if(b>4)o.old=true;}
+  if(b===5&&(P.id==='vnl'||P.id==='mem')){o.cp=seg(p,.12,.86);if(p>=.12&&p<.86){lv=Math.max(1,lv-1);o.canary=true;}}
+  if(b===1)o.reveal=ease(seg(p,.04+i*.05,.24+i*.05));
+  if(b===1&&P.id==='vnl')o.blocked=seg(p,.3,.85);
+  if(P.id==='lim'&&b===6){o.reveal=ease(seg(p,.08,.38));o.fresh=true;}
+  if(b===7){o.ring=true;if(P.id==='mem')o.weak=true;}
+  o.lv=lv;return o;
+}
+function needsPilot(lv,k,cyc){if(lv==null)return false;if(lv<=1)return true;if(lv===2)return ((k+cyc)%3)===0;return false;}
+
+/* layout */
+function layout(){
+  const w=cv.clientWidth||cv.parentNode.clientWidth; W=w;
+  const phone=w<560, cols=w>=700?4:2, rows=8/cols;
+  const pad=phone?10:16, top=phone?40:52, gap=phone?10:12;
+  const iw=(w-pad*2-gap*(cols-1))/cols;
+  const ih=phone?Math.round(Math.max(236,iw*1.5)):Math.round(Math.min(340,Math.max(300,iw*1.38)));
+  L={phone,cols,rows,pad,top,gap,iw,ih,certH:phone?74:88,headH:phone?44:50};
+  H=Math.round(top+rows*ih+(rows-1)*gap+pad);
+  DPR=Math.min(2,window.devicePixelRatio||1);
+  cv.style.height=H+'px';cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+}
+function rect(i){const c=i%L.cols,r=Math.floor(i/L.cols);return {x:L.pad+c*(L.iw+L.gap),y:L.top+r*(L.ih+L.gap),w:L.iw,h:L.ih};}
+
+/* the sheet */
+function draw(){
+  if(!L)layout();
+  cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);hits=[];
+  const b=beat,p=prog();
+  fillR(0,0,W,H,0,C.paper);
+  // neatline with graduated border
+  const g=L.phone?4:6;
+  cx.strokeStyle=C.chart;cx.lineWidth=1.2;cx.strokeRect(.6,.6,W-1.2,H-1.2);cx.strokeRect(g+.6,g+.6,W-2*g-1.2,H-2*g-1.2);
+  cx.fillStyle=C.chart;const step=L.phone?18:26;
+  for(let x=g,k=0;x<W-g;x+=step,k++){if(k%2===0){cx.fillRect(x,1,Math.min(step,W-g-x),g-1);cx.fillRect(x,H-g,Math.min(step,W-g-x),g-1);}}
+  for(let y=g,k=0;y<H-g;y+=step,k++){if(k%2===1){cx.fillRect(1,y,g-1,Math.min(step,H-g-y));cx.fillRect(W-g,y,g-1,Math.min(step,H-g-y));}}
+  // cartouche
+  const ty=L.phone?27:33;
+  T(L.phone?'KESTOVA · HARBOR APPROACHES':'KESTOVA GROUP · HARBOR APPROACHES FOR AI AGENTS',L.pad+2,ty,L.phone?11.5:12.5,700,FM,C.chart);
+  if(!L.phone){const bt=sel?'Exploring · press Play to resume':`Beat ${b+1} of 9 · ${BEATS[b].s}`;T(bt,W-L.pad-2,ty,15,600,FD,C.ink,'right');}
+  else{T(`${b+1}/9 · ${BEATS[b].s}`,W-L.pad-2,ty,13,600,FD,C.ink,'right');}
+  const foc=FOCUS[b];
+  for(let i=0;i<8;i++){
+    const R=rect(i),s=st(i,b,p);
+    const dim=(foc&&!foc.includes(PORTS[i].id)&&!(sel&&sel.port===i))?.5:1;
+    alpha(dim,()=>inset(i,R,s,b,p));
+    if((foc&&foc.includes(PORTS[i].id))||(sel&&sel.port===i)) strokeR(R.x-3,R.y-3,R.w+6,R.h+6,3,C.brass2,2.5);
+    if(hover&&hover.port===i&&!(sel&&sel.port===i)) strokeR(R.x-2,R.y-2,R.w+4,R.h+4,3,C.line2,1.5);
+  }
+}
+
+function inset(i,R,s,b,p){
+  const P=PORTS[i],A=AG[P.a],K=A.classes[P.c],ph=L.phone;
+  const {x,y,w,h}=R;
+  fillR(x,y,w,h,0,C.paper);
+  strokeR(x+.5,y+.5,w-1,h-1,0,C.chart,1.2);
+  // header
+  const tsz=ph?14.5:16.5;
+  T(fit(P.title,w-(ph?20:96),tsz,700,FD),x+10,y+(ph?19:22),tsz,700,FD,C.ink);
+  if(!ph)T(A.tag,x+w-10,y+21,11,700,FM,C.brass,'right');
+  T(fit(K.s,w-20,ph?11:12,500,FM),x+10,y+(ph?36:41),ph?11:12,500,FM,C.muted);
+  hit(x,y,w,ph?24:28,{kind:'ctx',port:i});
+  hit(x,y+(ph?24:28),w,ph?18:20,{kind:'class',port:i});
+  // plan
+  const px=x+6,py=y+L.headH,pw=w-12,pph=h-L.headH-L.certH-4;
+  cx.save();cx.beginPath();cx.rect(px,py,pw,pph);cx.clip();
+  plan(i,px,py,pw,pph,s,b,p);
+  cx.restore();
+  strokeR(px+.5,py+.5,pw-1,pph-1,0,C.line2,1);
+  hit(px,py,pw,pph,{kind:'port',port:i});
+  // certificate
+  cert(i,x,y+h-L.certH,w,L.certH,s,b,p);
+}
+
+function plan(i,px,py,pw,ph,s,b,p){
+  const P=PORTS[i];
+  // sea
+  const gr=cx.createLinearGradient(0,py,0,py+ph);gr.addColorStop(0,C.sea);gr.addColorStop(.75,C.sea2);gr.addColorStop(1,C.sea2);
+  cx.fillStyle=gr;cx.fillRect(px,py,pw,ph);
+  if(s.hidden){
+    cx.save();cx.strokeStyle=C.line2;cx.lineWidth=1;for(let k=-ph;k<pw;k+=10){cx.beginPath();cx.moveTo(px+k,py+ph);cx.lineTo(px+k+ph,py);cx.stroke();}cx.restore();
+    fillR(px+pw/2-(L.phone?66:86),py+ph/2-30,L.phone?132:172,58,3,C.paper);
+    T('Not yet charted',px+pw/2,py+ph/2-6,L.phone?14:16,700,FD,C.ink,'center');
+    T(b===0?'not yet on the agents':'joins at beat 7',px+pw/2,py+ph/2+15,L.phone?11:11.5,500,FM,C.muted,'center');
+    return;
+  }
+  const cxm=px+pw/2, coast=py+ph*.34, btop=py+ph*.09, bw=pw*.32, ent=coast+ph*.13, gw=pw*.07;
+  const rv=s.reveal;
+  // contours
+  cx.save();cx.strokeStyle=C.contour;cx.lineWidth=1.1;cx.setLineDash([5,4]);
+  [.62,.84].forEach((f,k)=>{cx.beginPath();cx.moveTo(px,py+ph*f);cx.bezierCurveTo(px+pw*.3,py+ph*(f-.05),px+pw*.6,py+ph*(f+.05),px+pw,py+ph*(f-.02));cx.stroke();});
+  cx.restore();
+  // land with basin notch
+  cx.beginPath();cx.moveTo(px,py);cx.lineTo(px+pw,py);cx.lineTo(px+pw,coast-ph*.02);
+  cx.bezierCurveTo(px+pw*.85,coast+ph*.02,px+pw*.75,coast-ph*.03,cxm+bw/2,coast);
+  cx.lineTo(cxm+bw/2,btop);cx.lineTo(cxm-bw/2,btop);cx.lineTo(cxm-bw/2,coast);
+  cx.bezierCurveTo(px+pw*.25,coast+ph*.03,px+pw*.15,coast-ph*.02,px,coast+ph*.01);cx.closePath();
+  cx.fillStyle=C.land;cx.fill();cx.strokeStyle=C.chart;cx.lineWidth=1.3;cx.stroke();
+  // quay ticks inside basin
+  for(let k=0;k<3;k++){line(cxm-bw/2+bw*(k+.5)/3-6,btop+2,cxm-bw/2+bw*(k+.5)/3+6,btop+2,C['land-ink'],3);}
+  // breakwaters
+  cx.lineCap='round';
+  line(cxm-bw/2,coast,cxm-gw-3,ent,C['land-ink'],L.phone?5:6);
+  line(cxm+bw/2,coast,cxm+gw+3,ent,C['land-ink'],L.phone?5:6);
+  cx.lineCap='butt';
+  // gate (the gateway)
+  if(!s.launch){
+    alpha(rv,()=>{
+      if(s.lock){line(cxm-gw,ent,cxm+gw,ent,C.magenta,4);lockIcon(cxm-7,ent-20,14,C.magenta);}
+      else line(cxm-gw,ent,cxm+gw,ent,s.blocked>0&&s.blocked<.7?C.down:C.chart,2,[4,3]);
+    });
+  }
+  // channel buoys: width follows the envelope at this level
+  const lv=s.lv==null?2:s.lv;
+  if(!s.launch){
+    alpha(rv,()=>{
+      const cw=(pw*.05)+(lv*pw*.022);
+      [0,1,2].forEach(k=>{const yy=ent+ph*.16+k*ph*.17, wid=cw+k*pw*.012;
+        cx.fillStyle=C['buoy-r'];cx.fillRect(cxm-wid-4,yy-5,7,9);
+        cx.fillStyle=C['buoy-g'];cx.beginPath();cx.moveTo(cxm+wid,yy+4);cx.lineTo(cxm+wid+4,yy-5);cx.lineTo(cxm+wid+8,yy+4);cx.closePath();cx.fill();});
+      // track
+      line(cxm,py+ph,cxm,ent+4,C.chart,1,[2,5]);
+    });
+  }
+  // pilot boarding place
+  const pbx=px+pw*.82,pby=py+ph*.78;
+  cx.beginPath();cx.arc(pbx,pby,L.phone?7:8,0,Math.PI*2);cx.strokeStyle=C.magenta;cx.lineWidth=1.6;cx.stroke();
+  cx.beginPath();cx.moveTo(pbx,pby-5);cx.lineTo(pbx+4,pby);cx.lineTo(pbx,pby+5);cx.lineTo(pbx-4,pby);cx.closePath();cx.fillStyle=C.magenta;cx.fill();
+  // hazard (UK demotion)
+  if(s.hazard>0||s.old){
+    const hz=s.old?1:s.hazard, hx=cxm+pw*.05, hy=ent+ph*.3;
+    alpha(s.old?.7:hz,()=>{cx.beginPath();cx.arc(hx,hy,L.phone?11:14,0,Math.PI*2);cx.setLineDash([3,3]);cx.strokeStyle=C.down;cx.lineWidth=2;cx.stroke();cx.setLineDash([]);
+      line(hx-8,hy+2,hx+8,hy+2,C.down,2);line(hx-4,hy+2,hx-4,hy-4,C.down,2);line(hx,hy+2,hx,hy-6,C.down,2);line(hx+4,hy+2,hx+4,hy-4,C.down,2);});
+    if(!s.old&&!L.phone) alpha(hz,()=>chipT('63 held',hx+18,hy-10,'#FFFFFF',C.down,11));
+  }
+  // ships
+  ships(i,px,py,pw,ph,s,b,p,{cxm,ent,btop,coast,bw,pbx,pby});
+  // overlays
+  const ny=py+ph-8;
+  if(s.launch){
+    const left=i<4;
+    const txt=L.phone?(left?'waiting on a click':'broad permission'):(left?'waiting for a click':'one broad permission');
+    const ww=tw(txt,11.5,700,FM)+14;fillR(px+6,ny-20,ww,20,3,left?C.magenta:C.down);T(txt,px+13,ny-9,11.5,700,FM,'#FFFFFF','left','middle');
+  } else if(s.lock){
+    const txt=L.phone?'a person signs':'a person signs every one';
+    const ww=tw(txt,11.5,700,FM)+14;fillR(px+6,ny-20,ww,20,3,C.magenta);T(txt,px+13,ny-9,11.5,700,FM,'#FFFFFF','left','middle');
+  } else if(!L.phone){
+    alpha(rv,()=>T('Vessels: '+P.note,px+8,ny-4,11.5,600,FM,C.magenta));
+  }
+  if(s.blocked>0){
+    const bx=cxm-pw*.02, by=lerp(py+ph+20,ent+ph*.2,ease(seg(s.blocked,0,.45)));
+    const back=seg(s.blocked,.55,1);
+    hull(bx-back*pw*.25,by+back*ph*.25,L.phone?26:32,L.phone?9:11,back*2.2,null,C.down);
+    if(s.blocked>.42){cx.lineCap='round';const xx=bx-back*pw*.25,yy=by+back*ph*.25-26;line(xx-6,yy-6,xx+6,yy+6,C.down,3);line(xx+6,yy-6,xx-6,yy+6,C.down,3);cx.lineCap='butt';
+      chipT(L.phone?'blocked':'9 h move · blocked',px+6,py+8,'#FFFFFF',C.down,11);}
+  }
+  if(s.canary){strokeR(px+3,py+3,pw-6,ph-6,2,C.ver,2,[6,4]);chipT('canary 5%',px+pw-6,py+8,'#FFFFFF',C.ver,11,'right');}
+  if(s.fresh&&s.reveal>.5){chipT(L.phone?'new · L1':'new harbor · starts L1',px+6,py+8,'#FFFFFF',C.magenta,11);}
+  if(b===6&&PORTS[i].id==='mad'){chipT(L.phone?'L3 stays here':'L3 stays in Madrid',px+6,py+8,'#FFFFFF',C.l3,11);}
+  if(s.weak){chipT(L.phone?'4 s reviews':'median review 4 s',px+6,py+8,C['seal-ink'],C.l2,11);}
+  if(b===4&&PORTS[i].id==='nl'&&p>.5){chipT('keeps L3',px+6,py+8,'#FFFFFF',C.l3,11);}
+}
+
+function ships(i,px,py,pw,ph,s,b,p,G){
+  const P=PORTS[i],lv=s.lv,ph2=L.phone;
+  const len=ph2?13:16, wd=ph2?5:6;
+  const ys=py+ph+16, ye=G.ent+6, by=(G.btop+G.coast)/2;
+  const holdU=.24;
+  const pathAt=(u,k)=>{ if(u<=.55){const v=u/.55;return [G.cxm+(1-v)*(k-1)*pw*.04,lerp(ys,ye,v),0];}
+    const v=ease(seg(u,.55,.8));const bx=G.cxm+(k-1)*G.bw*.27;return [lerp(G.cxm,bx,v),lerp(ye,by,v),0];};
+  if(s.launch&&i<4){
+    // queue waiting for a single pilot
+    for(let j=0;j<4;j++){const bob=Math.sin(clock/600+j)*1.2;hull(G.cxm+(j%2?7:-7),G.ent+ph*.22+j*(ph2?15:19)+bob,len,wd,0,C.chart);}
+    const v=frac(clock/2600+P.seed);hull(lerp(G.pbx,G.cxm+14,Math.sin(v*Math.PI)),lerp(G.pby,G.ent+ph*.22,Math.sin(v*Math.PI)),9,4,-.6,C.magenta);
+    return;
+  }
+  let pilotPos=null;
+  const T0=7600;
+  for(let k=0;k<3;k++){
+    const raw=clock/T0+k/3+P.seed, cyc=Math.floor(raw), ph0=frac(raw);
+    const np=!s.launch&&!s.hidden&&needsPilot(lv,k,cyc);
+    let u=ph0;
+    if(np){u=ph0<holdU?ph0:(ph0<.32?holdU:holdU+(ph0-.32)/(.68)*(1-holdU));
+      if(ph0>.12&&ph0<.62){const hp=pathAt(holdU,k),home=[G.pbx,G.pby];
+        if(ph0<holdU)pilotPos=[lerp(home[0],hp[0]+9,seg(ph0,.12,holdU)),lerp(home[1],hp[1],seg(ph0,.12,holdU))];
+        else if(u<.55){const sp=pathAt(u,k);pilotPos=[sp[0]+9,sp[1]+4];}
+        else{const sp=pathAt(.55,k);pilotPos=[lerp(sp[0]+9,home[0],seg(ph0,.55/1,.62)),lerp(sp[1]+4,home[1],seg(ph0,.55,.62))];}}}
+    const [sx,sy]=pathAt(u,k);
+    const fade=1-seg(u,.9,1);
+    const big=s.launch&&k===0;
+    const canaryShip=s.canary&&k===1;
+    alpha(fade*(s.reveal),()=>{
+      if(big)hull(sx,sy,len*1.9,wd*1.8,0,null,C.down);
+      else hull(sx,sy,len,wd,0,canaryShip?C.ver:C.chart);
+      if(np&&u>=holdU&&u<.85)flagH(sx+wd/2+2,sy-len/2-4,ph2?7:8);
+      if(s.ring&&lv>=2&&k===1&&u>.78){cx.beginPath();cx.arc(sx,sy,ph2?11:13,0,Math.PI*2);cx.strokeStyle=C.brass2;cx.lineWidth=2.2;cx.stroke();}
+    });
+  }
+  // pilot boat
+  const pp=pilotPos||[G.pbx+12,G.pby+8];
+  if(!pilotPos&&lv!=null&&lv>=3&&!s.canary){ // moored
+    hull(G.pbx+14,G.pby+10,9,4,1.57,C.magenta);
+  } else hull(pp[0],pp[1],9,4,pilotPos?0:1.57,C.magenta);
+}
+
+function cert(i,x,y,w,h,s,b,p){
+  const P=PORTS[i],K=AG[P.a].classes[P.c],ph=L.phone;
+  fillR(x+1,y,w-2,h-1,0,C.cert);line(x+1,y,x+w-1,y,C.brass2,2);
+  hit(x,y,w,h,{kind:'ledger',port:i});
+  const r=ph?15:18, sx=x+10+r, sy=y+(ph?22:26);
+  if(s.hidden){T('no certificate yet',x+12,y+h/2+4,ph?11.5:12.5,500,FM,C.faint);return;}
+  if(s.launch){
+    cx.beginPath();cx.arc(sx,sy,r,0,Math.PI*2);cx.setLineDash([3,3]);cx.strokeStyle=C.l0;cx.lineWidth=1.6;cx.stroke();cx.setLineDash([]);
+    T('?',sx,sy+1,ph?14:16,700,FM,C.l0,'center','middle');
+    T(fit(ph?'Launch yes':'Launch approval',w-(sx+r+8-x)-8,ph?12.5:14,700,FD),sx+r+8,sy-3,ph?12.5:14,700,FD,C.ink);
+    T(fit(ph?'no limits':'all harbors · no limits',w-(sx+r+8-x)-8,ph?10.5:11.5,500,FM),sx+r+8,sy+13,ph?10.5:11.5,500,FM,C.muted);
+    T('no record on file',x+12,y+h-(ph?10:12),ph?11:11.5,500,FM,C.faint);return;
+  }
+  const lv=s.lv;
+  // seal
+  let sealCol=lvc(lv);
+  cx.beginPath();cx.arc(sx,sy,r,0,Math.PI*2);cx.fillStyle=sealCol;cx.fill();
+  cx.beginPath();cx.arc(sx,sy,r+3,0,Math.PI*2);cx.strokeStyle=sealCol;cx.lineWidth=1;cx.stroke();
+  T('L'+lv,sx,sy+1,ph?13:15,700,FM,C['seal-ink'],'center','middle');
+  if(s.lock)lockIcon(sx+r-6,sy-r-4,12,C.magenta);
+  const gx=sx+r+9;
+  T(fit(ph?SHORTG[lv]:GLOSS[lv],w-(gx-x)-8,ph?12.5:14,700,FD),gx,sy-3,ph?12.5:14,700,FD,C.ink);
+  const stA=(s.promo>0&&s.promo<1.01)?ease(seg(s.promo,.45,.75)):0, dnA=s.down>0?s.down:0, pillA=Math.max(stA,dnA);
+  alpha(1-pillA,()=>T(fit(`${LVN[lv]} · cap L${K.cap}`,w-(gx-x)-8,ph?10.5:11.5,500,FM),gx,sy+13,ph?10.5:11.5,500,FM,C.muted));
+  // promotion stamp / demotion ribbon take the meta line's place
+  if(pillA>0){
+    const dn=dnA>=stA, txt=dn?(ph?'AUTO DOWN 07:42':'AUTO DEMOTION 07:42'):(ph?'SIGNED · 2':'SIGNED · 2 approvers');
+    const fs=ph?9.5:10.5; F(fs,700,FM); const tw=Math.min(cx.measureText(txt).width+16,w-(gx-x)-8);
+    alpha(pillA,()=>{cx.save();cx.translate(gx+tw/2,sy+7);const k=dn?1:1+(1-stA)*.5;cx.rotate(dn?0:-.05);cx.scale(k,k);
+      if(dn){fillR(-tw/2,-8,tw,16,2,C.down);T(txt,0,.5,fs,700,FM,'#FFFFFF','center','middle');}
+      else{strokeR(-tw/2,-8,tw,16,3,C.sign,1.6);T(txt,0,.5,fs,700,FM,C.sign,'center','middle');}
+      cx.restore();});
+  }
+  // tally (ledger)
+  const n=ph?Math.floor((w-24)/7):Math.floor((w-24)/7), ty=y+h-(ph?26:31);
+  const settledFrac=P.id==='lim'?.3:.86;
+  for(let k=0;k<n;k++){
+    const xx=x+12+k*7;
+    let vis=1,solid=k<n*settledFrac,bad=false;
+    if(s.lock){line(xx,ty-9,xx+3,ty,C.magenta,1.6);continue;}
+    if(b===1){vis=k<4?seg(p,.5+k*.1,.6+k*.1):0;solid=false;}
+    if(b===2){const a0=k/n*.6;vis=seg(p,a0,a0+.05);solid=p>a0+.28&&k<n*.92;if(P.id==='vnl'&&k===9&&p>a0+.06)bad=true;}
+    if(P.id==='uk'&&(b>4||(b===4&&p>.2))&&(k===n-2||k===n-4))bad=true;
+    if(P.id==='lim'&&b===6){vis=seg(p,.4+k/n*.4,.42+k/n*.4);}
+    if(vis<=0)continue;
+    alpha(vis,()=>{
+      if(bad){line(xx-1,ty-9,xx+4,ty,C.down,2);line(xx+4,ty-9,xx-1,ty,C.down,2);}
+      else if(solid){cx.fillStyle=C.chart;cx.fillRect(xx,ty-9,3,10);}
+      else{cx.strokeStyle=C.chart;cx.lineWidth=1;cx.strokeRect(xx+.5,ty-8.5,2.2,9);}
+    });
+  }
+  let txt;
+  if(s.lock)txt=ph?'every one signed':'every one signed by a person';
+  else if(s.canary)txt=ph?`canary ${Math.round(s.cp*14)}/14 d`:`canary: day ${Math.round(s.cp*14)} of 14 · ${fmt(s.cp*512)}/500`;
+  else if(b===1)txt=ph?'log opened':'transit log opened';
+  else{let st2=P.settled;if(P.id==='vnl'&&b===2)st2=lerp(1900,2480,p);if(P.id==='lim'&&b===6)st2=lerp(0,540,seg(p,.4,.95));
+    txt=ph?`${fmt(st2)} settled`:`${fmt(st2)} settled · ${fmt(P.pend)} pending`;}
+  T(fit(txt,w-24,ph?10.5:11.5,600,FM),x+12,y+h-(ph?8:10),ph?10.5:11.5,600,FM,s.canary?C.ver:C.muted);
+}
+
+/* panel */
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SIG1='M4 24 C 14 4, 22 32, 32 16 S 46 4, 54 20 S 70 30, 80 12 S 98 18, 108 20 L 136 10';
+const SIG2='M4 18 C 10 30, 20 6, 30 20 S 44 30, 50 14 C 56 2, 64 26, 74 22 S 96 8, 104 18 S 124 24, 136 16';
+function beatPanel(b){
+  const k=`<p class="pk">Beat ${b+1} of 9 · ${E(BEATS[b].s)}</p>`;
+  switch(b){
+  case 0:return k+`<h4>One approval at launch</h4><table><tr><td class="k">Agent</td><td>Shipment exception agent</td></tr><tr><td class="k">Scope</td><td>All harbors, all vessels, any hour</td></tr><tr><td class="k">Limits</td><td>None written down</td></tr><tr><td class="k">Evidence</td><td>None on file</td></tr><tr><td class="k">Signed</td><td>Launch committee, once</td></tr></table><span class="big mag">93%</span><p>of permission prompts were accepted in one published case.<sup><a href="#s19">19</a></sup> A click that is always yes is no evidence.</p><p class="mono" style="font-size:12.5px;color:var(--muted)">Illustrative queue at 15:00: 412 changes waiting, median review 3 s.</p>`;
+  case 1:return k+`<h4>Venlo · reschedule a slot · envelope at L2</h4><table><tr><td class="k">Time</td><td>Within ±4 hours, same day</td></tr><tr><td class="k">Rate</td><td>120 per hour</td></tr><tr><td class="k">Loads</td><td>No dangerous goods, no chilled loads</td></tr><tr><td class="k">Data</td><td>Venlo dock plan; carrier contacts read-only</td></tr><tr><td class="k">Hours</td><td>05:00–23:00 site hours</td></tr><tr><td class="k">Reversible</td><td>Reversible moves only</td></tr><tr><td class="k">Before it runs</td><td>Every flag and a 10% sample</td></tr></table><ul class="led"><li class="fade d2"><b class="bad">#204117</b><span>blocked-by-envelope · +9 h move refused</span><span class="h">enforced_by: gateway · rule: time.window</span></li></ul><p style="font-size:14.5px;color:var(--muted)">The agent can't widen it, see around it or argue with it.</p>`;
+  case 2:return k+`<h4>Track Record Ledger · Venlo</h4><ul class="led"><li class="fade"><b>#203401</b><span>executed · +2 h, carrier confirmed</span><span class="h">prev 9f3a…c1 · window 14 d · pending</span></li><li class="fade d1"><b class="bad">#203448</b><span>outcome-verified · carrier missed slot</span><span class="h">bad news counts at once · day 3</span></li><li class="fade d2"><b class="ok">#203512</b><span>outcome-verified · held up</span><span class="h">window closed after 14 days</span></li><li class="fade d3"><b>#203560</b><span>decided · approved, no edit, 39 s</span><span class="h">reviewer: dock planner</span></li><li class="fade d4"><b class="ok">#203601</b><span>outcome-verified · held up</span><span class="h">window closed after 14 days</span></li></ul><table><tr><td class="k">Settled</td><td class="n">2,480</td></tr><tr><td class="k">Pending</td><td class="n">212</td></tr><tr><td class="k">Held up</td><td class="n">99.6%</td></tr></table>`;
+  case 3:return k+`<h4>Promotion decision</h4><table><tr><td class="k">Class</td><td>Reschedule a booked dock slot</td></tr><tr><td class="k">Context</td><td>Venlo DC</td></tr><tr><td class="k">Level</td><td class="mono"><b>L2 → L3</b></td></tr><tr><td class="k">Settled</td><td class="n">2,480 / 2,000</td></tr><tr><td class="k">Held up</td><td class="n">99.6% / 99.5%</td></tr><tr><td class="k">Edited</td><td class="n">1.8%</td></tr><tr><td class="k">Median review</td><td class="n">38 s</td></tr></table><div class="sig"><div><svg viewBox="0 0 140 30" aria-hidden="true"><path d="${SIG1}"/></svg><small>Head of Warehouse Operations</small></div><div><svg viewBox="0 0 140 30" aria-hidden="true"><path d="${SIG2}"/></svg><small>Operations Risk Lead</small></div></div><p class="mono" style="font-size:12.5px;color:var(--muted)">automatic: false · effective Mon 06:00 · illustrative</p>`;
+  case 4:return k+`<h4>Automatic demotion</h4><table><tr><td class="k">Class</td><td>Lodge a low-value import declaration</td></tr><tr><td class="k">Context</td><td>United Kingdom</td></tr><tr><td class="k">Level</td><td class="mono bad"><b>L3 → L2</b></td></tr><tr><td class="k">Trigger</td><td>Verified bad 1.4% over 30 days (limit 1%)</td></tr><tr><td class="k">Event</td><td class="mono">#450933 · retired code</td></tr><tr><td class="k">Effective</td><td class="mono">Mon 9 Nov, 07:42</td></tr><tr><td class="k">Review by</td><td class="mono">16 Nov</td></tr></table><p><b>No signature needed going down.</b> The Netherlands and Germany keep L3 on their own records.</p>`;
+  case 5:return k+`<h4>Version change · dock agent</h4><table><tr><td class="k">Model</td><td class="mono">v4 → v5</td></tr><tr><td class="k">Reset</td><td>Down one level, never below L1</td></tr><tr><td class="k">Canary</td><td>5% of traffic, triple sampling</td></tr></table><p class="mono" style="font-size:12.5px;margin:0">Days 0 → 14</p><div class="bar"><i></i></div><p class="mono" style="font-size:12.5px;margin:0">Actions 0 → 512 (500 needed)</p><div class="bar"><i></i></div><p class="fade d4"><b class="ok">Criteria met.</b> Venlo returns to L3 and Memphis to L2. Customs and exception grants never moved: their model didn't change.</p>`;
+  case 6:return k+`<h4>Same agent, new harbor</h4><table><tr><th></th><th>Madrid</th><th>Rutalia Lima</th></tr><tr><td class="k">Level</td><td class="mono"><b>L3</b></td><td class="mono mag"><b>L1</b></td></tr><tr><td class="k">Dispatch</td><td>Group system</td><td>Rutalia's own app</td></tr><tr><td class="k">Addresses</td><td>Validated format</td><td>New formats</td></tr><tr><td class="k">Settled</td><td class="n">6,240</td><td class="n">540</td></tr></table><p>Trust doesn't transfer by default. Lima climbs on its own evidence, with a forward deployed engineer sitting with the dispatch team.</p>`;
+  case 7:return k+`<h4>Oversight Desk</h4><table><tr><th>Desk</th><th>Floor</th><th>Edits</th><th>Median</th></tr><tr><td>Venlo dock</td><td class="n">5%</td><td class="n">1.8%</td><td class="n">38 s</td></tr><tr><td class="bad">Memphis dock</td><td class="n">10%</td><td class="n bad">0.0%</td><td class="n bad">4 s</td></tr><tr><td>Rotterdam customs</td><td class="n">5%</td><td class="n">2.6%</td><td class="n">52 s</td></tr><tr><td>Manchester customs</td><td class="n">10%</td><td class="n">4.1%</td><td class="n">61 s</td></tr><tr><td>Lima dispatch</td><td class="n">100%</td><td class="n">4.9%</td><td class="n">47 s</td></tr></table><p style="font-size:14.5px">Memphis: 900 approvals in 4 seconds each with no edits count as <b>weak evidence</b>. The review now asks one question: "Has the carrier confirmed the new time?" Review coverage stays above 90%, or the class drops to L2.</p>`;
+  case 8:{const mx=Math.max(...D.dist);let bars='';for(let l=0;l<6;l++)bars+=`<div><b>L${l}</b><span style="width:${D.dist[l]?Math.max(2,D.dist[l]/mx*100):0}%;background:var(--l${l})"></span><em class="mono" style="font-style:normal">${D.dist[l]}</em></div>`;
+    return k+`<h4>${D.ngrant} grants, one register</h4><div class="dist">${bars}</div><p><b>${D.dist[1]+D.dist[2]}</b> grants sit at L1 or L2. <b>${D.dist[3]+D.dist[4]+D.dist[5]}</b> have earned L3 or above. <b>${D.dist[0]}</b> stay in shadow.</p><p style="font-size:14.5px;color:var(--muted)">Twelve months, illustrative. Reviewer hours moved from routine slot changes and delay notices to customs judgment, dangerous goods and consignee changes.</p>`;}
+  }
+}
+function lvChip(code,l){const c=D.ctx[code],sh=D.short[code]||code;return `<span class="cx${c&&c[2]?' rut':''}" title="${E(c?c[0]:code)}">${E(sh)} <b style="color:var(--l${l})">L${l}</b></span>`;}
+function back(){return `<p style="margin-top:12px"><button class="b" type="button" data-act="back">Back to the story</button></p>`;}
+function explorePanel(){
+  if(!sel)return beatPanel(beat);
+  const P=sel.port!=null?PORTS[sel.port]:null;
+  if(sel.kind==='agent'){const A=AG[sel.agent];let rows='';
+    A.classes.forEach(c=>{rows+=`<tr><td><b>${E(c.n)}</b><br><span class="mono" style="font-size:12px;color:var(--faint)">${c.win?'window '+c.win+' d':'a person decides'} · ceiling L${c.cap}</span><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px">${Object.entries(c.lv).map(([k,v])=>lvChip(k,v)).join('')}</div></td></tr>`;});
+    return `<p class="pk">Agent register · ${E(A.no)}</p><h4>${E(A.name)}</h4><p style="color:var(--muted)">${E(A.job)} Owner: ${E(A.owner)}.</p><table>${rows}</table>`+back();}
+  if(!P)return beatPanel(beat);
+  const A=AG[P.a],K=A.classes[P.c],s=st(sel.port,beat,prog());
+  if(sel.kind==='ctx'){const c=D.ctx[P.x];let g=[];D.agents.forEach(a=>a.classes.forEach(cl=>{if(cl.lv[P.x]!=null)g.push(`<tr><td>${E(cl.s)}<br><span class="mono" style="font-size:12px;color:var(--faint)">${E(a.short)}</span></td><td class="n"><b style="color:var(--l${cl.lv[P.x]})">L${cl.lv[P.x]}</b></td></tr>`);}));
+    return `<p class="pk">Context</p><h4>${E(c[0])}</h4><p>${E(c[1])}</p><table><tr><th>Grants here</th><th></th></tr>${g.join('')}</table><p style="font-size:14.5px;color:var(--muted)">Trust earned elsewhere doesn't transfer here by default.</p>`+back();}
+  if(sel.kind==='class'){return `<p class="pk">Action class · ${E(A.short)}</p><h4>${E(K.n)}</h4><table><tr><td class="k">Window</td><td>${K.win?K.win+' days':'none: a person decides'}</td></tr><tr><td class="k">Severity</td><td>${E(K.sev)}</td></tr><tr><td class="k">Ceiling</td><td class="mono">L${K.cap}</td></tr><tr><td class="k">Envelope</td><td>${E(K.env)}</td></tr><tr><td class="k">Owner</td><td>${E(A.owner)}</td></tr></table><div style="display:flex;flex-wrap:wrap;gap:4px">${Object.entries(K.lv).map(([k,v])=>lvChip(k,v)).join('')}</div>`+back();}
+  if(sel.kind==='ledger'&&sel.row!=null){const r=LEDGER[P.id][sel.row];
+    return `<p class="pk">Ledger event · ${E(P.title)}</p><h4 class="mono" style="font-family:var(--f-m);font-size:18px">#${E(r[0])} · ${E(r[1])}</h4><table><tr><td class="k">action_class</td><td>${E(K.s)}</td></tr><tr><td class="k">context</td><td>${E(P.title)}</td></tr><tr><td class="k">agent</td><td class="mono">${E(A.no)} · model v${P.a==='dock'&&beat>=5?5:4}</td></tr><tr><td class="k">detail</td><td>${E(r[2])}</td></tr><tr><td class="k">envelope_check</td><td class="mono">${r[1]==='blocked-by-envelope'?'blocked · gateway':'passed · gateway'}</td></tr><tr><td class="k">prev_hash</td><td class="mono">${(parseInt(r[0],10)*2654435761>>>0).toString(16).slice(0,8)}…</td></tr></table><p style="font-size:14.5px;color:var(--muted)">Append-only. Corrections are new events. Illustrative.</p><p><button class="b" type="button" data-act="ledger">All entries</button></p>`+back();}
+  // port or ledger list
+  const lv=s.lv;const lvTxt=s.hidden?'not yet charted':s.launch?'launch approval, no level':`L${lv} ${LVN[lv]} · ${GLOSS[lv].toLowerCase()}`;
+  const led=LEDGER[P.id].map((r,ix)=>`<li><button type="button" data-row="${ix}"><b class="${r[3]}">#${E(r[0])}</b><span>${E(r[1])} · ${E(r[2])}</span></button></li>`).join('');
+  return `<p class="pk">Harbor certificate · ${E(A.short)}</p><h4>${E(P.title)} · ${E(K.s)}</h4><table><tr><td class="k">Action class</td><td>${E(K.n)}</td></tr><tr><td class="k">Level now</td><td>${E(lvTxt)}</td></tr><tr><td class="k">Ceiling</td><td class="mono">L${K.cap}</td></tr><tr><td class="k">Envelope</td><td>${E(K.env)}</td></tr><tr><td class="k">Window</td><td>${K.win?K.win+' days':'none: a person decides'}</td></tr><tr><td class="k">Owner</td><td>${E(A.owner)}</td></tr><tr><td class="k">Risk approver</td><td>${E(A.risk)}</td></tr></table><p class="pk" style="margin-top:6px">Ledger · click an entry</p><ul class="led">${led}</ul>`+back();
+}
+let lastPanel='';
+function renderPanel(force){const h=explorePanel();if(force||h!==lastPanel){panel.innerHTML=h;lastPanel=h;}}
+panel.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;
+  if(bt.dataset.act==='back'){sel=null;syncPicks();renderPanel(true);draw();return;}
+  if(bt.dataset.act==='ledger'){sel={kind:'ledger',port:sel.port};renderPanel(true);return;}
+  if(bt.dataset.row!=null){sel={kind:'ledger',port:sel.port,row:+bt.dataset.row};renderPanel(true);}});
+
+/* controls */
+const bPlay=document.getElementById('bPlay'),beatsEl=document.getElementById('beats'),capT=document.getElementById('capT'),capP=document.getElementById('capP');
+BEATS.forEach((B,i)=>{const li=document.createElement('li');const bt=document.createElement('button');bt.type='button';bt.textContent=(i+1)+' '+B.s;bt.addEventListener('click',()=>{go(i);pause(true);});li.appendChild(bt);beatsEl.appendChild(li);});
+const portsEl=document.getElementById('ports'),agentsEl=document.getElementById('agents');
+PORTS.forEach((P,i)=>{const bt=document.createElement('button');bt.type='button';bt.textContent=P.title;bt.setAttribute('aria-pressed','false');bt.addEventListener('click',()=>{select({kind:'port',port:i});});portsEl.appendChild(bt);});
+D.agents.forEach(A=>{const bt=document.createElement('button');bt.type='button';bt.textContent=A.short;bt.dataset.agent=A.id;bt.setAttribute('aria-pressed','false');bt.addEventListener('click',()=>{select({kind:'agent',agent:A.id});});agentsEl.appendChild(bt);});
+function syncPicks(){[...portsEl.querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',String(!!(sel&&sel.kind!=='agent'&&sel.port===i))));
+  [...agentsEl.querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',String(!!(sel&&sel.kind==='agent'&&sel.agent===b.dataset.agent))));}
+function select(o){sel=o;pause(true);if(beat<2){beat=BEATS.length-1;t=BEATS[beat].d;setCap();}syncPicks();renderPanel(true);draw();}
+function setCap(){capT.textContent=BEATS[beat].t;capP.textContent=BEATS[beat].p;
+  [...beatsEl.querySelectorAll('button')].forEach((b,i)=>{if(i===beat)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});}
+function go(i){beat=(i+BEATS.length)%BEATS.length;t=0;sel=null;syncPicks();setCap();renderPanel(true);draw();}
+function play(){if(rmq.matches){go(beat+1);return;}if(sel){sel=null;syncPicks();renderPanel(true);}if(beat===BEATS.length-1&&t>=BEATS[beat].d)go(0);playing=true;userPaused=false;bPlay.textContent='Pause';last=performance.now();loop();}
+function pause(user){playing=false;if(user)userPaused=true;bPlay.textContent='Play';}
+bPlay.addEventListener('click',()=>{playing?pause(true):play();});
+document.getElementById('bPrev').addEventListener('click',()=>{go(beat-1);pause(true);});
+document.getElementById('bNext').addEventListener('click',()=>{go(beat+1);pause(true);});
+function loop(){cancelAnimationFrame(raf);raf=requestAnimationFrame(now=>{const dt=Math.min(64,now-last);last=now;
+  if(!rmq.matches){clock+=dt;if(playing){t+=dt;if(t>=BEATS[beat].d){if(beat<BEATS.length-1){beat++;t=0;setCap();renderPanel(true);}else{t=BEATS[beat].d;pause(false);}}}}
+  draw();if(inView&&!rmq.matches)loop();});}
+
+/* pointer */
+function at(e){const r=cv.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;for(let k=hits.length-1;k>=0;k--){const h=hits[k];if(x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h)return h;}return null;}
+const prio={ctx:3,class:3,ledger:2,port:1};
+function best(e){const r=cv.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;let b=null;hits.forEach(h=>{if(x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h){if(!b||prio[h.kind]>prio[b.kind])b=h;}});return b;}
+cv.addEventListener('click',e=>{const h=best(e);if(!h)return;select({kind:h.kind,port:h.port});});
+cv.addEventListener('mousemove',e=>{const h=best(e);const nh=h?{port:h.port}:null;if((nh&&nh.port)!==(hover&&hover.port)){hover=nh;if(!playing)draw();}cv.style.cursor=h?'pointer':'default';});
+cv.addEventListener('mouseleave',()=>{hover=null;if(!playing)draw();});
+
+/* theme, resize, visibility */
+function reTheme(){readTok();draw();}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',reTheme);
+new MutationObserver(reTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+document.getElementById('themeBtn').addEventListener('click',()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';});
+let rw=0;new ResizeObserver(()=>{const w=cv.clientWidth;if(w&&w!==rw){rw=w;layout();draw();}}).observe(cv.parentNode);
+new IntersectionObserver(es=>{es.forEach(en=>{inView=en.isIntersecting;if(inView){if(!rmq.matches&&!userPaused&&!playing&&!(beat===BEATS.length-1&&t>=BEATS[beat].d))play();else{last=performance.now();loop();}}else pause(false);});},{threshold:.25}).observe(cv);
+rmq.addEventListener('change',()=>{if(rmq.matches)pause(false);draw();});
+readTok();layout();setCap();renderPanel(true);draw();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layout();draw();});
+})();
+
+</script>
+
+</body>
+</html>
