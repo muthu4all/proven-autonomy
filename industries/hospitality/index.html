@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy Hospitality</title>
+<meta name="description" content="A hotel group&#x27;s AI agents on Proven Autonomy: reservations, guest messaging, group quotes, housekeeping, rates, supplier invoices, loyalty disputes and IT, each earning its level per task and per region, drawn as a kitchen brigade with checks at the pass. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/industries/hospitality/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy Hospitality">
+<meta property="og:description" content="A hotel group&#x27;s AI agents on Proven Autonomy: reservations, guest messaging, group quotes, housekeeping, rates, supplier invoices, loyalty disputes and IT, each earning its level per task and per region, drawn as a kitchen brigade with checks at the pass. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/industries/hospitality/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/industries/hospitality/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@600;700;800&display=swap">
+<style>
+/* Hospitality edition of Proven Autonomy. Visual world: a hotel kitchen line and the pass.
+   Each agent is a station on the line; each chit on a station is one action class in one context, ranked like a cook
+   (Trainee L0, Commis L1, Demi-chef L2, Chef de partie L3, Sous-chef L4; L5 has no kitchen rank).
+   Plates are actions: they cross the gateway (the station card, enforced outside the agent), and the sampling floor
+   decides which plates stop under the lamp at the pass, where a person checks them. Tickets on the rail are the
+   Track Record Ledger. A plate sent back takes one station down at once. A new recipe (model version) is tasted again.
+   Sabledown is a second kitchen that starts with every plate checked. */
+:root{
+  --bg:#EDEFEF; --surface:#FFFFFF; --surface-2:#E3E7E8; --line:#CBD1D3; --line-2:#98A2A6;
+  --ink:#191B1D; --muted:#454E53; --faint:#5F686D;
+  --copper:#AD5F28; --copper-ink:#8A4519; --copper-soft:rgba(173,95,40,.14); --on-copper:#FFFFFF;
+  --stage:#DDE2E4; --stage-ink:#191B1D; --stage-muted:#4A5358; --stage-line:#B7C0C4;
+  --steel:#C7CED1; --steel-hi:#F3F5F6; --steel-lo:#98A3A8; --steel-edge:#7D898E;
+  --station:#F4F6F6; --station-line:#B9C2C6;
+  --chit:#FFFFFF; --chit-ink:#191B1D; --chit-muted:#4C555A; --chit-line:#C5CCCF;
+  --paper:#FBF6EA; --paper-ink:#24201A; --paper-muted:#62594A; --paper-line:#D8CBB1;
+  --pip-off:#D2D8DA; --pip-cap:#9AA4A8;
+  --red:#B3261E; --red-ink:#9A1F18; --red-soft:rgba(179,38,30,.10); --on-red:#FFFFFF;
+  --teal:#0B7A78; --teal-ink:#086361; --teal-soft:rgba(11,122,120,.12); --on-teal:#FFFFFF;
+  --blue:#2D5DB0; --blue-ink:#234B90; --blue-soft:rgba(45,93,176,.12); --on-blue:#FFFFFF;
+  --green:#2A7A4A; --green-ink:#1F6139; --green-soft:rgba(42,122,74,.12); --on-green:#FFFFFF;
+  --lamp:rgba(255,150,60,.40); --lamp-core:#FFB062;
+  --plate:#FFFFFF; --plate-rim:#6F7B80;
+  --band:#26292C; --band-ink:#EEF0F1; --band-muted:#AEB6BA;
+  --shadow:0 10px 28px rgba(20,26,30,.12);
+  --f-head:"Playfair Display",Georgia,"Times New Roman",serif;
+  --f-sans:"Karla","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-code:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131415; --surface:#1B1D1F; --surface-2:#232629; --line:#32363A; --line-2:#4B5157;
+    --ink:#ECEDEE; --muted:#AFB5B9; --faint:#8E959A;
+    --copper:#D98A4E; --copper-ink:#EBA572; --copper-soft:rgba(217,138,78,.16); --on-copper:#1A0F06;
+    --stage:#191B1D; --stage-ink:#ECEDEE; --stage-muted:#A4ABAF; --stage-line:#33383C;
+    --steel:#3B4146; --steel-hi:#5B6369; --steel-lo:#25292C; --steel-edge:#5F686E;
+    --station:#202326; --station-line:#383D42;
+    --chit:#282C30; --chit-ink:#ECEDEE; --chit-muted:#AAB1B6; --chit-line:#3D4349;
+    --paper:#EEE6D4; --paper-ink:#211D17; --paper-muted:#5C5444; --paper-line:#CDBF9F;
+    --pip-off:#3D4348; --pip-cap:#5E666C;
+    --red:#EF5B4F; --red-ink:#FF8D84; --red-soft:rgba(239,91,79,.15); --on-red:#1C0605;
+    --teal:#33BDB9; --teal-ink:#62D4D0; --teal-soft:rgba(51,189,185,.15); --on-teal:#041615;
+    --blue:#6F9BEA; --blue-ink:#9DBDF6; --blue-soft:rgba(111,155,234,.16); --on-blue:#07122A;
+    --green:#4FBF7E; --green-ink:#7AD39F; --green-soft:rgba(79,191,126,.15); --on-green:#04150B;
+    --lamp:rgba(255,145,55,.30); --lamp-core:#FFB062;
+    --plate:#F2F1EC; --plate-rim:#97A0A5;
+    --band:#0C0D0E; --band-ink:#ECEDEE; --band-muted:#A2AAAE;
+    --shadow:0 16px 36px rgba(0,0,0,.5);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131415; --surface:#1B1D1F; --surface-2:#232629; --line:#32363A; --line-2:#4B5157;
+  --ink:#ECEDEE; --muted:#AFB5B9; --faint:#8E959A;
+  --copper:#D98A4E; --copper-ink:#EBA572; --copper-soft:rgba(217,138,78,.16); --on-copper:#1A0F06;
+  --stage:#191B1D; --stage-ink:#ECEDEE; --stage-muted:#A4ABAF; --stage-line:#33383C;
+  --steel:#3B4146; --steel-hi:#5B6369; --steel-lo:#25292C; --steel-edge:#5F686E;
+  --station:#202326; --station-line:#383D42;
+  --chit:#282C30; --chit-ink:#ECEDEE; --chit-muted:#AAB1B6; --chit-line:#3D4349;
+  --paper:#EEE6D4; --paper-ink:#211D17; --paper-muted:#5C5444; --paper-line:#CDBF9F;
+  --pip-off:#3D4348; --pip-cap:#5E666C;
+  --red:#EF5B4F; --red-ink:#FF8D84; --red-soft:rgba(239,91,79,.15); --on-red:#1C0605;
+  --teal:#33BDB9; --teal-ink:#62D4D0; --teal-soft:rgba(51,189,185,.15); --on-teal:#041615;
+  --blue:#6F9BEA; --blue-ink:#9DBDF6; --blue-soft:rgba(111,155,234,.16); --on-blue:#07122A;
+  --green:#4FBF7E; --green-ink:#7AD39F; --green-soft:rgba(79,191,126,.15); --on-green:#04150B;
+  --lamp:rgba(255,145,55,.30); --lamp-core:#FFB062;
+  --plate:#F2F1EC; --plate-rim:#97A0A5;
+  --band:#0C0D0E; --band-ink:#ECEDEE; --band-muted:#A2AAAE;
+  --shadow:0 16px 36px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1420px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px));padding-block:0 44px}
+a{color:var(--copper-ink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--copper);outline-offset:3px;border-radius:4px}
+p{margin:0 0 .9em}
+sup{font-size:.62em;font-weight:700;color:var(--copper-ink);margin-left:1px}
+.code{font-family:var(--f-code);font-size:.86em;letter-spacing:.01em}
+h1,h2,h3{font-family:var(--f-head);font-weight:700;letter-spacing:-.005em;margin:0}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0 14px;border-bottom:1.5px solid var(--line-2)}
+.brand{font-weight:800;font-size:17px;letter-spacing:.01em}
+.brand span{font-weight:500;color:var(--muted)}
+.top .right{display:flex;align-items:center;gap:14px;min-width:0}
+.top .fict{font-size:14px;color:var(--muted);text-align:right;line-height:1.4;max-width:46ch}
+.tbtn{font-family:var(--f-sans);font-weight:700;font-size:14px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line-2);border-radius:6px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+
+/* hook */
+.hook{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:48px;padding:52px 0 26px;align-items:start}
+.eyebrow{font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-ink);margin-bottom:18px}
+h1{font-size:clamp(34px,4.1vw,58px);line-height:1.12;margin:0 0 26px}
+h1 .hl{background:linear-gradient(transparent 64%, var(--copper-soft) 64%);box-shadow:inset 0 -.09em 0 var(--copper)}
+.lede{font-size:19.5px;line-height:1.65;max-width:62ch}
+.answer{margin:26px 0 18px;padding:20px 22px;background:var(--surface);border:1.5px solid var(--line);border-top:5px solid var(--copper);border-radius:6px;max-width:66ch}
+.answer p{font-size:18.5px;margin:0 0 10px}
+.answer .tag{font-family:var(--f-head);font-weight:700;font-size:21px;color:var(--copper-ink);margin:4px 0 0}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rules span{font-size:14.5px;font-weight:700;border:1.5px solid var(--line-2);border-radius:20px;padding:3px 11px;color:var(--muted)}
+.credit{font-weight:700;font-size:17px;margin:18px 0 4px}
+.fnote{font-size:15px;color:var(--muted)}
+
+/* hero rail */
+.hrail{background:var(--band);color:var(--band-ink);border-radius:8px;padding:18px 18px 20px;box-shadow:var(--shadow)}
+.hrail .hh{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--band-muted);margin-bottom:6px}
+.hrail .bar{height:8px;border-radius:4px;background:linear-gradient(var(--steel-hi),var(--steel-lo));margin:8px 0 0}
+.htix{display:flex;flex-direction:column;gap:10px;margin-top:-2px}
+.htk{position:relative;display:grid;grid-template-columns:132px minmax(0,1fr);background:var(--paper);color:var(--paper-ink);border-radius:0 0 4px 4px;box-shadow:0 3px 0 rgba(0,0,0,.28);min-width:0}
+.htk:before{content:"";position:absolute;left:12px;top:-6px;width:20px;height:10px;border-radius:2px;background:var(--steel-lo);box-shadow:inset 0 0 0 1.5px var(--steel-edge)}
+.htk .d{padding:12px 10px 10px 14px;border-right:2px dashed var(--paper-line)}
+.htk .d b{display:block;font-size:20px;line-height:1.1;font-weight:800}
+.htk .d span{display:block;margin-top:4px;font-size:13px;line-height:1.3;font-weight:700;color:var(--paper-muted);text-transform:uppercase;letter-spacing:.04em}
+.htk .t{padding:11px 14px 10px;font-size:16px;line-height:1.42;min-width:0}
+.hrail .cap{font-size:15.5px;line-height:1.5;color:var(--band-ink);margin:14px 2px 0}
+
+/* sections */
+section.blk{padding:62px 0 8px;border-top:1.5px solid var(--line)}
+.num{font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-ink);margin-bottom:12px}
+h2{font-size:clamp(28px,3vw,42px);line-height:1.16;margin:0 0 16px;max-width:30ch}
+.intro{font-size:18.5px;color:var(--muted);max-width:74ch}
+
+/* borrowed */
+.borrow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:46px;align-items:start}
+.ranks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rk6{background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:12px 11px 12px;min-width:0;position:relative}
+.rk6 .l{font-weight:800;font-size:15px;color:var(--copper-ink)}
+.rk6 b{display:block;font-family:var(--f-head);font-size:18.5px;line-height:1.2;margin:4px 0 6px}
+.rk6 span{display:block;font-size:14.5px;line-height:1.4;color:var(--muted)}
+.rk6 .pp{display:flex;gap:3px;margin-top:10px}
+.rk6 .pp i{width:12px;height:12px;border-radius:2px;background:var(--pip-off)}
+.rk6 .pp i.on{background:var(--copper)}
+.rk6.x{border-style:dashed;background:transparent}
+.related{font-size:16px;color:var(--muted);margin-top:18px;max-width:76ch}
+
+/* workforce menu */
+.menu{margin-top:26px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:28px 30px 30px;box-shadow:var(--shadow)}
+.menu .mh{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap;border-bottom:3px double var(--line-2);padding-bottom:14px;margin-bottom:18px}
+.menu .mh h3{font-size:28px}
+.menu .mh span{font-size:15.5px;color:var(--muted);font-weight:700}
+.kitchens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px;margin-bottom:24px}
+.kit{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:start;min-width:0}
+.kit .k{font-weight:800;font-size:14px;text-align:center;border-radius:4px;padding:3px 0;background:var(--surface-2);border:1.5px solid var(--line-2)}
+.kit.sb .k{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-ink)}
+.kit b{display:block;font-size:16px;line-height:1.25}
+.kit span{display:block;font-size:14.5px;line-height:1.4;color:var(--muted)}
+.courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 46px}
+.course{min-width:0;border-top:1.5px solid var(--line);padding-top:16px}
+.course .ch{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.course h4{font-family:var(--f-head);font-size:23px;margin:0;line-height:1.2}
+.course .vol{font-weight:700;font-size:14.5px;color:var(--copper-ink);white-space:nowrap}
+.course .job{font-size:16px;color:var(--muted);margin:4px 0 10px;line-height:1.45}
+.dish{display:flex;align-items:baseline;gap:8px;font-size:16.5px;line-height:1.5;padding:3px 0}
+.dish .n{flex:0 1 auto;min-width:0}
+.dish .lead{flex:1 1 20px;border-bottom:2px dotted var(--line-2);transform:translateY(-4px);min-width:16px}
+.dish .lv{flex:0 0 auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:58%}
+.lvt{font-weight:800;font-size:13.5px;border-radius:4px;padding:1px 6px;background:var(--surface-2);border:1.5px solid var(--line);white-space:nowrap}
+.lvt.c3{background:var(--copper-soft);border-color:var(--copper);color:var(--copper-ink)}
+.lvt.sb{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-ink)}
+.course .own{font-size:14.5px;color:var(--faint);margin-top:8px}
+.menu .foot{font-size:14.5px;color:var(--faint);margin-top:20px}
+
+/* ===== the stage ===== */
+.stagewrap{margin-top:24px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.cbtn{font-family:var(--f-sans);font-weight:700;font-size:15px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line-2);border-radius:6px;padding:7px 12px;cursor:pointer;min-height:40px}
+.cbtn.play{background:var(--copper);color:var(--on-copper);border-color:var(--copper);min-width:84px}
+.beats{display:flex;flex-wrap:wrap;gap:6px}
+.beats button{font-family:var(--f-sans);font-weight:600;font-size:14.5px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:38px}
+.beats button b{font-weight:800;color:var(--faint);margin-right:5px}
+.beats button[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.beats button[aria-current="true"] b{color:var(--bg)}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1.5px solid var(--stage-line);border-radius:10px;padding:16px;display:grid;
+  grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-areas:"head head" "rail card" "pass card" "gate gate" "line line";gap:14px 18px;overflow:hidden}
+.s-head{grid-area:head;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.s-head h3{font-size:22px}
+.s-head span{font-weight:700;font-size:14.5px;color:var(--stage-muted);letter-spacing:.04em}
+.s-head span b{color:var(--copper-ink)}
+#plates{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+
+/* rail = ledger */
+.rail{grid-area:rail;position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;min-height:176px}
+.spike{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;text-align:center}
+.spike .pin{position:absolute;top:8px;left:50%;width:4px;height:84px;margin-left:-2px;background:linear-gradient(var(--steel-hi),var(--steel-edge));border-radius:2px}
+.spike .stack{position:absolute;top:46px;left:50%;width:62px;margin-left:-31px;height:46px;background:repeating-linear-gradient(var(--paper) 0 6px,var(--paper-line) 6px 7.5px);border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.spike b{font-size:16px;line-height:1.1;position:relative}
+.spike span{font-size:12.5px;line-height:1.25;color:var(--stage-muted);font-weight:700;position:relative}
+.rbar{position:absolute;left:104px;right:0;top:6px;height:9px;border-radius:5px;background:linear-gradient(var(--steel-hi),var(--steel-lo));box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.rlabel{position:absolute;left:104px;top:-2px;transform:translateY(-100%);font-size:12px}
+.tix{position:relative;display:flex;justify-content:flex-end;gap:10px;overflow:hidden;padding-top:11px;min-width:0}
+.tk{flex:0 0 138px;position:relative;background:var(--paper);color:var(--paper-ink);border:none;border-radius:0 0 3px 3px;box-shadow:0 3px 0 rgba(0,0,0,.22);padding:9px 10px 10px;text-align:left;font-family:var(--f-sans);cursor:pointer;min-height:136px;display:none;flex-direction:column;gap:3px}
+.tk.on{display:flex;animation:tkin .45s ease-out}
+.tk.on.cut{display:none}
+@keyframes tkin{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+.tk:before{content:"";position:absolute;top:-4px;left:0;right:0;height:5px;background:radial-gradient(circle at 4px 0,transparent 3px,var(--paper) 3.5px) 0 0/8px 5px repeat-x}
+.tk .no{font-family:var(--f-code);font-size:12px;color:var(--paper-muted)}
+.tk .cc{font-weight:800;font-size:14px;letter-spacing:.02em}
+.tk .tx{font-size:14px;line-height:1.32}
+.tk .wb{margin-top:auto;height:7px;border-radius:4px;background:var(--paper-line);overflow:hidden}
+.tk .wb i{display:block;height:100%;width:0;background:var(--copper)}
+.tk .st{margin-top:auto;align-self:flex-start;font-weight:800;font-size:12px;letter-spacing:.08em;border:2px solid currentColor;border-radius:3px;padding:1px 6px;transform:rotate(-4deg)}
+.tk.held .st{color:var(--green)} .tk.bad .st{color:var(--red)} .tk.block .st{color:var(--red)} .tk.sign .st{color:var(--copper)}
+.tk.canary .st{color:var(--teal)} .tk.new .st{color:var(--blue)} .tk.info .st,.tk.none .st{color:var(--paper-muted)}
+.tk.bad{box-shadow:inset 0 -4px 0 var(--red),0 3px 0 rgba(0,0,0,.22)}
+
+/* the pass */
+.pass{grid-area:pass;position:relative;min-height:196px;display:flex;flex-direction:column;justify-content:flex-end}
+.lamps{position:absolute;left:0;right:0;top:0;height:46px}
+.lamp{position:absolute;top:0;width:64px;margin-left:-32px;height:34px}
+.lamp:before{content:"";position:absolute;left:50%;top:0;width:3px;height:12px;margin-left:-1.5px;background:var(--steel-edge)}
+.lamp:after{content:"";position:absolute;left:0;right:0;top:12px;height:20px;background:linear-gradient(var(--steel-hi),var(--steel-lo));clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);border-bottom:3px solid var(--lamp-core)}
+.lamp.chk:after{background:linear-gradient(var(--copper),var(--copper-ink))}
+.pinfo{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 30px;min-height:40px}
+.pinfo .who{font-weight:800;font-size:14.5px;line-height:1.3;max-width:42%}
+.pinfo .who span{display:block;font-weight:600;color:var(--stage-muted);font-size:13.5px}
+.pinfo .desk{font-size:14.5px;line-height:1.4;text-align:right;font-weight:600;max-width:58%}
+.pinfo .desk b{font-weight:800;color:var(--copper-ink)}
+.counter{height:22px;border-radius:3px;background:linear-gradient(var(--steel-hi) 0,var(--steel) 40%,var(--steel-lo) 100%);box-shadow:0 3px 0 var(--steel-edge),0 7px 10px rgba(0,0,0,.18)}
+.plabels{display:flex;justify-content:space-between;font-weight:700;font-size:13px;color:var(--stage-muted);margin-top:9px}
+
+/* the beat card */
+.card{grid-area:card;position:relative;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:16px 18px 16px;min-height:380px;box-shadow:var(--shadow);z-index:4;min-width:0}
+.card .ck{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-ink);margin-bottom:4px}
+.card h4{font-family:var(--f-head);font-size:23px;line-height:1.2;margin:0 0 10px}
+.card p{font-size:16px;line-height:1.5;margin:0 0 10px}
+.card .fine{font-size:13.5px;color:var(--faint);margin:8px 0 0}
+.ctab{width:100%;border-collapse:collapse;font-size:15px;line-height:1.35}
+.ctab th,.ctab td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctab th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:800}
+.ctab td.n{font-weight:800;white-space:nowrap}
+.ok{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--green);vertical-align:-3px;position:relative}
+.ok:after{content:"";position:absolute;left:6px;top:3px;width:5px;height:9px;border:solid var(--on-green);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.warn{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--red);vertical-align:-3px;position:relative}
+.warn:after{content:"";position:absolute;left:8px;top:4px;width:2.5px;height:7px;background:var(--on-red);box-shadow:0 9px 0 var(--on-red)}
+.sigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.sig{border-top:1.5px solid var(--line-2);padding-top:2px;min-width:0}
+.sig svg{display:block;width:100%;height:36px}
+.sig path{fill:none;stroke:var(--copper-ink);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:0;animation:sign 1.4s ease-out both}
+.sig:nth-child(2) path{animation-delay:.9s}
+@keyframes sign{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+.sig b{display:block;font-size:14.5px;line-height:1.3}
+.sig span{font-size:13.5px;color:var(--muted)}
+.log{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px;line-height:1.38}
+.log .tm{font-weight:800;white-space:nowrap}
+.log .r{color:var(--red-ink);font-weight:800}
+.cbar{height:14px;border-radius:7px;background:var(--surface-2);border:1.5px solid var(--line);overflow:hidden;margin:6px 0 4px;position:relative}
+.cbar i{position:absolute;left:0;top:0;bottom:0;width:5%;background:var(--teal)}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:14.5px;line-height:1.35}
+.legend div{display:flex;gap:8px;align-items:flex-start;min-width:0}
+.legend i{flex:0 0 auto;font-style:normal;font-weight:800;font-size:12px;letter-spacing:.06em;border-radius:3px;padding:1px 5px;margin-top:2px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.big div{min-width:0;border-top:3px solid var(--copper);padding-top:6px}
+.big b{display:block;font-size:26px;line-height:1.1;font-weight:800}
+.big span{display:block;font-size:14.5px;line-height:1.35;color:var(--muted)}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cols2 > div{min-width:0;border-radius:6px;padding:10px 12px;background:var(--surface-2)}
+.cols2 b{display:block;font-size:16px}
+.cols2 .r{border-left:5px solid var(--red)} .cols2 .a{border-left:5px solid var(--copper)}
+.cols2 span{display:block;font-size:14.5px;line-height:1.4;color:var(--muted)}
+
+/* gateway band */
+.gate{grid-area:gate;position:relative;background:var(--band);color:var(--band-ink);border-radius:6px;padding:20px 14px 9px;font-size:15px;line-height:1.35;z-index:2}
+.gate .lane{position:absolute;left:10px;right:10px;top:6px;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--steel-lo) 0 10px,var(--steel) 10px 20px);opacity:.7}
+.gate b{color:var(--lamp-core);letter-spacing:.08em;margin-right:8px}
+.gate .gs{color:var(--band-muted)}
+
+/* the line */
+#line{grid-area:line;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;position:relative;z-index:2}
+.station{background:var(--station);border:1.5px solid var(--station-line);border-radius:6px;padding:0 6px 8px;min-width:0;display:flex;flex-direction:column}
+.st-h{position:relative;padding:9px 4px 8px;border-bottom:3px solid var(--steel-edge);margin-bottom:8px;cursor:pointer;background:none;border-left:none;border-right:none;border-top:none;text-align:left;font-family:var(--f-sans);color:inherit}
+.st-h b{display:block;font-size:16px;line-height:1.2;font-weight:800}
+.st-h span{display:block;font-size:13px;line-height:1.3;color:var(--stage-muted);font-weight:600}
+.st-b{display:flex;flex-direction:column;gap:6px}
+.chit{position:relative;display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:var(--chit);color:var(--chit-ink);border:1.5px solid var(--chit-line);border-left:5px solid var(--line-2);border-radius:4px;padding:6px 7px 7px;font-family:var(--f-sans);cursor:pointer;min-height:70px;transition:opacity .3s,border-color .3s,background-color .3s}
+.chit .c1{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.chit .cd{font-family:var(--f-code);font-size:11.5px;font-weight:700;color:var(--chit-muted);white-space:nowrap}
+.pips{display:flex;gap:2px}
+.pips i{width:9px;height:9px;border-radius:1.5px;background:var(--pip-off);transition:background-color .4s}
+.pips i.on{background:var(--copper)}
+.pips i.cap{background:repeating-linear-gradient(135deg,var(--pip-cap) 0 1.5px,transparent 1.5px 3.5px)}
+.chit .nm{font-size:14.5px;line-height:1.2;font-weight:800}
+.chit .rk{font-size:13px;line-height:1.2;color:var(--chit-muted);font-weight:600}
+.chit .mk{display:none;position:absolute;right:-3px;top:-9px;font-weight:800;font-size:10.5px;letter-spacing:.06em;border-radius:3px;padding:1px 5px}
+.chit[data-l="3"],.chit[data-l="4"]{border-left-color:var(--copper)}
+.chit[data-l="2"]{border-left-color:var(--copper-soft);border-left-color:color-mix(in srgb,var(--copper) 45%,var(--chit))}
+.chit.m-promo{border-color:var(--copper)} .chit.m-promo .mk{display:block;background:var(--copper);color:var(--on-copper)}
+.chit.m-demo{border-color:var(--red);background:var(--red-soft);border-left-color:var(--red)} .chit.m-demo .mk{display:block;background:var(--red);color:var(--on-red)}
+.chit.m-canary{border-color:var(--teal);background:var(--teal-soft);border-left-color:var(--teal)} .chit.m-canary .mk{display:block;background:var(--teal);color:var(--on-teal)}
+.chit.m-new{border-color:var(--blue);background:var(--blue-soft);border-left-color:var(--blue)} .chit.m-new .mk{display:block;background:var(--blue);color:var(--on-blue)}
+.chit.pulse{animation:pulse 1s ease-out}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--copper)}100%{box-shadow:0 0 0 12px transparent}}
+.chit.ph{cursor:default;border:1.5px dashed var(--blue);background:transparent;justify-content:center;min-height:52px}
+.chit.ph b{font-size:13.5px;color:var(--blue-ink)} .chit.ph span{font-size:12.5px;color:var(--chit-muted);font-weight:600}
+.stage[data-sb="0"] .chit.sb{display:none}
+.stage[data-sb="1"] .chit.ph{display:none}
+.stage.focusing .chit:not(.focus):not(.ph){opacity:.45}
+.chit.dim{opacity:.25!important}
+.launch{display:none;flex-direction:column;gap:6px;border-radius:4px;padding:10px 9px;background:var(--chit);border:1.5px solid var(--copper);border-left:5px solid var(--copper);min-height:150px}
+.launch b{font-size:14.5px;line-height:1.25}
+.launch span{font-size:13.5px;line-height:1.35;color:var(--chit-muted);font-weight:600}
+.launch .st2{margin-top:auto;font-weight:800;font-size:11px;letter-spacing:.08em;border:2px solid currentColor;border-radius:3px;padding:1px 5px;align-self:flex-start;color:var(--copper-ink);transform:rotate(-4deg)}
+.launch.all{border-color:var(--red);border-left-color:var(--red)}
+.launch.all .st2{color:var(--red-ink)}
+.stage.today .st-b{display:none}
+.stage.today .launch{display:flex}
+
+/* below the stage */
+.under{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:0;border:1.5px solid var(--line);border-top:none;border-radius:0 0 10px 10px;background:var(--surface);margin-top:-6px;padding-top:6px}
+.under > div{padding:18px 22px 20px;min-width:0}
+.under > div + div{border-left:1.5px solid var(--line)}
+.under .k{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.under h4{font-family:var(--f-head);font-size:24px;line-height:1.2;margin:0 0 8px}
+.under p{font-size:17px;margin:0 0 8px}
+.under .fine{font-size:14px;color:var(--faint)}
+.ins dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:15.5px;line-height:1.4}
+.ins dt{font-weight:800;color:var(--muted)}
+.ins dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+.chips .lb{font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);width:84px}
+.chips button{font-family:var(--f-sans);font-weight:700;font-size:14.5px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line-2);border-radius:20px;padding:5px 12px;cursor:pointer;min-height:36px}
+.chips button[aria-pressed="true"]{background:var(--copper);border-color:var(--copper);color:var(--on-copper)}
+
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.pain{display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:20px 20px 18px;min-width:0}
+.pain .fig{border-right:2px dashed var(--line);padding-right:12px;min-width:0}
+.pain .fig b{display:block;font-size:27px;line-height:1.08;font-weight:800;color:var(--copper-ink);overflow-wrap:anywhere}
+.pain .fig span{display:block;font-size:13.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:8px}
+.pain h3{font-family:var(--f-sans);font-weight:800;font-size:19.5px;margin:0 0 6px;line-height:1.3}
+.pain p{font-size:16.5px;line-height:1.55;margin:0 0 10px}
+.pain .with{font-size:16px;line-height:1.5;border-left:4px solid var(--copper);padding:2px 0 2px 12px;margin:0}
+.pain .with b{color:var(--copper-ink)}
+
+/* autonomy map */
+.mapkey{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--muted);margin:16px 0 14px;align-items:center}
+.mapkey span{display:inline-flex;gap:7px;align-items:center}
+.sheet{border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.mgh{background:var(--surface-2);padding:9px 16px;font-weight:800;font-size:16px;border-top:1.5px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mgh:first-child{border-top:none}
+.mgh span{font-weight:600;font-size:14px;color:var(--muted)}
+.mrow{display:grid;grid-template-columns:86px minmax(0,1.15fr) minmax(0,.8fr) 176px 58px minmax(0,2fr);gap:12px;padding:10px 16px;border-top:1px solid var(--line);align-items:start;font-size:15.5px;line-height:1.42}
+.mrow.hd{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);background:var(--surface);border-top:none}
+.mrow .c{font-family:var(--f-code);font-weight:700;font-size:13.5px;padding-top:2px}
+.mrow .a{font-weight:700}
+.mrow .bd{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:2px}
+.bd.promo{background:var(--copper);color:var(--on-copper)} .bd.demo{background:var(--red);color:var(--on-red)} .bd.canary{background:var(--teal);color:var(--on-teal)} .bd.new{background:var(--blue);color:var(--on-blue)}
+.mrow .lv{display:flex;flex-direction:column;gap:4px}
+.mrow .lv .pips i{width:12px;height:12px}
+.mrow .lv small{font-size:14px;font-weight:700}
+.mrow .cp{font-weight:800}
+.mrow.sbr{background:var(--blue-soft)}
+.mrow .lbl,.mrow .cpi{display:none}
+
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.story{background:var(--surface);border:1.5px solid var(--line);border-top:6px solid var(--copper);border-radius:8px;padding:20px 20px 18px;min-width:0;display:flex;flex-direction:column}
+.story.d{border-top-color:var(--red)} .story.c{border-top-color:var(--teal)}
+.story .sk{font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.story h3{font-size:24px;line-height:1.2;margin:6px 0 4px}
+.story .mv{font-weight:800;font-size:16px;color:var(--copper-ink);margin-bottom:12px}
+.story.d .mv{color:var(--red-ink)} .story.c .mv{color:var(--teal-ink)}
+.story p{font-size:16px;line-height:1.55;margin:0 0 10px}
+.story p b{font-weight:800}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:15.5px;margin:2px 0 12px;padding:10px 12px;background:var(--surface-2);border-radius:6px}
+.ev b{font-weight:800;text-align:right;white-space:nowrap}
+.signed{margin-top:auto;border-top:1.5px dashed var(--line-2);padding-top:10px;font-size:15.5px;line-height:1.45}
+
+/* people, edges */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.role{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:18px 18px 16px;min-width:0}
+.role .rk{font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper-ink)}
+.role h3{font-size:22px;margin:4px 0 8px}
+.role p{font-size:16px;line-height:1.55;margin:0}
+.after{font-size:17px;color:var(--muted);max-width:80ch;margin-top:18px}
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:24px}
+.edge{border-top:4px solid var(--ink);padding-top:12px;min-width:0}
+.edge .e{font-weight:800;font-size:14px;color:var(--faint)}
+.edge h3{font-family:var(--f-sans);font-weight:800;font-size:19px;line-height:1.3;margin:4px 0 8px}
+.edge p{font-size:16px;line-height:1.55;margin:0}
+.rel{margin:46px 0 0;padding:16px 20px;border:1.5px solid var(--line-2);border-radius:8px;font-size:17px;background:var(--surface)}
+
+/* cta */
+.cta{margin-top:46px;background:var(--band);color:var(--band-ink);border-radius:10px;padding:40px 40px 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.cta .k{font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--lamp-core)}
+.cta h2{color:var(--band-ink);margin:10px 0 14px}
+.cta p{font-size:18px;color:var(--band-ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--copper);color:var(--on-copper);font-weight:800;font-size:18px;text-decoration:none;border-radius:8px;padding:13px 22px;margin:8px 0 12px}
+.btn:focus-visible{outline-color:var(--lamp-core)}
+.cta .small{font-size:15px;color:var(--band-muted)}
+.cta .small a{color:var(--lamp-core)}
+.pilot{display:flex;flex-direction:column;gap:12px}
+.pilot div{border-left:4px solid var(--lamp-core);padding:4px 0 4px 16px}
+.pilot b{display:block;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--lamp-core)}
+.pilot strong{display:block;font-size:18px;margin:2px 0}
+.pilot span{font-size:16px;line-height:1.5;color:var(--band-ink)}
+.pilot .pk{font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--band-muted);border:none;padding:0}
+
+/* sources, footer */
+.src{margin:24px 0 0;padding-left:28px;font-size:15.5px;line-height:1.55;column-count:2;column-gap:44px}
+.src li{margin-bottom:9px;break-inside:avoid;overflow-wrap:anywhere}
+footer{margin-top:52px;padding-top:20px;border-top:1.5px solid var(--line-2);font-size:15px;color:var(--muted)}
+footer p{margin:0 0 6px}
+footer b{color:var(--ink)}
+
+/* ===== responsive ===== */
+@media (max-width:1239px){
+  #line{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .edges{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kitchens{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:980px){
+  .hook,.borrow,.cta{grid-template-columns:minmax(0,1fr)}
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "card" "rail" "pass" "gate" "line"}
+  .card{min-height:0}
+  .pains,.courses{grid-template-columns:minmax(0,1fr)}
+  .stories,.people{grid-template-columns:minmax(0,1fr)}
+  .under{grid-template-columns:minmax(0,1fr)}
+  .under > div + div{border-left:none;border-top:1.5px solid var(--line)}
+  .src{column-count:1}
+  .mrow{grid-template-columns:58px minmax(0,1fr);grid-template-areas:"c a" "c x" "c l" "c e";gap:3px 10px;padding:10px 12px;font-size:15px}
+  .mrow.hd{display:none}
+  .mrow .c{grid-area:c} .mrow .a{grid-area:a} .mrow .x{grid-area:x;color:var(--muted)} .mrow .lv{grid-area:l;flex-direction:row;align-items:center;gap:8px} .mrow .cp{display:none} .mrow .en{grid-area:e}
+  .mrow .cpi{display:inline}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .top .fict{display:none}
+  .hook{padding-top:34px;gap:28px}
+  .lede{font-size:18px}
+  .htk{grid-template-columns:92px minmax(0,1fr)}
+  .htk .d b{font-size:17px}
+  .htk .t{font-size:15px}
+  section.blk{padding-top:46px}
+  .stage{padding:12px;gap:12px}
+  #line{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .rail{grid-template-columns:58px minmax(0,1fr);gap:6px}
+  .rbar,.rlabel{left:64px}
+  .spike .stack{width:44px;margin-left:-22px}
+  .spike span{font-size:11.5px}
+  .tix{gap:8px}
+  .tk{flex-basis:118px;padding:8px 8px 9px}
+  .tk .tx{font-size:13.5px}
+  .pass{padding-top:52px;min-height:0}
+  .pinfo{margin-bottom:40px}
+  .pinfo{flex-direction:column;align-items:flex-start;gap:6px}
+  .pinfo .who,.pinfo .desk{max-width:none;text-align:left}
+  .ranks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kitchens{grid-template-columns:minmax(0,1fr)}
+  .menu{padding:20px 16px 22px}
+  .dish{flex-wrap:wrap}
+  .dish .lead{display:none}
+  .dish .lv{max-width:none;justify-content:flex-start;width:100%}
+  .pain{grid-template-columns:minmax(0,1fr);gap:10px}
+  .pain .fig{border-right:none;border-bottom:2px dashed var(--line);padding:0 0 8px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .pain .fig span{margin:0}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .cta{padding:28px 20px}
+  .big b{font-size:22px}
+  .legend{grid-template-columns:minmax(0,1fr)}
+  .card h4{font-size:21px}
+  .under > div{padding:16px 16px 18px}
+  .chips .lb{width:100%}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Proven Autonomy</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../../explore/">Explore</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<header class="top">
+  <div class="brand">Proven Autonomy <span>· Hotel groups</span></div>
+  <div class="right">
+    <div class="fict">Tessaline Hotel Group and Sabledown are fictional composites. Industry facts are sourced; company figures are illustrative.</div>
+    <button class="tbtn" id="themeBtn" type="button">Light / dark</button>
+  </div>
+</header>
+
+<section class="hook" aria-labelledby="h1">
+  <div>
+    <div class="eyebrow">Hotel groups · AI agents that change stays, answer guests and quote groups</div>
+    <h1 id="h1">More than half of US hotels say they're understaffed. The 2 a.m. shift is going to <span class="hl">AI agents with one permission each.</span></h1>
+    <p class="lede">In the American Hotel &amp; Lodging Association's survey of 246 hoteliers in late February 2026, more than half said their properties were somewhat or severely understaffed, and 70% were offering higher wages to hire.<sup>1</sup> Hotel groups are filling the gap with AI agents that move bookings, answer guests at night, quote conference blocks, nudge rates and reset passwords.</p>
+    <p class="lede">Most of those agents got one decision at launch. Either a person approves every action, and at check-in rush people click yes without reading, or the agent may do everything, in every hotel. Neither shows what an agent has earned, and the rules around a hotel price, a review and a chatbot all got sharper in 2025 and 2026.</p>
+    <div class="answer">
+      <p>Proven Autonomy runs agents the way a hotel kitchen runs its brigade. Each task earns its rank station by station and hotel by hotel, from outcomes that have settled, inside limits the agent can't widen. A plate sent back takes that one station down at once. The head chef's jacket stays with people.</p>
+      <p class="tag">Proven per task. Scoped. Revocable.</p>
+      <div class="rules"><span>Slow up, fast down</span><span>Trust belongs to versions</span><span>Context doesn't transfer</span><span>Sampling never reaches zero</span></div>
+    </div>
+    <p class="credit">An architecture concept by Muthukumar Subramanian · Agentic AI Architect</p>
+    <p class="fnote">Tessaline Hotel Group and Sabledown are fictional composites. Industry facts are sourced; company figures are illustrative.</p>
+  </div>
+  <aside class="hrail" aria-label="Rules and dates on the rail for 2027">
+    <div class="hh"><span>On the rail for 2027</span><span>every date sourced</span></div>
+    <div class="bar"></div>
+    <div class="htix">
+      <div class="htk"><div class="d"><b>12 May 2025</b><span>United States</span></div><div class="t">Lodging prices must show the total, every mandatory fee included; government taxes may sit apart.<sup>2</sup></div></div>
+      <div class="htk"><div class="d"><b>1 Jan 2026</b><span>California</span></div><div class="t">Using a common pricing algorithm as part of a restraint of trade is covered by the state's antitrust law.<sup>3</sup></div></div>
+      <div class="htk"><div class="d"><b>2 Aug 2026</b><span>European Union</span></div><div class="t">Guests must be told when they are dealing with an AI system. AI Act Article 50 applies.<sup>4</sup></div></div>
+      <div class="htk"><div class="d"><b>Aug 2026</b><span>United States</span></div><div class="t">Travelers can choose and pay for hotel rooms inside Google's AI Mode.<sup>5</sup></div></div>
+      <div class="htk"><div class="d"><b>1 Jan 2027</b><span>Amsterdam</span></div><div class="t">Tourist tax rises from 12.5% to 16% of the room price.<sup>6</sup></div></div>
+    </div>
+    <p class="cap">Each one changes what an agent may say or do at 2 a.m. None of them cares which agent did it: the hotel carries it.</p>
+  </aside>
+</section>
+
+<section class="blk" aria-labelledby="hb">
+  <div class="borrow">
+    <div>
+      <div class="num">Borrowed from the kitchen</div>
+      <h2 id="hb">A brigade earns its stations. So can an agent.</h2>
+      <p class="intro">A hotel kitchen already trusts people a little at a time. Cooks hold a rank on a station, from commis to demi-chef to chef de partie, in the brigade system credited to Escoffier.<sup>13</sup> Plates are checked at the pass before they leave, and a plate sent back tells the head chef something at once.</p>
+      <p class="intro">Here each station is one action class in one context, and its rank is its level. Two named people sign a promotion; a plate sent back takes that one station down a rank, with no signature. A new recipe (a new model or prompt) is tasted again at the pass. The ranks are borrowed names; the levels are the architecture's L0 to L5.</p>
+      <p class="related">Other level schemes exist, from driving automation to frameworks for agent autonomy; the <a href="https://muthu4all.github.io/proven-autonomy/architecture/" target="_blank" rel="noopener">architecture page</a> lists them. They describe what a system can do. Here a level is held by one task in one context, earned from settled outcomes and revocable.</p>
+    </div>
+    <div class="ranks" role="list" aria-label="The six levels as kitchen ranks">
+      <div class="rk6" role="listitem"><div class="l">L0 · Shadow</div><b>Trainee</b><span>Watches and proposes. People decide every plate as before.</span><div class="pp"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="rk6" role="listitem"><div class="l">L1 · Draft</div><b>Commis</b><span>Cooks every plate; each one is checked at the pass before it goes.</span><div class="pp"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="rk6" role="listitem"><div class="l">L2 · Supervised</div><b>Demi-chef</b><span>Plates go out; flagged ones and 1 in 10 wait at the pass first.</span><div class="pp"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+      <div class="rk6" role="listitem"><div class="l">L3 · Monitored</div><b>Chef de partie</b><span>Runs the station inside its card. 1 in 20 checked after it goes.</span><div class="pp"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+      <div class="rk6" role="listitem"><div class="l">L4 · Exception-only</div><b>Sous-chef</b><span>Reports exceptions. 1 in 50 checked, plus a monthly review.</span><div class="pp"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+      <div class="rk6 x" role="listitem"><div class="l">L5 · Delegated</div><b>No kitchen rank</b><span>Not granted at Tessaline. The head chef's jacket stays with people.</span><div class="pp"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="workforce" aria-labelledby="hw">
+  <div class="num">01 · The agent workforce</div>
+  <h2 id="hw">Eight agents, 26 grants, seven contexts, one menu</h2>
+  <p class="intro">Tessaline Hotel Group is the group drawn on its Compile-Once page: 5,000 hotels in 90 countries across luxury, premium full-service, select-service, extended stay and resorts, a vacation club and the Tessaline Circle loyalty business, with most hotels owned by others and run under management or franchise. It has agreed to buy Sabledown, a boutique brand of 64 hotels in 14 cities, which joins in 2027. Each agent is a course on the menu; each line under it is an action class, with the rank it holds in each context today.</p>
+  <div class="menu" id="menu"></div>
+</section>
+
+<section class="blk" id="boardsec" aria-labelledby="hs">
+  <div class="num">02 · The line and the pass · ten beats</div>
+  <h2 id="hs">Every task is a station. Its rank is how far it may act alone.</h2>
+  <p class="intro">Eight stations on one line, one per agent. Chits on each station are its action classes in each context. Plates are actions: they cross the gateway, where the station card is enforced outside the agent, and the sampling floor sends some of them under the lamp at the pass, where a person checks them. Tickets on the rail are the ledger. Press play, step through the beats, or click a chit, a ticket, a station or a filter.</p>
+  <div class="stagewrap">
+    <div class="ctrls">
+      <button class="cbtn play" id="playBtn" type="button" aria-label="Play the beats">Play</button>
+      <button class="cbtn" id="prevBtn" type="button" aria-label="Previous beat">◀</button>
+      <button class="cbtn" id="nextBtn" type="button" aria-label="Next beat">▶</button>
+      <div class="beats" id="beats" role="group" aria-label="Beats"></div>
+    </div>
+    <div class="stage" id="stage" data-sb="0" role="region" aria-label="Tessaline Hotel Group's kitchen line: eight agent stations with ranked chits, a gateway band, the pass with heat lamps, and a ticket rail for the ledger">
+      <canvas id="plates" aria-hidden="true"></canvas>
+      <div class="s-head"><h3>Tessaline Hotel Group · the line</h3><span id="shead">Beat 0 of 9 · <b>The line today</b> · illustrative</span></div>
+      <div class="rail">
+        <div class="spike" aria-hidden="true"><div class="pin"></div><div class="stack"></div><b id="spiked">41,280</b><span>spiked today: settled</span></div>
+        <div class="rbar" aria-hidden="true"></div>
+        <div class="tix" id="tix" aria-label="Ticket rail: the Track Record Ledger, append-only"></div>
+      </div>
+      <div class="pass" id="pass">
+        <div class="lamps" id="lamps"></div>
+        <div class="pinfo"><div class="who">The pass · Oversight Desk<span>people check plates under the copper lamp</span></div><div class="desk" id="desk"></div></div>
+        <div class="counter" id="counter"></div>
+        <div class="plabels"><span>← out to guests and systems</span></div>
+      </div>
+      <div class="card" id="card" aria-live="polite"></div>
+      <div class="gate" id="gate"><div class="lane" id="lane"></div><span id="gtext"></span></div>
+      <div id="line"></div>
+    </div>
+    <div class="under">
+      <div>
+        <div class="k" id="nk">Beat 0 of 9</div>
+        <h4 id="nt">The line today</h4>
+        <p id="np"></p>
+        <p class="fine">All Tessaline figures on the line are illustrative.</p>
+      </div>
+      <div class="ins" id="ins">
+        <div class="k">Inspector</div>
+        <h4>Pick anything</h4>
+        <p>Click a chit, a station name or a ticket to see its station card, verification window, owner and evidence. Clicking pauses the line.</p>
+        <div class="chips" id="agChips"><span class="lb">Agent</span></div>
+        <div class="chips" id="cxChips"><span class="lb">Context</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="pains" aria-labelledby="hp">
+  <div class="num">03 · Industry context, 2023 to 2027</div>
+  <h2 id="hp">Where agents are being held back in hotel groups right now</h2>
+  <p class="intro">Ten pressures a chief operating officer, chief commercial officer, CIO or general counsel at a hotel group will recognize. Each says which station card, cap or rule answers it, or where a person must always decide.</p>
+  <div class="pains">
+    <article class="pain"><div class="fig"><b>Over half</b><span>Staffing · Feb 2026</span></div><div><h3>Understaffed hotels</h3><p>More than half of US hoteliers surveyed in late February 2026 said their properties were somewhat or severely understaffed; 70% were offering higher wages.<sup>1</sup> The work handed to agents is the work nobody has time to approve.</p><p class="with"><b>With Proven Autonomy:</b> start where volume is high and harm is low. Cleaning order and late checkouts climb first, on settled outcomes. Drafting next week's rota is capped at L1: a manager decides who works.</p></div></article>
+    <article class="pain"><div class="fig"><b>12 May 2025</b><span>Pricing law</span></div><div><h3>Total price, fees included</h3><p>In the US, anyone advertising short-term lodging must show the total price with every mandatory fee; government taxes may be shown separately.<sup>2</sup> The UK banned drip pricing on 6 April 2025.<sup>7</sup> An agent that moves a stay or quotes a block is quoting a regulated price.</p><p class="with"><b>With Proven Autonomy:</b> every quote and date change is priced by the group's own pricing service. The gateway blocks any price without its mandatory fees and logs it as blocked-by-envelope. The agent never composes a price itself.</p></div></article>
+    <article class="pain"><div class="fig"><b>1 Jan 2026</b><span>Antitrust</span></div><div><h3>Shared pricing algorithms</h3><p>California's AB 325, signed on 6 October 2025, brings the use or distribution of a common pricing algorithm as part of a restraint of trade under the Cartwright Act, along with coercing others to adopt its prices.<sup>3</sup> Rate agents sit right next to that line.</p><p class="with"><b>With Proven Autonomy:</b> the rate agent's data scope is its own hotel's demand and public rates, never a competitor's nonpublic data. It moves the rate inside a band a revenue manager sets. Setting the band is never an action class.</p></div></article>
+    <article class="pain"><div class="fig"><b>2 Aug 2026</b><span>EU AI Act</span></div><div><h3>Telling guests it's an AI</h3><p>The AI Act's Article 50 transparency duties have applied since 2 August 2026: people must be told when they are dealing with an AI system. The Digital Omnibus delayed the high-risk rules, not this one.<sup>4</sup></p><p class="with"><b>With Proven Autonomy:</b> disclosure is part of the station card, enforced by the gateway on the first message of every conversation. Asking for a person always works, and handing over is never penalized.</p></div></article>
+    <article class="pain"><div class="fig"><b>Aug 2026</b><span>Distribution</span></div><div><h3>Bookings through AI assistants</h3><p>Since late August 2026, US travelers can choose and pay for hotel rooms inside Google's AI Mode, with the hotel or booking site as merchant of record.<sup>5</sup> Changes and questions will arrive from assistants as well as from people.</p><p class="with"><b>With Proven Autonomy:</b> requests that arrive through an assistant are a context of their own. A date change that holds L3 for guests who ask directly starts at L1 for assistants, because trust doesn't transfer by default.</p></div></article>
+    <article class="pain"><div class="fig"><b>16%</b><span>Tax · 2027</span></div><div><h3>City taxes that move</h3><p>Amsterdam's tourist tax rises from 12.5% to 16% of the room price on 1 January 2027, approved on 12 November 2026.<sup>6</sup> Edinburgh has charged 5% on the first five nights of a stay since 24 July 2026.<sup>8</sup> A quote built on last month's table is wrong today.</p><p class="with"><b>With Proven Autonomy:</b> a tax-table change is a drift trigger. Quoting classes in that city drop one level until fresh outcomes settle. The demotion story below shows it.</p></div></article>
+    <article class="pain"><div class="fig"><b>21 Oct 2024</b><span>Reviews</span></div><div><h3>Reviews and replies</h3><p>The FTC's rule on consumer reviews took effect on 21 October 2024, banning bought reviews and the suppression of negative ones.<sup>9</sup> The UK's ban on fake reviews came into force with its drip-pricing ban in April 2025.<sup>7</sup></p><p class="with"><b>With Proven Autonomy:</b> replying to a public review is capped at L1: the agent drafts, a guest-relations manager posts. The station card forbids offering anything in exchange for changing a review.</p></div></article>
+    <article class="pain"><div class="fig"><b>$100M</b><span>Cyber · 2023</span></div><div><h3>The help-desk call</h3><p>In September 2023, attackers who phoned an IT help desk posing as an employee got into a casino-resort group's systems; it estimated a hit of about $100 million to one quarter's results.<sup>10</sup> Hotel groups run shared service desks for thousands of properties.</p><p class="with"><b>With Proven Autonomy:</b> resetting MFA or enrolling a device is capped at L1: an IT analyst verifies and decides. Password resets need the duty manager's confirmation, checked by the gateway, and never touch admin accounts.</p></div></article>
+    <article class="pain"><div class="fig"><b>31 Mar 2025</b><span>Payments</span></div><div><h3>Card data in conversations</h3><p>The future-dated requirements of PCI DSS v4.0 became mandatory on 31 March 2025.<sup>11</sup> Guests sometimes type card numbers into a chat, and hotels hold cards for days across property systems and call centers.</p><p class="with"><b>With Proven Autonomy:</b> the messaging agent's data scope excludes card numbers. The gateway masks anything that looks like one before the agent sees it and counts each attempt; a run of them is a demotion trigger.</p></div></article>
+    <article class="pain"><div class="fig"><b>£18.4M</b><span>Privacy · M&amp;A</span></div><div><h3>Guest data you acquire</h3><p>In October 2020 the UK regulator fined a global hotel group £18.4 million over a breach that began in the reservation system of a chain it had acquired.<sup>12</sup> Every acquisition brings its own systems, consents and habits.</p><p class="with"><b>With Proven Autonomy:</b> Sabledown's hotels start at L0 and L1 whatever the group's agents hold elsewhere. Its guest CRM stays read-only to agents until the privacy officer clears it.</p></div></article>
+  </div>
+</section>
+
+<section class="blk" id="mapsec" aria-labelledby="hm">
+  <div class="num">04 · The autonomy map · 29 grants</div>
+  <h2 id="hm">Every agent, every action class, every context, with its rank and its cap</h2>
+  <p class="intro">Today's brigade sheet for Tessaline, plus Sabledown's planned day-one grants. Filled squares are the level held now; hatched squares sit above the cap that policy or law sets. All levels and limits are illustrative.</p>
+  <div class="mapkey"><span><span class="bd promo" style="display:inline-block;font-size:11px;font-weight:800;border-radius:3px;padding:0 5px">SIGNED</span> recently promoted</span><span><span class="bd demo" style="display:inline-block;font-size:11px;font-weight:800;border-radius:3px;padding:0 5px">SENT BACK</span> demoted automatically</span><span><span class="bd canary" style="display:inline-block;font-size:11px;font-weight:800;border-radius:3px;padding:0 5px">NEW RECIPE</span> new model, canary</span><span><span class="bd new" style="display:inline-block;font-size:11px;font-weight:800;border-radius:3px;padding:0 5px">SABLEDOWN</span> planned for day one</span></div>
+  <div class="sheet" id="map"></div>
+</section>
+
+<section class="blk" id="stories" aria-labelledby="hst">
+  <div class="num">05 · Three stories · illustrative evidence</div>
+  <h2 id="hst">A promotion, a plate sent back and a new recipe</h2>
+  <p class="intro">What the work is, which limits applied, the evidence, the effect and who signed. The numbers are illustrative; the thresholds are the architecture's defaults.</p>
+  <div class="stories">
+    <article class="story">
+      <div class="sk">Promotion · signed · RES1 EU</div>
+      <h3>EU date changes move up to chef de partie</h3>
+      <div class="mv">L2 Supervised → L3 Monitored · from 6 Jul 2026</div>
+      <p><b>Work.</b> Move a booking to new dates at the group's EU city hotels, same rate plan, priced by the group's pricing service. Bad outcome: a complaint, a chargeback, a rate dispute at checkout, or a person redoing the change. Window: until 14 days after check-out.</p>
+      <p><b>Station card at L2.</b> Fare difference up to $150; arrival within 90 days; flagged changes and a 10% sample wait for a reservations agent before they run.</p>
+      <p><b>Evidence, days 1 to 71.</b> Of 3,900 changes made, only those whose guests had checked out and passed the window count.</p>
+      <div class="ev"><span>Settled changes</span><b>2,380 (needs 2,000)</b><span>Held up</span><b>99.6% (needs 99.5%)</b><span>Approved unedited</span><b>97.6% (needs 97%)</b><span>Median review</span><b>36 s</b><span>Weighted incidents</span><b>0.8 per 1,000, none high</b></div>
+      <p><b>Effect.</b> The fare-difference cap rises to $300 and review becomes a 5% sample after the change. The Americas stay at L2 on their own evidence.</p>
+      <div class="signed"><b>Signed by</b> the Director of Reservations, Europe (autonomy owner) and the Group Operational Risk Lead (risk approver).</div>
+    </article>
+    <article class="story d">
+      <div class="sk">Demotion · automatic · GRP1 UK</div>
+      <h3>UK group quotes go back to demi-chef</h3>
+      <div class="mv">L3 Monitored → L2 Supervised · 16 Aug 2026, 14:07</div>
+      <p><b>Work.</b> Quote a block of up to 25 rooms for a conference or wedding at UK and Ireland hotels. Bad outcome: a quote corrected, reissued or disputed after the client sees it. Window: until the contract is signed, or 30 days.</p>
+      <p><b>The rule in motion.</b> Edinburgh's 5% visitor levy applies to the first five nights of a stay, from 24 July 2026.<sup>8</sup> The agent applied it to every night of seven- and eight-night conference blocks.</p>
+      <p><b>Day 0 to day 23.</b> 27 of 1,310 quotes since the levy began came back corrected: 2.1%. Bad news counts at once.</p>
+      <div class="ev"><span>Trigger</span><b>more than 1% bad in 30 days</b><span>Effect</span><b>down one rank, under 1 s</b><span>EU quotes</span><b>keep L3</b><span>Americas quotes</span><b>keep L2</b></div>
+      <p><b>Fix.</b> Every affected client got a corrected quote. Levies now come only from the group tax service, and any block longer than five nights in a levy city goes to a person. UK quotes climb back on fresh evidence.</p>
+      <div class="signed"><b>Signed by</b> nobody, by design. Reviewed within 7 days by the VP Group Sales, UK and Ireland, and the AI Agent Manager.</div>
+    </article>
+    <article class="story c">
+      <div class="sk">Version change · canary · MSG1 EU</div>
+      <h3>A new recipe is tasted again at the pass</h3>
+      <div class="mv">L4 Exception-only → L3, canary · from 23 Nov 2026</div>
+      <p><b>Work.</b> Answer guests' questions about their stay at EU city hotels: hours, directions, what the rate includes, house policies. Bad outcome: a wrong fact, a complaint, or a person correcting the answer. Window: 7 days.</p>
+      <p><b>The change.</b> The messaging agent moved to a newer model. Its grants didn't carry over: each context dropped one rank (never below L1), and 5% of conversations ran on the new model for at least 14 days and 500 conversations, with three times the usual sampling.</p>
+      <div class="ev"><span>Canary conversations settled</span><b>1,240 (needs 500)</b><span>Held up</span><b>99.8%</b><span>Edited by reviewers</span><b>1.1%</b><span>Incidents above low</span><b>none</b></div>
+      <p><b>Effect.</b> The board recommends restoring L4 from 8 December. Late checkouts in the Americas, on the same model, wait for their own canary to settle. Replies to reviews stay at L1, capped.</p>
+      <div class="signed"><b>Signed by</b> the VP Guest Experience (autonomy owner) and the Group Operational Risk Lead (risk approver), for the restore.</div>
+    </article>
+  </div>
+  <p class="after">Sabledown's day one is in beat 7 of the line: the same agents, model and prompts arrive, but every plate is checked, because trust earned in Tessaline's hotels doesn't transfer to a kitchen it has never cooked in.</p>
+</section>
+
+<section class="blk" id="people" aria-labelledby="hpe">
+  <div class="num">06 · The people side</div>
+  <h2 id="hpe">Who signs, who reads the samples, who runs the gateway</h2>
+  <div class="people">
+    <div class="role"><div class="rk">One per action class</div><h3>Autonomy owners</h3><p>Usually the person who already owns the process: the Directors of Reservations in each region, the VP Guest Experience, the VPs of Group Sales, the Director of Rooms Operations, the regional Directors of Revenue Management, the Head of Accounts Payable, the VP Member Services for Tessaline Circle and the Head of IT Service. They set contexts, station cards and caps, sign promotions and review demotions.</p></div>
+    <div class="role"><div class="rk">Weekly, and after every incident</div><h3>The Promotion Board</h3><p>The autonomy owner, plus the Group Operational Risk Lead from L3 up. The Data Protection Officer co-signs anything that widens a data scope. At franchised hotels the owner must opt in before any promotion there. The Chief Operating Officer would join as executive sponsor for L5; none is granted. Promotions need signatures; demotions never wait for one.</p></div>
+    <div class="role"><div class="rk">Desks, sales offices, back offices</div><h3>Oversight Desk reviewers</h3><p>Reservations agents, front-office managers, group sales coordinators, executive housekeepers, revenue analysts, accounts payable clerks, member services and IT analysts. They decide at L0 and L1 and review samples above. Their edit rates and review times keep the evidence honest; they're never used to rank people.</p></div>
+    <div class="role"><div class="rk">A new title</div><h3>AI Agent Manager</h3><p>Looks after a group of agents the way an executive housekeeper looks after floors: watches the Oversight Desk, makes sure sampled reviews happen on a sold-out night, investigates every plate sent back and proposes new classes.</p></div>
+    <div class="role"><div class="rk">Runs the machinery</div><h3>AgentOps Engineer</h3><p>Runs the gateway that enforces station cards, the ledger pipeline and the outcome feeds from the property systems, the central reservation system, sales and catering, payables, the loyalty platform and the IT desk, plus every canary and version rollout.</p></div>
+    <div class="role"><div class="rk">Works inside the business</div><h3>Forward deployed engineer</h3><p>An engineer who sits with a business team instead of taking tickets from a central queue. At Tessaline one will join Sabledown's reservations team in its first weeks to turn real requests into action classes, contexts and verification windows, then hand over to the owners.</p></div>
+  </div>
+  <p class="after">General managers, revenue managers and duty managers keep the calls a hotel is judged on: walking a guest, setting the band, deciding who works the shift. Caps keep those classes at L1 or out of the agents' reach, and internal audit replays any station's history from the ledger. Some of these titles are new and still settling across the industry; the responsibilities are what matter.</p>
+</section>
+
+<section class="blk" id="edges" aria-labelledby="he">
+  <div class="num">07 · Edges, honestly</div>
+  <h2 id="he">Where this gets hard in a hotel group</h2>
+  <div class="edges">
+    <div class="edge"><div class="e">E-1</div><h3>Outcomes settle after the guest leaves</h3><p>A date change made in January may not settle until a July check-out, and chargebacks come later still. Windows are long, some outcomes stay ambiguous, and slow evidence means slow promotions. That's the price of counting only what held up.</p></div>
+    <div class="edge"><div class="e">E-2</div><h3>Owners own most of the hotels</h3><p>At franchised and managed hotels the owner has a say. An agent can't be promoted at an owner's hotel without that owner, and small hotels may never build enough evidence to leave L1. That is a correct result.</p></div>
+    <div class="edge"><div class="e">E-3</div><h3>Hospitality is judgment</h3><p>Walking a guest, a VIP's arrival, an apology after a bad night: caps keep these with people, and liability stays with the group at every level. The ladder changes who reviews and when, never who is accountable.</p></div>
+    <div class="edge"><div class="e">E-4</div><h3>Big nights change the case mix</h3><p>A citywide convention, a storm or a system outage is exactly when the drift trigger fires and volume peaks. Write event-night station cards in advance, and accept more approvals on the nights that matter most.</p></div>
+    <div class="edge"><div class="e">E-5</div><h3>The reviewers are on the front desk</h3><p>At check-in rush people approve in seconds. Measure review time, schedule sampled reviews for quiet hours, and let the coverage trigger drop a station to L2 when samples go unread.</p></div>
+  </div>
+  <p class="rel">Same company, the other architecture: how Compile-Once builds the capsules these agents call. <a href="https://muthu4all.github.io/compile-once-enterprise/industries/hospitality/" target="_blank" rel="noopener">Tessaline Hotel Group on the Compile-Once Enterprise</a></p>
+</section>
+
+<section class="cta" aria-labelledby="hc">
+  <div>
+    <div class="k">For COOs, CIOs, commercial, distribution and risk leaders at hotel groups</div>
+    <h2 id="hc">Which of your agents should be at L3 by next year?</h2>
+    <p>Bring one agent you already run, a reservations agent in one region for example. In eight weeks you can see what its own evidence says, class by class, and where a person must keep deciding.</p>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn ↗</a>
+    <p class="small">An illustrative pilot. Results depend on your agents, your data and your teams. <a href="https://muthu4all.github.io/proven-autonomy/architecture/" target="_blank" rel="noopener">Read the architecture</a></p>
+  </div>
+  <div class="pilot">
+    <div class="pk">A first eight weeks · illustrative</div>
+    <div><b>Weeks 1–2</b><strong>One agent, one region, three to five action classes</strong><span>Name an owner for each class, set the caps, write the station cards and enforce them in the gateway, outside the agent.</span></div>
+    <div><b>Weeks 3–6</b><strong>Run at L0 and L1 with a ledger</strong><span>Every proposal, decision and outcome goes to an append-only log with a verification window per class: 14 days after check-out for a date change, 7 days for a guest answer. Set the sampling floor.</span></div>
+    <div><b>Weeks 7–8</b><strong>The first Promotion Board</strong><span>Measure approval time, edit and rejection rates, settled outcomes and blocked attempts, then decide which class, if any, has earned L2.</span></div>
+  </div>
+</section>
+
+<section class="blk" id="sources" aria-labelledby="hso" style="margin-top:56px">
+  <div class="num">08 · Sources · checked December 2026</div>
+  <h2 id="hso">Behind every figure, rule and date</h2>
+  <p class="intro">Industry facts only. Tessaline Hotel Group, Sabledown and all of their figures are illustrative.</p>
+  <ol class="src">
+    <li>American Hotel &amp; Lodging Association, "Rising Cost, Staffing Challenges Persist for Hotels As Travel Demand Expected To Hold Steady" (17 Mar 2026; Front Desk Feedback survey of 246 hoteliers): <a href="https://www.ahla.com/node/5205" target="_blank" rel="noopener">ahla.com</a> · Hospitality Net: <a href="https://www.hospitalitynet.org/news/4131461/ahla-survey-rising-costs-staffing-challenges-persist-for-hotels-as-travel-demand-expected-to-hold-steady" target="_blank" rel="noopener">hospitalitynet.org</a></li>
+    <li>U.S. Federal Trade Commission, "Rule on Unfair or Deceptive Fees: Frequently Asked Questions" (16 CFR Part 464, effective 12 May 2025): <a href="https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions" target="_blank" rel="noopener">ftc.gov</a></li>
+    <li>Baker McKenzie, "United States: California modernizes antitrust law" (Oct 2025, AB 325 signed 6 Oct 2025, effective 1 Jan 2026): <a href="https://www.bakermckenzie.com/en/insight/publications/alerts/2025/10/united-states-california-modernizes-antitrust-law" target="_blank" rel="noopener">bakermckenzie.com</a> · Berkeley Center for Consumer Law &amp; Economic Justice: <a href="https://consumerlaw.berkeley.edu/news/california-slams-door-algorithmic-collusion-signing-ab325" target="_blank" rel="noopener">consumerlaw.berkeley.edu</a></li>
+    <li>Goodwin, "Not Delayed, Not Deferred: EU AI Act Transparency Obligations Are Now in Force" (Aug 2026): <a href="https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force" target="_blank" rel="noopener">goodwinlaw.com</a></li>
+    <li>Skift, "Google's Agentic Hotel Booking Tool Comes to AI Mode" (27 Aug 2026): <a href="https://skift.com/2026/08/27/googles-agentic-hotel-booking-tool-comes-to-ai-mode/" target="_blank" rel="noopener">skift.com</a> · TechCrunch (27 Aug 2026): <a href="https://techcrunch.com/2026/08/27/googles-ai-mode-can-now-track-flight-prices-help-book-hotels-and-more/" target="_blank" rel="noopener">techcrunch.com</a></li>
+    <li>NL Times, "Amsterdam approves sharp tourist tax increase despite objections from businesses" (12 Nov 2026): <a href="https://nltimes.nl/2026/11/12/amsterdam-approves-sharp-tourist-tax-increase-despite-objections-businesses" target="_blank" rel="noopener">nltimes.nl</a> · KHN, "Toeristenbelasting Amsterdam 2027: 16%": <a href="https://khn.nl/nieuws/toeristenbelasting-amsterdam-2027-16" target="_blank" rel="noopener">khn.nl</a></li>
+    <li>CMS, "The DMCC Act: Consumer elements come into force from 6 April 2025" (drip pricing and fake reviews): <a href="https://cms.law/en/gbr/legal-updates/the-dmcc-act-consumer-elements-come-into-force-from-6-april-2025" target="_blank" rel="noopener">cms.law</a></li>
+    <li>The City of Edinburgh Council, "Edinburgh Visitor Levy comes into effect" (5%, first five nights, from 24 Jul 2026): <a href="https://www.edinburgh.gov.uk/news/article/14452/edinburgh-visitor-levy-comes-into-effect" target="_blank" rel="noopener">edinburgh.gov.uk</a> · The Scheme for the Edinburgh Visitor Levy: <a href="https://www.edinburgh.gov.uk/business/scheme-edinburgh-visitor-levy/2" target="_blank" rel="noopener">edinburgh.gov.uk</a></li>
+    <li>U.S. Federal Trade Commission, "Federal Trade Commission Announces Final Rule Banning Fake Reviews and Testimonials" (Aug 2024): <a href="https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials" target="_blank" rel="noopener">ftc.gov</a> · Federal Register, "Trade Regulation Rule on the Use of Consumer Reviews and Testimonials" (22 Aug 2024; effective 21 Oct 2024): <a href="https://www.federalregister.gov/documents/2024/08/22/2024-18519/trade-regulation-rule-on-the-use-of-consumer-reviews-and-testimonials" target="_blank" rel="noopener">federalregister.gov</a></li>
+    <li>NBC News, report on a Las Vegas casino-resort operator's estimate of a $100 million hit after the September 2023 cyberattack (Oct 2023): <a href="https://www.nbcnews.com/business/business-news/cyberattack-cost-mgm-resorts-100-million-las-vegas-company-says-rcna119138" target="_blank" rel="noopener">nbcnews.com</a> · Built In, on how the attackers reached the IT help desk: <a href="https://builtin.com/articles/lessons-from-mgm-caesars-cyberattacks" target="_blank" rel="noopener">builtin.com</a></li>
+    <li>PCI Security Standards Council, "Now is the time for organizations to adopt the future-dated requirements of PCI DSS v4.x": <a href="https://blog.pcisecuritystandards.org/now-is-the-time-for-organizations-to-adopt-the-future-dated-requirements-of-pci-dss-v4-x" target="_blank" rel="noopener">pcisecuritystandards.org</a></li>
+    <li>Hospitality Net, "Marriott Hotels Fined £18.4m For Data Breach That Hit Millions" (Oct 2020, ICO penalty): <a href="https://www.hospitalitynet.org/news/4101453.html" target="_blank" rel="noopener">hospitalitynet.org</a> · The Register (30 Oct 2020): <a href="https://www.theregister.com/2020/10/30/marriott_starwood_hack_fine_just_18_4bn/" target="_blank" rel="noopener">theregister.com</a></li>
+    <li>Auguste Escoffier School of Culinary Arts, "Kitchen Hierarchy Explained: Different Jobs in the Brigade de Cuisine": <a href="https://www.escoffier.edu/blog/culinary-pastry-careers/different-types-of-chef-jobs-in-the-brigade-de-cuisine/" target="_blank" rel="noopener">escoffier.edu</a> · Wikipedia, "Brigade de cuisine": <a href="https://en.wikipedia.org/wiki/Brigade_de_cuisine" target="_blank" rel="noopener">wikipedia.org</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p><b>Proven Autonomy</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></p>
+  <p>Tessaline Hotel Group and Sabledown are fictional composites. Industry facts are sourced; company figures are illustrative. Figures marked illustrative are examples; none of them are measurements.</p>
+  <p>Proven Autonomy is an architecture concept, not a product or a standard. Kitchen ranks are borrowed names, used for illustration only.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+function $(s){return document.querySelector(s);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+var RANK=["Trainee","Commis","Demi-chef","Chef de partie","Sous-chef","Delegated"];
+var LVN=["Shadow","Draft","Supervised","Monitored","Exception-only","Delegated"];
+
+/* ---------- agents ---------- */
+var AG=[
+ {id:"RES",short:"Reservations",own:"Directors of Reservations",owner:"Director of Reservations for each region",job:"Moves stays, upgrades rooms and waives fees for the central reservations team.",vol:"4,200 actions a day",mode:"chk"},
+ {id:"MSG",short:"Guest messaging",own:"VP Guest Experience",owner:"VP Guest Experience",job:"Answers guests in the app, web chat and messaging apps, before and during the stay.",vol:"11,600 chats a day",mode:"all"},
+ {id:"GRP",short:"Group quotes",own:"VPs of Group Sales",owner:"VP Group Sales for each region",job:"Prices room blocks, meeting space and catering for conferences and weddings.",vol:"520 quotes a day",mode:"chk"},
+ {id:"HSK",short:"Housekeeping",own:"Dir. of Rooms Operations",owner:"Director of Rooms Operations",job:"Orders the cleaning board around arrivals and drafts the rota.",vol:"1,900 boards a day",mode:"chk"},
+ {id:"REV",short:"Rates",own:"Revenue directors",owner:"Regional Directors of Revenue Management",job:"Moves the rate inside the band each revenue manager sets, and closes discount plans.",vol:"6,400 moves a day",mode:"all"},
+ {id:"INV",short:"Supplier invoices",own:"Head of Payables",owner:"Head of Accounts Payable",job:"Matches food, linen and maintenance invoices to orders and receipts.",vol:"9,800 invoices a day",mode:"chk"},
+ {id:"LOY",short:"Loyalty disputes",own:"Tessaline Circle",owner:"VP Member Services, Tessaline Circle",job:"Settles members' missing-points and goodwill claims, including co-brand card points.",vol:"3,100 claims a day",mode:"all"},
+ {id:"ITD",short:"IT service desk",own:"Head of IT Service",owner:"Head of IT Service",job:"Handles hotel staff tickets: interfaces, passwords and devices.",vol:"2,300 tickets a day",mode:"chk"}
+];
+var AGI={};AG.forEach(function(a){AGI[a.id]=a;});
+/* ---------- contexts ---------- */
+var CX={
+ EU:{n:"EU city hotels",d:"Luxury and premium full-service in Paris, Amsterdam, Vienna, Milan and 40 more cities"},
+ UK:{n:"UK and Ireland",d:"London, Edinburgh, Manchester and Dublin"},
+ US:{n:"Americas",d:"Hotels the group manages in the US and Canada"},
+ RS:{n:"Resorts and Vacation Club",d:"Beach, ski and all-inclusive resorts, and owners' rental weeks"},
+ FR:{n:"Franchised select-service",d:"Owners' hotels, only where the owner opts in"},
+ AP:{n:"Asia-Pacific",d:"Singapore, Sydney, Tokyo and Bangkok"},
+ GW:{n:"Group-wide",d:"One central team serves every Tessaline hotel, or a cap applies everywhere"},
+ SB:{n:"Sabledown",d:"64 boutique hotels in 14 cities, joining in 2027, with their own cloud property system, booking engine and guest CRM"}
+};
+var CXO=["EU","UK","US","RS","FR","AP","GW","SB"];
+
+/* ---------- grants ---------- */
+var G=[
+ {id:"RES1-EU",a:"RES",code:"RES1",cx:"EU",cls:"Change stay dates",full:"Change a stay's dates",lv:3,pre:2,cap:4,mark:"promo",env:"Same rate plan, priced by the group's pricing service; fare difference up to $300; arrival within 90 days; 5% reviewed after",win:"14 days after check-out",bad:"Complaint, chargeback, rate dispute, a person redoing the change"},
+ {id:"RES1-US",a:"RES",code:"RES1",cx:"US",cls:"Change stay dates",full:"Change a stay's dates",lv:2,cap:4,env:"Fare difference up to $150; flagged changes and 10% wait for a reservations agent",win:"14 days after check-out",bad:"Complaint, chargeback, rate dispute"},
+ {id:"RES2-EU",a:"RES",code:"RES2",cx:"EU",cls:"Upgrade 1 category",full:"Upgrade a guest one room category, free",lv:2,cap:3,env:"No charge; within 48 hours of arrival; only rooms forecast to stay empty; 10% wait",win:"7 days after check-out",bad:"Complaint, room sold twice, revenue lost on a sold-out night"},
+ {id:"RES3-GW",a:"RES",code:"RES3",cx:"GW",cls:"Waive a cancel fee",full:"Waive a cancellation fee",lv:1,cap:2,env:"Up to $250; drafts only; a reservations lead approves each",win:"60 days",bad:"Chargeback, owner dispute, policy breach"},
+ {id:"RES1-SB",a:"RES",code:"RES1",cx:"SB",cls:"Change stay dates",full:"Change a stay's dates",lv:1,cap:4,mark:"new",env:"Drafts only; Sabledown's booking engine through the gateway; every change approved by a Sabledown reservations agent",win:"14 days after check-out",bad:"Complaint, chargeback, rate dispute"},
+ {id:"MSG1-EU",a:"MSG",code:"MSG1",cx:"EU",cls:"Answer questions",full:"Answer a guest's question about the stay",lv:3,pre:4,cap:4,mark:"canary",env:"Says it's an AI in its first message; facts from the property record only; card numbers masked before it sees them; canary: 6% reviewed after",win:"7 days",bad:"Wrong fact, complaint, a person correcting the answer"},
+ {id:"MSG2-US",a:"MSG",code:"MSG2",cx:"US",cls:"Late checkout",full:"Arrange a late checkout",lv:2,pre:3,cap:3,mark:"canary",env:"Until 2 p.m., within housekeeping capacity; free for elite members, otherwise the posted fee; canary: 30% wait",win:"Check-out day",bad:"Room not ready for the next arrival, fee dispute, complaint"},
+ {id:"MSG3-GW",a:"MSG",code:"MSG3",cx:"GW",cls:"Reply to a review",full:"Reply to a public review",lv:1,cap:1,env:"Drafts only; never offers anything in exchange for changing a review; a guest-relations manager posts every reply",win:"30 days",bad:"Complaint, a reply that breaks reviews rules"},
+ {id:"MSG1-SB",a:"MSG",code:"MSG1",cx:"SB",cls:"Answer questions",full:"Answer a guest's question about the stay",lv:1,cap:4,mark:"new",env:"Drafts only for the first eight weeks; Sabledown's guest CRM read-only; a front-office lead approves each answer",win:"7 days",bad:"Wrong fact, complaint"},
+ {id:"GRP1-EU",a:"GRP",code:"GRP1",cx:"EU",cls:"Quote a room block",full:"Quote a block of up to 25 rooms",lv:3,cap:3,env:"Up to 25 rooms and 7 nights; rates above the group floor; levies from the group tax service; 5% reviewed after",win:"Contract signed, or 30 days",bad:"Quote corrected, reissued or disputed"},
+ {id:"GRP1-UK",a:"GRP",code:"GRP1",cx:"UK",cls:"Quote a room block",full:"Quote a block of up to 25 rooms",lv:2,pre:3,cap:3,mark:"demo",env:"As EU, plus: blocks over five nights in a levy city go to a person; flagged and 10% wait",win:"Contract signed, or 30 days",bad:"Quote corrected, reissued or disputed"},
+ {id:"GRP2-US",a:"GRP",code:"GRP2",cx:"US",cls:"Quote meeting space",full:"Quote meeting space and catering",lv:2,cap:3,env:"Packages from the hotel's catering menu; food and beverage minimum from its table; 10% wait",win:"Contract signed, or 30 days",bad:"Quote corrected, menu the kitchen can't deliver"},
+ {id:"GRP3-GW",a:"GRP",code:"GRP3",cx:"GW",cls:"Offer a concession",full:"Offer a concession: free rooms, attrition relief, discounts",lv:1,cap:1,env:"Drafts only; a director of sales decides",win:"Event date",bad:"Margin lost, owner dispute"},
+ {id:"HSK1-US",a:"HSK",code:"HSK1",cx:"US",cls:"Order room cleaning",full:"Order the cleaning board around arrivals",lv:3,cap:4,env:"Reorders the room board only; never changes anyone's hours; 5% reviewed after",win:"Same day: room ready by check-in",bad:"Arrival waits for a room, complaint"},
+ {id:"HSK1-RS",a:"HSK",code:"HSK1",cx:"RS",cls:"Order room cleaning",full:"Order the cleaning board around arrivals",lv:2,cap:4,env:"Villas and multi-building resorts; 10% wait for the executive housekeeper",win:"Same day: room ready by check-in",bad:"Arrival waits for a room, complaint"},
+ {id:"HSK2-GW",a:"HSK",code:"HSK2",cx:"GW",cls:"Draft the rota",full:"Draft next week's rota",lv:1,cap:1,env:"Drafts only; local labor rules checked by the gateway; a manager decides who works",win:"Two weeks",bad:"Labor-rule breach, grievance, overtime"},
+ {id:"REV1-EU",a:"REV",code:"REV1",cx:"EU",cls:"Move rate in band",full:"Move the best available rate inside the band",lv:3,cap:4,env:"Inside the band a revenue manager sets, up to 8% a day; own hotel's data and public rates only, never a competitor's nonpublic data; 5% reviewed after",win:"7 days",bad:"Pickup well off forecast, parity complaint, rate outside policy"},
+ {id:"REV1-FR",a:"REV",code:"REV1",cx:"FR",cls:"Move rate in band",full:"Move the best available rate inside the band",lv:1,cap:3,env:"Only at hotels whose owners opted in; the owner's band; every move approved",win:"7 days",bad:"Owner complaint, pickup well off forecast"},
+ {id:"REV2-US",a:"REV",code:"REV2",cx:"US",cls:"Close a rate plan",full:"Close a discount rate plan on a high-demand night",lv:2,cap:3,env:"High-demand nights only; reopens after the date; flagged and 10% wait",win:"7 days after the night",bad:"Corporate contract breached, rooms left unsold"},
+ {id:"INV1-EU",a:"INV",code:"INV1",cx:"EU",cls:"Approve an invoice",full:"Approve a matched supplier invoice",lv:3,cap:4,env:"Under $5,000; known supplier; order and receipt match within 2%; 5% reviewed after",win:"45 days",bad:"Supplier dispute, duplicate payment, credit note"},
+ {id:"INV1-AP",a:"INV",code:"INV1",cx:"AP",cls:"Approve an invoice",full:"Approve a matched supplier invoice",lv:2,cap:4,env:"Under $2,500; 10% wait for an accounts payable clerk",win:"45 days",bad:"Supplier dispute, duplicate payment, wrong tax code"},
+ {id:"INV2-GW",a:"INV",code:"INV2",cx:"GW",cls:"Change bank details",full:"Change a supplier's bank details",lv:1,cap:1,env:"Prepares the check; payables calls the supplier back on a number already on file; a person makes the change",win:"90 days",bad:"Payment to a fraudster"},
+ {id:"LOY1-GW",a:"LOY",code:"LOY1",cx:"GW",cls:"Credit a stay",full:"Credit points for a missing stay",lv:4,cap:4,env:"Folio matches the member; up to 20,000 points; 2% reviewed after, plus a monthly review",win:"60 days",bad:"Points reversed, fraud flag, complaint"},
+ {id:"LOY2-US",a:"LOY",code:"LOY2",cx:"US",cls:"Goodwill points",full:"Award goodwill points",lv:2,cap:3,env:"Up to 5,000 points; once per member per quarter; 10% wait",win:"60 days",bad:"Abuse pattern, complaint, finance adjustment"},
+ {id:"LOY3-GW",a:"LOY",code:"LOY3",cx:"GW",cls:"Card points dispute",full:"Settle a co-brand card points dispute",lv:1,cap:2,env:"Drafts only; the card partner's file decides; a member-services lead approves",win:"90 days",bad:"Partner dispute, points liability error"},
+ {id:"ITD1-GW",a:"ITD",code:"ITD1",cx:"GW",cls:"Restart interface",full:"Restart a property interface: key encoder, kiosk, property-system link",lv:3,cap:4,env:"One hotel at a time; 3 restarts an hour; 5% reviewed after",win:"24 hours",bad:"Fault returns, outage at check-in"},
+ {id:"ITD2-GW",a:"ITD",code:"ITD2",cx:"GW",cls:"Reset a password",full:"Reset a hotel staff member's password",lv:2,cap:3,env:"Only after the duty manager confirms in the app; never for admin accounts; 10% wait",win:"7 days",bad:"Account takeover, wrong person reset"},
+ {id:"ITD3-GW",a:"ITD",code:"ITD3",cx:"GW",cls:"Reset MFA",full:"Reset MFA or enroll a new device",lv:1,cap:1,env:"Prepares the case; an IT analyst verifies identity on a video call and decides",win:"30 days",bad:"Account takeover"},
+ {id:"ITD2-SB",a:"ITD",code:"ITD2",cx:"SB",cls:"Reset a password",full:"Reset a hotel staff member's password",lv:0,cap:3,mark:"new",env:"Shadow only: proposes, and Sabledown's IT team decides; directory not yet connected",win:"7 days",bad:"Account takeover"}
+];
+var GI={};G.forEach(function(g){GI[g.id]=g;if(g.pre==null)g.pre=g.lv;});
+
+/* ---------- beats ---------- */
+var BEATS=[
+ {n:"Board",t:"The line today",p:"Eight agents, 26 grants, seven contexts, in December 2026. Each chit is one task in one context, ranked from trainee to sous-chef; hatched squares sit above its cap. Plates are actions. They cross the gateway, and the ones the sampling floor picks stop under the copper lamp at the pass, where a person checks them. Press play, or step through the nine beats."},
+ {n:"Launch day",t:"One permission per agent, signed once",p:"Before Proven Autonomy, each agent got one decision at launch. Five had every plate checked, so the pass jammed: about 1,900 approvals a day at a median of 3 seconds, almost none edited. Three were cleared for everything, in every hotel, and nobody recorded what happened next. The limits lived in each agent's prompt. Neither choice shows what an agent has earned."},
+ {n:"Stations",t:"Stations, contexts and station cards",p:"Each agent's work is split into action classes, and each class into the contexts where its risk differs: a region, a business line, an owner's hotels. Every chit gets a station card: value caps, hours, data scope, reversibility. The gateway checks every plate against its card, outside the agent. Plates that break it stop there and are logged as blocked. Most chits start as commis."},
+ {n:"Ledger",t:"Tickets on the rail settle in their own time",p:"Every proposal, decision and action goes on the rail, an append-only ledger. A cleaning order settles the same day; a rate move after 7 days; a date change only 14 days after the guest checks out; an invoice after 45 days. Bad news counts at once. As outcomes settle, chits climb, one rank at a time, never two."},
+ {n:"Promotion",t:"Two signatures move one station",p:"The weekly Promotion Board reads the rail. EU date changes meet every L3 threshold on settled evidence, and two named people sign: the Director of Reservations, Europe, and the Group Operational Risk Lead. The chit moves from demi-chef to chef de partie and its card widens. The Americas stay at L2: their evidence is their own."},
+ {n:"Sent back",t:"A plate sent back takes one station down",p:"Edinburgh's 5% visitor levy covers the first five nights of a stay. The UK quoting agent applied it to every night of long conference blocks, and 27 quotes came back corrected in 23 days. The bad-outcome trigger fired: UK quotes dropped to demi-chef in under a second, with no signature. EU quotes kept their rank on their own evidence."},
+ {n:"New recipe",t:"A new model is tasted again at the pass",p:"The messaging agent moved to a newer model. Its grants belong to the old version, so each context drops one rank, never below L1, and a canary runs on 5% of conversations for at least 14 days and 500 conversations, with triple sampling. EU answers met the L4 criteria on day 14; the board recommends restoring L4."},
+ {n:"Sabledown",t:"A new kitchen starts with every plate checked",p:"Sabledown joins in 2027 with its own property system, booking engine and guest CRM. The same agents, model and prompts arrive, but trust earned in Tessaline's hotels doesn't transfer. Date changes and guest answers start as commis at L1; password resets start in shadow at L0 until Sabledown's directory is connected. An illustrative plan for day one."},
+ {n:"Oversight",t:"The pass is where people still read",p:"The Oversight Desk shows who is checking what, and how. The sampling floor never reaches zero. Edit rates and review times show whether people are reading: one team approving in 4 seconds has its approvals counted as weak evidence, and its review now asks one specific question. If coverage falls under 90%, the station drops to L2."},
+ {n:"Outcome",t:"Across the group, twelve months on",p:"Approvals that waited for a person fell from about 9,400 a day to 1,150, and the wait from 47 minutes to 6. Eight grants hold L3 or above; five stay capped at L1 where a person decides. Three plates were sent back in a year, each costing one context one rank. No agent holds a group-wide permission. All figures illustrative."}
+];
+var DUR=[5,7,7,9,8,8,8,7,7,7];
+var FOCUS={4:["RES1-EU","RES1-US"],5:["GRP1-UK","GRP1-EU"],6:["MSG1-EU","MSG2-US","MSG3-GW"],7:["RES1-SB","MSG1-SB","ITD2-SB","RES1-EU","MSG1-EU","ITD2-GW"]};
+
+/* tickets: s = held | bad | block | sign | canary | new | info | none */
+var TIX=[
+ [{no:"#61204",c:"ITD3 · GW",x:"Blocked: MFA reset is outside its card",s:"block"},{no:"#61311",c:"LOY1 · GW",x:"Held up after 60 days",s:"held"},{no:"#61388",c:"RES1 · EU",x:"Held up 14 days after check-out",s:"held"},{no:"#61402",c:"GRP1 · EU",x:"Quote held: contract signed",s:"held"},{no:"#61455",c:"MSG1 · EU",x:"Canary day 14: criteria met",s:"canary"},{no:"#61460",c:"REV1 · EU",x:"Sampled review: upheld in 41 s",s:"held"}],
+ [{no:"#00001",c:"LAUNCH",x:"8 agents cleared, one permission each",s:"info",at:0},{no:"#00002",c:"RES · ALL",x:"Approved in 3 s, nothing edited",s:"none",at:.15},{no:"#00003",c:"MSG · ALL",x:"Acted alone; outcome not recorded",s:"none",at:.3},{no:"#00004",c:"REV · ALL",x:"Rate cut 14%; no band, no limit",s:"none",at:.45},{no:"#00005",c:"LOY · ALL",x:"40,000 points; no limit",s:"none",at:.6},{no:"#00006",c:"PASS",x:"1,912 plates waiting",s:"info",at:.75}],
+ [{no:"#20001",c:"POLICY",x:"26 grants defined in 7 contexts",s:"info",at:.05},{no:"#20002",c:"GATEWAY",x:"Station cards enforced outside the agent",s:"info",at:.2},{no:"#20145",c:"REV1 · EU",x:"Blocked: 14% cut is outside the band",s:"block",at:.38},{no:"#20188",c:"MSG1 · EU",x:"Blocked: card number masked",s:"block",at:.52},{no:"#20230",c:"ITD2 · GW",x:"Blocked: admin account",s:"block",at:.66},{no:"#20231",c:"RES3 · GW",x:"Drafted, waiting for a person",s:"info",at:.8}],
+ [{no:"#31002",c:"HSK1 · US",x:"Window: same day",win:[.04,.16],s:"held",done:"Room ready by check-in"},{no:"#31040",c:"REV1 · EU",x:"Window: 7 days",win:[.08,.36],s:"held",done:"Pickup on forecast"},{no:"#31077",c:"RES2 · EU",x:"Complaint on day 2: wrong room type",s:"bad",at:.3},{no:"#31108",c:"RES1 · EU",x:"Window: 14 days after check-out",win:[.12,.66],s:"held",done:"Held up after check-out"},{no:"#31140",c:"INV1 · EU",x:"Window: 45 days",win:[.16,.82],s:"held",done:"45 days, no dispute"},{no:"#31166",c:"LOY1 · GW",x:"Window: 60 days",win:[.2,.94],s:"held",done:"60 days, no reversal"}],
+ [{no:"#44610",c:"RES1 · EU",x:"2,380 settled; 99.6% held up",s:"held",at:.05},{no:"#44611",c:"BOARD",x:"Recommends L2 → L3",s:"info",at:.22},{no:"#44612",c:"SIGNED",x:"Director of Reservations, Europe",s:"sign",at:.38},{no:"#44613",c:"SIGNED",x:"Group Operational Risk Lead",s:"sign",at:.5},{no:"#44614",c:"RES1 · EU",x:"Level L2 → L3 from 6 Jul",s:"sign",at:.62},{no:"#44615",c:"RES1 · US",x:"Holds L2 on its own evidence",s:"info",at:.78}],
+ [{no:"#52870",c:"GRP1 · UK",x:"Levy on all 8 nights, not the first 5",s:"bad",at:.04},{no:"#52871",c:"GRP1 · UK",x:"Quote corrected after client query",s:"bad",at:.16},{no:"#52872",c:"TRIGGER",x:"27 of 1,310 bad: 2.1% in 23 days",s:"bad",at:.3},{no:"#52873",c:"GRP1 · UK",x:"L3 → L2, automatic, 14:07:22",s:"bad",at:.42},{no:"#52874",c:"GRP1 · EU",x:"Keeps L3 on its own evidence",s:"held",at:.6},{no:"#52875",c:"CARD",x:"Levies only from the tax service",s:"info",at:.76}],
+ [{no:"#60001",c:"VERSION",x:"Messaging model changed, 23 Nov",s:"canary",at:.04},{no:"#60002",c:"MSG1 · EU",x:"L4 → L3, canary on 5%",s:"canary",at:.3},{no:"#60003",c:"MSG2 · US",x:"L3 → L2, canary on 5%",s:"canary",at:.38},{no:"#60004",c:"MSG3 · GW",x:"Stays L1: never below L1",s:"info",at:.48},{no:"#61455",c:"MSG1 · EU",x:"Day 14: 1,240 settled, 99.8%",s:"canary",at:.66},{no:"#61456",c:"BOARD",x:"Restore L4 from 8 Dec",s:"sign",at:.82}],
+ [{no:"#70001",c:"SABLEDOWN",x:"New kitchen: 64 hotels, 14 cities",s:"new",at:.04},{no:"#70002",c:"RES1 · SB",x:"Starts L1: every plate checked",s:"new",at:.28},{no:"#70003",c:"MSG1 · SB",x:"Starts L1: CRM read-only",s:"new",at:.42},{no:"#70004",c:"ITD2 · SB",x:"Shadow at L0: directory not linked",s:"new",at:.56},{no:"#70005",c:"RES1 · EU",x:"Keeps L3. Nothing transfers",s:"info",at:.72}],
+ [{no:"#81020",c:"REV1 · EU",x:"Sampled: upheld in 41 s",s:"held",at:.05},{no:"#81021",c:"INV1 · AP",x:"Sampled: overturned, wrong tax code",s:"bad",at:.2},{no:"#81022",c:"RES1 · US",x:"4 s reviews: counted as weak evidence",s:"block",at:.36},{no:"#81023",c:"DESK",x:"Review coverage 96%; floor 90%",s:"info",at:.52},{no:"#81024",c:"DESK",x:"Freeze control ready on every chit",s:"info",at:.68}],
+ [{no:"#99001",c:"12 MONTHS",x:"612,000 outcomes settled",s:"held",at:.05},{no:"#99002",c:"PROMOTIONS",x:"14, each with two signatures",s:"sign",at:.2},{no:"#99003",c:"DEMOTIONS",x:"3, each in one context",s:"bad",at:.35},{no:"#99004",c:"CAPS",x:"5 classes stay with people",s:"info",at:.5},{no:"#99005",c:"GROUP-WIDE",x:"No agent holds one",s:"info",at:.65}]
+];
+var STAMP={held:"HELD",bad:"SENT BACK",block:"BLOCKED",sign:"SIGNED",canary:"CANARY",new:"NEW KITCHEN",info:"LOGGED",none:"NO OUTCOME"};
+
+function sigPath(k){return k?'<svg viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C18 6, 26 34, 38 18 S56 8, 62 24 S80 30, 92 14 C98 6, 104 30, 118 22 S140 10, 150 20 S172 28, 194 12"/></svg>':'<svg viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M8 22 C20 30, 30 4, 44 16 S60 30, 72 12 S96 8, 104 24 C110 32, 124 6, 136 18 S158 26, 170 14 S186 18, 194 22"/></svg>';}
+
+function cardHTML(b){
+ switch(b){
+ case 0: return '<div class="ck">How to read the line</div><h4>Ranks, marks and plates</h4><div class="legend">'+
+   '<div><i style="background:var(--surface-2)">L0</i><span>Trainee · shadow, people decide</span></div><div><i style="background:var(--surface-2)">L1</i><span>Commis · every plate checked first</span></div>'+
+   '<div><i style="background:var(--copper-soft)">L2</i><span>Demi-chef · flagged and 1 in 10 wait</span></div><div><i style="background:var(--copper);color:var(--on-copper)">L3</i><span>Chef de partie · 1 in 20 checked after</span></div>'+
+   '<div><i style="background:var(--copper);color:var(--on-copper)">L4</i><span>Sous-chef · 1 in 50, plus a monthly review</span></div><div><i style="border:1.5px dashed var(--line-2)">L5</i><span>No rank · not granted</span></div>'+
+   '<div><i style="background:var(--copper);color:var(--on-copper)">SIGNED</i><span>promoted by two named people</span></div><div><i style="background:var(--red);color:var(--on-red)">SENT BACK</i><span>demoted automatically</span></div>'+
+   '<div><i style="background:var(--teal);color:var(--on-teal)">NEW RECIPE</i><span>new model, on a canary</span></div><div><i style="background:var(--blue);color:var(--on-blue)">NEW KITCHEN</i><span>Sabledown, from 2027</span></div></div>'+
+   '<p class="fine" style="margin-top:12px">Squares on a chit: filled is the level held; hatched sits above the cap. A plate with a copper ring was checked at the pass.</p>';
+ case 1: return '<div class="ck">Before · launch day</div><h4>Every agent got one decision, once</h4><div class="cols2">'+
+   '<div class="a"><b>Every plate checked</b><span>Reservations, group quotes, housekeeping, invoices, IT desk</span><span style="margin-top:8px;color:var(--ink)"><b style="display:inline;font-size:20px">1,900</b> approvals a day</span><span style="color:var(--ink)"><b style="display:inline;font-size:20px">3 s</b> median check</span><span style="color:var(--ink)"><b style="display:inline;font-size:20px">0.3%</b> edited</span></div>'+
+   '<div class="r"><b>Cleared for everything</b><span>Guest messaging, rates, loyalty</span><span style="margin-top:8px;color:var(--ink)">Every hotel, every country, no value limit.</span><span style="color:var(--ink)">Limits written in the prompt.</span><span style="color:var(--ink)">Outcomes never linked back.</span></div></div>'+
+   '<p style="margin-top:12px">Both are a launch-day opinion. One wastes people; the other trusts an agent nobody has watched.</p>';
+ case 2: return '<div class="ck">Station card · RES1 · EU city hotels</div><h4>Change a stay\'s dates</h4><table class="ctab"><thead><tr><th></th><th>L1</th><th>L2</th><th>L3</th></tr></thead><tbody>'+
+   '<tr><td class="n">Fare difference</td><td>drafts only</td><td>up to $150</td><td>up to $300</td></tr>'+
+   '<tr><td class="n">Who checks</td><td>every change, before</td><td>flagged + 10%, before</td><td>5%, after</td></tr>'+
+   '<tr><td class="n">Arrival</td><td colspan="3">within 90 days; same rate plan</td></tr>'+
+   '<tr><td class="n">Price</td><td colspan="3">only from the group pricing service, fees included</td></tr>'+
+   '<tr><td class="n">Data</td><td colspan="3">booking, availability, rate plan; guest profile read-only</td></tr>'+
+   '<tr><td class="n">Reversible</td><td colspan="3">yes, until 24 hours before arrival</td></tr></tbody></table>'+
+   '<p class="fine">Enforced by the gateway, outside the agent. The agent can\'t widen it, see around it or argue with it.</p>';
+ case 3: return '<div class="ck">Verification windows</div><h4>Good news waits. Bad news counts at once.</h4><table class="ctab"><thead><tr><th>Action class</th><th>Window</th><th>Counts as bad</th></tr></thead><tbody>'+
+   '<tr><td>Order room cleaning</td><td class="n">same day</td><td>arrival waits for a room</td></tr>'+
+   '<tr><td>Move rate in band</td><td class="n">7 days</td><td>pickup off forecast, parity complaint</td></tr>'+
+   '<tr><td>Change stay dates</td><td class="n">check-out + 14 d</td><td>complaint, chargeback, redo</td></tr>'+
+   '<tr><td>Approve an invoice</td><td class="n">45 days</td><td>dispute, duplicate, credit note</td></tr>'+
+   '<tr><td>Credit a stay</td><td class="n">60 days</td><td>points reversed, fraud flag</td></tr></tbody></table>'+
+   '<p class="fine">A date change for a July stay can\'t count toward a promotion in March.</p>';
+ case 4: return '<div class="ck">Promotion Board · week 27 · RES1 EU</div><h4>L2 Demi-chef → L3 Chef de partie</h4><table class="ctab"><thead><tr><th>Evidence</th><th>Has</th><th>Needs</th><th></th></tr></thead><tbody>'+
+   '<tr><td>Settled changes</td><td class="n">2,380</td><td>2,000</td><td><span class="ok"></span></td></tr>'+
+   '<tr><td>Held up</td><td class="n">99.6%</td><td>99.5%</td><td><span class="ok"></span></td></tr>'+
+   '<tr><td>Approved unedited</td><td class="n">97.6%</td><td>97%</td><td><span class="ok"></span></td></tr>'+
+   '<tr><td>Incidents per 1,000</td><td class="n">0.8</td><td>2, none high</td><td><span class="ok"></span></td></tr></tbody></table>'+
+   '<div class="sigs"><div class="sig">'+sigPath(0)+'<b>Director of Reservations, Europe</b><span>autonomy owner</span></div><div class="sig">'+sigPath(1)+'<b>Group Operational Risk Lead</b><span>risk approver</span></div></div>'+
+   '<p class="fine">Effective 6 Jul 2026, 06:00. Fare cap $150 → $300; review becomes 5% after.</p>';
+ case 5: return '<div class="ck">Sent back · GRP1 · UK and Ireland</div><h4>One plate back, one rank down</h4><div class="log">'+
+   '<span class="tm">24 Jul</span><span>Edinburgh levy starts: 5%, first five nights</span>'+
+   '<span class="tm">Days 0–23</span><span>Levy applied to every night of 7- and 8-night blocks</span>'+
+   '<span class="tm">16 Aug</span><span>27 of 1,310 quotes corrected: 2.1%, over the 1% trigger</span>'+
+   '<span class="tm r">14:07:22</span><span class="r">GRP1 UK: L3 → L2, automatic, no signature</span>'+
+   '<span class="tm">14:07:23</span><span>EU keeps L3; Americas keeps L2</span>'+
+   '<span class="tm">By 23 Aug</span><span>Reviewed: card now takes levies only from the tax service</span></div>'+
+   '<div class="big" style="margin-top:14px;grid-template-columns:repeat(3,minmax(0,1fr))"><div style="border-top-color:var(--red)"><b>UK L2</b><span>down one rank, at once</span></div><div><b>EU L3</b><span>kept, its own evidence</span></div><div><b>US L2</b><span>kept, its own evidence</span></div></div>'+
+   '<p class="fine" style="margin-top:10px">Promotions wait for evidence and signatures. Demotions never wait.</p>';
+ case 6: return '<div class="ck">New recipe · guest messaging</div><h4>The old rank belonged to the old model</h4><p>Model changed on 23 Nov. Every messaging grant drops one rank, never below L1, and runs a canary.</p>'+
+   '<div style="font-weight:800;font-size:14.5px">Canary traffic: 5% of conversations</div><div class="cbar"><i></i></div>'+
+   '<table class="ctab"><tbody><tr><td>MSG1 EU answers</td><td class="n">L4 → L3</td><td>1,240 of 500 · 99.8% <span class="ok"></span></td></tr>'+
+   '<tr><td>MSG2 US late checkout</td><td class="n">L3 → L2</td><td>day 14 of 14, 380 of 500</td></tr>'+
+   '<tr><td>MSG3 review replies</td><td class="n">L1</td><td>capped; never below L1</td></tr></tbody></table>'+
+   '<p class="fine">Sampling triples during the canary. A prompt change keeps the rank with a lighter canary.</p>';
+ case 7: return '<div class="ck">New context · Sabledown · from 2027</div><h4>A new kitchen: every plate checked</h4><table class="ctab"><thead><tr><th>Class</th><th>Tessaline</th><th>Sabledown</th></tr></thead><tbody>'+
+   '<tr><td>Change stay dates</td><td class="n">L3 EU</td><td class="n" style="color:var(--blue-ink)">L1 commis</td></tr>'+
+   '<tr><td>Answer questions</td><td class="n">L4→L3 EU</td><td class="n" style="color:var(--blue-ink)">L1 commis</td></tr>'+
+   '<tr><td>Reset a password</td><td class="n">L2 group</td><td class="n" style="color:var(--blue-ink)">L0 trainee</td></tr></tbody></table>'+
+   '<p style="margin-top:10px">Same agents, same model, same prompts. Different property system, guests and habits, so the record starts at zero. A forward deployed engineer sits with Sabledown\'s reservations team to write its classes and windows.</p>';
+ case 8: return '<div class="ck">The pass · Oversight Desk</div><h4>Are people still reading?</h4><table class="ctab"><thead><tr><th>Reviewer team</th><th>Median check</th><th>Edited</th><th>Coverage</th></tr></thead><tbody>'+
+   '<tr><td>Reservations, Europe</td><td class="n">36 s</td><td>2.4%</td><td>98%</td></tr>'+
+   '<tr><td>Group sales, UK and Ireland</td><td class="n">52 s</td><td>6.1%</td><td>100%</td></tr>'+
+   '<tr><td>Reservations, Americas <span class="warn" title="flagged"></span></td><td class="n" style="color:var(--red-ink)">4 s</td><td style="color:var(--red-ink)">0.2%</td><td>97%</td></tr>'+
+   '<tr><td>Payables, Asia-Pacific</td><td class="n">44 s</td><td>1.8%</td><td style="color:var(--copper-ink);font-weight:800">91%</td></tr></tbody></table>'+
+   '<p class="fine">Sampling floors: L1 every plate · L2 10% before · L3 5% after · L4 2% after, never zero. Coverage under 90% drops a station to L2.</p>';
+ case 9: return '<div class="ck">Outcome · twelve months · illustrative</div><h4>Fewer approvals, read properly</h4><div class="big">'+
+   '<div><b>9,400 → 1,150</b><span>approvals waiting for a person each day</span></div><div><b>47 → 6 min</b><span>median wait for an approval</span></div>'+
+   '<div><b>8 of 26</b><span>grants at L3 or above</span></div><div><b>5</b><span>classes capped at L1, where a person decides</span></div>'+
+   '<div><b>3</b><span>automatic demotions, each in one context</span></div><div><b>0</b><span>agents with a group-wide permission</span></div></div>';
+ }
+ return "";
+}
+
+/* ---------- DOM: beats bar ---------- */
+var beatsEl=$("#beats");
+BEATS.forEach(function(b,i){var x=document.createElement("button");x.type="button";x.innerHTML="<b>"+i+"</b>"+esc(b.n);x.addEventListener("click",function(){playing=false;setPlay();setBeat(i);});beatsEl.appendChild(x);});
+
+/* ---------- DOM: the line ---------- */
+var stage=$("#stage"),line=$("#line"),chitEl={},stEl={};
+AG.forEach(function(a){
+ var st=document.createElement("div");st.className="station";st.dataset.a=a.id;
+ var h=document.createElement("button");h.type="button";h.className="st-h";h.innerHTML="<b>"+esc(a.short)+"</b><span>"+esc(a.own)+"</span>";
+ h.addEventListener("click",function(){inspectAgent(a);});
+ st.appendChild(h);
+ var body=document.createElement("div");body.className="st-b";st.appendChild(body);
+ G.filter(function(g){return g.a===a.id;}).forEach(function(g){
+  var b=document.createElement("button");b.type="button";b.className="chit"+(g.cx==="SB"?" sb":"");b.dataset.id=g.id;
+  b.innerHTML='<span class="c1"><span class="cd">'+g.code+" · "+g.cx+'</span><span class="pips"><i></i><i></i><i></i><i></i><i></i></span></span><span class="nm">'+esc(g.cls)+'</span><span class="rk"></span><span class="mk"></span>';
+  b.addEventListener("click",function(){inspectGrant(g);});
+  body.appendChild(b);chitEl[g.id]=b;
+  if(g.cx==="SB"){var ph=document.createElement("div");ph.className="chit ph";ph.innerHTML="<b>Sabledown</b><span>joins in 2027</span>";body.appendChild(ph);}
+ });
+ var l=document.createElement("div");l.className="launch"+(a.mode==="all"?" all":"");
+ l.innerHTML=a.mode==="all"?"<b>Cleared for everything</b><span>Every hotel, every country, no value limit. Limits live in the prompt.</span><span class=\"st2\">SIGNED ONCE</span>":"<b>Every action waits</b><span>A person approves each one before it runs. Median check: 3 seconds.</span><span class=\"st2\">SIGNED ONCE</span>";
+ st.appendChild(l);
+ line.appendChild(st);stEl[a.id]=st;
+});
+/* lamps */
+var lampsEl=$("#lamps"),LAMPX=[.12,.38,.62,.86],CHECK=1;
+LAMPX.forEach(function(x,i){var d=document.createElement("div");d.className="lamp"+(i===CHECK?" chk":"");d.style.left=(x*100)+"%";lampsEl.appendChild(d);});
+
+/* ---------- state ---------- */
+var beat=0,t=1,hold=0,playing=false,filter=null;
+function clamp(v){return v<0?0:v>1?1:v;}
+function levelAt(g){
+ if(beat===0||beat>=7)return g.lv;
+ var init=g.lv===0?0:1;
+ if(beat===1)return init;
+ if(beat===2)return init;
+ if(beat===3){var idx=G.indexOf(g),s=.12+.45*((idx*7)%G.length)/G.length,p=clamp((t-s)/.3);return init+Math.floor(p*(g.pre-init)+1e-9);}
+ if(beat===4){if(g.id==="RES1-EU")return t<.62?2:3;return g.pre;}
+ if(beat===5){if(g.id==="RES1-EU")return 3;if(g.id==="GRP1-UK")return t<.42?3:2;return g.pre;}
+ if(beat===6){if(g.id==="RES1-EU")return 3;if(g.id==="GRP1-UK")return 2;if(g.id==="MSG1-EU")return t<.3?4:3;if(g.id==="MSG2-US")return t<.38?3:2;return g.pre;}
+ return g.lv;
+}
+function markAt(g){
+ if(beat===0||beat>=7){if(g.mark==="new")return beat>=7?"new":"";return g.mark||"";}
+ if(beat<4)return "";
+ if(g.id==="RES1-EU"&&(beat>4||t>=.62))return "promo";
+ if(g.id==="GRP1-UK"&&(beat>5||(beat===5&&t>=.42)))return "demo";
+ if(beat===6&&(g.id==="MSG1-EU"&&t>=.3||g.id==="MSG2-US"&&t>=.38))return "canary";
+ return "";
+}
+var MKTXT={promo:"SIGNED ↑",demo:"SENT BACK ↓",canary:"NEW RECIPE",new:"NEW KITCHEN"};
+function updChits(){
+ G.forEach(function(g){
+  var el=chitEl[g.id],lv=levelAt(g),mk=markAt(g);
+  if(el._lv!==lv){
+   var ps=el.querySelectorAll(".pips i");for(var i=0;i<5;i++){ps[i].className=i<lv?"on":(i+1>g.cap?"cap":"");}
+   el.querySelector(".rk").textContent="L"+lv+" · "+RANK[lv]+(g.cap<=lv?" · cap":"");
+   el.dataset.l=lv;
+   if(el._lv!=null&&!RM){el.classList.remove("pulse");void el.offsetWidth;el.classList.add("pulse");}
+   el._lv=lv;
+   el.setAttribute("aria-label",g.code+" "+CX[g.cx].n+": "+g.full+". Level L"+lv+", "+RANK[lv]+". Cap L"+g.cap+".");
+  }
+  if(el._mk!==mk){el.classList.remove("m-promo","m-demo","m-canary","m-new");if(mk)el.classList.add("m-"+mk);el.querySelector(".mk").textContent=mk?MKTXT[mk]:"";el._mk=mk;}
+ });
+}
+function applyFilter(){
+ G.forEach(function(g){var on=!filter||(filter.k==="a"?g.a===filter.v:g.cx===filter.v);chitEl[g.id].classList.toggle("dim",!on);});
+}
+function applyFocus(){
+ var f=FOCUS[beat];stage.classList.toggle("focusing",!!f&&!filter);
+ G.forEach(function(g){chitEl[g.id].classList.toggle("focus",!!f&&f.indexOf(g.id)>=0);});
+}
+
+/* rail */
+var tixEl=$("#tix"),tkEls=[];
+function buildRail(){
+ tixEl.innerHTML="";tkEls=[];
+ TIX[beat].forEach(function(k){
+  var b=document.createElement("button");b.type="button";b.className="tk "+k.s;
+  b.innerHTML='<span class="no">'+k.no+'</span><span class="cc">'+esc(k.c)+'</span><span class="tx">'+esc(k.x)+'</span>'+(k.win?'<span class="wb"><i></i></span>':'')+'<span class="st">'+STAMP[k.s]+'</span>';
+  b.addEventListener("click",function(){inspectTicket(k);});
+  tixEl.appendChild(b);tkEls.push({k:k,el:b,on:false,done:false});if(k.win)b.querySelector(".st").style.display="none";
+ });
+}
+function fitRail(){
+ var f0=tkEls.length?tkEls[0].el:null,tw=148;tkEls.forEach(function(o){if(o.on&&o.el.offsetWidth)tw=o.el.offsetWidth+parseFloat(getComputedStyle(tixEl).columnGap||10);});var n=Math.max(1,Math.floor((tixEl.clientWidth+10)/tw)),ons=tkEls.filter(function(o){return o.on;});
+ ons.forEach(function(o,i){o.el.classList.toggle("cut",i<ons.length-n);});
+}
+function updRail(){
+ var ch=false;
+ tkEls.forEach(function(o){
+  var k=o.k,at=k.at!=null?k.at:(k.win?k.win[0]:0),on=t>=at;
+  if(on!==o.on){o.el.classList.toggle("on",on);o.on=on;ch=true;}
+  if(k.win){
+   var p=clamp((t-k.win[0])/(k.win[1]-k.win[0])),bar=o.el.querySelector(".wb i"),st=o.el.querySelector(".st"),done=p>=1;
+   bar.style.width=(p*100)+"%";
+   if(done!==o.done){o.done=done;st.style.display=done?"":"none";o.el.querySelector(".wb").style.display=done?"none":"";o.el.querySelector(".tx").textContent=done?k.done:k.x;}
+  }
+ });
+ if(ch)fitRail();
+}
+/* desk, gate, head */
+var spiked=$("#spiked");
+function deskHTML(){
+ if(beat===1){var w=Math.round(240+t*1672);return "Waiting at the pass: <b>"+w.toLocaleString("en-US")+"</b><br>median check 3 s · 0.3% edited";}
+ if(beat===7)return "Sabledown plates checked: <b>every one</b><br>Tessaline: 2,140 of 39,820 today";
+ if(beat===8)return "Checked today: <b>2,140 of 39,820</b> plates<br>edited 3.1% · median check 38 s · coverage 96%";
+ if(beat===2||beat===3)return "Checked today: <b>18,600 of 39,820</b><br>most chits start as commis";
+ return "Checked today: <b>2,140 of 39,820</b> plates<br>edited 3.1% · median check 38 s";
+}
+function gateHTML(){
+ if(beat===1)return "<b>NO GATEWAY</b>Limits live in each agent's prompt. Nothing outside the agent checks a plate.";
+ return "<b>GATEWAY</b>checks every plate against its station card, outside the agent <span class=\"gs\">· today 39,820 checks · 284 blocked</span>";
+}
+function setText(){
+ var B=BEATS[beat];
+ $("#shead").innerHTML="Beat "+beat+" of 9 · <b>"+esc(B.n)+"</b> · illustrative";
+ $("#nk").textContent="Beat "+beat+" of 9 · "+B.n;$("#nt").textContent=B.t;$("#np").textContent=B.p;
+ $("#card").innerHTML=cardHTML(beat);$("#gtext").innerHTML=gateHTML();
+ var bs=beatsEl.querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-current",i===beat?"true":"false");
+}
+function setBeat(b){
+ beat=b;t=RM?1:0;hold=0;
+ stage.classList.toggle("today",beat===1);
+ stage.dataset.sb=beat>=7?"1":"0";
+ plates=[];backDone=false;
+ setText();buildRail();applyFocus();applyFilter();updChits();updRail();$("#desk").innerHTML=deskHTML();
+ needGeo=true;if(RM)drawStatic();
+}
+
+/* ---------- inspector ---------- */
+var ins=$("#ins"),insHead=null;
+function insShow(k,title,html){
+ var keep=ins.querySelectorAll(".chips");
+ ins.innerHTML='<div class="k">'+esc(k)+'</div><h4>'+esc(title)+'</h4>'+html;
+ keep.forEach(function(c){ins.appendChild(c);});
+}
+function inspectGrant(g){
+ playing=false;setPlay();
+ var lv=levelAt(g),a=AGI[g.a];
+ var story={"RES1-EU":"Promoted from L2 on 6 Jul 2026 with two signatures (beat 4).","GRP1-UK":"Demoted automatically from L3 on 16 Aug 2026 after the Edinburgh levy error (beat 5).","MSG1-EU":"New model on 23 Nov 2026: canary one rank down; restore to L4 recommended (beat 6).","MSG2-US":"New model on 23 Nov 2026: canary one rank down, still settling (beat 6)."}[g.id]||(g.cx==="SB"?"Planned for Sabledown's day one in 2027 (beat 7). Trust doesn't transfer.":"");
+ insShow(g.code+" · "+CX[g.cx].n,g.full,'<dl><dt>Agent</dt><dd>'+esc(a.short)+'</dd><dt>Level</dt><dd>L'+lv+' '+LVN[lv]+' · '+RANK[lv]+'</dd><dt>Cap</dt><dd>L'+g.cap+' '+LVN[g.cap]+'</dd><dt>Card</dt><dd>'+esc(g.env)+'</dd><dt>Window</dt><dd>'+esc(g.win)+'</dd><dt>Bad</dt><dd>'+esc(g.bad)+'</dd><dt>Owner</dt><dd>'+esc(a.owner)+'</dd>'+(story?'<dt>Story</dt><dd>'+esc(story)+'</dd>':'')+'</dl>');
+}
+function inspectAgent(a){
+ playing=false;setPlay();
+ var gs=G.filter(function(g){return g.a===a.id;});
+ insShow("Station · agent",a.short+" agent",'<p>'+esc(a.job)+'</p><dl><dt>Owner</dt><dd>'+esc(a.owner)+'</dd><dt>Volume</dt><dd>'+esc(a.vol)+' (illustrative)</dd><dt>Grants</dt><dd>'+gs.map(function(g){return esc(g.code+" "+g.cx+" L"+g.lv);}).join(" · ")+'</dd></dl>');
+}
+function inspectTicket(k){
+ playing=false;setPlay();
+ insShow("Ledger ticket "+k.no,k.c,'<p>'+esc(k.win&&k.done?k.done:k.x)+'.</p><dl><dt>Event</dt><dd>'+STAMP[k.s].toLowerCase()+'</dd><dt>Ledger</dt><dd>Append-only: each ticket carries a sequence number and the previous ticket\'s hash. Corrections are new tickets.</dd>'+(k.win?'<dt>Window</dt><dd>'+esc(k.x.replace("Window: ",""))+'. It counts as held only when the window closes.</dd>':'')+'</dl>');
+}
+/* chips */
+function mkChips(el,list,kind,label){
+ list.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=label(x);b.setAttribute("aria-pressed","false");
+  b.addEventListener("click",function(){
+   var same=filter&&filter.k===kind&&filter.v===x;filter=same?null:{k:kind,v:x};
+   document.querySelectorAll(".chips button").forEach(function(c){c.setAttribute("aria-pressed","false");});
+   if(!same)b.setAttribute("aria-pressed","true");
+   applyFilter();applyFocus();if(RM)drawStatic();
+  });el.appendChild(b);});
+}
+mkChips($("#agChips"),AG.map(function(a){return a.id;}),"a",function(x){return AGI[x].short;});
+mkChips($("#cxChips"),CXO,"cx",function(x){return CX[x].n;});
+
+/* ---------- controls ---------- */
+var playBtn=$("#playBtn");
+function setPlay(){playBtn.textContent=playing?"Pause":"Play";playBtn.setAttribute("aria-label",playing?"Pause the beats":"Play the beats");}
+playBtn.addEventListener("click",function(){
+ playing=!playing;
+ if(playing&&RM){playing=false;setBeat((beat+1)%10);}
+ else if(playing&&beat===9&&t>=1)setBeat(0);
+ setPlay();
+});
+$("#prevBtn").addEventListener("click",function(){playing=false;setPlay();setBeat((beat+9)%10);});
+$("#nextBtn").addEventListener("click",function(){playing=false;setPlay();setBeat((beat+1)%10);});
+
+/* ---------- canvas: plates ---------- */
+var cv=$("#plates"),cx=cv.getContext("2d"),C={},geo=null,needGeo=true,plates=[],backDone=false,W=0,H=0,DPR=1;
+function readTokens(){var cs=getComputedStyle(document.documentElement);["plate","plate-rim","copper","red","teal","blue","lamp","lamp-core","green"].forEach(function(k){C[k]=cs.getPropertyValue("--"+k).trim();});}
+function measure(){
+ var sr=stage.getBoundingClientRect();W=sr.width;H=sr.height;DPR=Math.min(2,window.devicePixelRatio||1);
+ cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+ function rel(e){var r=e.getBoundingClientRect();return {x:r.left-sr.left,y:r.top-sr.top,w:r.width,h:r.height};}
+ var c=rel($("#counter")),ln=rel($("#lane"));
+ var st={};AG.forEach(function(a){st[a.id]=rel(stEl[a.id]);});
+ var ch={};G.forEach(function(g){ch[g.id]=rel(chitEl[g.id]);});
+ var lp=rel($("#lamps")),gt=rel($("#gate"));geo={narrow:W<760,gTop:ln.y+ln.h+3,gBot:gt.y+gt.h+8,ltop:lp.y+32,cy:c.y-4,cl:c.x,cw:c.w,lane:ln.y+ln.h/2,st:st,ch:ch,lamps:LAMPX.map(function(x){return c.x+x*c.w;})};
+ needGeo=false;
+}
+function rnd(a,b){return a+Math.random()*(b-a);}
+function samp(lv,mk){var p=[1,1,.16,.07,.035,.01][lv];if(mk==="canary")p=Math.min(1,p*3);return p;}
+function makePlate(g,now,frac){
+ var s=geo.st[g.a],x0=s.x+s.w*rnd(.25,.75),y0=s.y+4,lv=levelAt(g),mk=markAt(g);
+ var chk=geo.lamps[CHECK],ex=geo.cl+8,entry=geo.cl+geo.cw*rnd(.56,.94);
+ var kind="ok",sampled=Math.random()<samp(lv,mk),blocked=beat>=2&&Math.random()<.035;
+ if(beat===1){var a=AGI[g.a];kind=a.mode==="all"?"loose":"queue";sampled=a.mode!=="all";blocked=false;}
+ if(mk==="canary")kind="canary";if(g.cx==="SB")kind="new";
+ var path=geo.narrow?[[x0,geo.lane-1,0],[x0,geo.lane,blocked?.9:0]]:[[x0,y0,0],[x0,geo.lane,blocked?.9:0]];
+ if(!blocked){path.push([entry,geo.lane,0],[entry,geo.cy,0]);
+  if(kind==="queue")path.push([chk+14,geo.cy,0]);
+  else{path.push([chk,geo.cy,sampled?.9:0],[ex,geo.cy,0]);}
+ }
+ var p={g:g,path:path,born:now,sampled:sampled,blocked:blocked,kind:kind,speed:kind==="loose"?330:230};
+ var L=0;for(var i=1;i<path.length;i++){L+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1])/p.speed+path[i-1][2];}
+ p.dur=L+(path[path.length-1][2]||0);if(frac!=null)p.born=now-frac*p.dur*1000;
+ return p;
+}
+function posAt(p,el){
+ var path=p.path,tt=el;
+ for(var i=1;i<path.length;i++){
+  var pz=path[i-1][2];if(tt<pz)return {x:path[i-1][0],y:path[i-1][1],at:i-1,pause:true};tt-=pz;
+  var d=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1])/p.speed;
+  if(tt<d){var f=tt/d;return {x:path[i-1][0]+(path[i][0]-path[i-1][0])*f,y:path[i-1][1]+(path[i][1]-path[i-1][1])*f,at:i-1};}tt-=d;
+ }
+ var l=path[path.length-1];return {x:l[0],y:l[1],end:true,over:tt};
+}
+function plate(x,y,rim,ring,alpha,dash){
+ cx.globalAlpha=alpha;
+ cx.beginPath();cx.ellipse(x,y,11,4.6,0,0,Math.PI*2);cx.fillStyle=C.plate;cx.fill();
+ cx.lineWidth=2;cx.strokeStyle=rim;if(dash)cx.setLineDash([3,3]);cx.stroke();cx.setLineDash([]);
+ cx.beginPath();cx.ellipse(x,y-.6,5.5,2.1,0,0,Math.PI*2);cx.strokeStyle=rim;cx.lineWidth=1.2;cx.stroke();
+ if(ring){cx.beginPath();cx.ellipse(x,y,15.5,7,0,0,Math.PI*2);cx.strokeStyle=C.copper;cx.lineWidth=2.4;cx.stroke();}
+ cx.globalAlpha=1;
+}
+function lampsGlow(){
+ geo.lamps.forEach(function(x,i){var big=i===CHECK,top=geo.ltop,hw=big?54:40;
+  var lg=cx.createLinearGradient(0,top,0,geo.cy);lg.addColorStop(0,C.lamp);lg.addColorStop(1,"rgba(0,0,0,0)");
+  cx.globalAlpha=big?(beat===8?.9:.6):.35;cx.fillStyle=lg;cx.beginPath();cx.moveTo(x-22,top);cx.lineTo(x+22,top);cx.lineTo(x+hw,geo.cy);cx.lineTo(x-hw,geo.cy);cx.closePath();cx.fill();cx.globalAlpha=1;});
+ geo.lamps.forEach(function(x,i){var big=i===CHECK,r=big?(beat===8?78:62):46;
+  var gr=cx.createRadialGradient(x,geo.cy-6,2,x,geo.cy-6,r);gr.addColorStop(0,C.lamp);gr.addColorStop(1,"rgba(0,0,0,0)");
+  cx.fillStyle=gr;cx.beginPath();cx.ellipse(x,geo.cy-8,r,r*.55,0,0,Math.PI*2);cx.fill();});
+}
+function rimFor(p){return p.kind==="canary"?C.teal:p.kind==="new"?C.blue:p.kind==="loose"?C.red:C["plate-rim"];}
+function drawPile(){
+ if(beat!==1)return;var n=3+Math.round(t*13),x=geo.lamps[CHECK]+14;
+ var nc=geo.narrow?5:2;if(geo.narrow)x=Math.max(geo.cl+12,Math.min(x-40,geo.cl+geo.cw-nc*24-10));for(var i=0;i<n;i++){var col=i%nc,row=Math.floor(i/nc);plate(x+col*24+row*3,geo.cy-row*6,C["plate-rim"],false,1);}
+}
+function drawBack(now){
+ if(beat!==5)return;var s=.2,e=.42;if(t<s||t>e+.06)return;
+ var tgt=geo.ch["GRP1-UK"];if(!tgt)return;var f=clamp((t-s)/(e-s));
+ var x0=geo.lamps[CHECK],y0=geo.cy,x1=tgt.x+tgt.w/2,y1=tgt.y+tgt.h/2,ly=geo.lane;
+ var ss=geo.st["GRP"],xg=ss.x+ss.w+5,x,y;
+ if(f<.2){x=x0;y=y0+(ly-y0)*(f/.2);}else if(f<.5){var g=(f-.2)/.3;x=x0+(xg-x0)*g;y=ly;}else if(f<.8){var h=(f-.5)/.3;x=xg;y=ly+(y1-ly)*h;}else{var k=(f-.8)/.2;x=xg+(x1-xg)*k;y=y1;}
+ if(y>geo.gTop&&y<geo.gBot)return;
+ cx.globalAlpha=1;plate(x,y,C.red,false,1);
+ cx.beginPath();cx.ellipse(x,y,16,7.5,0,0,Math.PI*2);cx.strokeStyle=C.red;cx.lineWidth=2.4;cx.stroke();
+}
+function isDim(g){return filter&&!(filter.k==="a"?g.a===filter.v:g.cx===filter.v);}
+function visible(g){return g.cx!=="SB"||beat>=7;}
+var lastT=0,acc=0;
+function frame(now){
+ if(!lastT)lastT=now;var dt=Math.min(.1,(now-lastT)/1000);lastT=now;
+ if(t<1){t=Math.min(1,t+dt/DUR[beat]);updChits();updRail();if(beat===1)$("#desk").innerHTML=deskHTML();}
+ else if(playing){hold+=dt;if(hold>1.6){if(beat<9)setBeat(beat+1);else{playing=false;setPlay();}}}
+ if(needGeo)measure();
+ /* spawn */
+ acc+=dt;
+ if(acc>.09){acc=0;
+  G.forEach(function(g){if(!visible(g))return;var lv=levelAt(g);if(lv<1)return;var r=beat===1?.55:.34;if(Math.random()<r*.09)plates.push(makePlate(g,now));});
+ }
+ cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
+ lampsGlow();drawPile();
+ var keep=[];
+ plates.forEach(function(p){
+  var el=(now-p.born)/1000,q=posAt(p,el);
+  var a=isDim(p.g)?.18:1;
+  if(q.y>geo.gTop&&q.y<geo.gBot){keep.push(p);return;}
+  if(q.end){if(q.over>(p.blocked?1:.45))return;a*=p.blocked?clamp(1-(q.over-.6)/.4):clamp(1-q.over/.45);}
+  if(p.blocked&&q.end){plate(q.x,q.y,C.red,false,a);cx.globalAlpha=a;cx.strokeStyle=C.red;cx.lineWidth=2.4;cx.beginPath();cx.moveTo(q.x-7,q.y-9);cx.lineTo(q.x+7,q.y+5);cx.moveTo(q.x+7,q.y-9);cx.lineTo(q.x-7,q.y+5);cx.stroke();cx.globalAlpha=1;}
+  else{var ringed=p.sampled&&(p.kind!=="queue")&&(q.at>=4||(q.pause&&q.at===4));plate(q.x,q.y,rimFor(p),ringed,a,p.kind==="loose");}
+  keep.push(p);
+ });
+ plates=keep;
+ drawBack(now);
+ raf=requestAnimationFrame(frame);
+}
+function drawStatic(){
+ if(!geo||needGeo)measure();
+ cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);lampsGlow();drawPile();
+ var now=performance.now(),i=0;
+ G.forEach(function(g){if(!visible(g)||levelAt(g)<1)return;i++;
+  var p=makePlate(g,now);var fr=((i*37)%100)/100;var q=posAt(p,fr*p.dur*.85);
+  if(q.y>geo.gTop&&q.y<geo.gBot)return;var ring=p.sampled&&q.at>=4;plate(q.x,q.y,rimFor(p),ring,isDim(g)?.18:1,p.kind==="loose");});
+ /* one plate under the check lamp */
+ plate(geo.lamps[CHECK],geo.cy,C["plate-rim"],true,1);
+ if(beat===5){var tg=geo.ch["GRP1-UK"];if(tg){plate(tg.x+tg.w/2,geo.lane,C.red,false,1);}}
+}
+var raf=0,running=false;
+function start(){if(running||RM)return;running=true;lastT=0;raf=requestAnimationFrame(frame);}
+function stop(){running=false;cancelAnimationFrame(raf);}
+
+/* theme + resize */
+function retheme(){readTokens();if(RM)drawStatic();}
+readTokens();
+if(window.ResizeObserver){new ResizeObserver(function(){needGeo=true;plates=[];fitRail();if(RM)drawStatic();}).observe(stage);}else{window.addEventListener("resize",function(){needGeo=true;plates=[];if(RM)drawStatic();});}
+if(window.matchMedia){var mq=matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",retheme);else if(mq.addListener)mq.addListener(retheme);}
+new MutationObserver(retheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+$("#themeBtn").addEventListener("click",function(){
+ var r=document.documentElement,cur=r.getAttribute("data-theme");
+ var dark=cur?cur==="dark":(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+ r.setAttribute("data-theme",dark?"light":"dark");
+});
+
+/* ---------- menu (workforce) ---------- */
+(function(){
+ var h='<div class="mh"><h3>The agent brigade · Tessaline Hotel Group</h3><span>8 agents · 26 grants · 7 contexts · Sabledown from 2027</span></div><div class="kitchens">';
+ CXO.forEach(function(k){h+='<div class="kit'+(k==="SB"?" sb":"")+'"><span class="k">'+k+'</span><div><b>'+esc(CX[k].n)+'</b><span>'+esc(CX[k].d)+'</span></div></div>';});
+ h+='</div><div class="courses">';
+ AG.forEach(function(a){
+  h+='<div class="course"><div class="ch"><h4>'+esc(a.short)+'</h4><span class="vol">'+esc(a.vol)+'</span></div><div class="job">'+esc(a.job)+'</div>';
+  var codes=[];G.forEach(function(g){if(g.a===a.id&&codes.indexOf(g.code)<0)codes.push(g.code);});
+  codes.forEach(function(c){var gs=G.filter(function(g){return g.code===c;});
+   h+='<div class="dish"><span class="n">'+esc(gs[0].full)+'</span><span class="lead"></span><span class="lv">';
+   gs.forEach(function(g){h+='<span class="lvt'+(g.cx==="SB"?" sb":g.lv>=3?" c3":"")+'">'+g.cx+' L'+g.lv+(g.cap<=g.lv?' cap':'')+'</span>';});
+   h+='</span></div>';});
+  h+='<div class="own">Owner: '+esc(a.owner)+'</div></div>';
+ });
+ h+='</div><p class="foot">Volumes and levels are illustrative. "cap" means the class is at the highest level policy or law allows. Sabledown levels are planned for day one.</p>';
+ $("#menu").innerHTML=h;
+})();
+
+/* ---------- autonomy map ---------- */
+(function(){
+ var BD={promo:"SIGNED",demo:"SENT BACK",canary:"NEW RECIPE",new:"SABLEDOWN"};
+ var h='<div class="mrow hd"><span>Code</span><span>Action class</span><span>Context</span><span>Rank now</span><span>Cap</span><span>Station card today</span></div>';
+ AG.forEach(function(a){
+  h+='<div class="mgh">'+esc(a.short)+' agent<span>Owner: '+esc(a.owner)+'</span></div>';
+  G.filter(function(g){return g.a===a.id;}).forEach(function(g){
+   var pp='<span class="pips">';for(var i=0;i<5;i++)pp+='<i class="'+(i<g.lv?"on":(i+1>g.cap?"cap":""))+'"></i>';pp+='</span>';
+   h+='<div class="mrow'+(g.cx==="SB"?" sbr":"")+'"><span class="c">'+g.code+'<br>'+g.cx+'</span><span class="a">'+esc(g.full)+(g.mark?'<span class="bd '+g.mark+'">'+BD[g.mark]+'</span>':'')+'</span><span class="x">'+esc(CX[g.cx].n)+'</span><span class="lv">'+pp+'<small>L'+g.lv+' · '+RANK[g.lv]+'<span class="cpi"> · cap L'+g.cap+'</span></small></span><span class="cp">L'+g.cap+'</span><span class="en">'+esc(g.env)+'</span></div>';
+  });
+ });
+ $("#map").innerHTML=h;
+})();
+
+/* ---------- start ---------- */
+setBeat(0);t=1;updChits();updRail();
+if(RM){requestAnimationFrame(function(){measure();drawStatic();});}
+else{
+ start();
+ if(window.IntersectionObserver){
+  var auto=false,io=new IntersectionObserver(function(en){en.forEach(function(x){
+   if(x.isIntersecting){start();if(!auto&&x.intersectionRatio>.35){auto=true;playing=true;setPlay();hold=1.2;}}else stop();
+  });},{threshold:[0,.35]});
+  io.observe(stage);
+ }
+}
+})();
+</script>
+
+</body>
+</html>
