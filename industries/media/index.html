@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy Media</title>
+<meta name="description" content="A media and streaming group&#x27;s AI agents on Proven Autonomy: subtitles and dubbing, rights windows, ad breaks, metadata, subscriber support, content flags, royalty statements and IT, each earning its level per task and per market, drawn as tally lights on a broadcast gallery wall. Age ratings and AI dubs stay with people. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/industries/media/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy Media">
+<meta property="og:description" content="A media and streaming group&#x27;s AI agents on Proven Autonomy: subtitles and dubbing, rights windows, ad breaks, metadata, subscriber support, content flags, royalty statements and IT, each earning its level per task and per market, drawn as tally lights on a broadcast gallery wall. Age ratings and AI dubs stay with people. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/industries/media/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/industries/media/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* Media and streaming edition of Proven Autonomy. Visual world: a live broadcast gallery.
+   Each monitor on the wall is one action class in one market (context). Its tally light is its level:
+   dark = shadow (L0), green = preview (L1), amber = on delay (L2), red = on air (L3 to L5).
+   Hatched pips above the ceiling. The transmission gate is the gateway that enforces the envelope.
+   The as-run log is the Track Record Ledger; the sign-off card is the Promotion Board;
+   the dump button is the automatic demotion; the review meters are the Oversight Desk. */
+:root{
+  --f-head:"Unbounded","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Space Grotesk","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  color-scheme:light;
+  --bg:#E8EAEE; --bg-2:#DDE0E6; --surface:#F7F8FA; --surface-2:#EEF0F4; --line:#C8CDD5; --line-2:#9CA4B0;
+  --ink:#0D1015; --ink-2:#252B34; --muted:#4A5260; --faint:#626B79;
+  --red:#D3241B; --red-ink:#AE1B13; --red-soft:rgba(211,36,27,.10); --on-red:#FFFFFF;
+  --green:#178A45; --green-ink:#0F6D36; --green-soft:rgba(23,138,69,.11); --on-green:#FFFFFF;
+  --amber:#C07400; --amber-ink:#8A5300; --amber-soft:rgba(192,116,0,.13); --on-amber:#FFFFFF;
+  --cyan:#0B7EA3; --cyan-ink:#086784; --cyan-soft:rgba(11,126,163,.12);
+  --blue:#3B5CCB; --blue-ink:#2E4AAE; --blue-soft:rgba(59,92,203,.11);
+  --gal:#CED3DA; --gal-line:#AEB5BF; --gal-ink:#1A1F27; --gal-muted:#4B5361;
+  --bezel:#23272F; --bezel-2:#363C46; --screen:#080B10; --screen-2:#121822; --scr-line:#2A3240;
+  --scr-ink:#EEF2F7; --scr-muted:#A7B1BF; --scr-faint:#6E7887;
+  --umd:#0E1116; --umd-ink:#F3F5F8; --umd-muted:#AAB3C0;
+  --t-red:#FF3B30; --t-green:#2FD06B; --t-amber:#FFB020; --t-off:#3A414C; --t-cyan:#3FC8F0; --t-blue:#8AA6FF;
+  --glow:rgba(140,185,255,.20);
+  --desk:#F4F6F9; --desk-2:#E6E9EE; --desk-line:#C3C9D2; --desk-ink:#10141A; --desk-muted:#505867;
+  --sig:#1B3FA8;
+  --shadow:0 14px 34px rgba(16,22,32,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#07090C; --bg-2:#0B0E13; --surface:#11151B; --surface-2:#171C24; --line:#232A34; --line-2:#3A4351;
+    --ink:#EEF1F5; --ink-2:#D4DAE2; --muted:#A4ADBA; --faint:#838C9A;
+    --red:#FF4A3D; --red-ink:#FF7468; --red-soft:rgba(255,74,61,.14); --on-red:#1B0402;
+    --green:#2FD06B; --green-ink:#62E08F; --green-soft:rgba(47,208,107,.13); --on-green:#04150A;
+    --amber:#FFB020; --amber-ink:#FFC85A; --amber-soft:rgba(255,176,32,.14); --on-amber:#1E1300;
+    --cyan:#3FC8F0; --cyan-ink:#7AD9F5; --cyan-soft:rgba(63,200,240,.13);
+    --blue:#8AA6FF; --blue-ink:#A9BEFF; --blue-soft:rgba(138,166,255,.14);
+    --gal:#0B0D11; --gal-line:#222833; --gal-ink:#E9EDF3; --gal-muted:#9AA4B2;
+    --bezel:#1C2129; --bezel-2:#2C333E; --screen:#04060A; --screen-2:#0D121A; --scr-line:#232B37;
+    --scr-ink:#EEF2F7; --scr-muted:#A7B1BF; --scr-faint:#6E7887;
+    --umd:#000000; --umd-ink:#F3F5F8; --umd-muted:#9EA8B6;
+    --t-red:#FF3B30; --t-green:#2FD06B; --t-amber:#FFB020; --t-off:#343B46; --t-cyan:#3FC8F0; --t-blue:#8AA6FF;
+    --glow:rgba(120,170,255,.16);
+    --desk:#12161C; --desk-2:#191E26; --desk-line:#2A313C; --desk-ink:#EEF1F5; --desk-muted:#A0A9B6;
+    --sig:#A9BEFF;
+    --shadow:0 16px 40px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#07090C; --bg-2:#0B0E13; --surface:#11151B; --surface-2:#171C24; --line:#232A34; --line-2:#3A4351;
+  --ink:#EEF1F5; --ink-2:#D4DAE2; --muted:#A4ADBA; --faint:#838C9A;
+  --red:#FF4A3D; --red-ink:#FF7468; --red-soft:rgba(255,74,61,.14); --on-red:#1B0402;
+  --green:#2FD06B; --green-ink:#62E08F; --green-soft:rgba(47,208,107,.13); --on-green:#04150A;
+  --amber:#FFB020; --amber-ink:#FFC85A; --amber-soft:rgba(255,176,32,.14); --on-amber:#1E1300;
+  --cyan:#3FC8F0; --cyan-ink:#7AD9F5; --cyan-soft:rgba(63,200,240,.13);
+  --blue:#8AA6FF; --blue-ink:#A9BEFF; --blue-soft:rgba(138,166,255,.14);
+  --gal:#0B0D11; --gal-line:#222833; --gal-ink:#E9EDF3; --gal-muted:#9AA4B2;
+  --bezel:#1C2129; --bezel-2:#2C333E; --screen:#04060A; --screen-2:#0D121A; --scr-line:#232B37;
+  --scr-ink:#EEF2F7; --scr-muted:#A7B1BF; --scr-faint:#6E7887;
+  --umd:#000000; --umd-ink:#F3F5F8; --umd-muted:#9EA8B6;
+  --t-red:#FF3B30; --t-green:#2FD06B; --t-amber:#FFB020; --t-off:#343B46; --t-cyan:#3FC8F0; --t-blue:#8AA6FF;
+  --glow:rgba(120,170,255,.16);
+  --desk:#12161C; --desk-2:#191E26; --desk-line:#2A313C; --desk-ink:#EEF1F5; --desk-muted:#A0A9B6;
+  --sig:#A9BEFF;
+  --shadow:0 16px 40px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:18.5px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.wrap{max-width:1400px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px));padding-block:0 40px}
+a{color:var(--blue-ink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+b,strong{font-weight:700}
+sup{font-size:.62em;font-weight:700;color:var(--red-ink);margin-left:1px}
+p{margin:0 0 .9em}
+h1,h2,h3,h4{font-family:var(--f-head);color:var(--ink);font-weight:700}
+.lamp{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0 14px;border-bottom:1px solid var(--line-2)}
+.brand{font-family:var(--f-head);font-weight:700;font-size:16px;display:flex;align-items:center;gap:10px;min-width:0;letter-spacing:.01em}
+.brand .lamp{background:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.brand span{font-family:var(--f-body);font-weight:500;color:var(--muted);font-size:16px}
+.top .right{display:flex;align-items:center;gap:14px;min-width:0}
+.fict{font-size:13.5px;color:var(--muted);text-align:right;line-height:1.35;max-width:440px}
+.tbtn{font:700 14px var(--f-body);background:var(--surface);color:var(--ink);border:1.5px solid var(--line-2);border-radius:6px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+
+/* hook */
+.hook{padding:54px 0 14px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.eyebrow .onair{font-family:var(--f-head);font-size:11.5px;letter-spacing:.16em;background:var(--red);color:var(--on-red);padding:5px 9px 4px;border-radius:3px}
+h1{font-weight:700;font-size:clamp(30px,3.9vw,54px);line-height:1.17;letter-spacing:-.015em;margin:0 0 28px;max-width:25ch}
+h1 .q{display:block;color:var(--ink);margin-top:.25em;padding-left:.55em;border-left:.16em solid var(--red)}
+.hookgrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:44px;align-items:start}
+.lede{font-size:20px;line-height:1.62}
+.answer{background:var(--screen);color:var(--scr-ink);border-radius:8px;padding:0 0 18px;position:relative;box-shadow:var(--shadow);border:6px solid var(--bezel);overflow:hidden}
+.answer .tally{display:flex;justify-content:space-between;align-items:center;background:var(--t-red);color:#fff;font:700 12.5px var(--f-head);letter-spacing:.16em;padding:8px 16px 7px}
+.answer p{font-size:18px;line-height:1.6;margin:16px 22px 0;color:var(--scr-ink)}
+.answer .tag{font-family:var(--f-head);font-weight:700;font-size:20px;color:var(--t-amber);margin:14px 22px 2px;letter-spacing:-.005em}
+.answer .cred{font-size:15px;color:var(--scr-muted);margin:8px 22px 0}
+.note{font-size:14.5px;color:var(--muted);margin-top:14px}
+/* lower-third slates */
+.slates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:38px 0 8px}
+.slate{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.slate .sh{display:flex;align-items:center;gap:8px;background:var(--umd);color:var(--umd-ink);font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px}
+.slate .sh .lamp{width:9px;height:9px}
+.slate .sn{font-family:var(--f-head);font-weight:700;font-size:clamp(26px,2.5vw,36px);line-height:1.1;padding:14px 14px 6px;color:var(--ink);letter-spacing:-.02em}
+.slate .st{font-size:15.5px;line-height:1.45;padding:0 14px 14px;color:var(--ink-2)}
+
+/* sections */
+section{padding:56px 0 8px}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:26px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--red-ink);margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.kicker b{font-family:var(--f-head);display:inline-grid;place-items:center;min-width:34px;height:24px;border-radius:3px;background:var(--umd);color:var(--umd-ink);font-size:11.5px;letter-spacing:.06em;padding:0 6px}
+h2{font-weight:700;font-size:clamp(25px,2.6vw,37px);line-height:1.22;margin:0;letter-spacing:-.012em}
+.sintro{font-size:18px;color:var(--ink-2);margin:0}
+
+/* borrowed from the gallery */
+.borrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.borrow p{font-size:18.5px}
+.xmap{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line-2);border-radius:6px;overflow:hidden;background:var(--surface)}
+.xmap div{display:grid;grid-template-columns:minmax(0,.9fr) 26px minmax(0,1.1fr);gap:10px;align-items:center;padding:11px 16px;border-top:1px solid var(--line);font-size:16.5px;line-height:1.4}
+.xmap div:first-child{border-top:0;background:var(--surface-2);font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.xmap span:nth-child(2){color:var(--faint);text-align:center}
+.xmap b{font-weight:700}
+.related-work{margin-top:18px;font-size:16.5px;color:var(--ink-2);border-left:3px solid var(--line-2);padding-left:16px}
+
+/* rundown (workforce) */
+.rundown{border:1px solid var(--line-2);border-radius:6px;overflow:hidden;background:var(--surface)}
+.rd-head,.rd-row{display:grid;grid-template-columns:52px minmax(0,1.25fr) minmax(0,1.7fr) minmax(0,2.3fr);gap:16px;align-items:start;padding:14px 18px}
+.rd-head{background:var(--umd);color:var(--umd-muted);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding-block:10px}
+.rd-row{border-top:1px solid var(--line);cursor:pointer;background:var(--surface);width:100%;text-align:left;font:inherit;color:inherit;border-left:0;border-right:0;border-bottom:0}
+.rd-row:hover{background:var(--surface-2)}
+.rd-row[aria-expanded="true"]{background:var(--surface-2)}
+.rd-no{font-family:var(--f-head);font-size:15px;font-weight:700;color:var(--muted);padding-top:2px}
+.rd-name{font-weight:700;font-size:18px;line-height:1.3}
+.rd-name small{display:block;font-weight:400;font-size:14.5px;color:var(--muted);margin-top:3px}
+.rd-cls{font-size:15.5px;line-height:1.45;color:var(--ink-2)}
+.rd-ctx{display:flex;flex-wrap:wrap;gap:7px}
+.tc{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);border-radius:4px;padding:3px 9px 3px 4px;font-size:14px;font-weight:500;white-space:nowrap;background:var(--bg)}
+.tl{display:inline-grid;place-items:center;min-width:30px;height:21px;border-radius:3px;font:700 11.5px var(--f-head);letter-spacing:.02em}
+.tl.l0{background:transparent;color:var(--muted);border:1.5px solid var(--line-2)}
+.tl.l1{background:var(--green);color:var(--on-green)}
+.tl.l2{background:var(--amber);color:var(--on-amber)}
+.tl.l3,.tl.l4,.tl.l5{background:var(--red);color:var(--on-red)}
+.tl.l4{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--red)}
+.tl.l5{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--red),0 0 0 5.5px var(--bg),0 0 0 7px var(--red)}
+.tc.new{border-style:dashed;border-color:var(--blue)}
+.rd-detail{grid-column:1 / -1;display:none;margin:6px 0 2px;border-top:1px dashed var(--line-2);padding-top:10px}
+.rd-row[aria-expanded="true"] .rd-detail{display:block}
+.rd-detail ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px 18px}
+.rd-detail li{font-size:15px;line-height:1.4;display:flex;gap:9px;align-items:flex-start}
+.rd-detail li .tl{flex:none;margin-top:1px}
+.rd-foot{display:flex;flex-wrap:wrap;gap:18px;padding:12px 18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);background:var(--surface-2)}
+.rd-foot span{display:inline-flex;gap:8px;align-items:center}
+
+/* the gallery (animation) */
+.stagewrap{background:var(--gal);border:1px solid var(--gal-line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--gal-line)}
+.cbtn{font:700 15px var(--f-body);background:var(--desk);color:var(--desk-ink);border:1.5px solid var(--gal-line);border-radius:6px;padding:7px 14px;cursor:pointer;min-height:40px}
+.cbtn.play{background:var(--red);color:var(--on-red);border-color:var(--red);min-width:88px}
+.beats{display:flex;flex-wrap:wrap;gap:6px;margin-left:6px}
+.beats button{font:500 14px var(--f-body);background:transparent;color:var(--gal-ink);border:1.5px solid var(--gal-line);border-radius:5px;padding:6px 10px;cursor:pointer;min-height:36px;white-space:nowrap}
+.beats button b{font-family:var(--f-head);font-size:11.5px;margin-right:6px;color:var(--gal-muted)}
+.beats button[aria-current="true"]{background:var(--t-red);border-color:var(--t-red);color:#fff}
+.beats button[aria-current="true"] b{color:#fff}
+.stagebody{display:flex;flex-direction:column}
+#stage{display:block;width:100%;height:auto;touch-action:manipulation}
+#stage text{font-family:var(--f-body)}
+#stage .h{font-family:var(--f-head);font-weight:700}
+#stage .b7{font-weight:700}
+#stage .b5{font-weight:500}
+#stage [data-tile],#stage [data-led]{cursor:pointer}
+.chiprow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:10px 14px;border-top:1px solid var(--gal-line)}
+.chiprow .lbl{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gal-muted);margin-right:6px;min-width:64px}
+.chip{font:500 14.5px var(--f-body);background:var(--desk);color:var(--desk-ink);border:1.5px solid var(--gal-line);border-radius:5px;padding:5px 11px;cursor:pointer;min-height:34px}
+.chip[aria-pressed="true"]{border-color:var(--t-amber);box-shadow:inset 0 0 0 1.5px var(--t-amber)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:10px 14px;border-top:1px solid var(--gal-line);font-size:14.5px;color:var(--gal-ink)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:22px;height:11px;border-radius:2px}
+.panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);border-top:1px solid var(--gal-line)}
+.cap,.insp{padding:18px 22px 20px;min-width:0;background:var(--desk)}
+.insp{border-left:1px solid var(--gal-line)}
+.cap .bn,.insp .bn{font-size:12.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--red-ink);margin-bottom:6px}
+.cap h3,.insp h3{font-size:21px;line-height:1.3;margin:0 0 10px;color:var(--desk-ink)}
+.cap p,.insp p{font-size:17px;line-height:1.58;color:var(--desk-ink);margin:0 0 8px}
+.insp dl{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:5px 14px;margin:6px 0 0;font-size:15.5px;line-height:1.45}
+.insp dt{color:var(--desk-muted);font-weight:500}
+.insp dd{margin:0;color:var(--desk-ink)}
+.illus{font-size:14px;color:var(--desk-muted);margin-top:10px}
+
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pain{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:0 0 18px;display:flex;flex-direction:column;overflow:hidden}
+.pain .pk{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);padding:12px 20px 0}
+.pain .pk span:last-child{color:var(--red-ink);letter-spacing:.04em}
+.pain .fig{font-family:var(--f-head);font-weight:700;font-size:clamp(27px,2.6vw,36px);line-height:1.1;padding:10px 20px 4px;letter-spacing:-.02em;color:var(--ink)}
+.pain h3{font-size:18px;line-height:1.35;margin:4px 20px 8px;letter-spacing:-.005em}
+.pain p{font-size:16.5px;line-height:1.55;margin:0 20px 10px;color:var(--ink-2)}
+.pain .with{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;color:var(--ink)}
+.pain .with b{color:var(--red-ink)}
+
+/* autonomy map */
+.amap{border:1px solid var(--line-2);border-radius:6px;overflow:hidden;background:var(--surface)}
+.am-h,.am-r{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr) minmax(0,.8fr) 150px 64px minmax(0,2fr);gap:14px;align-items:center;padding:10px 18px}
+.am-h{background:var(--umd);color:var(--umd-muted);font-size:12.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.am-r{border-top:1px solid var(--line);font-size:15.5px;line-height:1.4}
+.am-r.grp{border-top:2px solid var(--line-2)}
+.am-ag{font-weight:700}
+@media (min-width:1101px){.am-ag.rep{visibility:hidden}}
+.am-cx{color:var(--ink-2)}
+.am-cx.new{color:var(--blue-ink);font-weight:700}
+.pips{display:flex;gap:3px;align-items:center}
+.pips i{display:block;width:17px;height:12px;border-radius:2px;background:var(--surface-2);border:1px solid var(--line-2)}
+.pips i.on1{background:var(--green);border-color:var(--green)}
+.pips i.on2{background:var(--amber);border-color:var(--amber)}
+.pips i.on3{background:var(--red);border-color:var(--red)}
+.pips i.cur{outline:2px solid var(--ink);outline-offset:1px}
+.pips i.over{background:repeating-linear-gradient(135deg,var(--line-2) 0 2px,transparent 2px 5px);border-color:var(--line)}
+.am-lv{display:flex;flex-direction:column;gap:4px}
+.am-lv small{font-size:13px;color:var(--muted)}
+.am-cap{font-family:var(--f-head);font-size:13px;font-weight:700}
+.am-cap.locked{color:var(--red-ink)}
+.am-env{color:var(--ink-2)}
+.am-note{font-size:14.5px;color:var(--muted);padding:12px 18px;border-top:1px solid var(--line);background:var(--surface-2)}
+
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.story{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.story .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 18px 8px;font-size:12.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#fff}
+.story.up .bar{background:var(--red)} .story.dn .bar{background:var(--umd)} .story.nw .bar{background:var(--blue)}
+:root[data-theme="dark"] .story.up .bar,:root[data-theme="dark"] .story.nw .bar{color:#0B0D11}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .story.up .bar,:root:not([data-theme="light"]) .story.nw .bar{color:#0B0D11}}
+.story .in{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.story h3{font-size:19px;line-height:1.32;margin:0 0 8px}
+.story .move{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted);margin-bottom:12px;flex-wrap:wrap}
+.story p{font-size:16px;line-height:1.55;margin:0 0 10px;color:var(--ink-2)}
+.story p b{color:var(--ink)}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:4px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-size:15px}
+.ev span:nth-child(even){font-weight:700;text-align:right}
+.ev .ok{color:var(--green-ink)}
+.signed{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;font-size:15px;color:var(--ink-2)}
+.signed b{display:block;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.role{min-width:0;border-top:3px solid var(--ink);padding:14px 2px 0}
+.role .rk{font-size:12.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--red-ink);margin-bottom:4px}
+.role h3{font-size:18.5px;margin:0 0 8px;line-height:1.3}
+.role p{font-size:16.5px;line-height:1.55;color:var(--ink-2)}
+.audit{margin-top:14px;font-size:16.5px;color:var(--ink-2);border-left:3px solid var(--red);padding-left:16px}
+
+/* edges */
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.edge{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 16px 14px}
+.edge .en{font-family:var(--f-head);font-size:13px;font-weight:700;color:var(--red-ink);margin-bottom:8px;letter-spacing:.04em}
+.edge h3{font-size:17px;line-height:1.32;margin:0 0 8px}
+.edge p{font-size:15.5px;line-height:1.55;color:var(--ink-2);margin:0}
+
+/* related + cta */
+.related{margin:44px 0 0;padding:16px 20px;border:1px solid var(--line-2);border-radius:6px;font-size:17px;background:var(--surface)}
+.cta{margin-top:54px;background:var(--screen);color:var(--scr-ink);border-radius:10px;border:8px solid var(--bezel);padding:0;overflow:hidden;box-shadow:var(--shadow)}
+.cta .tally{display:flex;justify-content:space-between;gap:12px;background:var(--t-red);color:#fff;font:700 12.5px var(--f-head);letter-spacing:.16em;padding:9px 22px 8px}
+.cta .cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding:34px 34px 34px}
+.cta h2{color:var(--scr-ink);font-size:clamp(26px,2.8vw,40px);margin-bottom:16px}
+.cta .who{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t-amber);margin-bottom:10px}
+.cta p{font-size:18px;color:var(--scr-ink)}
+.cta .fine{font-size:14.5px;color:var(--scr-muted)}
+.cta .fine a{color:var(--t-blue)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--t-red);color:#fff;text-decoration:none;font:700 17px var(--f-body);padding:14px 22px;border-radius:6px;margin:8px 0 14px}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:3px solid var(--t-amber);outline-offset:3px}
+.pilot{border:1px solid var(--scr-line);border-radius:6px;overflow:hidden}
+.pilot .ph{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--scr-muted);padding:11px 16px;border-bottom:1px solid var(--scr-line);background:var(--screen-2)}
+.pilot .wk{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px 16px;border-bottom:1px solid var(--scr-line)}
+.pilot .wk:last-child{border-bottom:0}
+.pilot .wk span{font-family:var(--f-head);font-size:13px;font-weight:700;color:var(--t-amber);padding-top:3px}
+.pilot .wk b{display:block;font-size:17px;margin-bottom:3px}
+.pilot .wk p{font-size:15.5px;line-height:1.5;color:var(--scr-muted);margin:0}
+
+/* sources + footer */
+.sources ol{margin:0;padding-left:1.6em;columns:2;column-gap:40px}
+.sources li{font-size:15px;line-height:1.5;margin:0 0 9px;break-inside:avoid;color:var(--ink-2)}
+.sources li::marker{font-weight:700;color:var(--red-ink)}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line-2);font-size:14.5px;color:var(--muted)}
+footer p{margin:0 0 6px}
+
+@media (max-width:1100px){
+  .edges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stories{grid-template-columns:minmax(0,1fr)}
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .slates{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .am-h{display:none}
+  .am-r{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:12px 16px}
+  .am-r .am-ag{grid-column:1 / -1;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .am-r .am-cl{grid-column:1;font-weight:700;font-size:16.5px}
+  .am-r .am-cx{grid-column:2;text-align:right}
+  .am-r .am-lv{grid-column:1}
+  .am-r .am-cap{grid-column:2;text-align:right;align-self:start}
+  .am-r .am-env{grid-column:1 / -1}
+}
+@media (max-width:900px){
+  .hookgrid,.borrow,.shead,.cta .cg,.panel{grid-template-columns:minmax(0,1fr)}
+  .shead{gap:12px}
+  .insp{border-left:0;border-top:1px solid var(--gal-line)}
+  .pains{grid-template-columns:minmax(0,1fr)}
+  .sources ol{columns:1}
+  .rd-head{display:none}
+  .rd-row{grid-template-columns:40px minmax(0,1fr);gap:8px 12px}
+  .rd-cls,.rd-ctx{grid-column:2}
+  .stagebody .panel{order:-1;border-top:0;border-bottom:1px solid var(--gal-line)}
+  .stagebody .panel .insp{display:none}
+  .insp-m{display:block}
+}
+@media (min-width:901px){.insp-m{display:none}}
+@media (max-width:640px){
+  body{font-size:17.5px}
+  .wrap{padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+  .fict{display:none}
+  .brand span{display:none}
+  .hook{padding-top:36px}
+  .lede{font-size:18px}
+  .slates{grid-template-columns:minmax(0,1fr)}
+  .edges,.people{grid-template-columns:minmax(0,1fr)}
+  .cta .cg{padding:24px 18px}
+  .pilot .wk{grid-template-columns:minmax(0,1fr);gap:4px}
+  .xmap div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .xmap span:nth-child(2){display:none}
+  .xmap div:first-child{display:none}
+  .xmap div span:first-child{font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+  .beats{margin-left:0}
+  .beats button{padding:5px 8px;font-size:13.5px}
+  .beats button span{display:none}
+  .cap,.insp{padding:16px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{scroll-behavior:auto !important;transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Proven Autonomy</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../../explore/">Explore</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<header class="top">
+  <div class="brand"><i class="lamp" aria-hidden="true"></i>Proven Autonomy <span>· Media and streaming</span></div>
+  <div class="right">
+    <div class="fict">Tavenor Media Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</div>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+  </div>
+</header>
+
+<section class="hook" aria-labelledby="h1">
+  <div class="eyebrow"><span class="onair">On air</span>Proven Autonomy · AI agents in the gallery</div>
+  <h1 id="h1">Since 2 August 2026, a cloned voice on an EU screen has to be disclosed. <span class="q">Who said your dubbing agent could publish one?</span></h1>
+  <div class="hookgrid">
+    <div class="lede">
+      <p>The EU AI Act's transparency duties began to apply on 2 August 2026: deepfake audio and video must be disclosed, in a lighter form for evidently fictional or artistic work.<sup>1,2</sup> In June 2026 SAG-AFTRA members ratified a contract that limits synthetic performers to cases of "significant additional value".<sup>3</sup> Meanwhile agents already check subtitles, schedule ad breaks and answer subscribers in dozens of markets.</p>
+      <p>Most media groups still make one permission decision per agent, at launch. Either a person approves every action until approvals take three seconds each, or the agent gets one broad permission for every market and every task. Neither tells a regulator, a guild or a licensor what the agent has earned, where, or who allowed it.</p>
+    </div>
+    <aside class="answer" aria-label="The answer">
+      <div class="tally"><span>Proven Autonomy</span><span>PGM</span></div>
+      <p>Proven Autonomy runs a media group's agents the way a gallery runs a live show. Each task in each market is a monitor on the wall with its own tally light: preview, on delay, on air. It goes to air one step at a time on outcomes that have settled, inside limits a transmission gate enforces outside the agent, and an automatic trigger takes it off air when the evidence turns. Deals, age ratings and AI-assisted dubs stay with people.</p>
+      <div class="tag">Proven per task. Scoped. Revocable.</div>
+      <p class="cred">An architecture concept by Muthukumar Subramanian · Agentic AI Architect</p>
+    </aside>
+  </div>
+  <div class="slates">
+    <div class="slate"><div class="sh"><i class="lamp" style="background:var(--t-red)"></i>EU AI Act · Article 50</div><div class="sn">2 Aug 2026</div><div class="st">transparency duties apply: deepfake audio and video must be disclosed<sup>1,2</sup></div></div>
+    <div class="slate"><div class="sh"><i class="lamp" style="background:var(--t-amber)"></i>SAG-AFTRA · June 2026</div><div class="sn">91.42%</div><div class="st">of voting members ratified a contract that limits synthetic performers<sup>3</sup></div></div>
+    <div class="slate"><div class="sh"><i class="lamp" style="background:var(--t-green)"></i>UK · from 5 Jan 2026</div><div class="sn">05:30–21:00</div><div class="st">no ads for identifiable less healthy food on TV or on-demand<sup>7</sup></div></div>
+    <div class="slate"><div class="sh"><i class="lamp" style="background:var(--t-blue)"></i>Premium streaming · 2025</div><div class="sn">4.6%</div><div class="st">weighted average monthly churn, so every save offer matters<sup>9</sup></div></div>
+  </div>
+  <p class="note">Tavenor Media Group, Tavenor+ and Brackenreel are fictional composites. Industry facts are sourced; company figures are illustrative.</p>
+</section>
+
+<section aria-labelledby="hb">
+  <div class="shead">
+    <div><div class="kicker"><b>PRE</b>Borrowed from the gallery</div><h2 id="hb">Broadcasters already trust a source one step at a time</h2></div>
+    <p class="sintro">Nothing goes to air in a live gallery because it worked yesterday. Proven Autonomy keeps those habits for software agents and adds three things software makes possible.</p>
+  </div>
+  <div class="borrow">
+    <div>
+      <p>A camera sits on preview before the director cuts it to program. A live phone-in runs a few seconds behind on a delay, so someone can catch a mistake before it airs, and the dump button drops it at once when they do. The tally light tells everyone on the floor which source is live. The as-run log records what actually went out.</p>
+      <p>Agents get the same treatment, with every action written to a ledger, limits enforced by a gate in the transmission chain instead of the agent's instructions, and a dump that fires in milliseconds on a trigger, with nobody needing to reach for it. A monitor goes to air only on outcomes that have settled: a subtitle file that drew no correction for 14 days, a save offer nobody complained about after 30.</p>
+      <p class="related-work">Others write autonomy guidance for agents. Singapore's Model AI Governance Framework for Agentic AI (22 January 2026) asks for human approval at defined checkpoints and for meaningful human accountability.<sup>14</sup> Proven Autonomy is one way to run that day to day: levels per task and per market, earned from verified outcomes, taken back automatically. It's an architecture concept, not a standard.</p>
+    </div>
+    <div class="xmap" role="table" aria-label="How the gallery maps to Proven Autonomy">
+      <div role="row"><span role="columnheader">In the gallery</span><span aria-hidden="true"></span><span role="columnheader">In Proven Autonomy</span></div>
+      <div role="row"><span role="cell"><b>A monitor</b> on the wall</span><span aria-hidden="true">→</span><span role="cell">one action class in one market</span></div>
+      <div role="row"><span role="cell"><b>The tally light</b></span><span aria-hidden="true">→</span><span role="cell">its level, L0 to L5</span></div>
+      <div role="row"><span role="cell"><b>Preview, delay, on air</b></span><span aria-hidden="true">→</span><span role="cell">L1 draft, L2 supervised, L3 and up</span></div>
+      <div role="row"><span role="cell"><b>The transmission gate</b></span><span aria-hidden="true">→</span><span role="cell">the gateway that enforces the envelope</span></div>
+      <div role="row"><span role="cell"><b>The settle clock</b></span><span aria-hidden="true">→</span><span role="cell">the verification window</span></div>
+      <div role="row"><span role="cell"><b>The as-run log</b></span><span aria-hidden="true">→</span><span role="cell">the Track Record Ledger</span></div>
+      <div role="row"><span role="cell"><b>Director and compliance editor</b></span><span aria-hidden="true">→</span><span role="cell">the Promotion Board's named approvers</span></div>
+      <div role="row"><span role="cell"><b>The dump button</b></span><span aria-hidden="true">→</span><span role="cell">automatic demotion, no signature</span></div>
+      <div role="row"><span role="cell"><b>Compliance viewing</b></span><span aria-hidden="true">→</span><span role="cell">the Oversight Desk and its sampling floor</span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="hw">
+  <div class="shead">
+    <div><div class="kicker"><b>01</b>The agent workforce</div><h2 id="hw">Eight agents, 30 grants, nine markets and one acquisition</h2></div>
+    <p class="sintro">Tavenor Media Group is the group on its Compile-Once page: Tavenor+ with 38 million subscribers in 40 countries, 22 channels in 14 countries, a studio, news, sports, an ad sales house, music publishing and games. Brackenreel, a niche streamer for cult and world cinema, has just joined. Read it like a rundown: one item per agent, its tasks, and its tally in each market. Click an item.</p>
+  </div>
+  <div class="rundown" id="rundown">
+    <div class="rd-head" aria-hidden="true"><span>Item</span><span>Agent · owner</span><span>Action classes</span><span>Tally by market</span></div>
+    <div id="rdRows"></div>
+    <div class="rd-foot"><span><i class="tl l0">L0</i>shadow</span><span><i class="tl l1">L1</i>preview: a person approves each</span><span><i class="tl l2">L2</i>on delay: flagged and 10% wait</span><span><i class="tl l3">L3</i>on air: sampled after</span><span>Highest grant per market shown · all levels illustrative, autumn 2027</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="hg">
+  <div class="shead">
+    <div><div class="kicker"><b>02</b>The gallery · ten beats</div><h2 id="hg">Every task in every market is a monitor. Its tally says how far it's trusted.</h2></div>
+    <p class="sintro">Eleven of the 30 grants are on the wall. The as-run log on the right is the Track Record Ledger; the sign-off card is the Promotion Board; the desk below holds the gate, the review meters of the Oversight Desk and the dump button. Press play, step through the beats, or click a monitor, a log line, an agent or a market.</p>
+  </div>
+  <div class="stagewrap" id="stagewrap">
+    <div class="ctrl">
+      <button class="cbtn play" id="playBtn" type="button" aria-label="Play the animation">Play</button>
+      <button class="cbtn" id="prevBtn" type="button" aria-label="Previous beat">◀</button>
+      <button class="cbtn" id="nextBtn" type="button" aria-label="Next beat">▶</button>
+      <div class="beats" id="beats" role="group" aria-label="Beats"></div>
+    </div>
+    <div class="stagebody">
+      <svg id="stage" role="img" aria-label="Tavenor's agent gallery: eleven monitors with tally lights, the as-run log, the sign-off card, the gate, review meters and the dump button" aria-describedby="stDesc" viewBox="0 0 1360 912" preserveAspectRatio="xMidYMin meet"><title id="stTitle">Tavenor's agent gallery</title><desc id="stDesc">A broadcast gallery wall of eleven monitors, each an action class in one market, with a tally light for its level from L0 to L5 and hatched pips above its ceiling. A large program monitor shows the current beat. On the right, the as-run log holds the Track Record Ledger and the sign-off card holds the Promotion Board's decisions. On the desk below: the transmission gate that enforces each envelope outside the agent, review meters showing the sampling floor, reviewer edit and rejection rates, and the dump button for automatic demotion.</desc></svg>
+      <div class="panel">
+        <div class="cap" aria-live="polite"><div class="bn" id="capN"></div><h3 id="capT"></h3><p id="capP"></p><div class="insp-m" id="inspM"></div><p class="illus">Every Tavenor figure in the gallery is illustrative. Thresholds follow the architecture's illustrative defaults.</p></div>
+        <div class="insp" id="insp" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="chiprow" id="agChips"><span class="lbl">Agents</span></div>
+    <div class="chiprow" id="cxChips"><span class="lbl">Markets</span></div>
+    <div class="legend" aria-label="Legend">
+      <span><i style="background:var(--t-off)"></i>dark: shadow, L0</span>
+      <span><i style="background:var(--t-green)"></i>preview, L1</span>
+      <span><i style="background:var(--t-amber)"></i>on delay, L2</span>
+      <span><i style="background:var(--t-red)"></i>on air, L3 to L5</span>
+      <span><i style="background:var(--t-cyan)"></i>canary after a new version</span>
+      <span><i style="border:2px dashed var(--t-blue);background:transparent"></i>new feed: Brackenreel</span>
+      <span><i style="background:repeating-linear-gradient(135deg,var(--gal-muted) 0 2px,transparent 2px 5px)"></i>above the ceiling</span>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="hp">
+  <div class="shead">
+    <div><div class="kicker"><b>03</b>Industry context · 2024 to 2027</div><h2 id="hp">Where agents are being held back in media and streaming right now</h2></div>
+    <p class="sintro">Ten pressures a media group carries into 2027, from talent contracts and accessibility law to ad rules, churn and the server room. Each says which class, limit or ceiling answers it, or where a person must always decide.</p>
+  </div>
+  <div class="pains">
+    <article class="pain"><div class="pk"><span>AI law · EU</span><span>1, 2</span></div><div class="fig">2 Aug 2026</div><h3>AI-made voices and faces must be disclosed</h3><p>The transparency duties in Article 50 of the EU AI Act began to apply on 2 August 2026. Deployers who publish deepfake images, audio or video must disclose that it was generated or manipulated; for evidently artistic, fictional or satirical work, the disclosure can be made in a way that doesn't spoil the work.<sup>2</sup> Providers whose generators were already on the market had until 2 December 2026 to mark outputs in a machine-readable way.<sup>1</sup></p><p class="with"><b>With Proven Autonomy:</b> attaching the disclosure label is its own class and can earn L3. Publishing an AI-assisted dub is capped at L1, and the gate refuses any dub that lacks a label or a consent record, at every level.</p></article>
+    <article class="pain"><div class="pk"><span>Talent · US</span><span>3</span></div><div class="fig">91.42%</div><h3>Synthetic performers</h3><p>On 4 June 2026 SAG-AFTRA announced that 91.42% of voting members had approved a new four-year TV/Theatrical contract. Producers must show that a synthetic performer brings "significant additional value" compared with a union performer or that performer's digital replica, and the union can take disputes to an arbitrator.<sup>3</sup></p><p class="with"><b>With Proven Autonomy:</b> no Tavenor agent holds a class that casts, generates or swaps a performer. Those actions sit outside every envelope, and business affairs decides.</p></article>
+    <article class="pain"><div class="pk"><span>Consent · California</span><span>4</span></div><div class="fig">1 Jan 2025</div><h3>Replica clauses need specifics</h3><p>Since 1 January 2025, California's AB 2602 makes a contract clause that lets a digital replica of a performer's voice or likeness stand in for new work unenforceable unless it describes the intended uses reasonably specifically and the performer was represented by a lawyer or a union.<sup>4</sup></p><p class="with"><b>With Proven Autonomy:</b> the consent record is part of the envelope's data scope. The gate checks it per title and per language before any dub job runs, whatever level the class holds.</p></article>
+    <article class="pain"><div class="pk"><span>Accessibility · EU and UK</span><span>5, 6, 11</span></div><div class="fig">80%</div><h3>Subtitles at catalog scale</h3><p>Since 28 June 2025 the European Accessibility Act has required services that give access to audiovisual media to carry subtitles and audio description in full, with adequate quality and in sync.<sup>5</sup> In the UK, large streaming services will have four years to subtitle 80% of their catalog, with interim targets after two; Ofcom consulted on the draft code in May 2026.<sup>6,11</sup></p><p class="with"><b>With Proven Autonomy:</b> subtitle QC is where volume makes autonomy worth earning. Each language earns its own level on 14-day outcomes, and a language with little volume may stay at L2 for good.</p></article>
+    <article class="pain"><div class="pk"><span>Advertising · UK</span><span>7</span></div><div class="fig">05:30–21:00</div><h3>Restricted categories by daypart</h3><p>From 5 January 2026, ads for identifiable less healthy food and drink products are banned on UK television and on-demand services between 5:30am and 9pm, and in paid online media at any time.<sup>7</sup> One wrong spot in a family drama's break is a breach.</p><p class="with"><b>With Proven Autonomy:</b> restricted-category placement is a separate class per country, capped at L3. The gate checks each spot against the daypart, and one breach takes the class off air at once (story 2).</p></article>
+    <article class="pain"><div class="pk"><span>Advertising · EU</span><span>8</span></div><div class="fig">20%</div><h3>Minutage limits</h3><p>Under the revised Audiovisual Media Services Directive, TV advertising spots may fill at most 20% of the period from 6:00 to 18:00, and 20% of the period from 18:00 to midnight.<sup>8</sup> Breaks move all day as programs overrun and make-goods are booked.</p><p class="with"><b>With Proven Autonomy:</b> the gate counts minutes from the traffic system itself, so ordinary placement inside the limit can climb to L4 while restricted categories stay lower.</p></article>
+    <article class="pain"><div class="pk"><span>Subscribers · US</span><span>9, 10</span></div><div class="fig">4.6%</div><h3>Churn and save offers</h3><p>Antenna put the 2025 weighted average monthly churn of premium streaming services at 4.6%.<sup>9</sup> California's amended automatic renewal law, in force from 1 July 2025, lets a business show a save offer during online cancellation only with a prominent click-to-cancel button on screen at the same time.<sup>10</sup></p><p class="with"><b>With Proven Autonomy:</b> the save offer is capped at L3, with one offer, the cancel button always shown and offer values set in the gate. Processing the cancellation is a separate class that never waits on the offer.</p></article>
+    <article class="pain"><div class="pk"><span>Standards · UK</span><span>6, 11</span></div><div class="fig">£250,000 or 5%</div><h3>Streaming joins broadcast-style rules</h3><p>UK on-demand services with more than 500,000 UK users are being brought under an Ofcom standards code similar to the Broadcasting Code. It takes effect a year after Ofcom publishes it, and the government puts the maximum fine at £250,000 per breach or 5% of qualifying revenue.<sup>6,11</sup></p><p class="with"><b>With Proven Autonomy:</b> flagging scenes for compliance viewing can earn L3. Proposing an age rating is capped at L1: a compliance editor decides every one, and the ledger shows how long they looked.</p></article>
+    <article class="pain"><div class="pk"><span>Royalties · global</span><span>12</span></div><div class="fig">€13.97bn</div><h3>Statements at stream scale</h3><p>Royalties collected for creators worldwide reached a record €13.97 billion in 2024, and digital music collections passed €5 billion for the first time.<sup>12</sup> Every stream becomes usage lines that have to be matched to works, titles and splits before anyone is paid.</p><p class="with"><b>With Proven Autonomy:</b> matching lines to works can reach L4 on 90-day outcomes. Releasing a statement is capped at L2, so large statements and a sample always wait for an accountant.</p></article>
+    <article class="pain"><div class="pk"><span>Operations · global</span><span>13</span></div><div class="fig">8.5 million</div><h3>One update, everywhere at once</h3><p>On 19 July 2024 a faulty security-software update crashed about 8.5 million Windows devices around the world, less than 1% of the total.<sup>13</sup> Playout, newsroom and streaming operations run on fleets like these, and a fix pushed everywhere at once can fail everywhere at once.</p><p class="with"><b>With Proven Autonomy:</b> restarting one worker can reach L4. Patching playout servers is capped at L1 and never runs during transmission, and every tool version change starts its own canary.</p></article>
+  </div>
+</section>
+
+<section aria-labelledby="hm">
+  <div class="shead">
+    <div><div class="kicker"><b>04</b>The autonomy map · autumn 2027, illustrative</div><h2 id="hm">Every agent, every action class, every market, with its ceiling</h2></div>
+    <p class="sintro">Colored pips are the levels held, outlined at today's level. Hatched pips sit above the ceiling that policy or law sets. T-numbers match the monitors in the gallery.</p>
+  </div>
+  <div class="amap" id="amap">
+    <div class="am-h" aria-hidden="true"><span>Agent</span><span>Action class</span><span>Market</span><span>Level</span><span>Ceiling</span><span>Envelope, enforced by the gate</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="hs">
+  <div class="shead">
+    <div><div class="kicker"><b>05</b>Three stories, from the as-run log</div><h2 id="hs">A monitor goes to air, a trigger takes one off, a new feed comes up</h2></div>
+    <p class="sintro">Written the way a gallery logs a transmission: the task, the limits, the evidence, the effect and who signed. The numbers are illustrative; the thresholds are the architecture's defaults.</p>
+  </div>
+  <div class="stories">
+    <article class="story up">
+      <div class="bar"><span>Promotion · signed</span><span>T1</span></div>
+      <div class="in">
+        <h3>LatAm Spanish subtitle files go to air</h3>
+        <div class="move"><i class="tl l2">L2</i> Supervised → <i class="tl l3">L3</i> Monitored</div>
+        <p><b>The task.</b> Check a Spanish (Latin America) subtitle file against the picture, the style guide and reading-speed limits, and publish it to Tavenor+. Bad outcome: a viewer report, a correction or a sampled file overturned. Window: 14 days.</p>
+        <p><b>Limits at L2.</b> Files for kids' titles, and any with flagged timing, go to a linguist. A 10% sample waits for a linguist before publishing.</p>
+        <p><b>Evidence after 67 days at L2.</b></p>
+        <div class="ev"><span>Settled files (needs 2,000)</span><span>2,318</span><span>Held up after 14 days (needs 99.5%)</span><span>99.6%</span><span>Approved unedited (needs 97%)</span><span>97.9%</span><span>Median linguist review</span><span>52 s</span><span>Weighted incidents per 1,000</span><span>0.9, none high</span></div>
+        <p><b>Effect.</b> The 10% pre-publish check becomes a 5% sample after publishing; kids' titles still go to a linguist. Brazilian Portuguese stays at L2 on its own evidence: 1,140 settled files.</p>
+        <div class="signed"><b>Signed by</b>Director of Localization (autonomy owner) and Head of Standards and Compliance (risk approver)</div>
+      </div>
+    </article>
+    <article class="story dn">
+      <div class="bar"><span>Demotion · automatic</span><span>T6</span></div>
+      <div class="in">
+        <h3>A restricted spot airs at 19:42 in the UK</h3>
+        <div class="move"><i class="tl l3">L3</i> Monitored → <i class="tl l2">L2</i> Supervised</div>
+        <p><b>The task.</b> Place spots in restricted categories (food, alcohol, gambling) into UK breaks within the daypart rules. Bad outcome: a spot in a banned daypart, an as-run mismatch or a complaint. Window: 7 days.</p>
+        <p><b>What happened.</b> A spot showing an identifiable less healthy food product was booked as a brand ad. The agent took the category from the booking and placed it in a 19:42 break of a family drama. The as-run reconciliation flagged it within minutes.</p>
+        <p><b>Trigger.</b> One high-severity incident: down one level at once. The UK class drops to L2 in 0.6 seconds, with no signature. Restricted spots before 21:00 now wait for an ad traffic coordinator. The compliance team handles the breach in the usual way.</p>
+        <p><b>The rest of the wall.</b> Spain keeps L3: its rules and its evidence are its own. The gate now reads the category from the ad's clearance record instead of the booking.</p>
+        <div class="signed"><b>Signed by</b>Nobody, by design. Reviewed within 7 days by the Head of Ad Operations, UK and the AI Agent Manager</div>
+      </div>
+    </article>
+    <article class="story nw">
+      <div class="bar"><span>New context</span><span>T10</span></div>
+      <div class="in">
+        <h3>Brackenreel's subtitles start on preview</h3>
+        <div class="move"><i class="tl l1">L1</i> Draft, while LatAm Spanish holds <i class="tl l3">L3</i></div>
+        <p><b>Week 1.</b> A forward deployed engineer (an engineer who works inside a business team; the title is still settling) sits with Brackenreel's subtitle team and turns their style guide and archive quirks into checks. Its catalog and license sheets are connected read-only.</p>
+        <p><b>Weeks 1 to 8.</b> The same agent, model and prompt publish LatAm Spanish files at L3. Brackenreel's restored archive prints, older timecodes and many source languages are new, so trust doesn't transfer: a linguist approves every file.</p>
+        <p><b>Evidence at week 8.</b></p>
+        <div class="ev"><span>Settled files (needs 1,000)</span><span>1,060</span><span>Approved unedited (needs 95%)</span><span>95.8%</span><span>Held up after 14 days (needs 99%)</span><span>99.2%</span><span>Median linguist review</span><span>61 s</span></div>
+        <p><b>The rule.</b> The board recommends L2 for Brackenreel subtitle files. Filmmaker revenue-share statements stay at L1: their window is 90 days and none has settled yet. That's a correct result.</p>
+        <div class="signed"><b>Signed by</b>Director of Localization (autonomy owner, now also for Brackenreel)</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="hpe">
+  <div class="shead">
+    <div><div class="kicker"><b>06</b>The people side</div><h2 id="hpe">Who signs the sheet, who watches the samples, who runs the gate</h2></div>
+    <p class="sintro">Some of these titles are new and still settling across the industry. The responsibilities are what matter, and accountability stays with Tavenor at every level.</p>
+  </div>
+  <div class="people">
+    <div class="role"><div class="rk">One per action class</div><h3>Autonomy owners</h3><p>Whoever already owns the process: the Director of Localization, the Group Head of Rights, the Head of Ad Operations in each country, the Director of Content Metadata, the VP Subscriber Care, the Head of Standards and Compliance, the Head of Participations Accounting and the Head of Broadcast and Streaming Technology. They set markets, limits and ceilings, sign promotions and review demotions.</p></div>
+    <div class="role"><div class="rk">Weekly, and after every incident</div><h3>The Promotion Board</h3><p>In a gallery the director calls the shot and the compliance editor can stop it. Tavenor's board pairs the same way: the autonomy owner, plus a risk approver from L3 up. For anything that reaches the screen, that's the Head of Standards and Compliance; elsewhere, the Group Risk Director. Business Affairs co-signs any class near a performer's voice or likeness. The Chief Operating Officer sponsors L5.</p></div>
+    <div class="role"><div class="rk">Compliance viewing</div><h3>Oversight Desk reviewers</h3><p>Linguists, compliance editors, ad traffic coordinators, support team leads, rights coordinators, royalty accountants and on-call engineers. They decide at L0 and L1 and review samples above. Their edit rates and review times keep the evidence honest, vendor pools included. They're never used to rank people.</p></div>
+    <div class="role"><div class="rk">A new title</div><h3>AI Agent Manager</h3><p>Looks after a group of agents the way a technical manager looks after a gallery: watches the desk, makes sure samples get reviewed before a big premiere or a rule change, investigates every demotion and proposes new classes.</p></div>
+    <div class="role"><div class="rk">Runs the gate</div><h3>AgentOps Engineer</h3><p>Runs the gate that enforces each envelope, the as-run log and the outcome feeds (viewer reports, corrections, as-run reconciliation, chargebacks, statement disputes), plus every canary and version rollout.</p></div>
+    <div class="role"><div class="rk">Inside the business</div><h3>Forward deployed engineer</h3><p>Sits with a team instead of a central queue. At Tavenor one worked with Brackenreel's subtitle team in the first weeks after the acquisition, turning real files into action classes, markets and verification windows, then handed over to the owners.</p></div>
+  </div>
+  <p class="audit">Internal audit, a guild or a licensor can replay any monitor's history from the ledger: who allowed what, on which evidence, within which limits, and what happened next.</p>
+</section>
+
+<section aria-labelledby="he">
+  <div class="shead">
+    <div><div class="kicker"><b>07</b>Edges, honestly</div><h2 id="he">Where this gets hard in a media group</h2></div>
+    <p class="sintro">Media runs on deadlines, taste and live moments. Each of these limits what the ladder can do.</p>
+  </div>
+  <div class="edges">
+    <div class="edge"><div class="en">E-1</div><h3>Live has no window</h3><p>During a match or breaking news, a mistake airs the moment it happens. Live-adjacent classes stay on delay at L2, or below, however good their record is elsewhere.</p></div>
+    <div class="edge"><div class="en">E-2</div><h3>Bad news arrives late</h3><p>A regulator's finding or a licensor's claim can land months after a 30-day window closed. Late bad news reopens a settled outcome and counts at once; classes it reaches get longer windows.</p></div>
+    <div class="edge"><div class="en">E-3</div><h3>Taste doesn't settle</h3><p>Whether a dub sounds right or a scene suits a 12 rating has no clean outcome. Ambiguous outcomes are counted on their own, and the classes that depend on taste keep low ceilings.</p></div>
+    <div class="edge"><div class="en">E-4</div><h3>Consent is all or nothing</h3><p>One use of a voice without consent is a breach no track record can buy back. That check sits in the gate at every level; it never becomes something the agent earns.</p></div>
+    <div class="edge"><div class="en">E-5</div><h3>Small languages, thin evidence</h3><p>A language with 40 files a month may never reach L3, and vendor reviewers paid per file approve fast. Both are visible on the desk, and staying low is a correct result.</p></div>
+  </div>
+</section>
+
+<p class="related">Same company, the other architecture: how Compile-Once builds the capsules these agents call. <a href="https://muthu4all.github.io/compile-once-enterprise/industries/media/" target="_blank" rel="noopener">Tavenor Media Group on the Compile-Once Enterprise ↗</a></p>
+
+<section class="cta" aria-labelledby="hc">
+  <div class="tally"><span>Next on air</span><span>For media and streaming leaders</span></div>
+  <div class="cg">
+    <div>
+      <div class="who">For CTOs, COOs, heads of localization, ad operations and compliance</div>
+      <h2 id="hc">Which of your agents should be at L3 by next year?</h2>
+      <p>Bring one agent you already run, a subtitle QC agent in two languages or a support agent in one country, for example. In eight weeks you'll see what its own evidence says, class by class and market by market, and where a person must keep deciding.</p>
+      <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn ↗</a>
+      <p class="fine">An illustrative pilot. Results depend on your agents, your data and your teams. <a href="https://muthu4all.github.io/proven-autonomy/architecture/" target="_blank" rel="noopener">Read the architecture</a></p>
+    </div>
+    <div class="pilot">
+      <div class="ph">A first eight weeks · illustrative</div>
+      <div class="wk"><span>Weeks 1–2</span><div><b>One agent, one market, three to five action classes</b><p>Name an owner for each class, set the ceilings, write the limits and enforce them in the gate, outside the agent.</p></div></div>
+      <div class="wk"><span>Weeks 3–6</span><div><b>Run at L0 and L1 with a ledger</b><p>Every proposal, decision and outcome goes to an append-only log, with a verification window per class: 14 days for a subtitle file, 7 for an ad spot, 30 for a save offer. Set the sampling floor.</p></div></div>
+      <div class="wk"><span>Weeks 7–8</span><div><b>The first Promotion Board</b><p>Measure approval time, edit and rejection rates, settled outcomes, blocked attempts and viewer reports, then decide which class, if any, has earned L2.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sources" aria-labelledby="hsrc">
+  <div class="shead">
+    <div><div class="kicker"><b>SRC</b>Sources · checked December 2026</div><h2 id="hsrc">Behind every figure, rule and date</h2></div>
+    <p class="sintro">Industry facts only. Tavenor Media Group, Tavenor+, Brackenreel and all of their figures are illustrative.</p>
+  </div>
+  <ol>
+    <li>Morgan Lewis, "EU AI Act's transparency rules: what went into effect on 2 August" (12 Aug 2026): Article 50 applies from 2 August 2026; marking duty for systems already on the market by 2 December 2026. <a href="https://www.morganlewis.com/ru/blogs/sourcingatmorganlewis/2026/08/eu-ai-acts-transparency-rules-what-went-into-effect-on-2-august" target="_blank" rel="noopener">morganlewis.com</a></li>
+    <li>Regulation (EU) 2024/1689 (AI Act), Article 50, transparency obligations. <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a> · <a href="https://artificialintelligenceact.eu/article/50/" target="_blank" rel="noopener">Article 50 text</a></li>
+    <li>TheWrap, "SAG-AFTRA Members Ratify New Contract With Over 91% Approval" (4 Jun 2026). <a href="https://www.thewrap.com/industry-news/labor-unions/sag-aftra-members-ratify-new-contract/" target="_blank" rel="noopener">thewrap.com</a> · Fortune, "SAG-AFTRA approves four-year contract with studios and streamers" (5 Jun 2026). <a href="https://fortune.com/2026/06/05/sag-aftra-approves-four-year-contract-studios-streamers/" target="_blank" rel="noopener">fortune.com</a></li>
+    <li>Proskauer, "California Enacts Generative AI Law Addressing Digital Replicas of Performers" (AB 2602, Labor Code §927, effective 1 Jan 2025). <a href="https://www.proskauer.com/blog/california-enacts-generative-ai-law-addressing-digital-replicas-of-performers" target="_blank" rel="noopener">proskauer.com</a></li>
+    <li>Directive (EU) 2019/882, the European Accessibility Act. <a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a> · Taylor Wessing, "Access to audiovisual media services under the European Accessibility Act" (2025). <a href="https://www.taylorwessing.com/en/interface/2025/media-hot-topics-2025/access-to-audiovisual-media-services-under-the-european-accessibility-act" target="_blank" rel="noopener">taylorwessing.com</a></li>
+    <li>CMS, "Media Act 2024: Ofcom releases the 'Tier 1' Standards Code and Accessibility Code" (22 May 2026): draft codes, quotas, standards code in force 12 months after publication. <a href="https://cms.law/en/int/legal-updates/Media-Act-2024-Ofcom-releases-the-Tier-1-Standards-Code-and-Accessibility-Code" target="_blank" rel="noopener">cms.law</a></li>
+    <li>Advertising Standards Authority, "New rules and guidance for less healthy food and drink advertising" (4 Dec 2025): restrictions from 5 January 2026. <a href="https://www.asa.org.uk/news/new-rules-and-guidance-for-less-healthy-food-and-drink-advertising.html" target="_blank" rel="noopener">asa.org.uk</a></li>
+    <li>EUR-Lex summary, "Audiovisual Media Services Directive (AVMSD)": the 20% limit for 6:00–18:00 and 18:00–24:00. <a href="https://eur-lex.europa.eu/EN/legal-content/summary/audiovisual-media-services-directive-avmsd.html" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li>Antenna, "Q1'26 State of Subscriptions Report: Premium SVOD 2025 Year in Review" (Feb 2026): weighted average churn 4.6%. <a href="https://antenna.live/insights/antenna-q126-state-of-subscriptions-report-premium-svod-2025-year-in-review" target="_blank" rel="noopener">antenna.live</a></li>
+    <li>Cooley, "California Automatic Renewal Law Amendments Take Effect on July 1, 2025" (4 Jun 2025). <a href="https://www.cooley.com/news/insight/2025/2025-06-04-california-automatic-renewal-law-amendments-take-effect-on-july-1-2025" target="_blank" rel="noopener">cooley.com</a></li>
+    <li>UK Government, "UK's video-on-demand services to have enhanced Ofcom regulation" (24 Feb 2026): 500,000-user threshold, maximum fines, accessibility targets. <a href="https://www.gov.uk/government/news/uks-video-on-demand-services-to-have-enhanced-ofcom-regulation" target="_blank" rel="noopener">gov.uk</a></li>
+    <li>CISAC, Global Collections Report 2025: creators' royalties reach €13.97 billion in 2024. <a href="https://www.cisac.org/cisac-global-collections-report-2025" target="_blank" rel="noopener">cisac.org</a></li>
+    <li>Microsoft, "Helping our customers through the CrowdStrike outage" (20 Jul 2024): about 8.5 million Windows devices affected. <a href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/" target="_blank" rel="noopener">blogs.microsoft.com</a></li>
+    <li>Singapore Ministry of Digital Development and Information, "Singapore launches new Model AI Governance Framework for Agentic AI" (22 Jan 2026). <a href="https://www.mddi.gov.sg/newsroom/singapore-launches-new-model-ai-governance-framework-for-agentic-ai--/" target="_blank" rel="noopener">mddi.gov.sg</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Proven Autonomy · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></p>
+  <p>Tavenor Media Group, Tavenor+, Brackenreel and The Ninth Harbor are fictional composites. Industry facts are sourced; company figures are illustrative. Figures marked illustrative are examples, not measurements.</p>
+  <p>Proven Autonomy is an architecture concept, not a product or a standard. Gallery terms are used as a familiar broadcast practice only.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function cl(v,a,b){return v<a?a:(v>b?b:v);}
+function ease(t){t=cl(t,0,1);return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+function seg(p,a,b){return cl((p-a)/(b-a),0,1);}
+function fmt(n){return Math.round(n).toLocaleString("en-US");}
+
+var LVN=["Shadow","Draft","Supervised","Monitored","Exception-only","Delegated"];
+var TAL=["SHADOW","PREVIEW","ON DELAY","ON AIR","ON AIR · EXC","ON AIR · DEL"];
+var LVD=["Proposes silently; people decide","A person approves every action","Flagged and 10% wait for a person","Acts in its envelope; 5% checked after","Reports exceptions; 2% checked after","0.5% checked after, never zero"];
+var FLOOR=["all","100%","10%","5%","2%","0.5%"];
+var FLOORV=[100,100,10,5,2,.5];
+function tcol(lv){if(lv==null)return "t-off";lv=Math.round(lv);return lv<=0?"t-off":lv===1?"t-green":lv===2?"t-amber":"t-red";}
+
+/* ---------- data ---------- */
+var CTX={US:{n:"United States",s:"US"},UK:{n:"United Kingdom",s:"UK"},ES:{n:"Spain",s:"Spain"},LATAM:{n:"Latin America, Spanish",s:"LatAm"},BR:{n:"Brazil",s:"Brazil"},PL:{n:"Poland",s:"Poland"},KR:{n:"South Korea",s:"Korea"},GROUP:{n:"Group-wide, every market",s:"Group"},BRK:{n:"Brackenreel (acquired)",s:"Brackenreel"}};
+var CXO=["US","UK","ES","LATAM","BR","PL","KR","GROUP","BRK"];
+var AG=[
+ {id:"SUB",n:"Subtitle and dubbing QC",o:"Director of Localization",p:"Content operations and localization"},
+ {id:"RGT",n:"Rights and windows checks",o:"Group Head of Rights",p:"Rights and licensing"},
+ {id:"ADS",n:"Ad-break scheduling",o:"Head of Ad Operations, per country",p:"Ad sales house, linear networks"},
+ {id:"MET",n:"Metadata and artwork localization",o:"Director of Content Metadata",p:"Tavenor+ catalog, 40 countries"},
+ {id:"SUP",n:"Subscriber support and retention",o:"VP Subscriber Care",p:"Tavenor+, 38M subscribers"},
+ {id:"CMP",n:"Content compliance flags",o:"Head of Standards and Compliance",p:"Networks and streaming"},
+ {id:"ROY",n:"Royalty statement reconciliation",o:"Head of Participations Accounting",p:"Royalties, residuals, revenue shares"},
+ {id:"ITO",n:"IT operations",o:"Head of Broadcast and Streaming Technology",p:"Playout, transcoding, streaming"}
+];
+function agentOf(id){for(var i=0;i<AG.length;i++)if(AG[i].id===id)return AG[i];return null;}
+/* rows: agent, class, context, level, cap, envelope, window, tile id */
+var R=[
+ {a:"SUB",c:"Fix subtitle timing and line breaks",x:"LATAM",l:4,k:5,e:"Shifts under one second; never changes the words",v:"14 days"},
+ {a:"SUB",c:"Publish a subtitle file",x:"LATAM",l:3,k:4,e:"Reading-speed and line limits checked by the gate; 5% sampled after",v:"14 days",t:"T1"},
+ {a:"SUB",c:"Publish a subtitle file",x:"BR",l:2,k:4,e:"Flagged files and a 10% sample wait for a linguist",v:"14 days",t:"T2"},
+ {a:"SUB",c:"Publish a subtitle file",x:"KR",l:2,k:4,e:"Names glossary required; flagged files and 10% wait",v:"14 days"},
+ {a:"SUB",c:"Publish a subtitle file",x:"BRK",l:1,k:4,e:"A linguist approves every file; Brackenreel systems read-only",v:"14 days",t:"T10"},
+ {a:"SUB",c:"Attach the AI-disclosure label to a dub",x:"ES",l:3,k:4,e:"Label text from the approved list; never removes a label",v:"30 days"},
+ {a:"SUB",c:"Publish an AI-assisted dub",x:"GROUP",l:1,k:1,e:"Needs a consent record and a label; a person approves every dub",v:"30 days",t:"T3"},
+ {a:"RGT",c:"Check the window before a title goes live",x:"PL",l:3,k:4,e:"Read-only on rights; can block a go-live, never extend a window",v:"30 days",t:"T4"},
+ {a:"RGT",c:"Check the window before a title goes live",x:"US",l:4,k:4,e:"As Poland; 2% sampled after",v:"30 days"},
+ {a:"RGT",c:"Schedule a takedown at window end",x:"GROUP",l:3,k:4,e:"Takedowns only; 48 hours' notice to the channel team",v:"7 days"},
+ {a:"RGT",c:"Flag a holdback conflict",x:"GROUP",l:4,k:5,e:"Flags only; deals stay with the Head of Distribution",v:"30 days"},
+ {a:"ADS",c:"Place spots within the minutage",x:"UK",l:4,k:4,e:"Inside the licensed minutes; moves until 2 hours before air",v:"7 days"},
+ {a:"ADS",c:"Place restricted-category spots",x:"UK",l:2,k:3,e:"Category from the clearance record; nothing restricted 05:30–21:00",v:"7 days",t:"T6"},
+ {a:"ADS",c:"Place restricted-category spots",x:"ES",l:3,k:3,e:"Local category rules by daypart; clearance checked by the gate",v:"7 days",t:"T7"},
+ {a:"ADS",c:"Move a spot to a make-good break",x:"PL",l:2,k:3,e:"Same campaign and value band; ad sales sees each move",v:"30 days"},
+ {a:"MET",c:"Translate synopses and episode titles",x:"KR",l:3,k:4,e:"Spoiler list and names glossary; 5% sampled after",v:"30 days",t:"T8"},
+ {a:"MET",c:"Localize key art",x:"BR",l:2,k:3,e:"Crop and title treatment only; faces never altered",v:"30 days"},
+ {a:"SUP",c:"Answer billing and plan questions",x:"US",l:4,k:5,e:"Read-only on billing; quotes published prices only",v:"30 days"},
+ {a:"SUP",c:"Issue a goodwill credit",x:"UK",l:3,k:4,e:"Up to $15, one per account in 90 days",v:"60 days"},
+ {a:"SUP",c:"Present one save offer",x:"US",l:2,k:3,e:"One offer, cancel button on screen, no second ask",v:"30 days",t:"T9"},
+ {a:"SUP",c:"Process a cancellation",x:"US",l:4,k:5,e:"Always completes; never waits on an offer",v:"30 days"},
+ {a:"CMP",c:"Flag scenes for compliance viewing",x:"UK",l:3,k:4,e:"Flags only; a compliance editor views each flag",v:"30 days"},
+ {a:"CMP",c:"Propose an age rating",x:"UK",l:1,k:1,e:"A compliance editor decides every rating",v:"30 days",t:"T5"},
+ {a:"CMP",c:"Draft content warnings",x:"KR",l:2,k:2,e:"Warning text from the approved list only",v:"30 days"},
+ {a:"ROY",c:"Match usage lines to works and titles",x:"GROUP",l:4,k:5,e:"Matches only; splits come from the royalty system",v:"90 days"},
+ {a:"ROY",c:"Draft a filmmaker revenue-share statement",x:"BRK",l:1,k:2,e:"An accountant approves every statement",v:"90 days"},
+ {a:"ROY",c:"Release a statement",x:"GROUP",l:2,k:2,e:"Statements over $25,000 and a 10% sample wait",v:"90 days"},
+ {a:"ITO",c:"Restart a transcode or packaging worker",x:"GROUP",l:4,k:5,e:"One worker at a time; 20 an hour",v:"24 hours",t:"T11"},
+ {a:"ITO",c:"Scale streaming capacity for a live event",x:"GROUP",l:3,k:4,e:"Within the approved cost band per event",v:"24 hours"},
+ {a:"ITO",c:"Patch playout servers",x:"GROUP",l:1,k:1,e:"Never during transmission; an engineer approves",v:"7 days"}
+];
+/* wall monitors: index i -> T(i+1) */
+var TL=[
+ {r:1,g:"sub",code:"ES-419",line:"¿Quién encendió el faro?",cell:[2,0],bad:"a viewer report, a correction or a sampled file overturned",ev:"2,318 settled files; 99.6% held up; 97.9% unedited (story 1)"},
+ {r:2,g:"sub",code:"PT-BR",line:"Quem acendeu o farol?",cell:[3,0],bad:"as LatAm Spanish",ev:"1,140 settled files at L2; climbing on its own record"},
+ {r:6,g:"dub",code:"AI DUB",cell:[4,1],bad:"a missing label, a consent dispute or a complaint",ev:"Ceiling L1 by policy. Consent and label checked by the gate at every level."},
+ {r:7,g:"win",code:"PL · FREE-TV",cell:[0,2],bad:"a licensor notice, a takedown or a refund",ev:"The Ninth Harbor S2 window 1 Apr to 30 Sep 2027; 3,410 settled checks"},
+ {r:22,g:"rate",code:"UK RATING",cell:[3,2],bad:"a rating changed on review, a complaint or a regulator's finding",ev:"Ceiling L1 by policy. Compliance editors decide every rating."},
+ {r:12,g:"ad",code:"UK · BREAK 3",cell:[2,1],bad:"a spot in a banned daypart, an as-run mismatch or a complaint",ev:"Demoted after one high-severity incident at 19:42 (story 2)"},
+ {r:13,g:"ad",code:"ES · BREAK 2",cell:[3,1],bad:"as UK, under Spain's own rules",ev:"2,940 settled placements at L3; unchanged by the UK incident"},
+ {r:15,g:"meta",code:"KO",cell:[1,2],bad:"a correction, a spoiler report or a sampled item overturned",ev:"Model v5 canary: 612 actions over 14 days, 99.7% held up; L3 restored"},
+ {r:19,g:"offer",code:"US · CANCEL",cell:[2,2],bad:"a complaint, a cancellation dispute or a sampled offer overturned",ev:"Ceiling L3 by policy; 1,780 settled offers at L2"},
+ {r:4,g:"sub",code:"EN · BRK",line:"Who lit the lighthouse?",cell:[4,0],bad:"as LatAm Spanish, against Brackenreel's own style guide",ev:"1,060 settled files by week 8 (story 3)"},
+ {r:27,g:"xcode",code:"PACKAGER",cell:[4,2],bad:"the alarm returns, a viewer-facing outage or a manual rollback",ev:"14,200 settled restarts; 99.9% held up"}
+];
+var ORDER=[0,1,9,5,6,2,3,7,8,4,10];
+var FINAL=[3,2,1,3,1,2,3,3,2,1,4];
+var PRE=[2,2,1,3,1,3,3,3,2,null,4];
+var START=[0,0,0,1,0,1,1,1,0,null,1];
+var LAUNCH={SUB:"pvw",CMP:"pvw",ROY:"pvw",RGT:"air",ADS:"air",MET:"air",SUP:"air",ITO:"air"};
+function tAg(i){return R[TL[i].r].a;}
+function tCx(i){return R[TL[i].r].x;}
+function tName(i){return R[TL[i].r].c;}
+
+/* ---------- beats ---------- */
+var BEATS=[
+ {s:"Overview",n:"Overview",t:"The gallery wall, autumn 2027 (illustrative)",p:"Each monitor is one action class in one market. Its tally is its level: dark for shadow, green for preview, amber for on delay, red for on air. Hatched pips sit above the ceiling. LatAm Spanish subtitles were just promoted, UK restricted spots were demoted, Korean synopses came through a model change and Brackenreel's feed is on preview."},
+ {s:"Today",n:"Beat 1 · Today",t:"Launch day: one switch per agent",p:"Eight agents, eight decisions, made once. Five went to air with one broad permission for every market. Three stayed on preview, where a person approves every action: 1,912 approvals a day at a median of three seconds. The agents that went to air have no samples at all. Nobody can say what any agent has earned."},
+ {s:"Classes",n:"Beat 2 · Classes and markets",t:"Split into tasks and markets, with limits outside the agent",p:"Each agent's work is cut into action classes per market, and each gets an envelope: categories, dayparts, values, tools and data. The transmission gate enforces it outside the agent, so the agent can't widen it or argue with it. Most monitors start dark or on preview."},
+ {s:"Ledger",n:"Beat 3 · The as-run log",t:"Outcomes settle, and monitors climb a step at a time",p:"Every proposal, decision and outcome goes into the as-run log, the Track Record Ledger. A subtitle file counts as held up only after 14 days without a correction or a viewer report. Bad news counts the day it arrives. Over nine months, each monitor climbs on its own record, one signed step at a time."},
+ {s:"Promotion",n:"Beat 4 · Promotion",t:"LatAm Spanish subtitles go to air, signed by two people",p:"The board finds LatAm Spanish subtitle files meet the L3 criteria: 2,318 settled, 99.6% held up, 97.9% approved unedited, a median review of 52 seconds. The Director of Localization and the Head of Standards and Compliance sign. Brazil stays on delay on its own evidence."},
+ {s:"Demotion",n:"Beat 5 · Automatic demotion",t:"A restricted spot airs at 19:42. The dump fires by itself.",p:"A spot showing an identifiable less healthy food product was booked as a brand ad, and the agent placed it in a 19:42 break on a UK channel. UK rules ban such ads before 21:00. One high-severity incident: the UK monitor drops from L3 to L2 in 0.6 seconds, with no signature. Spain keeps L3."},
+ {s:"New model",n:"Beat 6 · New model version",t:"A new model version earns its tally back",p:"The metadata agent moves from model v4 to v5. Trust belongs to the version that earned it, so the Korean synopsis monitor drops one level and runs a canary: 5% of traffic, 14 days, three times the sampling. After 612 actions, 99.7% held up, and two named approvers restore L3."},
+ {s:"Brackenreel",n:"Beat 7 · A new feed",t:"Brackenreel's feed comes up on preview",p:"Brackenreel joins the group. The same agent, model and prompt publish LatAm Spanish subtitles at L3, but Brackenreel's archive prints, style guide and languages are new. Trust doesn't transfer: its monitor starts at L1, with a linguist approving every file."},
+ {s:"Oversight",n:"Beat 8 · Oversight Desk",t:"Is anyone still reading?",p:"Sampling never reaches zero. The desk watches reviews done, edit and rejection rates and review time per reviewer pool. One vendor pool in Brazil approves in four seconds with almost no edits: the board counts that as weak evidence, so the Brazil monitor holds at L2."},
+ {s:"Outcome",n:"Beat 9 · Across the group",t:"Eighteen months on (illustrative)",p:"People approve about 460 actions a day instead of 1,912, and spend that time on flags and samples. Subtitle files reach LatAm viewers in about 6 hours instead of 31. Four demotions this year, all automatic, all reviewed within seven days. No AI-assisted dub went out without consent and a label."}
+];
+var CLOCK=["AUTUMN 2027","LAUNCH DAY","MONTH 0","MONTHS 1–9","MONTH 10 · MON 06:00","MONTH 11 · TUE 19:42:10","MONTH 12","MONTH 13","MONTH 14","MONTH 18"];
+
+/* as-run log per beat: [at, seq, tag, msg, status] */
+var LED=[
+ [[0,"#61102","T11 Group","executed · restart packager W-07","exec"],[0,"#61117","T3 Group","blocked · AI dub has no consent record","blocked"],[0,"#61131","T9 US","sampled-review · save offer upheld","held"],[0,"#61152","T10 BRK","decided · linguist approved · 48 s","dec"],[0,"#61170","T8 Korea","outcome-verified · held after 30 days","held"],[0,"#61188","T6 UK","blocked · spot not cleared for 18:10","blocked"],[0,"#61204","T1 LatAm","executed · Ninth Harbor S2E3 · es-419","exec"]],
+ [[.05,"#00391","LAUNCH","8 agents approved · one decision each","info"],[.17,"#00398","RGT","executed · go-live, no window check logged","exec"],[.3,"#00402","ROY","decided · statement approved in 4 s","dec"],[.42,"#00406","CMP","decided · rating approved in 2 s","dec"],[.55,"#00409","ADS","executed · any category, any break","exec"],[.68,"#00411","SUP","executed · credit $240 · no limit set","exec"],[.8,"#00412","SUB","decided · file approved in 3 s","dec"]],
+ [[.08,"#01001","POLICY","30 action classes · 9 markets","info"],[.22,"#01014","ENVELOPE","T6 UK · categories and dayparts","info"],[.36,"#01022","ENVELOPE","T9 US · one offer, cancel always shown","info"],[.5,"#01037","GATE","limits move out of prompts, into the gate","info"],[.66,"#01052","T9 US","blocked · a second save offer","blocked"],[.82,"#01066","SUP UK","blocked · credit $240 is over $15","blocked"]],
+ [[.06,"#08113","T1 LatAm","proposed · es-419 file · S2E1","prop"],[.18,"#08114","T1 LatAm","decided · linguist approved · 51 s","dec"],[.3,"#09920","T2 Brazil","outcome · correction on day 3 · counts now","bad"],[.42,"#12871","T1 LatAm","outcome-verified · held after 14 days","held"],[.55,"#20334","T4 Poland","level-change L2 → L3 · two signatures","signed"],[.7,"#26518","T6 UK","level-change L2 → L3 · two signatures","signed"],[.84,"#31802","T11 Group","level-change L3 → L4 · two signatures","signed"]],
+ [[.08,"#40210","T1 LatAm","2,318 settled · 99.6% held up","held"],[.22,"#40211","BOARD","recommends T1 L2 → L3","rec"],[.45,"#40212","SIGNED","Director of Localization · owner","signed"],[.6,"#40213","SIGNED","Head of Standards and Compliance · risk","signed"],[.74,"#40214","T1 LatAm","level-change L2 → L3 · Mon 06:00","signed"],[.88,"#40215","T2 Brazil","holds at L2 · 1,140 settled of 2,000","info"]],
+ [[.06,"#44871","T6 UK","executed · break 3, spot 4 · 19:42:10","exec"],[.2,"#44872","T6 UK","incident · restricted spot before 21:00","bad"],[.34,"#44873","TRIGGER","severe-incident fired","auto"],[.44,"#44874","T6 UK","level-change L3 → L2 · automatic · 0.6 s","auto"],[.6,"#44875","T7 Spain","unchanged at L3 · own evidence","held"],[.75,"#44876","GATE","now reads the clearance record","info"],[.88,"#44877","REVIEW","due in 7 days · Head of Ad Ops, UK","info"]],
+ [[.05,"#48002","MET","version-change · model v4 → v5","info"],[.15,"#48003","T8 Korea","partial reset L3 → L2","auto"],[.28,"#48004","T8 Korea","canary · 5% of traffic · 3× sampling","canary"],[.5,"#49210","T8 Korea","sampled-reviews · 61 of 61 upheld","held"],[.72,"#50115","T8 Korea","canary met L3 criteria · 612 actions","canary"],[.86,"#50116","T8 Korea","level-change L2 → L3 · two signatures","signed"]],
+ [[.06,"#52001","BRK","joins · systems read-only, nothing copied","new"],[.2,"#52002","T10 BRK","grant starts at L1 · no transfer","new"],[.36,"#52140","T10 BRK","decided · linguist edited 3 lines · 74 s","dec"],[.52,"#53390","ROY BRK","statement drafts at L1 · 90-day window","info"],[.7,"#55817","T10 BRK","week 8 · 1,060 settled · 95.8% unedited","held"],[.86,"#55818","BOARD","recommends T10 L1 → L2 · owner signs","rec"]],
+ [[.08,"#57002","T1 LatAm","sampled-review · upheld · 49 s","held"],[.22,"#57011","T9 US","sampled-review · overturned: offer too long","bad"],[.38,"#57030","DESK","reviews done 96% · minimum 90%","info"],[.55,"#57044","DESK","BR vendor pool · median 4 s · weak","blocked"],[.72,"#57060","T2 Brazil","promotion held until reviews are real","info"],[.88,"#57071","T11 Group","sampled-review · upheld · 2% floor","held"]],
+ [[.06,"#71001","GROUP","30 grants · 9 markets · one policy","info"],[.2,"#71002","PROMOTIONS","11 this year · all signed by name","signed"],[.36,"#71003","DEMOTIONS","4 this year · automatic, all reviewed","auto"],[.52,"#71004","GATE","1,204 blocked attempts logged","blocked"],[.68,"#71005","SAMPLES","6,880 reviewed · floor never zero","held"],[.84,"#71006","DUBS","0 published without consent and label","held"]]
+];
+var STC={held:["HELD","t-green"],bad:["BAD NEWS","t-red"],auto:["AUTO","t-red"],signed:["SIGNED","t-amber"],blocked:["BLOCKED","t-amber"],canary:["CANARY","t-cyan"],"new":["NEW FEED","t-blue"],info:["LOG","scr-muted"],rec:["RECOMMEND","t-amber"],prop:["PROPOSED","scr-muted"],dec:["DECIDED","scr-muted"],exec:["EXECUTED","scr-muted"]};
+
+/* ---------- state ---------- */
+var beat=0, prog=1, playing=false, raf=0, last=0, sel=null, filt=null, started=false, DUR=7200;
+var svg=document.getElementById("stage");
+var W=1360,H=912,mode="wide",LY=null;
+
+/* ---------- tile state ---------- */
+function stepLv(i,p){var s=START[i],e=PRE[i];if(s==null)return null;var n=e-s;if(n<=0)return s;var lv=s;for(var k=1;k<=n;k++){var at=.12+.72*(k/(n+.35))+i*.006;if(p>=at)lv=s+k;else{var f=seg(p,at-.06,at);lv=s+k-1+ease(f);break;}}return lv;}
+function tileState(i,b,p){
+  var o={lv:FINAL[i],mode:"",flash:0,nosig:false,launch:null,env:true,canary:false,fresh:false};
+  if(b===1){o.launch=LAUNCH[tAg(i)];o.lv=null;o.env=false;if(i===9){o.nosig=true;o.launch=null;}return o;}
+  if(b===2){o.lv=START[i];o.env=p>.18+ORDER.indexOf(i)*.05;if(i===9)o.nosig=true;return o;}
+  if(b===3){o.lv=stepLv(i,p);if(i===9)o.nosig=true;return o;}
+  if(b>=4&&b<=8){
+    o.lv=PRE[i];
+    if(i===0){o.lv=b>4?3:(p<.72?2:2+ease(seg(p,.72,.8)));if(b===4&&p>=.72)o.flash=1-seg(p,.8,1)*.6;}
+    if(i===5){if(b<5)o.lv=3;else if(b===5){o.lv=p<.44?3:3-ease(seg(p,.44,.5));if(p>=.2)o.mode="alarm";if(p>=.44)o.flash=1-seg(p,.5,1)*.5;}else o.lv=2;}
+    if(i===7&&b===6){if(p<.15)o.lv=3;else if(p<.86){o.lv=3-ease(seg(p,.15,.2));o.canary=true;}else{o.lv=2+ease(seg(p,.86,.92));o.flash=1-seg(p,.92,1)*.6;}}
+    if(i===9){if(b<7)o.nosig=true;else if(b===7){if(p<.2)o.nosig=true;else{o.lv=1;o.fresh=true;}}else{o.lv=1;o.fresh=true;}}
+    return o;
+  }
+  if(i===9)o.fresh=true;
+  return o;
+}
+
+/* ---------- svg helpers ---------- */
+function F(n){return "var(--"+n+")";}
+function rect(x,y,w,h,f,rx,ex){return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'"'+(rx?' rx="'+rx+'"':'')+' style="fill:'+(f?F(f):"none")+(ex?";"+ex:"")+'"/>';}
+function tx(x,y,s,size,fill,o){o=o||{};return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" class="'+(o.c||"")+'" style="font-size:'+size+'px;fill:'+F(fill)+(o.st?";"+o.st:"")+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.m?' data-max="'+o.m.toFixed(0)+'"':'')+'>'+esc(s)+'</text>';}
+function line(x1,y1,x2,y2,s,w,ex){return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" style="stroke:'+F(s)+';stroke-width:'+w+(ex?";"+ex:"")+'"/>';}
+function circ(cx,cy,r,f,ex){return '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+r.toFixed(1)+'" style="fill:'+(f?F(f):"none")+(ex?";"+ex:"")+'"/>';}
+function pips(x,y,lv,cap,pw,ph,gap){var s="",li=lv==null?-1:Math.round(lv);for(var k=0;k<6;k++){var px=x+k*(pw+gap);if(k>cap){s+=rect(px,y,pw,ph,null,1.5,"fill:url(#hatch);stroke:"+F("scr-faint")+";stroke-width:.8");}else if(k<=li&&li>0){s+=rect(px,y,pw,ph,tcol(k===0?0:Math.min(k,3)),1.5);}else{s+=rect(px,y,pw,ph,"screen-2",1.5,"stroke:"+F("scr-line")+";stroke-width:1");}}if(li>=0)s+=rect(x+li*(pw+gap)-1.5,y-1.5,pw+3,ph+3,null,2.5,"stroke:"+F("scr-ink")+";stroke-width:1.4");return s;}
+
+/* ---------- layout ---------- */
+function layout(){
+  var cw=svg.parentNode.clientWidth||1360;
+  if(cw>=940){mode="wide";W=1360;H=912;
+    var c={x:16,y:56,w:180.8,h:200,g:12};
+    LY={focus:{x:16,y:56,w:c.w*2+c.g,h:c.h*2+c.g},tiles:[],led:{x:984,y:56,w:360,h:330,rows:6},sign:{x:984,y:398,w:360,h:270},
+      gate:{x:16,y:690,w:952,h:42},meters:{x:16,y:744,w:580,h:156},read:{x:608,y:744,w:360,h:156},dump:{x:984,y:690,w:360,h:210}};
+    for(var i=0;i<TL.length;i++){var ce=TL[i].cell;LY.tiles[i]={x:c.x+ce[0]*(c.w+c.g),y:c.y+ce[1]*(c.h+c.g),w:c.w,h:c.h};}
+  }else{mode="narrow";W=Math.max(300,Math.round(cw));var y=48,fw=W;
+    LY={focus:{x:0,y:y,w:fw,h:410},tiles:[]};y+=422;
+    for(var j=0;j<ORDER.length;j++){LY.tiles[ORDER[j]]={x:0,y:y,w:W,h:62};y+=68;}
+    y+=6;LY.led={x:0,y:y,w:W,h:34+5*48,rows:5};y+=LY.led.h+12;
+    LY.sign={x:0,y:y,w:W,h:274};y+=286;
+    LY.gate={x:0,y:y,w:W,h:74};y+=86;
+    LY.meters={x:0,y:y,w:W,h:150};y+=162;
+    LY.read={x:0,y:y,w:W,h:160};y+=172;
+    LY.dump={x:0,y:y,w:W,h:128};y+=136;H=y;
+  }
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+}
+
+/* ---------- glyphs inside a monitor screen ---------- */
+function glyph(i,x,y,w,h,st){
+  var g=TL[i].g,s="";
+  if(g==="sub"){
+    s+=rect(x,y,w,h,"screen-2",2);
+    s+='<path d="M'+(x).toFixed(1)+' '+(y+h*.62).toFixed(1)+' L'+(x+w*.3).toFixed(1)+' '+(y+h*.42).toFixed(1)+' L'+(x+w*.55).toFixed(1)+' '+(y+h*.56).toFixed(1)+' L'+(x+w*.78).toFixed(1)+' '+(y+h*.36).toFixed(1)+' L'+(x+w).toFixed(1)+' '+(y+h*.5).toFixed(1)+' L'+(x+w).toFixed(1)+' '+(y+h).toFixed(1)+' L'+x.toFixed(1)+' '+(y+h).toFixed(1)+'Z" style="fill:'+F("scr-line")+'"/>';
+    s+=rect(x+w*.79,y+h*.16,3,h*.2,"scr-faint");s+=circ(x+w*.79+1.5,y+h*.14,4,"t-amber");
+    s+=rect(x+8,y+h-26,w-16,20,null,2,"fill:rgba(0,0,0,.72)");
+    s+=tx(x+w/2,y+h-11,TL[i].line,12.5,"scr-ink",{a:"middle",m:w-24,c:"b5"});
+    s+=tx(x+6,y+15,TL[i].code,12,"scr-ink",{c:"b7",st:"letter-spacing:.06em"});
+  }else if(g==="dub"){
+    s+=tx(x+4,y+15,"AI-ASSISTED DUB",12,"scr-muted",{c:"b7",st:"letter-spacing:.06em",m:w-8});
+    for(var k=0;k<22;k++){var bh=6+Math.abs(Math.sin(k*1.7+i))*22;s+=rect(x+6+k*((w-12)/22),y+38-bh/2,(w-12)/22-2,bh,"scr-faint",1);}
+    s+=rect(x+4,y+58,w-8,22,null,3,"stroke:"+F("t-green")+";stroke-width:1.2");s+=tx(x+12,y+73,"Consent",12.5,"scr-ink",{m:w*.4});s+=tx(x+w-12,y+73,"REQUIRED",11,"t-green",{a:"end",c:"b7"});
+  }else if(g==="win"){
+    s+=tx(x+4,y+15,"THE NINTH HARBOR S2",12,"scr-muted",{c:"b7",st:"letter-spacing:.05em",m:w-8});
+    var bx=x+6,bw=w-12;s+=rect(bx,y+28,bw,14,"screen-2",2,"stroke:"+F("scr-line"));
+    s+=rect(bx+bw*.25,y+28,bw*.5,14,"t-green",2,"opacity:.85");
+    for(var m=0;m<=12;m++)s+=line(bx+bw*m/12,y+44,bx+bw*m/12,y+48,"scr-faint",1);
+    s+=tx(bx+bw*.25,y+62,"1 Apr",12,"scr-ink",{a:"middle"});s+=tx(bx+bw*.75,y+62,"30 Sep 2027",12,"scr-ink",{a:"middle"});
+    s+=line(bx+bw*.31,y+22,bx+bw*.31,y+46,"t-amber",2);s+=tx(bx+bw*.31+4,y+78,"go-live: clear",12,"t-amber",{c:"b7"});
+  }else if(g==="rate"){
+    s+=rect(x+w/2-34,y+4,68,48,null,4,"stroke:"+F("scr-ink")+";stroke-width:2");
+    s+=tx(x+w/2,y+38,"?",30,"scr-ink",{a:"middle",c:"h"});
+    s+=tx(x+w/2,y+70,"U · PG · 12 · 15 · 18",12.5,"scr-muted",{a:"middle",m:w-8});
+  }else if(g==="ad"){
+    var uk=i===5,bt=uk?["19:41:30","19:42:10"]:["21:14:00","21:14:40"];
+    s+=tx(x+4,y+15,TL[i].code,12,"scr-muted",{c:"b7",st:"letter-spacing:.06em"});
+    var spots=[.16,.14,.18,.16,.2,.16],sx=x+4,tw=w-8;
+    for(var q=0;q<spots.length;q++){var sw=tw*spots[q]-3,hot=(q===3);var al=uk&&st&&st.mode==="alarm"&&hot;
+      s+=rect(sx,y+26,sw,30,al?"t-red":hot?"t-amber":"screen-2",2,(hot||al)?"":"stroke:"+F("scr-line"));
+      s+=tx(sx+sw/2,y+46,String(q+1),12,al||hot?"screen":"scr-muted",{a:"middle",c:"b7"});sx+=tw*spots[q];}
+    s+=tx(x+4,y+76,(uk?"spot 4 · ":"spot 4 · ")+bt[1],12.5,"scr-ink",{m:w-8});
+  }else if(g==="meta"){
+    s+=rect(x+4,y+4,w*.32,h-8,"screen-2",2,"stroke:"+F("scr-line"));
+    s+=rect(x+10,y+h-26,w*.32-12,6,"t-amber",1);
+    s+=tx(x+w*.32+14,y+18,"하버 시즌 2",13,"scr-ink",{c:"b7",m:w*.6});
+    for(var r2=0;r2<3;r2++)s+=rect(x+w*.32+14,y+30+r2*13,(w*.6)-r2*14,6,"scr-faint",2);
+    s+=tx(x+w*.32+14,y+h-8,"KO · synopsis",12,"scr-muted",{m:w*.6});
+  }else if(g==="offer"){
+    s+=rect(x+4,y+4,w-8,36,"screen-2",8,"stroke:"+F("scr-line"));
+    s+=tx(x+12,y+19,"Before you go:",12.5,"scr-ink",{m:w-24});s+=tx(x+12,y+34,"3 months, lower price?",12.5,"scr-ink",{m:w-24});
+    s+=rect(x+4,y+46,w-8,24,null,4,"stroke:"+F("t-red")+";stroke-width:1.6");
+    s+=tx(x+w/2,y+62,"Cancel subscription",12.5,"scr-ink",{a:"middle",c:"b7",m:w-16});
+  }else if(g==="xcode"){
+    for(var z=0;z<4;z++){var fy=y+6+z*18,fr=[.82,.55,1,.68][z];s+=tx(x+4,fy+11,"W-0"+(5+z),11.5,"scr-muted",{c:"b7"});s+=rect(x+44,fy+2,w-50,10,"screen-2",2);s+=rect(x+44,fy+2,(w-50)*fr,10,z===2?"t-amber":"scr-faint",2);}
+  }
+  return s;
+}
+
+/* ---------- wide monitor ---------- */
+function drawTile(i,b,p){
+  var T=LY.tiles[i],x=T.x,y=T.y,w=T.w,h=T.h,st=tileState(i,b,p),row=R[TL[i].r],s="";
+  var dim=(filt&&!filtMatch(i))?.32:1,picked=sel&&sel.type==="tile"&&sel.id===i;
+  s+='<g data-tile="'+i+'" style="opacity:'+dim+'">';
+  var bez=st.fresh?"stroke:"+F("t-blue")+";stroke-width:2.5;stroke-dasharray:7 5":"";
+  s+=rect(x,y,w,h,"bezel",6,bez);
+  if(picked)s+=rect(x-3,y-3,w+6,h+6,null,8,"stroke:"+F("t-amber")+";stroke-width:2.5");
+  if(st.flash>0)s+=rect(x-2,y-2,w+4,h+4,null,8,"stroke:"+F(st.mode==="alarm"?"t-red":"t-amber")+";stroke-width:3;opacity:"+st.flash.toFixed(2));
+  /* tally bar */
+  var tcolr,tl,lvTxt;
+  if(st.launch){tcolr=st.launch==="air"?"t-red":"t-green";tl=st.launch==="air"?"ON AIR · ALL":"PREVIEW · ALL";lvTxt="";}
+  else if(st.nosig){tcolr="t-off";tl="NO SIGNAL";lvTxt="";}
+  else{var li=Math.round(st.lv);tcolr=st.canary?"t-cyan":tcol(st.lv);tl=st.canary?"CANARY · ON DELAY":TAL[li];lvTxt="L"+li;}
+  var onT=tcolr!=="t-off";
+  s+=rect(x+5,y+5,w-10,24,tcolr,3,onT?"":"stroke:"+F("scr-line"));
+  s+=tx(x+12,y+21.5,tl,12.5,onT?"screen":"scr-muted",{c:"h",st:"letter-spacing:.06em",m:w-64});
+  s+=tx(x+w-12,y+21.5,lvTxt,13,onT?"screen":"scr-muted",{c:"h",a:"end"});
+  /* screen */
+  var sx=x+5,sy=y+33,sw=w-10,sh=112;
+  s+=rect(sx,sy,sw,sh,"screen",2);
+  if(st.nosig){
+    for(var k=0;k<7;k++)s+=rect(sx+k*sw/7,sy,sw/7,sh*.62,["scr-muted","t-amber","t-cyan","t-green","t-blue","t-red","scr-faint"][k],0,"opacity:.28");
+    s+=tx(sx+sw/2,sy+sh*.36,"NO SIGNAL",14,"scr-ink",{a:"middle",c:"h"});
+    s+=tx(sx+sw/2,sy+sh*.84,"joins in beat 7",12.5,"scr-muted",{a:"middle"});
+  }else{
+    var gOp=(st.lv===0&&!st.launch)?.45:1;
+    s+='<g style="opacity:'+gOp+'">'+glyph(i,sx+6,sy+6,sw-12,80,st)+'</g>';
+    if(st.canary){s+=rect(sx,sy,sw,sh,null,2,"stroke:"+F("t-cyan")+";stroke-width:2;stroke-dasharray:4 4");}
+    if(st.launch){s+=rect(sx+6,sy+sh-24,sw-12,18,null,2,"fill:rgba(0,0,0,.55)");s+=tx(sx+sw/2,sy+sh-11,st.launch==="air"?"no limits · no samples":"approve all · 3 s each",12,st.launch==="air"?"t-red":"t-green",{a:"middle",c:"b7",m:sw-16});}
+    else{s+=pips(sx+8,sy+sh-19,st.lv,row.k,14,10,3);s+=tx(sx+sw-8,sy+sh-10,"settle "+row.v.replace(" days","d").replace(" hours","h"),12,"scr-muted",{a:"end",m:60});}
+  }
+  /* UMD */
+  var uy=y+h-52;
+  s+=rect(x+5,uy,w-10,47,"umd",2);
+  s+=tx(x+12,uy+19,"T"+(i+1)+" "+shortName(i),13.5,"umd-ink",{c:"b7",m:w-24});
+  var sub=CTX[row.x].s+" · "+(st.env&&!st.launch?(row.k<=1&&!st.nosig?"ceiling L"+row.k:"envelope set"):(st.launch?"one permission":(st.nosig?"not yet joined":"no envelope yet")));
+  s+=tx(x+12,uy+37,sub,12.5,(st.launch&&st.launch==="air")?"t-red":"umd-muted",{m:w-24});
+  s+='</g>';
+  return s;
+}
+function shortName(i){return ["Publish subtitles","Publish subtitles","Publish AI dub","Window check","Propose age rating","Restricted spots","Restricted spots","Synopses + titles","One save offer","Publish subtitles","Restart worker"][i];}
+
+/* ---------- narrow monitor row ---------- */
+function drawRow(i,b,p){
+  var T=LY.tiles[i],x=T.x,y=T.y,w=T.w,h=T.h,st=tileState(i,b,p),row=R[TL[i].r],s="";
+  var dim=(filt&&!filtMatch(i))?.32:1,picked=sel&&sel.type==="tile"&&sel.id===i;
+  s+='<g data-tile="'+i+'" style="opacity:'+dim+'">';
+  s+=rect(x,y,w,h,"bezel",5,st.fresh?"stroke:"+F("t-blue")+";stroke-width:2;stroke-dasharray:6 4":"");
+  if(picked)s+=rect(x-2,y-2,w+4,h+4,null,6,"stroke:"+F("t-amber")+";stroke-width:2.5");
+  if(st.flash>0)s+=rect(x-2,y-2,w+4,h+4,null,6,"stroke:"+F(st.mode==="alarm"?"t-red":"t-amber")+";stroke-width:3;opacity:"+st.flash.toFixed(2));
+  var tcolr,t1,t2;
+  if(st.launch){tcolr=st.launch==="air"?"t-red":"t-green";t1=st.launch==="air"?"ON AIR":"PREVIEW";t2="ALL";}
+  else if(st.nosig){tcolr="t-off";t1="NO";t2="SIGNAL";}
+  else{var li=Math.round(st.lv);tcolr=st.canary?"t-cyan":tcol(st.lv);t1=st.canary?"CANARY":["SHADOW","PREVIEW","DELAY","ON AIR","ON AIR","ON AIR"][li];t2="L"+li;}
+  var onT=tcolr!=="t-off";
+  s+=rect(x+5,y+5,78,h-10,tcolr,3,onT?"":"stroke:"+F("scr-line"));
+  s+=tx(x+44,y+27,t1,11.5,onT?"screen":"scr-muted",{a:"middle",c:"h",m:70});
+  s+=tx(x+44,y+46,t2,14,onT?"screen":"scr-muted",{a:"middle",c:"h"});
+  var mw=w-92-(st.launch||st.nosig?8:96);
+  s+=tx(x+93,y+26,"T"+(i+1)+" "+shortName(i),15,"umd-ink",{c:"b7",m:mw});
+  var sub=st.launch?(st.launch==="air"?"one permission · no samples":"approve all · 3 s each"):(st.nosig?"Brackenreel · joins in beat 7":CTX[row.x].s+" · settle "+row.v);
+  s+=tx(x+93,y+46,sub,13,st.launch==="air"?"t-red":"umd-muted",{m:st.launch||st.nosig?w-100:mw});
+  if(!st.launch&&!st.nosig)s+=pips(x+w-92,y+h/2-6,st.lv,row.k,11,12,3);
+  s+='</g>';return s;
+}
+
+/* ---------- program (focus) monitor ---------- */
+function drawFocus(b,p){
+  var Fc=LY.focus,x=Fc.x,y=Fc.y,w=Fc.w,h=Fc.h,s="";
+  s+=rect(x,y,w,h,"bezel",8);
+  s+=rect(x+6,y+6,w-12,28,"t-red",3);
+  s+=tx(x+16,y+25,"PGM · "+BEATS[b].s.toUpperCase(),13.5,"screen",{c:"h",st:"letter-spacing:.08em",m:w-150});
+  s+=tx(x+w-16,y+25,b===0?"TALLY KEY":"BEAT "+b,12.5,"screen",{c:"h",a:"end"});
+  var sx=x+6,sy=y+40,sw=w-12,sh=h-46;
+  s+=rect(sx,sy,sw,sh,"screen",3);
+  s+=rect(sx,sy,sw,sh,null,3,"fill:"+F("glow")+";opacity:.35");
+  var L=sx+18,Rr=sx+sw-18,cw=sw-36,yy;
+  if(b===0){
+    s+=tx(L,sy+30,"The tally key",19,"scr-ink",{c:"h"});
+    var rh=(sh-78)/6;
+    for(var k=0;k<6;k++){yy=sy+46+k*rh;var c=tcol(k);
+      s+=rect(L,yy+3,58,rh-12,c,3,k===0?"stroke:"+F("scr-faint"):"");
+      s+=tx(L+29,yy+rh/2+1,"L"+k,15,k===0?"scr-ink":"screen",{a:"middle",c:"h"});
+      s+=tx(L+72,yy+rh*.4,LVN[k]+" · "+TAL[k].toLowerCase(),15,"scr-ink",{c:"b7",m:cw-74});
+      s+=tx(L+72,yy+rh*.4+18,LVD[k],13,"scr-muted",{m:cw-74});}
+    s+=tx(L,sy+sh-12,"Hatched pips sit above the class's ceiling.",13,"scr-muted",{m:cw});
+  }else if(b===1){
+    s+=tx(L,sy+30,"Launch day · one switch each",18,"scr-ink",{c:"h",m:cw});
+    var rh1=(sh-130)/8;
+    for(var a=0;a<8;a++){yy=sy+48+a*rh1;var ag=AG[a],md=LAUNCH[ag.id],vis=seg(p,a*.06,a*.06+.08);
+      s+='<g style="opacity:'+(.15+.85*vis).toFixed(2)+'">';
+      s+=tx(L,yy+rh1*.62,ag.n,14.5,"scr-ink",{m:cw-126});
+      s+=rect(Rr-116,yy+3,116,rh1-8,md==="air"?"t-red":"t-green",rh1/2-4);
+      s+=tx(Rr-58,yy+rh1*.62,md==="air"?"ON AIR · ALL":"PREVIEW · ALL",11.5,"screen",{a:"middle",c:"h"});
+      s+='</g>';}
+    var cnt=Math.round(1912*ease(seg(p,.45,.95)));
+    s+=line(L,sy+sh-74,Rr,sy+sh-74,"scr-line",1);
+    s+=tx(L,sy+sh-30,fmt(cnt),34,"t-green",{c:"h"});
+    s+=tx(L+cw*.48,sy+sh-44,"approvals today",14,"scr-ink",{m:cw*.52});
+    s+=tx(L+cw*.48,sy+sh-24,"median 3 seconds each",14,"t-amber",{c:"b7",m:cw*.52});
+  }else if(b===2){
+    s+=tx(L,sy+30,"Envelope · T6 restricted spots, UK",16.5,"scr-ink",{c:"h",m:cw});
+    var rows=[["Categories","Read from the booking, checked by the gate"],["Daypart","No identifiable less healthy food 05:30–21:00"],["Minutage","Inside the licensed minutes per hour"],["Changes","Until 2 hours before air"],["Tools","Traffic system booking API only"],["Data","Ad orders and clearances; no viewer data"]];
+    var rh2=(sh-120)/6;
+    for(var e=0;e<rows.length;e++){yy=sy+50+e*rh2;var v2=seg(p,.1+e*.1,.18+e*.1);
+      s+='<g style="opacity:'+(.12+.88*v2).toFixed(2)+'">';
+      s+=line(L,yy,Rr,yy,"scr-line",1);
+      s+=tx(L,yy+19,rows[e][0].toUpperCase(),11.5,"scr-muted",{c:"b7",st:"letter-spacing:.1em"});
+      s+=tx(L,yy+38,rows[e][1],14.5,"scr-ink",{m:cw});
+      s+='</g>';}
+    var gv=seg(p,.72,.85);
+    s+=rect(L,sy+sh-58,cw,42,"t-amber",4,"opacity:"+(.15+.85*gv).toFixed(2));
+    s+=tx(L+cw/2,sy+sh-32,"Enforced by the gate, outside the agent",14,"screen",{a:"middle",c:"b7",m:cw-16});
+  }else if(b===3){
+    s+=tx(L,sy+30,"Settle clocks · subtitle files",17,"scr-ink",{c:"h",m:cw});
+    s+=tx(L,sy+52,"14-day window. Good news waits; bad news counts now.",13,"scr-muted",{m:cw});
+    var lanes=[["S2E1 es-419",0,0],["S2E2 es-419",.08,0],["S2E3 pt-BR",.14,1],["S2E4 es-419",.22,0],["Doc 12 ko",.3,0],["S2E5 es-419",.38,0]];
+    var ly0=sy+76,lh=(sh-150)/6,bx=L+108,bw=cw-108;
+    for(var n=0;n<6;n++){var ln=lanes[n],ly=ly0+n*lh,f=cl((p-ln[1])/.5,0,1),bad=ln[2]&&f>=3/14,ff=bad?3/14:f;
+      s+=tx(L,ly+lh*.6,ln[0],13,"scr-ink",{m:100});
+      s+=rect(bx,ly+lh*.22,bw,lh*.5,"screen-2",3,"stroke:"+F("scr-line"));
+      s+=rect(bx,ly+lh*.22,bw*ff,lh*.5,bad?"t-red":(f>=1?"t-green":"scr-faint"),3);
+      if(bad)s+=tx(bx+bw*ff+8,ly+lh*.6,"correction · day 3",12.5,"t-red",{c:"b7",m:bw*(1-ff)-12});
+      else if(f>=1)s+=tx(bx+bw-8,ly+lh*.6,"HELD · DAY 14",12,"screen",{a:"end",c:"h"});
+      else s+=tx(bx+bw-8,ly+lh*.6,"day "+Math.floor(f*14),12,"scr-muted",{a:"end"});}
+    var held=Math.round(1862*ease(p)),bd=Math.round(9*seg(p,.2,1));
+    s+=line(L,sy+sh-58,Rr,sy+sh-58,"scr-line",1);
+    s+=tx(L,sy+sh-22,fmt(held),26,"t-green",{c:"h"});s+=tx(L+96,sy+sh-22,"held",14,"scr-ink");
+    s+=tx(L+cw*.52,sy+sh-22,fmt(bd),26,"t-red",{c:"h"});s+=tx(L+cw*.52+40,sy+sh-22,"bad news",14,"scr-ink",{m:cw*.48-40});
+  }else if(b===4){
+    s+=tx(L,sy+30,"T1 · LatAm Spanish files",17,"scr-ink",{c:"h",m:cw});
+    s+=tx(L,sy+52,"Evidence after 67 days at L2",13.5,"scr-muted",{m:cw});
+    var evr=[["Settled files","2,318","2,000"],["Held up, 14 days","99.6%","99.5%"],["Approved unedited","97.9%","97%"],["Median review","52 s","real"],["Incidents /1,000","0.9","2, no high"]];
+    s+=tx(Rr-96,sy+76,"HAS",11.5,"scr-muted",{a:"end",c:"b7"});s+=tx(Rr-24,sy+76,"NEEDS",11.5,"scr-muted",{a:"end",c:"b7"});
+    var rh4=(sh-200)/5;
+    for(var q=0;q<5;q++){yy=sy+86+q*rh4;var ok=p>=.08+q*.06;
+      s+=line(L,yy,Rr,yy,"scr-line",1);
+      s+=tx(L,yy+rh4*.62,evr[q][0],14.5,"scr-ink",{m:cw-190});
+      s+=tx(Rr-96,yy+rh4*.62,evr[q][1],15,"scr-ink",{a:"end",c:"b7"});
+      s+=tx(Rr-24,yy+rh4*.62,evr[q][2],12.5,"scr-muted",{a:"end",m:66});
+      if(ok)s+=circ(Rr-8,yy+rh4*.5,6,"t-green");}
+    var lv=seg(p,.72,.8);
+    s+=rect(L,sy+sh-96,cw,40,lv>0?"t-red":"screen-2",4,lv>0?"":"stroke:"+F("t-amber")+";stroke-dasharray:5 4");
+    s+=tx(L+cw/2,sy+sh-70,lv>0?"L2 → L3 · ON AIR":"waiting for two signatures",15,lv>0?"screen":"t-amber",{a:"middle",c:"h",m:cw-16});
+    s+=tx(L,sy+sh-28,"Brazil stays on delay: 1,140 settled, needs 2,000.",13,"scr-muted",{m:cw});
+  }else if(b===5){
+    s+=tx(L,sy+30,"As-run · UK channel · break 3",16.5,"scr-ink",{c:"h",m:cw});
+    var times=["19:40:50","19:41:10","19:41:30","19:42:10","19:42:40","19:43:00"];
+    for(var t=0;t<6;t++){yy=sy+44+t*24;var hot=t===3&&p>=.1;
+      if(hot)s+=rect(L-6,yy,cw+12,24,"t-red",3,"opacity:.9");
+      s+=tx(L,yy+17,times[t],13.5,hot?"screen":"scr-muted",{c:"b7"});
+      s+=tx(L+86,yy+17,t===3?"spot 4 · identifiable less healthy food":["spot 1 · car","spot 2 · bank","spot 3 · phone","","spot 5 · travel","spot 6 · promo"][t],13.5,hot?"screen":"scr-ink",{m:cw-90});}
+    var ty=sy+206;
+    s+=tx(L,ty,"Rule: none before 21:00 in the UK",14,p>=.2?"t-amber":"scr-faint",{c:"b7",m:cw});
+    s+=tx(L,ty+24,"Trigger: one high-severity incident",14,p>=.34?"t-red":"scr-faint",{c:"b7",m:cw});
+    var dv=seg(p,.44,.5);
+    s+=rect(L,ty+40,cw,46,dv>0?"t-red":"screen-2",4,"opacity:"+(.25+.75*dv).toFixed(2));
+    s+=tx(L+cw/2,ty+70,"L3 → L2 · 0.6 s · no signature",15,dv>0?"screen":"scr-muted",{a:"middle",c:"h",m:cw-16});
+    s+=tx(L,ty+110,p>=.6?"Spain keeps L3 on its own evidence.":"",13.5,"t-green",{c:"b7",m:cw});
+  }else if(b===6){
+    s+=tx(L,sy+30,"Metadata agent · model v4 → v5",16.5,"scr-ink",{c:"h",m:cw});
+    s+=tx(L,sy+52,"T8 Korean synopses and titles",13.5,"scr-muted",{m:cw});
+    var lvn=p<.15?3:(p<.86?2:3);
+    s+=tx(L,sy+92,"Level",13,"scr-muted");
+    for(var z=0;z<6;z++){var pc=z<=lvn&&z>0?(z===1?"t-green":z===2?"t-amber":"t-red"):"screen-2";if(z>4){s+=rect(L+60+z*38,sy+74,32,24,null,3,"fill:url(#hatch);stroke:"+F("scr-faint"));}else s+=rect(L+60+z*38,sy+74,32,24,(p>=.15&&p<.86&&z===2)?"t-cyan":pc,3,pc==="screen-2"?"stroke:"+F("scr-line"):"");s+=tx(L+76+z*38,sy+91,"L"+z,11.5,pc==="screen-2"&&!(p>=.15&&p<.86&&z===2)?"scr-muted":"screen",{a:"middle",c:"h"});}
+    var cp=seg(p,.28,.78);
+    s+=tx(L,sy+132,"Canary · 5% of Korean traffic · 14 days",14,"t-cyan",{c:"b7",m:cw});
+    s+=rect(L,sy+142,cw,18,"screen-2",3,"stroke:"+F("scr-line"));s+=rect(L,sy+142,cw*cp,18,"t-cyan",3);
+    var stats=[["Actions",fmt(612*cp),"needs 500"],["Held up",cp>0?"99.7%":"–","needs 99.5%"],["Sampling",p>=.15?"15%":"5%","3× the L3 floor"]];
+    for(var u=0;u<3;u++){yy=sy+186+u*36;s+=line(L,yy-14,Rr,yy-14,"scr-line",1);s+=tx(L,yy+6,stats[u][0],14,"scr-ink");s+=tx(L+cw*.5,yy+6,stats[u][1],15,"scr-ink",{a:"end",c:"b7"});s+=tx(Rr,yy+6,stats[u][2],12.5,"scr-muted",{a:"end",m:cw*.45});}
+    var rv=seg(p,.86,.92);
+    s+=rect(L,sy+sh-58,cw,40,rv>0?"t-red":"screen-2",4,rv>0?"":"stroke:"+F("t-cyan")+";stroke-dasharray:5 4");
+    s+=tx(L+cw/2,sy+sh-32,rv>0?"L3 restored · two signatures":"earning back on its own version",14.5,rv>0?"screen":"t-cyan",{a:"middle",c:"h",m:cw-16});
+  }else if(b===7){
+    s+=rect(L,sy+14,cw,30,null,3,"stroke:"+F("t-blue")+";stroke-width:2;stroke-dasharray:7 5");
+    s+=tx(L+cw/2,sy+35,"NEW FEED · BRACKENREEL",15,"t-blue",{a:"middle",c:"h",m:cw-16});
+    s+=tx(L,sy+72,"Same agent, model and prompt",14,"scr-muted",{m:cw});
+    var bars=[["LatAm Spanish · Tavenor+",3,"t-red"],["Brackenreel subtitle files",1,"t-green"]];
+    for(var v=0;v<2;v++){yy=sy+88+v*52;s+=tx(L,yy+14,bars[v][0],14,"scr-ink",{c:"b7",m:cw-60});s+=tx(Rr,yy+14,"L"+bars[v][1],15,bars[v][2],{a:"end",c:"h"});s+=rect(L,yy+22,cw,12,"screen-2",3);var vf=v===1?seg(p,.2,.3):1;s+=rect(L,yy+22,cw*(bars[v][1]/5)*vf,12,bars[v][2],3);}
+    s+=tx(L,sy+210,"Trust doesn't transfer. A linguist",14,"scr-ink",{m:cw});s+=tx(L,sy+230,"approves every file until week 8.",14,"scr-ink",{m:cw});
+    var wk=seg(p,.36,.8),ev7=[["Settled files",fmt(1060*wk),"1,000"],["Unedited",wk>0?(93+2.8*wk).toFixed(1)+"%":"–","95%"],["Held up",wk>0?(98.6+.6*wk).toFixed(1)+"%":"–","99%"]];
+    for(var m7=0;m7<3;m7++){yy=sy+262+m7*28;s+=tx(L,yy,ev7[m7][0],14,"scr-muted");s+=tx(L+cw*.62,yy,ev7[m7][1],15,"scr-ink",{a:"end",c:"b7"});s+=tx(Rr,yy,"needs "+ev7[m7][2],12.5,"scr-muted",{a:"end"});}
+    s+=tx(L,sy+sh-14,p>=.86?"Week 8: board recommends L2.":"Week "+Math.max(1,Math.ceil(wk*8)),14,p>=.86?"t-amber":"scr-muted",{c:"b7",m:cw});
+  }else if(b===8){
+    s+=tx(L,sy+30,"Oversight Desk · reviewer pools",16.5,"scr-ink",{c:"h",m:cw});
+    var cols=[0,cw*.5,cw*.66,cw*.82,cw];
+    var hd=["Pool","Done","Edits","Rejects","Median"];
+    var pools=[["LatAm linguists","97%","2.1%","0.6%","52 s"],["BR vendor pool","99%","0.2%","0.0%","4 s"],["UK ad traffic","94%","6.8%","1.9%","38 s"],["Support leads","92%","3.4%","1.1%","44 s"]];
+    s+=tx(L,sy+60,hd[0].toUpperCase(),11.5,"scr-muted",{c:"b7"});
+    for(var c8=1;c8<5;c8++)s+=tx(L+cols[c8]-(c8<4?6:0),sy+60,hd[c8].toUpperCase(),11,"scr-muted",{a:"end",c:"b7"});
+    for(var r8=0;r8<4;r8++){yy=sy+72+r8*44;var warn=r8===1&&p>=.5;
+      if(warn)s+=rect(L-6,yy,cw+12,40,"t-red",3,"opacity:.22");
+      s+=line(L,yy,Rr,yy,"scr-line",1);
+      s+=tx(L,yy+26,pools[r8][0],14,warn?"t-red":"scr-ink",{c:"b7",m:cw*.46});
+      for(var c9=1;c9<5;c9++)s+=tx(L+cols[c9]-(c9<4?6:0),yy+26,pools[r8][c9],14,(warn&&c9>1)?"t-red":"scr-ink",{a:"end"});}
+    s+=tx(L,sy+262,p>=.5?"Four-second approvals with no edits:":"",14,"t-amber",{c:"b7",m:cw});
+    s+=tx(L,sy+282,p>=.5?"weak evidence. Brazil holds at L2.":"",14,"t-amber",{c:"b7",m:cw});
+    s+=rect(L,sy+sh-52,cw,36,"screen-2",4,"stroke:"+F("scr-line"));
+    s+=tx(L+cw/2,sy+sh-29,"Sampling floor: never zero, at every level",13.5,"scr-ink",{a:"middle",c:"b7",m:cw-16});
+  }else if(b===9){
+    s+=tx(L,sy+30,"Eighteen months on",17,"scr-ink",{c:"h",m:cw});
+    s+=tx(L,sy+52,"Across the group · illustrative",13,"scr-muted",{m:cw});
+    var oc=[["460","approvals a day by people","was 1,912","t-green"],["6 h","subtitle file to LatAm viewers","was 31 h","t-green"],["4","demotions, all automatic","all reviewed in 7 days","t-red"],["0","AI dubs without consent","or a label","t-amber"]];
+    var bw9=(cw-12)/2,bh9=(sh-96)/2;
+    for(var o=0;o<4;o++){var ox=L+(o%2)*(bw9+12),oy=sy+68+Math.floor(o/2)*(bh9+8),ov=seg(p,o*.12,o*.12+.2);
+      s+='<g style="opacity:'+(.2+.8*ov).toFixed(2)+'">';
+      s+=rect(ox,oy,bw9,bh9,"screen-2",4,"stroke:"+F("scr-line"));
+      s+=tx(ox+12,oy+44,oc[o][0],34,oc[o][3],{c:"h"});
+      s+=tx(ox+12,oy+bh9-34,oc[o][1],12.5,"scr-ink",{m:bw9-20});
+      s+=tx(ox+12,oy+bh9-15,oc[o][2],12.5,"scr-muted",{m:bw9-20});
+      s+='</g>';}
+  }
+  return s;
+}
+
+/* ---------- as-run log ---------- */
+function ledRows(b,p){var a=LED[b],o=[];for(var i=0;i<a.length;i++)if(p>=a[i][0])o.push(a[i]);return o.reverse();}
+function drawLed(b,p){
+  var Lg=LY.led,x=Lg.x,y=Lg.y,w=Lg.w,s="";
+  s+=rect(x,y,w,Lg.h,"bezel",6);
+  s+=rect(x+5,y+5,w-10,Lg.h-10,"screen",3);
+  s+=tx(x+16,y+27,"AS-RUN LOG · TRACK RECORD LEDGER",12.5,"scr-ink",{c:"h",st:"letter-spacing:.05em",m:w-120});
+  s+=tx(x+w-16,y+27,"append-only",12,"t-amber",{a:"end"});
+  var rows=ledRows(b,p).slice(0,Lg.rows),rh=(Lg.h-44)/Lg.rows;
+  for(var i=0;i<rows.length;i++){var r=rows[i],ry=y+38+i*rh,sc=STC[r[4]],k=LED[b].indexOf(r);
+    var picked=sel&&sel.type==="led"&&sel.b===b&&sel.id===k;
+    s+='<g data-led="'+k+'">';
+    s+=rect(x+8,ry,w-16,rh-4,picked?"screen-2":"screen",3,picked?"stroke:"+F("t-amber")+";stroke-width:1.5":"");
+    s+=line(x+8,ry+rh-4,x+w-8,ry+rh-4,"scr-line",1);
+    s+=tx(x+16,ry+17,r[1]+" · "+r[2],12,"scr-muted",{c:"b7",m:w-130});
+    s+=tx(x+w-16,ry+17,sc[0],11,sc[1],{a:"end",c:"h"});
+    s+=tx(x+16,ry+rh-12,r[3],14,"scr-ink",{m:w-32});
+    s+='</g>';}
+  return s;
+}
+
+/* ---------- sign-off card (Promotion Board) ---------- */
+function sigPath(x,y,sc,pr){var d="M0 18 C6 2 12 26 20 12 S32 0 38 16 S52 28 60 8 S74 18 80 14 S94 4 104 16 L118 12";return '<path d="'+d+'" transform="translate('+x.toFixed(1)+','+y.toFixed(1)+') scale('+sc+')" pathLength="1" style="fill:none;stroke:'+F("sig")+';stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:'+(1-pr).toFixed(3)+'"/>';}
+function drawSign(b,p){
+  var S=LY.sign,x=S.x,y=S.y,w=S.w,h=S.h,s="",L=x+18,cw=w-36;
+  s+=rect(x,y,w,h,"desk",6,"stroke:"+F("desk-line"));
+  s+=rect(x,y,w,34,"desk-2",6);s+=rect(x,y+28,w,6,"desk-2");
+  s+=tx(L,y+23,"SIGN-OFF · PROMOTION BOARD",12.5,"desk-ink",{c:"h",st:"letter-spacing:.05em",m:cw});
+  var head,sub,sigs=[],note="",sc=w<340?.9:1;
+  if(b===1){head="No board yet";sub="Each agent approved once, at launch, by its program sponsor.";note="Nothing moves after launch day.";}
+  else if(b===2||b===3){head="Weekly, and after every incident";sub="";var lst=b===2?[["Promotions move one level at a time","t-amber",0],["L3 and up need two named approvers","t-amber",0],["Demotions are automatic, no signature","t-red",0],["People review each demotion in 7 days","t-red",0]]:[["T4 Poland L2 → L3 · owner and risk","t-red",.55],["T6 UK L2 → L3 · owner and risk","t-red",.7],["T11 Group L3 → L4 · owner and risk","t-red",.84],["T1, T2 and T9 reach L2 · owner","t-amber",.4]];for(var q3=0;q3<4;q3++){if(p<lst[q3][2])continue;s+=circ(L+6,y+98+q3*28,5,lst[q3][1]);s+=tx(L+20,y+103+q3*28,lst[q3][0],14,"desk-ink",{m:cw-20});}note="";}
+  else if(b===4){head="T1 LatAm Spanish files · L2 → L3";sub="Evidence attached; replayable ledger query.";sigs=[["Director of Localization","autonomy owner",seg(p,.45,.6)],["Head of Standards and Compliance","risk approver",seg(p,.6,.72)]];note=p>=.74?"In force Monday 06:00.":"";}
+  else if(b===5){head="T6 UK restricted spots · L3 → L2";sub="Automatic. Signed by nobody, by design.";note=p>=.44?["Reviewed within 7 days by the Head of","Ad Operations, UK and the AI Agent Manager."]:"Trigger armed.";}
+  else if(b===6){head="T8 Korean synopses · L2 → L3";sub=p<.86?"Canary running on model v5.":"Canary met the L3 criteria.";sigs=[["Director of Content Metadata","autonomy owner",seg(p,.86,.93)],["Group Risk Director","risk approver",seg(p,.92,.99)]];}
+  else if(b===7){head="T10 Brackenreel files · starts L1";sub="New context. Trust doesn't transfer.";sigs=p>=.86?[["Director of Localization","owner, L1 → L2",seg(p,.88,.98)]]:[];note=p<.86?"Policy: start at L1, climb on its own record.":"";}
+  else if(b===8){head="Promotion held · T2 Brazil";sub="Reviews too fast to count as agreement.";note="The board won't promote on rubber-stamp evidence.";}
+  else{head="Latest decisions";sub="T1 promoted, signed · T6 demoted, automatic · T8 restored after canary, signed · T10 started at L1.";note="Every grant has an owner, a version and a reason.";}
+  s+=tx(L,y+62,head,16,"desk-ink",{c:"b7",m:cw});
+  if(b!==0&&b!==9&&sub)s+=tx(L,y+84,sub,13.5,"desk-muted",{m:cw});
+  if(b===0||b===9){var parts=["T1 promoted · signed","T6 demoted · automatic","T8 restored after canary · signed","T10 started at L1 · new context"],pc=["t-red","t-red","t-cyan","t-blue"];for(var q=0;q<4;q++){s+=circ(L+6,y+98+q*26,5,pc[q]);s+=tx(L+20,y+103+q*26,parts[q],14,"desk-ink",{m:cw-20});}s+=tx(L,y+214,"Next board: Monday 09:00 · 2 pending",13.5,"desk-ink",{c:"b7",m:cw});}
+  for(var i=0;i<sigs.length;i++){var sy=y+104+i*62;
+    s+=sigPath(L+4,sy,sc,sigs[i][2]);
+    s+=line(L,sy+32,L+cw,sy+32,"desk-line",1.2);
+    s+=tx(L,sy+50,sigs[i][0],14,"desk-ink",{c:"b7",m:cw*.68});
+    s+=tx(L+cw,sy+50,sigs[i][1],12.5,"desk-muted",{a:"end",m:cw*.3});}
+  if(note){if(typeof note==="string")s+=tx(L,y+h-18,note,13,"desk-muted",{m:cw});else{s+=tx(L,y+h-38,note[0],13.5,"red-ink",{c:"b7",m:cw});s+=tx(L,y+h-18,note[1],13.5,"red-ink",{c:"b7",m:cw});}}
+  if(b===5&&p>=.44){s+=rect(L,y+100,cw,46,"red",4,"opacity:.12");s+=tx(L+cw/2,y+129,"AUTOMATIC · 0.6 s",17,"red-ink",{a:"middle",c:"h"});}
+  return s;
+}
+
+/* ---------- desk: gate, meters, readouts, dump ---------- */
+function drawGate(b,p){
+  var G=LY.gate,x=G.x,y=G.y,w=G.w,h=G.h,s="",nar=mode==="narrow";
+  var on=b!==1;
+  s+=rect(x,y,w,h,on?"desk":"desk-2",5,"stroke:"+F(on?"t-amber":"desk-line")+";stroke-width:1.5");
+  s+=rect(x,y,8,h,on?"t-amber":"desk-line",2);
+  var t1=on?"TRANSMISSION GATE":"NO GATE",t2;
+  if(!on)t2="limits live in each agent's instructions";
+  else{var chk=b===2?Math.round(48210*seg(p,.4,1)):48210,blk=b===2?Math.round(37*seg(p,.5,1)):(b===5?38:37);t2="the gateway, outside the agent · checked today "+fmt(chk)+" · blocked "+blk;var t2a="the gateway, outside the agent",t2b="checked today "+fmt(chk)+" · blocked "+blk;}
+  if(nar){s+=tx(x+18,y+22,t1,13,"desk-ink",{c:"h",st:"letter-spacing:.06em"});if(on){s+=tx(x+18,y+44,t2a,14,"desk-muted",{m:w-30});s+=tx(x+18,y+64,t2b,14,"desk-muted",{m:w-30});}else s+=tx(x+18,y+46,t2,14,"desk-muted",{m:w-30});}
+  else{s+=tx(x+20,y+27,t1,13,"desk-ink",{c:"h",st:"letter-spacing:.06em"});s+=tx(x+214,y+27,t2,14.5,"desk-muted",{m:w-230});}
+  return s;
+}
+function drawMeters(b,p){
+  var M=LY.meters,x=M.x,y=M.y,w=M.w,h=M.h,s="";
+  s+=rect(x,y,w,h,"desk",5,"stroke:"+F("desk-line"));
+  s+=tx(x+14,y+22,"OVERSIGHT DESK · SAMPLING FLOOR",12,"desk-ink",{c:"h",st:"letter-spacing:.05em",m:w*.62});
+  s+=tx(x+w-12,y+22,"never zero",12.5,"desk-muted",{a:"end"});
+  var n=ORDER.length,cwid=(w-16)/n,top=y+34,bh=h-34-40;
+  for(var j=0;j<n;j++){var i=ORDER[j],st=tileState(i,b,p),cx=x+8+j*cwid+cwid/2,v,lab;
+    if(st.nosig){v=0;lab="–";}
+    else if(st.launch){v=st.launch==="pvw"?100:0;lab=st.launch==="pvw"?"100%":"0%";}
+    else{var li=Math.round(st.lv);v=st.canary?15:FLOORV[li];lab=st.canary?"15%":FLOOR[li];if(li===0)lab="all";}
+    var bw=Math.min(18,cwid-10),fr=v<=0?0:Math.sqrt(v/100);
+    s+=rect(cx-bw/2,top,bw,bh,"desk-2",2,"stroke:"+F("desk-line"));
+    for(var g=1;g<5;g++)s+=line(cx-bw/2,top+bh*g/5,cx+bw/2,top+bh*g/5,"desk",1);
+    var col=st.launch==="air"?"red":(st.canary?"cyan":(v>=100?"green":"amber"));
+    if(fr>0)s+=rect(cx-bw/2,top+bh*(1-fr),bw,bh*fr,col,2);
+    else if(!st.nosig)s+=rect(cx-bw/2,top+bh-3,bw,3,"red",1);
+    s+=tx(cx,top+bh+16,"T"+(i+1),12,"desk-ink",{a:"middle",c:"b7"});
+    s+=tx(cx,top+bh+33,lab,11.5,st.launch==="air"?"red-ink":"desk-muted",{a:"middle"});}
+  return s;
+}
+function drawRead(b,p){
+  var Rd=LY.read,x=Rd.x,y=Rd.y,w=Rd.w,h=Rd.h,s="";
+  var V;
+  if(b===1)V=[["Reviews done","100%","every one, in 3 s",1],["Edit rate","0.2%","nobody changes much",1],["Rejected","0.1%","almost never",1],["Median review","3 s","too fast to read",1]];
+  else if(b===2||b===3)V=[["Reviews done","93%","minimum 90%",0],["Edit rate","4.1%","people change things",0],["Rejected","1.6%","and say no",0],["Median review","47 s","long enough to read",0]];
+  else if(b===8)V=[["Reviews done","96%","minimum 90%",0],["Edit rate","2.4%","BR vendor pool 0.2%",p>=.5?1:0],["Rejected","0.9%","BR vendor pool 0.0%",p>=.5?1:0],["Median review","41 s","BR vendor pool 4 s",p>=.5?1:0]];
+  else V=[["Reviews done","96%","minimum 90%",0],["Edit rate","2.4%","people change things",0],["Rejected","0.9%","and say no",0],["Median review","41 s","long enough to read",0]];
+  var gw=(w-10)/2,gh=(h-10)/2;
+  for(var k=0;k<4;k++){var bx=x+(k%2)*(gw+10),by=y+Math.floor(k/2)*(gh+10),wr=V[k][3];
+    s+=rect(bx,by,gw,gh,"desk",5,"stroke:"+F(wr?"red":"desk-line")+(wr?";stroke-width:1.8":""));
+    s+=tx(bx+12,by+20,V[k][0].toUpperCase(),11.5,"desk-muted",{c:"b7",st:"letter-spacing:.08em",m:gw-20});
+    s+=tx(bx+12,by+gh*.62,V[k][1],gh>66?24:21,(wr&&b===1)?"red-ink":"desk-ink",{c:"h"});
+    s+=tx(bx+12,by+gh-9,V[k][2],12.5,wr?"red-ink":"desk-muted",{m:gw-20});}
+  return s;
+}
+function drawDump(b,p){
+  var D=LY.dump,x=D.x,y=D.y,w=D.w,h=D.h,s="",nar=mode==="narrow";
+  var fired=b===5&&p>=.34,armed=b!==1;
+  s+=rect(x,y,w,h,"desk",6,"stroke:"+F(fired?"red":"desk-line")+(fired?";stroke-width:2":""));
+  var r=nar?40:46,cx=x+(nar?r+20:w/2),cy=y+(nar?h/2:88);
+  if(!nar)s+=tx(x+16,y+24,"DUMP",13,"desk-ink",{c:"h",st:"letter-spacing:.08em"});
+  var pulse=fired?(.6+.4*Math.abs(Math.sin(p*18))):1;
+  s+=circ(cx,cy,r+8,"desk-2",'stroke:'+F("desk-line")+';stroke-width:1.5');
+  s+=circ(cx,cy,r,armed?"red":"desk-line","opacity:"+(fired?pulse:(armed?.55:.35)).toFixed(2));
+  if(fired)s+=circ(cx,cy,r+14,null,"stroke:"+F("red")+";stroke-width:3;opacity:"+(1-seg(p,.34,.9)).toFixed(2));
+  s+=tx(cx,cy+6,"DUMP",nar?15:17,"scr-ink",{a:"middle",c:"h"});
+  var t1,t2,t3;
+  if(b===1){t1="Not wired";t2="No triggers on launch day.";t3="";}
+  else if(fired){t1="Fired · T6 UK";t2="L3 → L2 in 0.6 s.";t3="Pressed by the trigger.";}
+  else{t1="Armed";t2="Fires on a trigger,";t3="never waits for a person.";}
+  if(nar){var tx0=cx+r+22,tw=w-(tx0-x)-12;s+=tx(tx0,cy-14,t1,16,fired?"red-ink":"desk-ink",{c:"b7",m:tw});s+=tx(tx0,cy+8,t2,13.5,"desk-muted",{m:tw});if(t3)s+=tx(tx0,cy+28,t3,13.5,"desk-muted",{m:tw});}
+  else{s+=tx(x+w/2,y+h-42,t1,16,fired?"red-ink":"desk-ink",{a:"middle",c:"b7",m:w-30});s+=tx(x+w/2,y+h-20,t2+(t3?" "+t3:""),13,"desk-muted",{a:"middle",m:w-24});}
+  return s;
+}
+
+/* ---------- render ---------- */
+var DEFS='<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--screen-2)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--scr-faint);stroke-width:1.6"/></pattern></defs>';
+function render(){
+  var b=beat,p=prog,s=DEFS;
+  s+=rect(0,0,W,H,"gal");
+  var hy=mode==="wide"?30:28;
+  s+=tx(mode==="wide"?18:2,hy,mode==="wide"?"GALLERY 1 · TAVENOR MEDIA GROUP · AGENT OPERATIONS":"GALLERY 1",13,"gal-ink",{c:"h",st:"letter-spacing:.06em",m:mode==="wide"?700:W*.5});
+  s+=rect(W-(mode==="wide"?250:170)-(mode==="wide"?16:0),hy-19,mode==="wide"?250:170,26,"umd",3);
+  s+=tx(W-(mode==="wide"?16:0)-10,hy-1,CLOCK[b],12.5,"t-amber",{a:"end",c:"h",m:mode==="wide"?230:150});
+  s+=drawFocus(b,p);
+  for(var i=0;i<TL.length;i++)s+=mode==="wide"?drawTile(i,b,p):drawRow(i,b,p);
+  s+=drawLed(b,p)+drawSign(b,p)+drawGate(b,p)+drawMeters(b,p)+drawRead(b,p)+drawDump(b,p);
+  svg.innerHTML='<title>Tavenor\'s agent gallery</title><desc id="stDesc">'+esc(DESC)+'</desc>'+s;
+  fit();
+}
+var DESC="A broadcast gallery wall of eleven monitors, each an action class in one market, with a tally light for its level from L0 to L5 and hatched pips above its ceiling. A large program monitor shows the current beat. The as-run log holds the Track Record Ledger and the sign-off card holds the Promotion Board's decisions. On the desk: the transmission gate that enforces each envelope outside the agent, review meters showing the sampling floor, reviewer rates, and the dump button for automatic demotion.";
+function fit(){var ts=svg.querySelectorAll("text[data-max]");for(var i=0;i<ts.length;i++){var t=ts[i],m=+t.getAttribute("data-max");if(!m)continue;var l=t.getComputedTextLength();if(l>m){var fs=parseFloat(t.style.fontSize);t.style.fontSize=Math.max(8,fs*m/l).toFixed(2)+"px";}}}
+
+/* ---------- caption + inspector ---------- */
+var capN=document.getElementById("capN"),capT=document.getElementById("capT"),capP=document.getElementById("capP"),insp=document.getElementById("insp"),inspM=document.getElementById("inspM");
+function caption(){var B=BEATS[beat];capN.textContent=B.n;capT.textContent=B.t;capP.textContent=B.p;
+  var bs=document.querySelectorAll("#beats button");for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-current",i===beat?"true":"false");}
+function setInsp(html){insp.innerHTML=html;inspM.innerHTML=html?'<div style="border-top:1px solid var(--desk-line);margin-top:12px;padding-top:12px">'+html+'</div>':"";}
+function defaultInsp(){insp.innerHTML='<div class="bn">Inspector</div><h3>Pick anything</h3><p>Click a monitor for its level, ceiling, limits, verification window and owner. Click an as-run log line for the entry, or an agent or market below to light up its monitors. Clicking pauses the gallery.</p>';inspM.innerHTML="";}
+function lvl(l){return '<i class="tl l'+l+'">L'+l+'</i>';}
+function showTile(i){var row=R[TL[i].r],ag=agentOf(row.a),st=tileState(i,beat,prog);var cur=st.nosig?"not yet joined":(st.launch?(st.launch==="air"?"on air for everything, one permission":"preview for everything, approve all"):"L"+Math.round(st.lv)+" "+LVN[Math.round(st.lv)]);
+  setInsp('<div class="bn">Monitor T'+(i+1)+' · '+esc(ag.n)+'</div><h3>'+esc(row.c)+'</h3><dl><dt>Market</dt><dd>'+esc(CTX[row.x].n)+'</dd><dt>Now</dt><dd>'+esc(cur)+'</dd><dt>Ceiling</dt><dd>L'+row.k+(row.k<=1?' · a person decides':'')+'</dd><dt>Envelope</dt><dd>'+esc(row.e)+'</dd><dt>Window</dt><dd>'+esc(row.v)+'; bad means '+esc(TL[i].bad)+'</dd><dt>Owner</dt><dd>'+esc(ag.o)+'</dd><dt>Record</dt><dd>'+esc(TL[i].ev)+'</dd></dl>');}
+function showLed(k){var r=LED[beat][k];if(!r)return;var sc=STC[r[4]];setInsp('<div class="bn">As-run log · '+esc(r[1])+'</div><h3>'+esc(r[3])+'</h3><dl><dt>Subject</dt><dd>'+esc(r[2])+'</dd><dt>Event</dt><dd>'+esc(sc[0].toLowerCase())+'</dd><dt>Ledger</dt><dd>Append-only; each entry carries the previous entry\'s hash, so it can be replayed and never edited.</dd></dl>');}
+function showAgent(id){var ag=agentOf(id),h="";for(var i=0;i<R.length;i++)if(R[i].a===id)h+='<li style="margin:0 0 5px">'+lvl(R[i].l)+' '+esc(R[i].c)+' · '+esc(CTX[R[i].x].s)+' <span style="color:var(--desk-muted)">(cap L'+R[i].k+')</span></li>';
+  setInsp('<div class="bn">Agent · '+esc(ag.p)+'</div><h3>'+esc(ag.n)+'</h3><p>Autonomy owner: '+esc(ag.o)+'. Levels shown are autumn 2027, illustrative.</p><ul style="list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.45">'+h+'</ul>');}
+function showCtx(id){var h="";for(var i=0;i<R.length;i++)if(R[i].x===id)h+='<li style="margin:0 0 5px">'+lvl(R[i].l)+' '+esc(R[i].c)+' <span style="color:var(--desk-muted)">· '+esc(agentOf(R[i].a).n)+'</span></li>';
+  var note=id==="BRK"?"<p>Acquired. Every grant here started at L1 or below: trust doesn't transfer from the group.</p>":"";
+  setInsp('<div class="bn">Market</div><h3>'+esc(CTX[id].n)+'</h3>'+note+'<ul style="list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.45">'+h+'</ul>');}
+function filtMatch(i){if(!filt)return true;return filt.type==="ag"?tAg(i)===filt.id:tCx(i)===filt.id;}
+
+/* ---------- playback ---------- */
+var playBtn=document.getElementById("playBtn");
+function go(k,still){beat=(k+BEATS.length)%BEATS.length;prog=still?1:0;sel=null;caption();render();}
+function frame(ts){if(!playing)return;if(!last)last=ts;var dt=ts-last;last=ts;prog+=dt/DUR;
+  if(prog>=1){if(beat>=BEATS.length-1){prog=1;render();stop();return;}beat++;prog=0;caption();}
+  render();raf=requestAnimationFrame(frame);}
+function play(){if(playing)return;playing=true;last=0;if(beat===0||(beat===BEATS.length-1&&prog>=1)){beat=1;prog=0;caption();}else if(prog>=1){prog=0;}
+  playBtn.textContent="Pause";playBtn.setAttribute("aria-label","Pause the animation");raf=requestAnimationFrame(frame);}
+function stop(){playing=false;cancelAnimationFrame(raf);playBtn.textContent="Play";playBtn.setAttribute("aria-label","Play the animation");}
+playBtn.addEventListener("click",function(){started=true;if(playing)stop();else play();});
+document.getElementById("prevBtn").addEventListener("click",function(){started=true;stop();go(beat-1,true);});
+document.getElementById("nextBtn").addEventListener("click",function(){started=true;stop();go(beat+1,true);});
+var beatsEl=document.getElementById("beats");
+BEATS.forEach(function(B,i){var bt=document.createElement("button");bt.type="button";bt.innerHTML="<b>"+i+"</b><span>"+B.s+"</span>";bt.setAttribute("aria-label","Beat "+i+": "+B.s);
+  bt.addEventListener("click",function(){started=true;stop();go(i,true);});beatsEl.appendChild(bt);});
+svg.addEventListener("pointerdown",function(e){var t=e.target;while(t&&t!==svg&&!(t.getAttribute&&(t.getAttribute("data-tile")||t.getAttribute("data-led"))))t=t.parentNode;
+  if(!t||t===svg)return;started=true;stop();if(prog<1&&!playing){}
+  if(t.getAttribute("data-tile")){var i=+t.getAttribute("data-tile");sel={type:"tile",id:i};showTile(i);}
+  else{var k=+t.getAttribute("data-led");sel={type:"led",b:beat,id:k};showLed(k);}
+  render();});
+
+/* chips */
+function mkChips(){var ac=document.getElementById("agChips"),cc=document.getElementById("cxChips");
+  AG.forEach(function(a){var c=document.createElement("button");c.type="button";c.className="chip";c.textContent=a.n;c.setAttribute("aria-pressed","false");
+    c.addEventListener("click",function(){toggleFilt("ag",a.id,c);});ac.appendChild(c);});
+  CXO.forEach(function(x){var c=document.createElement("button");c.type="button";c.className="chip";c.textContent=CTX[x].s;c.setAttribute("aria-pressed","false");
+    c.addEventListener("click",function(){toggleFilt("cx",x,c);});cc.appendChild(c);});}
+function toggleFilt(type,id,el){started=true;stop();var on=filt&&filt.type===type&&filt.id===id;
+  var all=document.querySelectorAll(".chiprow .chip");for(var i=0;i<all.length;i++)all[i].setAttribute("aria-pressed","false");
+  if(on){filt=null;defaultInsp();}else{filt={type:type,id:id};el.setAttribute("aria-pressed","true");if(type==="ag")showAgent(id);else showCtx(id);}
+  sel=null;render();}
+
+/* ---------- rundown + map (HTML) ---------- */
+function buildRundown(){var box=document.getElementById("rdRows"),h="";
+  AG.forEach(function(a,ix){var cls=[],best={},rows=[];
+    for(var i=0;i<R.length;i++)if(R[i].a===a.id){rows.push(R[i]);if(cls.indexOf(R[i].c)<0)cls.push(R[i].c);if(best[R[i].x]==null||R[i].l>best[R[i].x])best[R[i].x]=R[i].l;}
+    var cx="";CXO.forEach(function(x){if(best[x]!=null)cx+='<span class="tc'+(x==="BRK"?" new":"")+'">'+lvl(best[x])+esc(CTX[x].s)+'</span>';});
+    var det="";rows.forEach(function(r){det+='<li>'+lvl(r.l)+'<span>'+esc(r.c)+' · '+esc(CTX[r.x].s)+' · ceiling L'+r.k+'<br><span style="color:var(--muted)">'+esc(r.e)+' · window '+esc(r.v)+'</span></span></li>';});
+    h+='<button type="button" class="rd-row" aria-expanded="false"><span class="rd-no">'+(ix<9?"0":"")+(ix+1)+'</span><span class="rd-name">'+esc(a.n)+'<small>'+esc(a.o)+'</small></span><span class="rd-cls">'+cls.map(esc).join(" · ")+'</span><span class="rd-ctx">'+cx+'</span><span class="rd-detail"><ul>'+det+'</ul></span></button>';});
+  box.innerHTML=h;
+  var btns=box.querySelectorAll(".rd-row");for(var i=0;i<btns.length;i++)btns[i].addEventListener("click",function(){this.setAttribute("aria-expanded",this.getAttribute("aria-expanded")==="true"?"false":"true");});}
+function buildMap(){var box=document.getElementById("amap"),h="",prev="";
+  R.forEach(function(r){var ag=agentOf(r.a),pp="";for(var k=0;k<6;k++){var c="";if(k>r.k)c="over";else if(k<=r.l&&k>0)c="on"+Math.min(k,3);if(k===r.l)c+=" cur";pp+='<i class="'+c+'"></i>';}
+    var tid=r.t?' <span style="color:var(--muted);font-weight:500">'+r.t+'</span>':"";
+    h+='<div class="am-r'+(prev&&prev!==r.a?" grp":"")+'"><span class="am-ag'+(prev===r.a?" rep":"")+'">'+esc(ag.n)+'</span><span class="am-cl">'+esc(r.c)+tid+'</span><span class="am-cx'+(r.x==="BRK"?" new":"")+'">'+esc(CTX[r.x].s)+'</span><span class="am-lv"><span class="pips" aria-label="Level '+r.l+' of 5, ceiling '+r.k+'">'+pp+'</span><small>L'+r.l+' '+LVN[r.l]+'</small></span><span class="am-cap'+(r.k<=1?" locked":"")+'">cap L'+r.k+'</span><span class="am-env">'+esc(r.e)+' · '+esc(r.v)+'</span></div>';prev=r.a;});
+  h+='<div class="am-note">30 grants across 8 agents and 9 markets. Ceilings at L1 mark decisions a person always makes: AI-assisted dubs, age ratings, playout patches. All levels illustrative, autumn 2027.</div>';
+  box.insertAdjacentHTML("beforeend",h);}
+
+/* ---------- theme ---------- */
+document.getElementById("themeBtn").addEventListener("click",function(){var r=document.documentElement,cur=r.getAttribute("data-theme");
+  var dark=cur?cur==="dark":(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);r.setAttribute("data-theme",dark?"light":"dark");});
+
+/* ---------- init ---------- */
+buildRundown();buildMap();mkChips();layout();caption();defaultInsp();render();
+var rt=0;function onResize(){var old=mode,ow=W;layout();if(old!==mode||ow!==W)render();}
+if(window.ResizeObserver){new ResizeObserver(function(){cancelAnimationFrame(rt);rt=requestAnimationFrame(onResize);}).observe(svg.parentNode);}else window.addEventListener("resize",onResize);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){render();});
+if(!RM&&window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.35&&!started){started=true;play();}});},{threshold:[0,.35,.6]});io.observe(document.getElementById("stagewrap"));}
+})();
+</script>
+
+</body>
+</html>
