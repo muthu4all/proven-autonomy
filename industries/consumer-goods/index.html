@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy Consumer Goods</title>
+<meta name="description" content="A consumer goods group&#x27;s AI agents on Proven Autonomy: deductions, trade claims, demand adjustments, supplier onboarding, consumer care, artwork checks, listings and IT, each earning its level per task and per market, drawn as seedlings hardened off from greenhouse to field. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/industries/consumer-goods/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy Consumer Goods">
+<meta property="og:description" content="A consumer goods group&#x27;s AI agents on Proven Autonomy: deductions, trade claims, demand adjustments, supplier onboarding, consumer care, artwork checks, listings and IT, each earning its level per task and per market, drawn as seedlings hardened off from greenhouse to field. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/industries/consumer-goods/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/industries/consumer-goods/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* Visual world: hardening off seedlings. Each action class in each market is a seed tray.
+   Where it stands is its level: potting bench (L0), greenhouse (L1), cold frame (L2), open bed (L3), field (L4);
+   the orchard (L5) is not granted at Brisemont. The gateway is the fence between plots, enforced outside the agent.
+   Frost pulls one tray back inside at once; a new seed variety (model version) steps back and grows a test row;
+   Nolwen's plants arrive potted, not planted. Sage, leaf green, soil, frost blue, signature indigo, Nolwen plum. */
+:root{
+  --f-d:"Fraunces",Georgia,"Times New Roman",serif;
+  --f-b:"Nunito Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --bg:#EEF2EB; --paper:#F7F9F4; --surface:#FFFFFF; --surface-2:#E5ECE2; --line:#CBD6CA; --line-2:#A2B2A4;
+  --ink:#15221A; --ink-2:#2A3A30; --muted:#485A4E; --faint:#64756A;
+  --sky:#E1EDF0; --sky-2:#F0F6F2; --horizon:#B8CDBF; --ground:#E3D9C7; --soil:#6E5440; --soil-2:#A88B6E; --soil-3:#D7C6AE;
+  --glass:#D6EBE6; --glass-2:#EDF7F4; --glass-edge:#5F9389; --wood:#9A7A55; --wood-2:#7A5D3F; --furrow:#CDBFA4; --grass:#C9DDB2; --grass-2:#B3CF98;
+  --leaf:#4A9846; --leaf-2:#2F7A3A; --seed:#8C6A4E;
+  --tray:#FCFBF7; --tray-ink:#16231B; --tray-edge:#B9C4B8;
+  --l0:#8B8F87; --l1:#AFC764; --l2:#5DA048; --l3:#2E7F47; --l4:#1A5A39; --l5:#CBD3C8;
+  --l0i:#FFFFFF; --l1i:#1D2A12; --l2i:#FFFFFF; --l3i:#FFFFFF; --l4i:#FFFFFF; --l5i:#3C4A40;
+  --frost:#2F72AE; --frost-soft:rgba(110,165,215,.24); --frost-line:#8DB9E2;
+  --down:#B3322A; --down-soft:#F6E1DE; --sign:#283C8E; --sign-soft:#E3E7F6; --canary:#A8731A; --canary-soft:#F5E9CF;
+  --nol:#874879; --nol-soft:#F2E3EE; --sun:#D9A531; --ok:#2E7F47;
+  --hi:#D9EAB3; --btn:#15221A; --btn-ink:#F4F7F1; --focus:#283C8E;
+  --cta:#16301F; --cta-ink:#EEF4EC; --cta-muted:#B7CBB9; --cta-line:#2F4D39;
+  --shadow:rgba(21,34,26,.10);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1411; --paper:#121B16; --surface:#16211B; --surface-2:#1C2922; --line:#2A3A30; --line-2:#415548;
+    --ink:#E4ECE5; --ink-2:#CAD7CC; --muted:#A4B5A9; --faint:#8A9B8E;
+    --sky:#0E1B23; --sky-2:#11201B; --horizon:#2D4537; --ground:#221D16; --soil:#3F2F22; --soil-2:#6E5640; --soil-3:#4A3B2C;
+    --glass:#16302C; --glass-2:#12251F; --glass-edge:#5E978C; --wood:#8E7050; --wood-2:#A9885F; --furrow:#3A3126; --grass:#1C3020; --grass-2:#26422A;
+    --leaf:#6CBA5D; --leaf-2:#8FD07A; --seed:#B08A68;
+    --tray:#1B2720; --tray-ink:#E6EEE7; --tray-edge:#3A4D41;
+    --l0:#7C8279; --l1:#B5CD6A; --l2:#6BB356; --l3:#3E9E5E; --l4:#2E8756; --l5:#2F3B34;
+    --l0i:#0D1411; --l1i:#14200C; --l2i:#0D1411; --l3i:#06130C; --l4i:#F1F7F1; --l5i:#A4B5A9;
+    --frost:#7DB6E8; --frost-soft:rgba(110,170,230,.18); --frost-line:#5C8DBB;
+    --down:#F2685C; --down-soft:#3A1D1A; --sign:#9FB0FF; --sign-soft:#1D2446; --canary:#E5AE4A; --canary-soft:#3A2D12;
+    --nol:#D592C7; --nol-soft:#3A2035; --sun:#E8C25B; --ok:#6CC28A;
+    --hi:#2C4720; --btn:#E4ECE5; --btn-ink:#0D1411; --focus:#9FB0FF;
+    --cta:#13281B; --cta-ink:#E4EEE5; --cta-muted:#A5BBA9; --cta-line:#2C4A35;
+    --shadow:rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1411; --paper:#121B16; --surface:#16211B; --surface-2:#1C2922; --line:#2A3A30; --line-2:#415548;
+  --ink:#E4ECE5; --ink-2:#CAD7CC; --muted:#A4B5A9; --faint:#8A9B8E;
+  --sky:#0E1B23; --sky-2:#11201B; --horizon:#2D4537; --ground:#221D16; --soil:#3F2F22; --soil-2:#6E5640; --soil-3:#4A3B2C;
+  --glass:#16302C; --glass-2:#12251F; --glass-edge:#5E978C; --wood:#8E7050; --wood-2:#A9885F; --furrow:#3A3126; --grass:#1C3020; --grass-2:#26422A;
+  --leaf:#6CBA5D; --leaf-2:#8FD07A; --seed:#B08A68;
+  --tray:#1B2720; --tray-ink:#E6EEE7; --tray-edge:#3A4D41;
+  --l0:#7C8279; --l1:#B5CD6A; --l2:#6BB356; --l3:#3E9E5E; --l4:#2E8756; --l5:#2F3B34;
+  --l0i:#0D1411; --l1i:#14200C; --l2i:#0D1411; --l3i:#06130C; --l4i:#F1F7F1; --l5i:#A4B5A9;
+  --frost:#7DB6E8; --frost-soft:rgba(110,170,230,.18); --frost-line:#5C8DBB;
+  --down:#F2685C; --down-soft:#3A1D1A; --sign:#9FB0FF; --sign-soft:#1D2446; --canary:#E5AE4A; --canary-soft:#3A2D12;
+  --nol:#D592C7; --nol-soft:#3A2035; --sun:#E8C25B; --ok:#6CC28A;
+  --hi:#2C4720; --btn:#E4ECE5; --btn-ink:#0D1411; --focus:#9FB0FF;
+  --cta:#13281B; --cta-ink:#E4EEE5; --cta-muted:#A5BBA9; --cta-line:#2C4A35;
+  --shadow:rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.62 var(--f-b);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--sign);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0 0 14px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.eyebrow{font:800 .8rem/1.4 var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+sup{line-height:0}
+sup a{text-decoration:none;font:800 .72rem var(--f-b);padding:0 2px;font-variant-numeric:tabular-nums}
+
+.top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;padding-block:16px;border-bottom:1px solid var(--line)}
+.brand{font:600 1.05rem var(--f-d);letter-spacing:-.01em}
+.brand span{color:var(--muted);font-family:var(--f-b);font-weight:400;font-size:.95rem}
+.top nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:.92rem}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+.tbtn{font:700 .85rem var(--f-b);background:transparent;color:var(--ink);border:1px solid var(--line-2);border-radius:999px;padding:6px 14px;cursor:pointer}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:32px 56px;padding-block:clamp(32px,6vw,70px) clamp(28px,4vw,46px);align-items:start}
+.hero h1{font:600 clamp(2rem,4.3vw,3.4rem)/1.1 var(--f-d);letter-spacing:-.005em;word-spacing:.04em;margin:14px 0 22px;font-variation-settings:"opsz" 72}
+.hero h1 .mk{background:linear-gradient(transparent 60%,var(--hi) 60%);padding:0 .05em}
+.deck{font-size:clamp(1.06rem,1.45vw,1.2rem);line-height:1.58;max-width:42em}
+.answer{margin-top:22px;padding:18px 22px;background:var(--paper);border:1px solid var(--line);border-radius:14px;max-width:44em;position:relative}
+.answer::before{content:"";position:absolute;left:-1px;top:18px;bottom:18px;width:5px;border-radius:0 4px 4px 0;background:var(--leaf)}
+.tag{display:inline-block;margin-top:6px;font:600 1.05rem var(--f-d);color:var(--leaf-2)}
+.credit{margin-top:20px;font-weight:700}
+.fict{font-size:.92rem;color:var(--muted);margin-top:6px}
+.cal{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 18px 10px}
+.cal h2{font:600 1.15rem/1.3 var(--f-d);margin-bottom:4px}
+.cal .sub{font-size:.88rem;color:var(--muted);margin-bottom:12px}
+.cal ol{list-style:none;margin:0;padding:0;position:relative}
+.cal ol::before{content:"";position:absolute;left:7px;top:8px;bottom:14px;width:2px;background:var(--frost-line);opacity:.7}
+.cal li{position:relative;padding:0 0 14px 28px;display:grid;gap:1px}
+.cal li::before{content:"";position:absolute;left:1px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:3px solid var(--frost)}
+.cal li b{font:700 1.18rem/1.2 var(--f-b);font-variant-numeric:tabular-nums lining-nums}
+.cal li b i{font-style:normal;font:800 .72rem var(--f-b);letter-spacing:.08em;color:var(--frost);margin-left:8px;vertical-align:2px}
+.cal li span{font-size:.94rem;line-height:1.4;color:var(--ink-2)}
+
+section{padding-block:clamp(36px,6vw,70px);border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:end;margin-bottom:28px}
+.sh h2{font:600 clamp(1.65rem,3vw,2.4rem)/1.12 var(--f-d);letter-spacing:-.015em;margin-top:8px}
+.sh p{margin:0;color:var(--muted)}
+
+/* workforce: allotment plan */
+.allot{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);grid-template-rows:auto 34px auto;gap:0}
+.plot{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.plot>h3{font:600 1.15rem/1.25 var(--f-d)}
+.plot>h3 small{display:block;font:400 .88rem/1.4 var(--f-b);color:var(--muted);margin-top:2px}
+.beds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.bed{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;border-top:6px solid var(--soil-2)}
+.bed:hover{border-color:var(--line-2);border-top-color:var(--soil)}
+.bed:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.bed b{font:800 1.02rem/1.25 var(--f-b)}
+.bed .own{font-size:.85rem;color:var(--muted);line-height:1.35}
+.bed .cls{font-size:.9rem;line-height:1.38;color:var(--ink-2)}
+.bed .ctxr{display:flex;flex-wrap:wrap;gap:4px;padding-top:6px;border-top:1px dashed var(--line)}
+.lc{display:inline-flex;gap:4px;align-items:baseline;padding:1px 7px;border-radius:6px;font:800 .8rem/1.55 var(--f-b);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lc i{font-style:normal;font-weight:600;opacity:.9}
+.lc0{background:var(--l0);color:var(--l0i)} .lc1{background:var(--l1);color:var(--l1i)} .lc2{background:var(--l2);color:var(--l2i)}
+.lc3{background:var(--l3);color:var(--l3i)} .lc4{background:var(--l4);color:var(--l4i)} .lc5{background:var(--l5);color:var(--l5i)}
+.lcn{background:var(--nol-soft);color:var(--nol);box-shadow:inset 0 0 0 1.5px var(--nol)}
+.path{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(90deg,var(--soil-3) 0 6px,transparent 6px 12px);border-radius:8px;margin:7px 0}
+.path.v{margin:0 7px;background:repeating-linear-gradient(0deg,var(--soil-3) 0 6px,transparent 6px 12px)}
+.path span{background:var(--bg);padding:0 12px;font:800 .78rem/1.3 var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center}
+.path.x{background:var(--soil-3);border-radius:50%;margin:7px}
+.wfnote{margin-top:16px;color:var(--muted);font-size:.92rem}
+
+/* animation */
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:12px}
+.pbtn,.gbtn{font:800 .92rem var(--f-b);border-radius:999px;padding:8px 18px;cursor:pointer;border:1px solid var(--btn)}
+.pbtn{background:var(--btn);color:var(--btn-ink);min-width:6.2em}
+.gbtn{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.beats{display:flex;flex-wrap:wrap;gap:6px;margin-left:4px}
+.beats button{font:800 .86rem var(--f-b);width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.beats button[aria-current="true"]{background:var(--leaf-2);border-color:var(--leaf-2);color:#fff}
+.stagebox{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#stage{position:relative;width:100%}
+#cv{display:block;width:100%;cursor:pointer}
+.under{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 28px;margin-top:16px}
+.cap h3{font:600 1.3rem/1.25 var(--f-d);margin-bottom:6px}
+.cap p{margin:0;color:var(--ink-2)}
+.det{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.det h4{font:800 .78rem var(--f-b);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.det .dt{font:600 1.08rem/1.3 var(--f-d);margin-bottom:6px}
+.det dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:.92rem;line-height:1.4}
+.det dt{color:var(--muted);font-weight:700}
+.det dd{margin:0;min-width:0}
+.det p{font-size:.94rem;margin:6px 0 0}
+.explore{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>span{font:800 .78rem var(--f-b);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.grp button{font:700 .86rem var(--f-b);padding:5px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer}
+.grp button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:.88rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:16px;height:12px;border-radius:3px}
+.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px;margin-top:22px;font-size:.95rem;color:var(--ink-2)}
+.notes p{margin:0}
+
+/* pains: a grower's journal */
+.pains{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+.pain{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:4px 18px;padding:20px 0;border-top:1px solid var(--line)}
+.pain:nth-child(-n+2){border-top:2px solid var(--ink)}
+.pt{min-width:0}
+.pt b{display:block;font:600 1.6rem/1.08 var(--f-d);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em;color:var(--leaf-2)}
+.pt span{display:block;font-size:.82rem;line-height:1.3;color:var(--muted);margin-top:4px}
+.pain h3{font:800 1.08rem/1.3 var(--f-b);margin-bottom:6px}
+.pain p{font-size:.96rem;line-height:1.55;margin:0 0 8px}
+.pain .wp{background:var(--surface-2);border-radius:10px;padding:9px 12px;margin:4px 0 0}
+.pain .wp b{color:var(--leaf-2)}
+
+/* autonomy map */
+.tblwrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+table.amap{width:100%;border-collapse:collapse;font-size:.92rem}
+.amap th{font:800 .76rem var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 8px;border-bottom:2px solid var(--line-2);background:var(--surface-2)}
+.amap th.c{text-align:center}
+.amap td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.amap td.c{text-align:center;white-space:nowrap}
+.amap tr.ag td{background:var(--surface);font:600 1.02rem var(--f-d);padding-top:14px;border-bottom:1px solid var(--line-2)}
+.amap tr.ag td small{font:400 .86rem var(--f-b);color:var(--muted);margin-left:8px}
+.amap .cn{font-weight:700;line-height:1.35}
+.amap .env{color:var(--ink-2);line-height:1.4;font-size:.88rem}
+.amap .cap{font:800 .8rem var(--f-b);color:var(--muted);border:1px solid var(--line-2);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.amap .dash{color:var(--faint)}
+.amap .span{color:var(--ink-2);font-size:.88rem}
+.mapnote{margin-top:12px;color:var(--muted);font-size:.92rem}
+
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.story{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;display:flex;flex-direction:column}
+.story .kind{font:800 .76rem var(--f-b);letter-spacing:.1em;text-transform:uppercase}
+.story.pro .kind{color:var(--sign)} .story.dem .kind{color:var(--down)} .story.new .kind{color:var(--nol)}
+.story h3{font:600 1.25rem/1.25 var(--f-d);margin:6px 0 4px}
+.story .mv{font:800 1.05rem var(--f-b);font-variant-numeric:tabular-nums;margin-bottom:10px}
+.story .mv span{font-weight:600;color:var(--muted);font-size:.9rem;margin-left:6px}
+.story ol{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+.story li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;font-size:.93rem;line-height:1.45}
+.story li b{font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line-2)}
+.ev div{min-width:0}
+.ev small{display:block;font-size:.78rem;color:var(--muted);line-height:1.3}
+.ev strong{font:600 1.35rem/1.2 var(--f-d);font-variant-numeric:tabular-nums lining-nums}
+.sig{font-size:.9rem;color:var(--ink-2);margin:12px 0 0}
+
+/* people & edges */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.role{padding:16px 0;border-top:1px solid var(--line);min-width:0}
+.role h3{font:600 1.15rem var(--f-d)}
+.role .rt{font-size:.84rem;color:var(--muted);margin:2px 0 6px;font-weight:700}
+.role p{font-size:.94rem;margin:0}
+.edges{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.edge{min-width:0;padding:14px 16px;border-radius:12px;background:var(--surface-2)}
+.edge h3{font:800 1rem/1.3 var(--f-b);margin-bottom:6px}
+.edge p{font-size:.93rem;margin:0}
+.related{padding:20px 0;border-top:1px solid var(--line);margin:0;font-size:1rem}
+
+/* cta */
+.cta{background:var(--cta);color:var(--cta-ink);border-radius:20px;padding:clamp(24px,4vw,44px);border:0;margin-block:18px}
+.cta .eyebrow{color:var(--cta-muted)}
+.cta h2{font:600 clamp(1.7rem,3.4vw,2.6rem)/1.12 var(--f-d);margin:8px 0 12px}
+.cta>p{max-width:46em;color:var(--cta-ink)}
+.pilot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0 24px}
+.pilot>div{min-width:0;border-top:2px solid var(--cta-line);padding-top:12px}
+.pilot b{font:800 .8rem var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:var(--cta-muted)}
+.pilot h3{font:600 1.1rem var(--f-d);margin:4px 0 6px}
+.pilot p{font-size:.93rem;margin:0;color:var(--cta-ink);opacity:.92}
+.lnk{display:inline-block;background:var(--cta-ink);color:var(--cta);font:800 1.02rem var(--f-b);padding:12px 22px;border-radius:999px;text-decoration:none}
+.lnk:focus-visible{outline:3px solid var(--cta-ink);outline-offset:3px}
+.nw{white-space:nowrap}
+.fine{font-size:.88rem;color:var(--cta-muted);margin:14px 0 0}
+.fine a{color:var(--cta-ink)}
+
+.src ol{margin:0;padding-left:1.6em;display:grid;gap:6px;font-size:.9rem;line-height:1.45;color:var(--ink-2)}
+.src li{padding-left:4px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-top:20px;font-size:.88rem;color:var(--muted)}
+footer p{margin:0 0 6px}
+
+@media (max-width:900px){
+  .hero,.sh,.under,.notes,.pains{grid-template-columns:minmax(0,1fr)}
+  .stories,.people{grid-template-columns:minmax(0,1fr)}
+  .pilot{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .allot{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .allot .path.v,.allot .path.x{display:none}
+  .allot .path.h{min-height:30px}
+  .tblwrap{border:0;background:transparent;overflow:visible}
+  table.amap,.amap tbody{display:block}
+  .amap thead{display:none}
+  .amap tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--paper)}
+  .amap tr.ag{display:block;border:0;background:transparent;padding:16px 0 4px;margin:0}
+  .amap tr.ag td{background:transparent;padding:0;border:0}
+  .amap td{display:block;border:0;padding:0;min-width:0}
+  .amap td.cn{grid-column:1/-1}
+  .amap td.c{text-align:left}
+  .amap td.c[data-k]::before{content:attr(data-k) " ";font:800 .74rem var(--f-b);color:var(--muted);letter-spacing:.04em}
+  .amap td.c.none{display:none}
+  .amap td.capc{grid-column:auto}
+  .amap td.env{grid-column:1/-1}
+  .amap td.span{grid-column:1/-1;text-align:left;white-space:normal}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .pilot{grid-template-columns:minmax(0,1fr)}
+  .pain{grid-template-columns:minmax(0,1fr)}
+  .ev{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .beats button{width:32px;height:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Proven Autonomy</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../../explore/">Explore</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<header class="top">
+  <div class="brand">Proven Autonomy <span>· Consumer goods</span></div>
+  <nav aria-label="Proven Autonomy">
+    <a href="https://muthu4all.github.io/proven-autonomy/architecture/">Architecture</a>
+    <a href="https://muthu4all.github.io/proven-autonomy/spec/">Spec</a>
+    <a href="https://muthu4all.github.io/proven-autonomy/industries/">Industries</a>
+    <button class="tbtn" id="themeBtn" type="button">Theme</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="eyebrow">Proven Autonomy · a consumer goods group's agent workforce</div>
+    <h1>Consumer goods groups put about a fifth of revenue into trade promotion. <span class="mk">AI agents are starting to settle the claims.</span></h1>
+    <p class="deck">That's McKinsey's estimate for packaged-goods makers.<sup><a href="#s1">1</a></sup> The money comes back as retailer deductions and distributor claims, and groups are handing that work to AI agents, along with forecasts, supplier files, consumer replies, labels and listings. Gartner expects over 40% of agentic AI projects to be canceled by the end of 2027, with inadequate risk controls among the reasons.<sup><a href="#s2">2</a></sup> Most groups still decide once, at launch: a person approves every action, or the agent gets one broad permission. Neither shows what an agent has earned.</p>
+    <div class="answer">
+      <p style="margin:0">Proven Autonomy lets an agent's freedom grow the way a gardener hardens off seedlings. One tray at a time, market by market, moved outward only on outcomes that have settled, inside limits enforced outside the agent. When frost comes, that tray goes back under glass at once. Releasing a label to print and deciding a safety complaint stay with people.</p>
+      <span class="tag">Proven per task. Scoped. Revocable.</span>
+    </div>
+    <p class="credit">An architecture concept by Muthukumar Subramanian · Agentic AI Architect</p>
+    <p class="fict">Brisemont Group and Nolwen are fictional composites. Industry facts are sourced; company figures are illustrative.</p>
+  </div>
+  <aside class="cal" aria-labelledby="cal-h">
+    <h2 id="cal-h">Frost dates on the calendar</h2>
+    <p class="sub">Rules that decide how far a consumer goods agent may go on its own. Every date is sourced.</p>
+    <ol>
+      <li><b class="num">2 Aug 2026<i>EU</i></b><span>AI Act Article 50: people must be told when they are dealing with an AI system.<sup><a href="#s11">11</a></sup></span></li>
+      <li><b class="num">12 Aug 2026<i>EU</i></b><span>The Packaging and Packaging Waste Regulation begins to apply, in phases.<sup><a href="#s14">14</a></sup></span></li>
+      <li><b class="num">27 Sep 2026<i>EU</i></b><span>Generic green claims such as "eco-friendly" banned without proof of excellent performance.<sup><a href="#s5">5</a></sup><sup><a href="#s6">6</a></sup></span></li>
+      <li><b class="num">30 Dec 2026<i>EU</i></b><span>Deforestation Regulation for large and medium operators; small ones from 30 June 2027.<sup><a href="#s3">3</a></sup><sup><a href="#s4">4</a></sup></span></li>
+      <li><b class="num">20 Jul 2028<i>US</i></b><span>FDA food traceability rule: not enforced before this date, by direction of Congress.<sup><a href="#s15">15</a></sup></span></li>
+    </ol>
+  </aside>
+</div>
+
+<section id="workforce" aria-labelledby="wf-h">
+  <div class="sh">
+    <div><div class="eyebrow">01 · The agent workforce</div><h2 id="wf-h">Eight agents in four plots, seven contexts, one gateway between them</h2></div>
+    <p>Brisemont runs Food &amp; Beverages, Home Care, Personal Care and Premium Beauty in 61 markets, and bought Nolwen, a direct-to-consumer skincare brand, in 2026. Each agent does several kinds of work, and each kind earns its own level in each market. The chips show the highest level an agent holds in each context today. Click an agent to watch it in the garden below.</p>
+  </div>
+  <div class="allot" id="allot"></div>
+  <p class="wfnote">Contexts: <b>UK</b> UK, including the Larkmere account · <b>US</b> United States · <b>EU</b> Germany, France and the Netherlands · <b>BR</b> Brazil · <b>ID</b> Indonesia · <b>IN</b> India · <b>NOL</b> Nolwen, acquired 2026. Some classes run group-wide. Levels and contexts are illustrative.</p>
+</section>
+
+<section id="garden" aria-labelledby="gd-h">
+  <div class="sh">
+    <div><div class="eyebrow">02 · The signature animation · nine beats</div><h2 id="gd-h">Every task in every market is a seed tray, hardened off one plot at a time</h2></div>
+    <p>The plots are levels: potting bench L0, greenhouse L1, cold frame L2, open bed L3, field L4. The orchard, L5, isn't granted at Brisemont. The fences between plots are the gateway, outside the agent. Follow a promotion, a frost, a new seed variety and an acquisition, then open any tray, plot or ledger cell.</p>
+  </div>
+  <div class="ctrl">
+    <button class="pbtn" id="playBtn" type="button">Play</button>
+    <button class="gbtn" id="prevBtn" type="button" aria-label="Previous beat">← Prev</button>
+    <button class="gbtn" id="nextBtn" type="button" aria-label="Next beat">Next →</button>
+    <div class="beats" id="beats" role="group" aria-label="Beats"></div>
+  </div>
+  <div class="stagebox"><div id="stage"><canvas id="cv" tabindex="0" role="img" aria-label="A garden plan for Brisemont Group's AI agents. Six plots stand for autonomy levels: potting bench L0, greenhouse L1, cold frame L2, open bed L3, field L4 and an orchard L5 that is not granted. Seed trays, one per action class in one market, move between plots as they are promoted or pulled back. A grower's notebook below shows the ledger, the Promotion Board, the frost log, the canary, Nolwen's shadow runs, the Oversight Desk and the outcome."></canvas></div></div>
+  <div class="under">
+    <div class="cap" aria-live="polite"><h3 id="capH"></h3><p id="capP"></p></div>
+    <div class="det" id="det"><h4>Explore</h4><p style="margin:0">Click a tray, a plot or a ledger cell. Pick another agent or a context below.</p></div>
+  </div>
+  <div class="explore">
+    <div class="grp" id="agBtns"><span>Agent</span></div>
+    <div class="grp" id="ctxBtns"><span>Context</span></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--l0)"></i>L0 Shadow</span>
+    <span><i style="background:var(--l1)"></i>L1 Draft</span>
+    <span><i style="background:var(--l2)"></i>L2 Supervised</span>
+    <span><i style="background:var(--l3)"></i>L3 Monitored</span>
+    <span><i style="background:var(--l4)"></i>L4 Exception-only</span>
+    <span><i style="background:transparent;border:2px solid var(--sign)"></i>Signed promotion</span>
+    <span><i style="background:var(--frost-soft);border:2px solid var(--frost)"></i>Frost: pulled back automatically</span>
+    <span><i style="background:transparent;border:2px dashed var(--canary)"></i>New variety on a canary</span>
+    <span><i style="background:var(--nol-soft);border:2px dashed var(--nol)"></i>Nolwen, potted</span>
+  </div>
+  <div class="notes">
+    <p><strong>Where the metaphor comes from.</strong> Plants raised under glass need about two to three weeks of hardening off before they go into the open ground, and the Royal Horticultural Society suggests a cold frame with the lid opened a little more each day. It also warns that late frosts still catch gardeners out, and that hardening off doesn't make tender plants hardy.<sup><a href="#s16">16</a></sup> Proven Autonomy borrows those habits for AI agents: step outward slowly, keep watching, come back inside fast. The garden is a picture; nothing here grows on its own.</p>
+    <p><strong>Not the same as other level schemes.</strong> L0 to L5 looks like the SAE J3016 driving-automation levels, which classify a vehicle feature engaged at a given moment.<sup><a href="#s17">17</a></sup> Proven Autonomy works on back-office and customer tasks: a level belongs to one action class in one market, is earned from verified outcomes, is tied to the model and prompt versions that earned it, and is withdrawn automatically. See the <a href="https://muthu4all.github.io/proven-autonomy/architecture/">architecture definition</a>.</p>
+  </div>
+</section>
+
+<section id="pains" aria-labelledby="pa-h">
+  <div class="sh">
+    <div><div class="eyebrow">03 · Industry context · 2024 to 2028</div><h2 id="pa-h">Where agents are being held back in consumer goods right now</h2></div>
+    <p>Ten pressures a CFO, a head of customer finance, a regulatory lead, a head of consumer care or a CIO will recognize. A few are reasons to move faster. Most decide where a person has to stay, whatever the track record says.</p>
+  </div>
+  <div class="pains">
+    <article class="pain">
+      <div class="pt"><b>~20%</b><span>of revenue into trade promotion</span></div>
+      <div>
+        <h3>Deductions and claims at scale</h3>
+        <p>McKinsey estimates that consumer packaged goods companies put about a fifth of their revenue into trade promotion every year.<sup><a href="#s1">1</a></sup> Much of it returns as retailer deductions and distributor claims, each coded its own way and matched by hand. An agent that clears them quickly also clears the wrong ones quickly.</p>
+        <p class="wp"><b>With Proven Autonomy:</b> clearing a matched deduction is its own class per retailer account, with a value cap and a 90-day window before an outcome counts. Disputing a retailer is capped at L3, and paying a distributor claim at L3.</p>
+      </div>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>30 Dec 2026</b><span>EU Deforestation Regulation</span></div>
+      <div>
+        <h3>Deforestation due diligence</h3>
+        <p>After two postponements, large and medium operators must comply from 30 December 2026, and micro and small ones from 30 June 2027.<sup><a href="#s3">3</a></sup><sup><a href="#s4">4</a></sup> Each lot of cocoa, coffee, palm oil or soy needs evidence of where it grew and a due diligence statement.</p>
+        <p class="wp"><b>With Proven Autonomy:</b> assembling the evidence pack is capped at L2, so a specialist reads every flagged pack. Submitting the due diligence statement is capped at L1: the agent prepares it, a named person at the operator submits it.</p>
+      </div>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>27 Sep 2026</b><span>green claims rules apply</span></div>
+      <div>
+        <h3>Generic green claims banned in the EU</h3>
+        <p>Directive (EU) 2024/825 bans generic environmental claims such as "eco" or "environmentally friendly" without recognized excellent environmental performance, and sustainability labels not based on a certification scheme. It applies from 27 September 2026 with no transition period, including to products already made.<sup><a href="#s5">5</a></sup><sup><a href="#s6">6</a></sup></p>
+        <p class="wp"><b>With Proven Autonomy:</b> the listing agent may only use wording from the approved claims library. The gateway blocks anything else, and each block is written to the ledger as blocked-by-envelope.</p>
+      </div>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>34%</b><span>of US food recalls in 2024</span></div>
+      <div>
+        <h3>Allergens on the label</h3>
+        <p>Undeclared allergens were the single biggest cause of US food recalls in 2024: 101 of 296, or 34%, in a U.S. PIRG Education Fund analysis of FDA and USDA recalls.<sup><a href="#s7">7</a></sup> One wrong line on a pack can mean a recall across every market that shares the artwork.</p>
+        <p class="wp"><b>With Proven Autonomy:</b> the artwork agent checks proofs at up to L3 and marks up allergen differences at L2. Releasing artwork to print is capped at L1: a regulatory specialist signs every release.</p>
+      </div>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>4,137</b><span>Safety Gate alerts, 2024</span></div>
+      <div>
+        <h3>Product safety, with cosmetics at the top</h3>
+        <p>The EU's Safety Gate recorded 4,137 alerts about dangerous products in 2024, its highest since 2003. Cosmetics were the most notified category, at 36%.<sup><a href="#s8">8</a></sup> That lands on personal care and beauty lines, and on every consumer who writes in about a reaction.</p>
+        <p class="wp"><b>With Proven Autonomy:</b> any complaint that mentions illness, injury or a reaction is its own class, capped at L1 in every market. The agent gathers the batch code and photos; a trained person decides what happens next.</p>
+      </div>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>13 Dec 2024</b><span>General Product Safety Regulation</span></div>
+      <div>
+        <h3>Recalls that reach every buyer</h3>
+        <p>The EU General Product Safety Regulation has applied since 13 December 2024. Online marketplaces must tell affected consumers directly about recalls, and recall notices must not play down the risk.<sup><a href="#s9">9</a></sup><sup><a href="#s10">10</a></sup></p>
+        <p class="wp"><b>With Proven Autonomy:</b> publishing a recall or safety notice is capped at L1. The listing agent's envelope refuses any listing update that drops the required manufacturer and safety fields.</p>
+      </div>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>$51,744</b><span>per violation, FTC, 2024</span></div>
+      <div>
+        <h3>Fake and suppressed reviews</h3>
+        <p>The FTC's rule on consumer reviews and testimonials took effect on 21 October 2024. It bans fake reviews and certain review suppression, and lets the FTC seek civil penalties of up to $51,744 per violation from knowing violators.<sup><a href="#s12">12</a></sup></p>
+        <p class="wp"><b>With Proven Autonomy:</b> replying to a public review is a class at L2 in the US. Writing, buying or hiding reviews isn't in any envelope, so the gateway blocks it at every level.</p>
+      </div>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>2 Aug 2026</b><span>AI Act transparency</span></div>
+      <div>
+        <h3>Consumers must know it's an AI</h3>
+        <p>The EU AI Act's Article 50 transparency duties have applied since 2 August 2026: people must be told when they are interacting with an AI system. The Digital Omnibus left that date in place.<sup><a href="#s11">11</a></sup></p>
+        <p class="wp"><b>With Proven Autonomy:</b> the disclosure line is added by the gateway's reply template in every EU context, outside the agent. A reply without it is blocked, whatever the level.</p>
+      </div>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>4 May 2025</b><span>NCSC guidance</span></div>
+      <div>
+        <h3>The help desk as the way in</h3>
+        <p>After a run of cyber incidents at UK retailers in spring 2025, the UK's National Cyber Security Centre told organizations to review how help desks check a caller's identity before resetting passwords, especially for accounts with higher privileges.<sup><a href="#s13">13</a></sup></p>
+        <p class="wp"><b>With Proven Autonomy:</b> resetting MFA or an admin account is capped at L1. Standard resets run at L2, and only after out-of-band verification that the gateway checks, outside the agent.</p>
+      </div>
+    </article>
+    <article class="pain">
+      <div class="pt"><b>693%</b><span>more AI-referred retail traffic</span></div>
+      <div>
+        <h3>Shoppers now arrive through AI assistants</h3>
+        <p>Adobe measured a 693% rise in traffic from generative AI tools to US retail sites in the 2025 holiday season.<sup><a href="#s18">18</a></sup> Listing content is read by assistants as well as shoppers, so a wrong claim or pack size travels further and faster.</p>
+        <p class="wp"><b>With Proven Autonomy:</b> listing updates hold L3 in the US and the UK, with 5% reviewed after they run. A change to a retailer's content specification fires the drift trigger and drops that context one level.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="map" aria-labelledby="am-h">
+  <div class="sh">
+    <div><div class="eyebrow">04 · The autonomy map · December 2026 (illustrative)</div><h2 id="am-h">Twenty-six action classes, seven contexts, every ceiling</h2></div>
+    <p>Today's level for each class in each market, the ceiling it can never pass and its envelope in a line. A dash means the agent doesn't do that work there. Group policy caps every class at L4; six classes are capped at L1 because a person must decide.</p>
+  </div>
+  <div class="tblwrap">
+  <table class="amap" id="amap">
+    <thead><tr><th scope="col">Action class</th><th scope="col" class="c">UK</th><th scope="col" class="c">US</th><th scope="col" class="c">EU</th><th scope="col" class="c">BR</th><th scope="col" class="c">ID</th><th scope="col" class="c">IN</th><th scope="col" class="c">NOL</th><th scope="col">Ceiling</th><th scope="col">Envelope, enforced outside the agent</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  <p class="mapnote">Verification windows run from 24 hours (restarting an application service) to 120 days (disputing a deduction). Every number on this map is illustrative.</p>
+</section>
+
+<section id="stories" aria-labelledby="st-h">
+  <div class="sh">
+    <div><div class="eyebrow">05 · Three stories, step by step</div><h2 id="st-h">A tray moved out, a frost in one bed, a brand that arrives potted</h2></div>
+    <p>One promotion in customer finance, one automatic demotion in demand planning, and the acquired brand's listings starting from nothing. Dates and numbers are illustrative; the rules they follow are the architecture's.</p>
+  </div>
+  <div class="stories">
+    <article class="story pro">
+      <div class="kind">Promotion · signed</div>
+      <h3>Clearing matched deductions, Larkmere UK</h3>
+      <div class="mv">L2 → L3 <span>cold frame to open bed</span></div>
+      <ol>
+        <li><b>6 Apr 2026</b><span>At L2. The agent matches each Larkmere deduction to an approved promotion and clears it up to $2,500; flagged ones and 10% of the rest wait for an analyst.</span></li>
+        <li><b>90 days</b><span>A cleared deduction counts as held up only after 90 days without the retailer re-raising it, a post-audit claim or a re-bill. Bad news counts the day it arrives.</span></li>
+        <li><b>5 Sep</b><span>After 152 days at L2, 2,318 deductions have settled: 2,309 held up, 6 reversed, 3 ambiguous and not counted as good. Analysts edited 1.8% of samples at a median 47 seconds.</span></li>
+        <li><b>Board</b><span>The L3 bar is met: 2,000 settled over at least 60 days, 97% upheld, 99.5% held up, no high-severity incident. The board attaches a replayable ledger query.</span></li>
+        <li><b>7 Sep 06:00</b><span>L3 takes effect in London. The cap rises to $5,000 and 5% are reviewed after they run.</span></li>
+      </ol>
+      <div class="ev"><div><small>Settled deductions</small><strong>2,318</strong></div><div><small>Held up</small><strong>99.6%</strong></div><div><small>Edited on review</small><strong>1.8%</strong></div><div><small>Median review</small><strong>47 s</strong></div></div>
+      <p class="sig">Signed by the Head of Customer Finance, UK &amp; Ireland (autonomy owner) and the Group Financial Controls Lead (risk approver). US and EU clearing stay at L2 on their own evidence.</p>
+    </article>
+    <article class="story dem">
+      <div class="kind">Automatic demotion · no signature</div>
+      <h3>Promotion uplift, Brazil</h3>
+      <div class="mv">L3 → L2 <span>pulled back from the open bed</span></div>
+      <ol>
+        <li><b>29 Sep</b><span>A grocery chain moves a two-week promotion back by 14 days. The change sits in an email; the trade promotion calendar still shows the old dates.</span></li>
+        <li><b>30 Sep</b><span>Working inside its envelope, the agent adds uplift to the old weeks for 41 ready-to-drink coffee SKUs at three distribution centers.</span></li>
+        <li><b>14 Oct 14:06</b><span>The day-7 sell-through check finds sales at 52% of forecast and about $310,000 of short-dated stock building. An analyst logs a high-severity incident.</span></li>
+        <li><b>14:07:22</b><span>The severe-incident trigger fires. Brazil uplift drops to L2 at once: flagged and sampled changes wait for a planner. EU and US uplift keep L3.</span></li>
+        <li><b>By 21 Oct</b><span>The owner adds an envelope rule: no uplift for a promotion the retailer hasn't reconfirmed in the 21 days before it starts. Brazil climbs back only on fresh settled evidence.</span></li>
+      </ol>
+      <div class="ev"><div><small>SKUs affected</small><strong>41</strong></div><div><small>Stock at risk</small><strong>$310k</strong></div><div><small>Time to demote</small><strong>&lt; 1 s</strong></div><div><small>Other markets changed</small><strong>none</strong></div></div>
+      <p class="sig">Fired by the severe-incident trigger. Reviewed within seven days by the Head of Demand Planning, Brazil.</p>
+    </article>
+    <article class="story new">
+      <div class="kind">New context · arrives potted</div>
+      <h3>Listing updates at Nolwen</h3>
+      <div class="mv">L0 → L1 <span>potting bench to greenhouse</span></div>
+      <ol>
+        <li><b>Sep 2026</b><span>Nolwen's own store and marketplace listings join the listing agent. Same agent, model and prompt as Brisemont's US listings, which hold L3. Nolwen starts at L0: the agent proposes silently.</span></li>
+        <li><b>3 weeks</b><span>640 proposals, 72% agreement against an 85% bar. Nolwen's claims weren't in the group library, and the agent copied "eco refill" wording that EU rules ban from 27 September.</span></li>
+        <li><b>2 weeks</b><span>Nolwen's 212 approved claims become a context parameter. A second shadow run: 530 proposals, 89% agreement.</span></li>
+        <li><b>16 Nov</b><span>L1 Draft. Nolwen's e-commerce lead approves every change; edits run at 7%. With 1.1 million subscribers and a small catalog, the volume will decide how fast it climbs.</span></li>
+      </ol>
+      <div class="ev"><div><small>Shadow run 1</small><strong>72%</strong></div><div><small>Shadow run 2</small><strong>89%</strong></div><div><small>US level carried over</small><strong>none</strong></div><div><small>Edit rate at L1</small><strong>7%</strong></div></div>
+      <p class="sig">Signed by Nolwen's Head of E-commerce, autonomy owner for the new context. Trust earned in the US and the UK didn't transfer.</p>
+    </article>
+  </div>
+</section>
+
+<section id="people" aria-labelledby="pe-h">
+  <div class="sh">
+    <div><div class="eyebrow">06 · The people side</div><h2 id="pe-h">Who signs, who walks the rows, who runs the gateway</h2></div>
+    <p>Some of these titles are new and still settling across the industry. The responsibilities are what matter, and most of them sit with people who already own the process. Liability stays with Brisemont at every level.</p>
+  </div>
+  <div class="people">
+    <div class="role"><h3>Promotion Board</h3><div class="rt">meets weekly and after every incident</div><p>The autonomy owner of each class, with a risk approver who co-signs from L3 up: the Group Financial Controls Lead for finance classes, the Head of Product Safety for label and consumer classes, the deputy CISO for IT classes. The data protection officer joins whenever data scope widens.</p></div>
+    <div class="role"><h3>Autonomy owners</h3><div class="rt">one per action class and context</div><p>Heads of customer finance own deduction classes per region; heads of demand planning own forecast classes; regulatory affairs owns artwork; Nolwen's own leaders own Nolwen's contexts. They set envelopes and ceilings and review each automatic demotion by its deadline.</p></div>
+    <div class="role"><h3>Oversight Desk reviewers</h3><div class="rt">analysts · planners · care leads · label specialists</div><p>The people who decide at L0 and L1 and review samples above. Their review time and edit rate keep the evidence honest and are never used to rank them. When Indonesia's claim reviews fell to four seconds, the review was redesigned to ask one question.</p></div>
+    <div class="role"><h3>AI Agent Manager</h3><div class="rt">a title still settling</div><p>Looks after a group of agents the way a team lead looks after people: watches the Oversight Desk, makes sure sampled reviews happen, investigates demotions and proposes new action classes with their owners.</p></div>
+    <div class="role"><h3>AgentOps Engineer</h3><div class="rt">runs the machinery</div><p>Operates the gateway that enforces envelopes, the hash-chained ledger, the outcome feeds from ERP, trade promotion, demand planning and commerce systems, and the canaries that run whenever a model or prompt changes.</p></div>
+    <div class="role"><h3>Forward deployed engineer</h3><div class="rt">an engineer embedded with a business team</div><p>Works inside a distributor operations team in Jakarta or with Nolwen's e-commerce team for the first weeks, turns real work into action classes, contexts and verification windows, then hands over. Nolwen's missing claims library was found this way.</p></div>
+  </div>
+</section>
+
+<section id="edges" aria-labelledby="ed-h">
+  <div class="sh">
+    <div><div class="eyebrow">07 · Edges, honestly</div><h2 id="ed-h">Where this gets hard in a consumer goods group</h2></div>
+    <p>Proven Autonomy makes the evidence easier to produce. It doesn't make anyone compliant by itself, and some classes will never climb.</p>
+  </div>
+  <div class="edges">
+    <div class="edge"><h3>Money settles slowly</h3><p>A deduction can be re-raised or audited long after it was cleared. Windows of 90 to 120 days slow every promotion, and late reversals still count when they arrive. Ambiguous outcomes are never counted as good.</p></div>
+    <div class="edge"><h3>Forecasts are noisy</h3><p>Was it the agent, the weather or a competitor's promotion? Forecast outcomes are often ambiguous, so the policy judges bands of error over a whole promotion, and demand classes climb slower than finance ones.</p></div>
+    <div class="edge"><h3>Rare but severe</h3><p>One allergen missed on a label outweighs ten thousand good proofs. Label release, safety complaints and recall notices sit at L1 by policy, and the agent's job there is a better file for the person who decides.</p></div>
+    <div class="edge"><h3>Calendars and rules change weekly</h3><p>Retailers move promotions, change content specifications and reissue terms all the time. Drift triggers and envelope rules catch some of it; a process that never tells the system about a change will still hurt.</p></div>
+    <div class="edge"><h3>Reviewers are few and tired</h3><p>Shared service centers already clear thousands of items a day. If sampled reviews go undone, a class drops to L2 and work returns to the same people. Reviews must be short and ask one specific question.</p></div>
+  </div>
+</section>
+
+<p class="related">Same company, the other architecture: how Compile-Once builds the capsules these agents call. <a href="https://muthu4all.github.io/compile-once-enterprise/industries/consumer-goods/">Brisemont on the Compile-Once Enterprise</a></p>
+
+<section class="cta" aria-labelledby="cta-h">
+  <div class="eyebrow">For consumer goods leaders</div>
+  <h2 id="cta-h">Which of your agents should be at L3 by next year?</h2>
+  <p>Bring one agent you already run, or plan to. Together we can split it into action classes and markets, set the ceilings your finance, regulatory and safety teams need, and see what evidence each step would take.</p>
+  <div class="pilot">
+    <div><b>Weeks 1–2</b><h3>One agent, one market</h3><p>Say deductions for one retailer account. Define 3 to 5 action classes with owners, ceilings and verification windows, and write the envelopes into the gateway.</p></div>
+    <div><b>Weeks 3–4</b><h3>Shadow and the ledger</h3><p>Run at L0. Start the append-only ledger and the outcome feeds: re-raised deductions, re-bills, post-audit claims.</p></div>
+    <div><b>Weeks 5–6</b><h3>Drafts and a sampling floor</h3><p>Move the strongest classes to L1. Measure approval time and edit rates per team, and set the sampling floor for the next level.</p></div>
+    <div><b>Weeks 7–8</b><h3>A first Promotion Board</h3><p>Look at settled outcomes, blocked-by-envelope counts and review quality. Hold, or promote one class one level, with named signatures.</p></div>
+  </div>
+  <a class="lnk" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on <span class="nw">LinkedIn ↗</span></a>
+  <p class="fine">An illustrative pilot shape. Results depend on your systems, your data and your policies. <a href="https://muthu4all.github.io/proven-autonomy/architecture/">Read the architecture</a></p>
+</section>
+
+<section class="src" id="sources" aria-labelledby="so-h">
+  <div class="sh">
+    <div><div class="eyebrow">Sources</div><h2 id="so-h">Every figure, regulation and date</h2></div>
+    <p>Checked December 2026. Company names, people and all Brisemont, Larkmere and Nolwen figures are illustrative.</p>
+  </div>
+  <ol>
+    <li id="s1">McKinsey &amp; Company, <a href="https://www.mckinsey.com/industries/consumer-packaged-goods/our-insights/how-analytics-can-drive-growth-in-consumer-packaged-goods-trade-promotions">How analytics can drive growth in consumer-packaged-goods trade promotions</a>, October 2019.</li>
+    <li id="s2">Gartner, <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027</a>, 25 June 2025.</li>
+    <li id="s3">European Commission, Access2Markets, <a href="https://trade.ec.europa.eu/access-to-markets/en/news/delay-until-december-2026-and-other-developments-implementation-eudr-regulation">Delay until December 2026 and other developments in the implementation of the EUDR Regulation</a>.</li>
+    <li id="s4">EY Tax News, <a href="https://taxnews.ey.com/news/2026-0237-eu-deforestation-regulation-application-postponed-to-30-december-2026">EU Deforestation Regulation application postponed to 30 December 2026</a>, 20 January 2026.</li>
+    <li id="s5">Mayer Brown, <a href="https://www.mayerbrown.com/en/insights/publications/2026/10/the-eu-directive-on-empowering-consumers-for-the-green-transition-two-years-on-what-it-requires-and-where-the-member-states-stand">The EU Directive on Empowering Consumers for the Green Transition two years on</a>, October 2026.</li>
+    <li id="s6">EUR-Lex, <a href="https://eur-lex.europa.eu/eli/dir/2024/825/oj">Directive (EU) 2024/825 on empowering consumers for the green transition</a>.</li>
+    <li id="s7">U.S. PIRG Education Fund, <a href="https://pirg.org/illinois/edfund/resources/food-for-thought-2025/">Food for Thought 2025</a>: 296 US food recalls in 2024; undeclared allergens 101, or 34%.</li>
+    <li id="s8">European Commission, <a href="https://webgate.ec.europa.eu/safety/consumers/consumers_safety_gate/statisticsAndAnualReports/2024/Safety_Gate_2024_report_EN.pdf">Safety Gate 2024 annual report</a>, April 2025: 4,137 alerts; cosmetics 36%.</li>
+    <li id="s9">EUR-Lex, <a href="https://eur-lex.europa.eu/eli/reg/2023/988/oj">Regulation (EU) 2023/988 on general product safety</a>, applicable from 13 December 2024.</li>
+    <li id="s10">Linklaters, <a href="https://www.linklaters.com/en/insights/blogs/productliabilitylinks/2024/december/changes-through-the-new-product-safety-regulation">Changes through the new Product Safety Regulation</a>, December 2024.</li>
+    <li id="s11">Morgan Lewis, <a href="https://www.morganlewis.com/blogs/sourcingatmorganlewis/2026/08/eu-ai-acts-transparency-rules-what-went-into-effect-on-2-august">EU AI Act's Transparency Rules: What Went Into Effect on 2 August?</a>, 12 August 2026.</li>
+    <li id="s12">US Federal Trade Commission, <a href="https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials">Federal Trade Commission Announces Final Rule Banning Fake Reviews and Testimonials</a>, August 2024; effective 21 October 2024 (<a href="https://www.federalregister.gov/documents/2024/08/22/2024-18519/trade-regulation-rule-on-the-use-of-consumer-reviews-and-testimonials">Federal Register</a>).</li>
+    <li id="s13">UK National Cyber Security Centre, <a href="https://www.ncsc.gov.uk/blog-post/incidents-impacting-retailers">Incidents impacting retailers: recommendations from the NCSC</a>, 4 May 2025.</li>
+    <li id="s14">European Commission, <a href="https://environment.ec.europa.eu/news/new-eu-rules-packaging-enter-application-2026-08-11_en">New EU rules on packaging enter into application</a>, 11 August 2026.</li>
+    <li id="s15">US FDA, <a href="https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods">FSMA Final Rule on Requirements for Additional Traceability Records for Certain Foods</a>: compliance date section.</li>
+    <li id="s16">Royal Horticultural Society, <a href="https://www.rhs.org.uk/prevention-protection/hardening-off-tender-plants">Hardening off tender plants</a>.</li>
+    <li id="s17">SAE International, <a href="https://saemobilus.sae.org/content/j3016_202104">J3016: Taxonomy and definitions for terms related to driving automation systems</a>.</li>
+    <li id="s18">Adobe, <a href="https://news.adobe.com/news/2026/01/adobe-holiday-shopping-season">Holiday Shopping Season Drove a Record $257.8 Billion Online with Consumers Embracing Generative AI Tools</a>, January 2026.</li>
+  </ol>
+</section>
+
+<footer>
+  <p>Proven Autonomy · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></p>
+  <p>Figures marked illustrative are examples, not measurements. Brisemont Group and Nolwen are fictional composites. Industry facts are sourced; company figures are illustrative.</p>
+  <p>Proven Autonomy is an architecture concept, not a product or a standard. Text: CC BY 4.0 · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a></p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ================= data (all company data illustrative) ================= */
+var CTXS=["UK","US","EU","BR","ID","IN","NOL"];
+var CTX={
+ UK:{n:"UK",f:"United Kingdom",d:"UK grocers, with Larkmere the largest account. Customer finance, consumer care and listings run from London."},
+ US:{n:"US",f:"United States",d:"Grocery, mass and club retailers, plus Brisemont's own US direct-to-consumer store."},
+ EU:{n:"EU",f:"EU · Germany, France, Netherlands",d:"Three EU markets that share a customer finance hub and a regulatory team. EU AI Act, EUDR and green-claims rules apply."},
+ BR:{n:"BR",f:"Brazil",d:"Modern trade and distributors. Demand planning and claims run from São Paulo."},
+ ID:{n:"ID",f:"Indonesia",d:"Traditional trade through distributors, with scheme claims coming in by the thousand each month."},
+ IN:{n:"IN",f:"India",d:"Distributor scheme claims, one market among several where traditional trade dominates."},
+ NOL:{n:"NOL",f:"Nolwen (acquired 2026)",d:"A direct-to-consumer skincare brand: 1.1 million subscribers in nine markets, its own commerce platform and no group contracts yet. Trust earned elsewhere doesn't transfer."},
+ ALL:{n:"All",f:"Every market",d:"One rule for every market, set by group policy."},
+ GRP:{n:"Group",f:"Group-wide",d:"One service for the whole group."}
+};
+var LV=[
+ {n:"L0",z:"Potting bench",nm:"Shadow",d:"Seeds sown, nothing planted out. The agent proposes silently and people decide as before; proposals are compared with what people did.",s:"100% decided by a person"},
+ {n:"L1",z:"Greenhouse",nm:"Draft",d:"Every plant tended by hand. The agent drafts each action and a person approves, edits or rejects it before it runs.",s:"100% before it runs"},
+ {n:"L2",z:"Cold frame",nm:"Supervised",d:"The lid lifts a little each day. The agent acts; flagged actions and a random sample wait for a person before they run.",s:"10% before it runs, plus flags"},
+ {n:"L3",z:"Open bed",nm:"Monitored",d:"Planted out and walked weekly. The agent acts within its envelope and a sample is reviewed after the fact.",s:"5% after it runs"},
+ {n:"L4",z:"Field",nm:"Exception-only",d:"Established in the field. The agent acts and reports exceptions; reviews are periodic.",s:"2% after it runs, plus a monthly review"},
+ {n:"L5",z:"Orchard",nm:"Delegated",d:"Full autonomy inside a mandate. Brisemont caps every class at L4, so the orchard stays empty.",s:"0.5% after, never zero"}
+];
+/* agents: g = final level per context (Dec 2026). cap = ceiling. */
+var AG=[
+ {id:"ded",code:"DD",name:"Deductions agent",fn:"Customer finance",plot:0,owner:"Heads of Customer Finance, by region",cls:[
+   {id:"clr",nm:"Match a deduction to an approved promotion and clear it",sh:"Clear a matched deduction",cap:4,win:"90 days",bad:"re-raised by the retailer, a post-audit claim or a re-bill",env:"L3: up to $5,000 per deduction; approved promotion in TPM; 5% reviewed after. L2: up to $2,500; flags and 10% wait",g:{UK:3,US:2,EU:2,BR:1}},
+   {id:"pop",nm:"Request proof of performance from a retailer",sh:"Request proof of performance",cap:4,win:"30 days",bad:"retailer complaint or a duplicate request",env:"Template letters only; one request per deduction; read-only on retailer portals",g:{UK:3,US:3}},
+   {id:"dsp",nm:"Send a dispute for an invalid deduction",sh:"Dispute a deduction",cap:3,win:"120 days",bad:"dispute lost, withdrawn or escalated by the buyer",env:"Up to $10,000; documented reason code; flags and 10% wait for an analyst",g:{UK:2,US:2}}]},
+ {id:"tcl",code:"TC",name:"Trade-claims agent",fn:"Revenue growth · distributors",plot:0,owner:"Heads of Trade Marketing, by region",cls:[
+   {id:"chk",nm:"Check a distributor scheme claim against the promotion terms",sh:"Check a scheme claim",cap:4,win:"60 days",bad:"claim overturned on audit or disputed by the distributor",env:"Read-only on the dealer system; result written as a recommendation",g:{ID:3,BR:2,IN:2}},
+   {id:"pay",nm:"Pay a valid claim under $2,000",sh:"Pay a valid claim",cap:3,win:"90 days",bad:"payment recovered or found duplicate",env:"Under $2,000; one payment per claim; staffed hours; flags and 10% wait",g:{ID:2}},
+   {id:"rej",nm:"Reject a claim and tell the distributor why",sh:"Reject a claim",cap:2,win:"60 days",bad:"rejection reversed after the distributor appeals",env:"Drafts only today; standard reason codes",g:{ID:1}}]},
+ {id:"dem",code:"DA",name:"Demand-adjustment agent",fn:"Demand planning",plot:1,owner:"Heads of Demand Planning, by region",cls:[
+   {id:"bas",nm:"Adjust a baseline forecast within ±10% for a SKU and location",sh:"Adjust a baseline ±10%",cap:4,win:"8 weeks",bad:"error outside the band once actuals arrive",env:"±10% per week per SKU-location; no new SKUs; 5% reviewed after",g:{EU:3,US:3,BR:2}},
+   {id:"upl",nm:"Add promotion uplift from the trade promotion calendar",sh:"Add promotion uplift",cap:3,win:"8 weeks after the promotion ends",bad:"uplift in the wrong weeks or outside the band",env:"Confirmed promotions only; retailer reconfirmed within 21 days of start (added Oct 2026)",g:{EU:3,US:3,BR:2}},
+   {id:"out",nm:"Flag a forecast outlier to a planner",sh:"Flag a forecast outlier",cap:4,win:"14 days",bad:"flag ignored as noise by planners, repeatedly",env:"Flags only; no change to the plan",g:{EU:4}}]},
+ {id:"sup",code:"SO",name:"Supplier onboarding agent",fn:"Procurement",plot:1,owner:"Head of Procurement Operations",cls:[
+   {id:"doc",nm:"Collect and check supplier certificates and insurance",sh:"Check supplier documents",cap:4,win:"60 days",bad:"document found expired, forged or mismatched",env:"Read-only on supplier master; requests through the supplier portal",g:{EU:3,US:3}},
+   {id:"eud",nm:"Assemble the EUDR evidence pack for a cocoa, coffee or palm lot",sh:"Assemble an EUDR pack",cap:2,win:"90 days",bad:"pack rejected by the specialist or an authority query",env:"Geolocation and supplier evidence only; every flagged pack waits for a specialist",g:{EU:2}},
+   {id:"dds",nm:"Submit a due diligence statement",sh:"Submit a DDS",cap:1,win:"n/a",bad:"",env:"Prepares the statement; a named person submits it",g:{EU:1}},
+   {id:"bnk",nm:"Change a supplier's bank details",sh:"Change bank details",cap:1,win:"n/a",bad:"",env:"Prepares the change after a call-back; a person approves, always",g:{ALL:1}}]},
+ {id:"cc",code:"CC",name:"Consumer care agent",fn:"Consumer services · all lines",plot:2,owner:"Head of Consumer Care",cls:[
+   {id:"ans",nm:"Answer a product question from the approved knowledge base",sh:"Answer a product question",cap:4,win:"14 days",bad:"repeat contact, complaint or a wrong answer found on sample",env:"Approved knowledge base only; AI disclosure added by the gateway; no medical advice",g:{UK:4,US:3,EU:3,NOL:0}},
+   {id:"ref",nm:"Send a voucher or refund under $25",sh:"Send a small refund",cap:4,win:"60 days",bad:"chargeback, duplicate refund or fraud flag",env:"Under $25; one per consumer per 90 days; 5% reviewed after",g:{US:3,UK:3}},
+   {id:"rev",nm:"Reply to a public product review",sh:"Reply to a review",cap:3,win:"30 days",bad:"complaint about the reply or a policy breach",env:"Replies only; never writes, buys or hides reviews; flags and 10% wait",g:{US:2}},
+   {id:"saf",nm:"Handle a complaint that mentions illness, injury or a reaction",sh:"Handle a safety complaint",cap:1,win:"n/a",bad:"",env:"Gathers batch code and photos; a trained person decides",g:{ALL:1}}]},
+ {id:"art",code:"AL",name:"Artwork and label agent",fn:"Regulatory and packaging",plot:2,owner:"Head of Regulatory Affairs",cls:[
+   {id:"prf",nm:"Check an artwork proof against the approved specification",sh:"Check an artwork proof",cap:3,win:"until the first production run passes the line check",bad:"error found at the printer, on the line or in market",env:"Read-only on PLM; comments on the proof only",g:{EU:3,US:3}},
+   {id:"alg",nm:"Mark up allergen and ingredient differences",sh:"Mark up allergen differences",cap:2,win:"until first production",bad:"a difference missed",env:"Every markup waits for a label specialist if flagged; 10% sampled",g:{EU:2,US:2}},
+   {id:"rel",nm:"Release artwork to print",sh:"Release artwork to print",cap:1,win:"n/a",bad:"",env:"A regulatory specialist signs every release",g:{ALL:1}}]},
+ {id:"lst",code:"EL",name:"E-commerce listing agent",fn:"Digital commerce",plot:3,owner:"Head of Digital Commerce",cls:[
+   {id:"upd",nm:"Update listing content from the approved claims library",sh:"Update listing content",cap:4,win:"30 days",bad:"retailer rejection, complaint or a claim challenged",env:"Claims library wording only; required safety fields kept; 5% reviewed after",g:{US:3,UK:3,EU:2,NOL:1}},
+   {id:"prc",nm:"Change a direct-to-consumer price within an approved band",sh:"Change a D2C price in band",cap:3,win:"30 days",bad:"price outside policy or a pricing complaint",env:"±5% within the approved band; never below floor; flags and 10% wait",g:{US:2}},
+   {id:"rcl",nm:"Publish a recall or safety notice",sh:"Publish a safety notice",cap:1,win:"n/a",bad:"",env:"Drafts from the approved template; product safety publishes",g:{ALL:1}}]},
+ {id:"it",code:"IT",name:"IT service desk agent",fn:"Group IT",plot:3,owner:"Head of IT Service",cls:[
+   {id:"pwd",nm:"Reset a standard password after out-of-band verification",sh:"Reset a standard password",cap:3,win:"7 days",bad:"reset for the wrong person or a security alert",env:"Standard accounts only; verification checked by the gateway; flags and 10% wait",g:{GRP:2}},
+   {id:"mfa",nm:"Reset MFA or a privileged account",sh:"Reset MFA or admin access",cap:1,win:"n/a",bad:"",env:"Prepares the ticket; a person verifies and resets",g:{GRP:1}},
+   {id:"rst",nm:"Restart a business application service",sh:"Restart an app service",cap:4,win:"24 hours",bad:"alarm returns or a manual rollback",env:"Listed services only; outside trading hours; one at a time",g:{GRP:3}}]}
+];
+var PLOTS=[
+ {n:"Customer and trade finance",s:"Deductions and claims, the money that comes back"},
+ {n:"Plan and source",s:"Forecasts and suppliers"},
+ {n:"Consumers and labels",s:"What people ask and what the pack says"},
+ {n:"Commerce and IT",s:"Listings online and the service desk every line uses"}
+];
+var AGI={};AG.forEach(function(a,i){AGI[a.id]=a;a.i=i;});
+/* grants */
+var G=[],GI={};
+AG.forEach(function(a){a.cls.forEach(function(c){
+  var ks=Object.keys(c.g);
+  ks.sort(function(x,y){return order(x)-order(y);});
+  ks.forEach(function(k){var g={id:a.id+"."+c.id+"."+k,a:a,c:c,ctx:k,lv:c.g[k]};g.i=G.length;G.push(g);GI[g.id]=g;});
+});});
+function order(k){var o=CTXS.indexOf(k);return o<0?(k==="ALL"?20:21):o;}
+/* initial levels (start of the story) and events per beat */
+var INIT={};G.forEach(function(g){INIT[g.id]=g.lv;});
+INIT["ded.clr.UK"]=2; INIT["dem.upl.BR"]=3; INIT["lst.upd.NOL"]=-1; INIT["cc.ans.NOL"]=-1;
+function ccDrop(dir){var o={};G.forEach(function(g){if(g.a.id==="cc"&&g.ctx!=="NOL"&&g.lv>1)o[g.id]=dir<0?g.lv-1:g.lv;});return o;}
+var EV={
+ 4:[{t:.6,set:{"ded.clr.UK":3}}],
+ 5:[{t:.36,set:{"dem.upl.BR":2}}],
+ 6:[{t:.2,set:ccDrop(-1)},{t:.82,set:ccDrop(1)}],
+ 7:[{t:.12,set:{"lst.upd.NOL":0,"cc.ans.NOL":0}},{t:.66,set:{"lst.upd.NOL":1}}]
+};
+var FEAT=[null,null,"ded.clr.UK","ded.clr.UK","ded.clr.UK","dem.upl.BR","cc.ans.UK","lst.upd.NOL",null,null];
+var BAG=[null,"*launch","ded","ded","ded","dem","cc","lst","*all","*all"];
+var BEATS=[null,
+ {h:"Launch day: one decision per agent",p:"Most groups decide once. Five of Brisemont's agents sit under glass, where people approve everything they do: 1,240 approvals a day at a median of three seconds. Three were planted straight out with one broad permission across every task and market. Neither tells anyone what an agent has earned."},
+ {h:"Each agent splits into trays: action classes in markets, each with its own label",p:"The deductions agent becomes eight trays. Clearing a matched deduction at Larkmere in the UK is a different risk from disputing one in the US. Each tray carries a label with its envelope: value cap, rate, hours, data and reversibility. The fences are the gateway, enforced outside the agent; it can't widen its label or argue with it."},
+ {h:"The ledger fills, one settled outcome at a time",p:"A cleared deduction counts as held up only after 90 days without the retailer re-raising it, a post-audit claim or a re-bill. Bad news counts the day it arrives. Ambiguous outcomes are kept apart and never counted as good."},
+ {h:"Moved out to the open bed, signed by two named people",p:"UK clearing meets the L3 bar on 2,318 settled deductions. The Promotion Board recommends; the Head of Customer Finance, UK & Ireland and the Group Financial Controls Lead sign. The tray moves one plot outward. US and EU clearing stay in the cold frame on their own evidence."},
+ {h:"Frost in one bed: an automatic demotion",p:"A retailer moved a promotion and the calendar didn't. Brazil's uplift went into the wrong weeks and a high-severity incident fired the trigger. Brazil's tray goes back to the cold frame in under a second, with no signature needed. EU and US uplift stay in the open bed."},
+ {h:"A new seed variety: the model changes, trust steps back",p:"The consumer care agent moves to a new model version. Every tray above L1 steps back one plot and grows a test row: a canary on 5% of contacts for at least 14 days and 500 actions, with three times the usual sampling. When the canary meets the old level's bar, the old level returns."},
+ {h:"Nolwen arrives in pots and starts on the bench",p:"The acquired brand's listings join the same agent that holds L3 for Brisemont's US listings. Nothing carries over. Nolwen starts on the potting bench in shadow, fails its first run because its claims weren't in the library, then reaches the greenhouse on its own evidence."},
+ {h:"The Oversight Desk: are people still reading?",p:"Every plot above the greenhouse keeps a sampling floor that never reaches zero. The desk watches whether sampled reviews get done and how long they take. Four-second reviews with almost no edits in one team are treated as weak evidence, and the review is redesigned."},
+ {h:"Across the group, December 2026 (illustrative)",p:"Forty-seven trays across eight agents and seven contexts. People review fewer items and spend longer on each one. Six classes stay under glass by policy. The garden grows outward where the evidence allows, and frost is handled the same day."}
+];
+var NB=9;
+
+/* ================= theme tokens ================= */
+var root=document.documentElement,TK={};
+var TOK=["bg","paper","surface","surface-2","line","line-2","ink","ink-2","muted","faint","sky","sky-2","horizon","ground","soil","soil-2","soil-3","glass","glass-2","glass-edge","wood","wood-2","furrow","grass","grass-2","leaf","leaf-2","seed","tray","tray-ink","tray-edge","l0","l1","l2","l3","l4","l5","l0i","l1i","l2i","l3i","l4i","l5i","frost","frost-soft","frost-line","down","down-soft","sign","sign-soft","canary","canary-soft","nol","nol-soft","sun","ok","hi","shadow"];
+function readTok(){var cs=getComputedStyle(root);TOK.forEach(function(k){TK[k]=cs.getPropertyValue("--"+k).trim();});}
+readTok();
+var FD='"Fraunces",Georgia,serif',FB='"Nunito Sans","Segoe UI",Arial,sans-serif';
+
+/* ================= workforce plan + map (HTML) ================= */
+function maxLv(a,k){var m=-1;a.cls.forEach(function(c){if(c.g[k]!=null)m=Math.max(m,c.g[k]);});return m;}
+(function buildAllot(){
+  var el=document.getElementById("allot"),h="";
+  function plot(i){
+    var s='<div class="plot"><h3>'+PLOTS[i].n+'<small>'+PLOTS[i].s+'</small></h3><div class="beds">';
+    AG.forEach(function(a){if(a.plot!==i)return;
+      var ctxs=[];["UK","US","EU","BR","ID","IN","NOL","ALL","GRP"].forEach(function(k){var m=maxLv(a,k);if(m>=0)ctxs.push('<span class="lc '+(k==="NOL"?"lcn":"lc"+m)+'"><i>'+CTX[k].n+'</i>L'+m+'</span>');});
+      s+='<button class="bed" type="button" data-ag="'+a.id+'"><b>'+a.name+'</b><span class="own">'+a.fn+' · owner: '+a.owner+'</span><span class="cls">'+a.cls.map(function(c){return c.sh;}).join(" · ")+'</span><span class="ctxr">'+ctxs.join("")+'</span></button>';});
+    return s+'</div></div>';
+  }
+  h+=plot(0)+'<div class="path v"></div>'+plot(1);
+  h+='<div class="path h"><span>The gateway: envelopes enforced outside the agents</span></div><div class="path x"></div><div class="path h"><span>One autonomy policy</span></div>';
+  h+=plot(2)+'<div class="path v"></div>'+plot(3);
+  el.innerHTML=h;
+  el.addEventListener("click",function(e){var b=e.target.closest(".bed");if(!b)return;selectAgent(b.getAttribute("data-ag"));document.getElementById("garden").scrollIntoView({behavior:reduce.matches?"auto":"smooth",block:"start"});});
+})();
+(function buildMap(){
+  var tb=document.querySelector("#amap tbody"),h="";
+  AG.forEach(function(a){
+    h+='<tr class="ag"><td colspan="10">'+a.name+'<small>'+a.fn+' · '+a.owner+'</small></td></tr>';
+    a.cls.forEach(function(c){
+      h+='<tr><td class="cn">'+c.nm+'</td>';
+      var wide=c.g.ALL!=null?c.g.ALL:(c.g.GRP!=null?c.g.GRP:null);
+      if(wide!=null){h+='<td class="c span" colspan="7"><span class="lc lc'+wide+'">L'+wide+'</span> '+(c.g.ALL!=null?"in every market":"group-wide")+'</td>';}
+      else CTXS.forEach(function(k){var v=c.g[k];
+        if(v==null)h+='<td class="c none"><span class="dash">–</span></td>';
+        else h+='<td class="c" data-k="'+k+'"><span class="lc '+(k==="NOL"?"lcn":"lc"+v)+'">L'+v+'</span></td>';});
+      h+='<td class="capc"><span class="cap">cap L'+c.cap+'</span></td><td class="env">'+c.env+(c.win!=="n/a"?' · window '+c.win:'')+'</td></tr>';
+    });
+  });
+  tb.innerHTML=h;
+})();
+
+/* ================= animation state ================= */
+var cv=document.getElementById("cv"),ctx=cv.getContext("2d"),stage=document.getElementById("stage");
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+var beat=1,t=1,playing=false,userAgent=null,userCtx=null,sel=null,last=0,hold=0;
+var W=0,H=0,DPR=1,phone=false,regs=[];
+var DUR=[0,7.5,8,8,9,9,9.5,9,8,8];
+
+function levelsAt(b,tt){
+  var L={};for(var k in INIT)L[k]=INIT[k];
+  for(var bb=1;bb<b;bb++)(EV[bb]||[]).forEach(function(e){for(var k in e.set)L[k]=e.set[k];});
+  (EV[b]||[]).forEach(function(e){if(e.t<=tt)for(var k in e.set)L[k]=e.set[k];});
+  return L;
+}
+function activeEvent(b,tt){var r=null;(EV[b]||[]).forEach(function(e){if(tt>=e.t&&tt<e.t+.12)r=e;});return r;}
+function ease(x){x=Math.max(0,Math.min(1,x));return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
+function cl(x){return Math.max(0,Math.min(1,x));}
+function seg(a,b){return cl((t-a)/(b-a));}
+function curAgent(){if(userAgent)return userAgent;return BAG[beat];}
+
+/* ================= geometry ================= */
+var ZW=[.14,.195,.195,.195,.195,.08];
+var GEO={};
+function resize(){
+  DPR=Math.min(window.devicePixelRatio||1,2);
+  W=Math.round(stage.clientWidth);phone=W<640;
+  if(!phone){
+    GEO={hd:44,sky:44,hz:118,lab:122,pt:170,pb:508,nb:522};
+    H=770;
+    var x=14,zs=[];for(var i=0;i<6;i++){var w=(W-28)*ZW[i];zs.push({x:x,w:w});x+=w;}GEO.z=zs;
+  }else{
+    computePhone();
+  }
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.height=H+"px";
+  draw();
+}
+var TH_D=50,TG_D=14,TH_P=60,TG_P=10;
+function zoneCounts(L,agent){var n=[0,0,0,0,0,0];G.forEach(function(g){if(g.a.id!==agent)return;var l=L[g.id];if(l>=0)n[l]++;});return n;}
+function computePhone(){
+  /* capacity per zone over every state the stage can show */
+  var cap=[1,1,1,1,1,1],chips=[0,0,0,0,0,0],states=[];
+  for(var b=1;b<=NB;b++){states.push(levelsAt(b,0));states.push(levelsAt(b,1));(EV[b]||[]).forEach(function(e){states.push(levelsAt(b,e.t));});}
+  states.forEach(function(L){
+    AG.forEach(function(a){var n=zoneCounts(L,a.id);for(var i=0;i<6;i++)cap[i]=Math.max(cap[i],Math.ceil(n[i]/2));});
+    var c=[0,0,0,0,0,0];G.forEach(function(g){var l=L[g.id];if(l>=0)c[l]++;});for(var i=0;i<6;i++)chips[i]=Math.max(chips[i],c[i]);
+  });
+  cap[1]=Math.max(cap[1],3);cap[4]=Math.max(cap[4],2);/* launch beat: 5 agents under glass, 3 in the field */
+  var per=Math.max(4,Math.floor((W-24)/54));
+  var y=58,zs=[];
+  for(var i=0;i<6;i++){
+    var rows=i===5?0:cap[i],crow=Math.ceil(chips[i]/per);
+    var hh=i===5?44:Math.max(rows*(TH_P+TG_P),crow*38)+40;
+    zs.push({x:10,w:W-20,y:y,h:hh});y+=hh+6;
+  }
+  GEO={hd:52,z:zs,per:per,nb:y+8};
+  H=y+8+470;
+}
+function zoneRect(l){var z=GEO.z[l];if(phone)return {x:z.x,y:z.y,w:z.w,h:z.h};return {x:z.x,y:GEO.pt,w:z.w,h:GEO.pb-GEO.pt};}
+/* tray slots */
+function traySlots(list,L){
+  var out={},byZ=[[],[],[],[],[],[]];
+  list.forEach(function(g){var l=L[g.id];if(l==null||l<0)return;byZ[l].push(g);});
+  for(var l=0;l<6;l++){
+    var r=zoneRect(l),arr=byZ[l];
+    arr.forEach(function(g,i){
+      if(!phone){var w=r.w-18,x=r.x+9,y=r.y+r.h-14-(i+1)*(TH_D+TG_D)+TG_D;out[g.id]={x:x,y:y,w:w,h:TH_D,l:l};}
+      else{var cw=(r.w-24-10)/2,col=i%2,row=Math.floor(i/2);out[g.id]={x:r.x+12+col*(cw+10),y:r.y+34+row*(TH_P+TG_P),w:cw,h:TH_P,l:l};}
+    });
+  }
+  return out;
+}
+function chipSlots(L){
+  var out={},byZ=[[],[],[],[],[],[]];
+  G.forEach(function(g){var l=L[g.id];if(l==null||l<0)return;byZ[l].push(g);});
+  for(var l=0;l<6;l++){var r=zoneRect(l);
+    var cw=phone?48:44,chh=phone?30:30,gap=6,per=phone?GEO.per:Math.max(1,Math.floor((r.w-14+gap)/(cw+gap)));
+    if(!phone)cw=Math.floor((r.w-14-(per-1)*gap)/per);
+    byZ[l].forEach(function(g,i){var col=i%per,row=Math.floor(i/per);
+      out[g.id]=phone?{x:r.x+12+col*(cw+gap),y:r.y+34+row*(chh+8),w:cw,h:chh,l:l}:{x:r.x+7+col*(cw+gap),y:r.y+r.h-12-(row+1)*(chh+8)+8,w:cw,h:chh,l:l};});
+  }
+  return out;
+}
+
+/* ================= drawing helpers ================= */
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function font(s,w,f){ctx.font=(w||400)+" "+s+"px "+(f||FB);}
+function fit(s,mw){if(ctx.measureText(s).width<=mw)return s;while(s.length>2&&ctx.measureText(s+"…").width>mw)s=s.slice(0,-1);return s.replace(/\s+$/,"")+"…";}
+function txt(s,x,y,c,al){ctx.fillStyle=c||TK.ink;ctx.textAlign=al||"left";ctx.fillText(s,x,y);ctx.textAlign="left";}
+function wrap(s,x,y,mw,lh,c,maxLines){ctx.fillStyle=c||TK.ink;var words=s.split(" "),line="",n=0;
+  for(var i=0;i<words.length;i++){var test=line?line+" "+words[i]:words[i];
+    if(ctx.measureText(test).width>mw&&line){ if(maxLines&&n===maxLines-1){ctx.fillText(fit(line+" "+words.slice(i).join(" "),mw),x,y);return y+lh;} ctx.fillText(line,x,y);y+=lh;n++;line=words[i];}else line=test;}
+  if(line)ctx.fillText(line,x,y);return y+lh;}
+function lvC(l){return TK["l"+l];}
+function lines(s,mw){var w=s.split(" "),out=[],line="";w.forEach(function(x){var tt=line?line+" "+x:x;if(ctx.measureText(tt).width>mw&&line){out.push(line);line=x;}else line=tt;});if(line)out.push(line);return out;}
+function lvI(l){return TK["l"+l+"i"];}
+function mix(a,b,p){return a+(b-a)*p;}
+function lerpR(a,b,p){return {x:mix(a.x,b.x,p),y:mix(a.y,b.y,p),w:mix(a.w,b.w,p),h:mix(a.h,b.h,p),l:p<.5?a.l:b.l};}
+function badge(s,x,y,bg,fg,size){font(size||12,800);var w=ctx.measureText(s).width+12;rr(x,y,w,(size||12)+8,5);ctx.fillStyle=bg;ctx.fill();txt(s,x+6,y+(size||12)+2,fg);return w;}
+function seedling(x,y,l,s){ /* top-down seedling: two leaves */
+  s=s||1;ctx.save();ctx.translate(x,y);
+  if(l<=0){ctx.fillStyle=TK.seed;ctx.beginPath();ctx.ellipse(0,0,2.2*s,1.6*s,.4,0,7);ctx.fill();ctx.restore();return;}
+  var r=(2.4+l*1.25)*s;ctx.fillStyle=l>=3?TK["leaf-2"]:TK.leaf;
+  for(var k=-1;k<=1;k+=2){ctx.beginPath();ctx.ellipse(k*r*.62,0,r*.72,r*.36,k*.5,0,7);ctx.fill();}
+  if(l>=3){ctx.beginPath();ctx.ellipse(0,-r*.55,r*.36,r*.6,0,0,7);ctx.fill();}
+  ctx.restore();
+}
+
+/* ================= garden structures ================= */
+function drawGarden(){
+  if(!phone){
+    /* sky + horizon */
+    var g=ctx.createLinearGradient(0,GEO.sky,0,GEO.hz);g.addColorStop(0,TK.sky);g.addColorStop(1,TK["sky-2"]);
+    ctx.fillStyle=g;ctx.fillRect(0,GEO.sky,W,GEO.hz-GEO.sky);
+    ctx.fillStyle=TK.horizon;ctx.fillRect(0,GEO.hz-2,W,3);
+    for(var l=0;l<6;l++)elev(l,GEO.z[l].x,GEO.z[l].w,GEO.hz);
+    /* labels band */
+    ctx.fillStyle=TK.ground;ctx.fillRect(0,GEO.hz+1,W,GEO.pt-GEO.hz-6);
+    for(var l2=0;l2<6;l2++){var z=GEO.z[l2];
+      font(l2===5?14:15,600,FD);txt(fit(LV[l2].n+" · "+LV[l2].z,z.w-12),z.x+8,GEO.lab+20,l2===5?TK.faint:TK.ink);
+      font(12.5,600);txt(fit(l2===5?"Not granted":LV[l2].nm,z.w-14),z.x+8,GEO.lab+38,TK.muted);}
+    for(var p=0;p<6;p++)plan(p,zoneRect(p));
+    /* gateway fences */
+    for(var f=1;f<6;f++)fence(GEO.z[f].x,GEO.pt,GEO.pb);
+  }else{
+    for(var q=0;q<6;q++){var r=zoneRect(q);plan(q,r);
+      elevIcon(q,r.x+8,r.y+6);
+      font(14.5,600,FD);txt(LV[q].n+" · "+LV[q].z,r.x+52,r.y+19,q===5?TK.faint:TK.ink);
+      font(12,600);txt(LV[q].nm+(q===5?": not granted":""),r.x+r.w-10,r.y+19,TK.muted,"right");
+      if(q>0){ctx.strokeStyle=TK.wood;ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.beginPath();ctx.moveTo(r.x+4,r.y-3);ctx.lineTo(r.x+r.w-4,r.y-3);ctx.stroke();ctx.setLineDash([]);}
+    }
+  }
+}
+function plan(l,r){
+  ctx.save();rr(r.x+2,r.y,r.w-4,r.h,10);ctx.clip();
+  var c=[TK["surface-2"],TK.glass,TK["glass-2"],TK["soil-3"],TK.grass,TK.paper][l];
+  ctx.fillStyle=c;ctx.fillRect(r.x,r.y,r.w,r.h);
+  ctx.lineWidth=1;
+  if(l===0){ctx.strokeStyle=TK.line;for(var y=r.y+10;y<r.y+r.h;y+=16){ctx.beginPath();ctx.moveTo(r.x,y);ctx.lineTo(r.x+r.w,y);ctx.stroke();}}
+  if(l===1){ctx.strokeStyle=TK["glass-edge"];ctx.globalAlpha=.25;for(var x=r.x+18;x<r.x+r.w;x+=22){ctx.beginPath();ctx.moveTo(x,r.y);ctx.lineTo(x,r.y+r.h);ctx.stroke();}ctx.globalAlpha=1;}
+  if(l===2){ctx.strokeStyle=TK.wood;ctx.lineWidth=5;rr(r.x+6,r.y+4,r.w-12,r.h-8,6);ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle=TK["glass-edge"];ctx.globalAlpha=.28;for(var d=-r.h;d<r.w;d+=34){ctx.beginPath();ctx.moveTo(r.x+d,r.y+r.h);ctx.lineTo(r.x+d+r.h*.6,r.y);ctx.stroke();}ctx.globalAlpha=1;}
+  if(l===3){ctx.strokeStyle=TK["soil-2"];ctx.globalAlpha=.45;ctx.setLineDash([3,6]);for(var y3=r.y+12;y3<r.y+r.h;y3+=18){ctx.beginPath();ctx.moveTo(r.x+8,y3);ctx.lineTo(r.x+r.w-8,y3);ctx.stroke();}ctx.setLineDash([]);ctx.globalAlpha=1;}
+  if(l===4){ctx.strokeStyle=TK["grass-2"];ctx.lineWidth=3;for(var y4=r.y+8;y4<r.y+r.h;y4+=14){ctx.beginPath();ctx.moveTo(r.x,y4);ctx.lineTo(r.x+r.w,y4);ctx.stroke();}}
+  if(l===5){ctx.strokeStyle=TK.line;ctx.setLineDash([2,5]);ctx.lineWidth=1.2;var sp=phone?40:36;for(var y5=r.y+(phone?24:30);y5<r.y+r.h;y5+=sp)for(var x5=r.x+20;x5<r.x+r.w;x5+=sp){ctx.beginPath();ctx.arc(x5,y5,9,0,7);ctx.stroke();}ctx.setLineDash([]);
+    if(!phone){font(12.5,700);wrap("Delegated. Group policy caps every class at L4, so the orchard stays empty.",r.x+10,r.y+r.h/2-40,r.w-18,17,TK.faint);}}
+  ctx.restore();
+  ctx.strokeStyle=TK.line;ctx.lineWidth=1;rr(r.x+2,r.y,r.w-4,r.h,10);ctx.stroke();
+}
+function fence(x,y0,y1){ctx.strokeStyle=TK.wood;ctx.lineWidth=2;ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(x,y0+4);ctx.lineTo(x,y1-4);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=TK["wood-2"];for(var y=y0+14;y<y1;y+=64){ctx.fillRect(x-3,y,6,10);}}
+function elev(l,x,w,gy){
+  ctx.save();ctx.lineWidth=2;ctx.strokeStyle=TK["wood-2"];
+  var cx=x+w/2;
+  if(l===0){ctx.fillStyle=TK.surface;ctx.beginPath();ctx.moveTo(x+18,gy);ctx.lineTo(x+18,gy-40);ctx.lineTo(x+w-30,gy-52);ctx.lineTo(x+w-30,gy);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle=TK.wood;ctx.fillRect(x+30,gy-20,w-70,5);}
+  if(l===1){ctx.fillStyle=TK.glass;ctx.strokeStyle=TK["glass-edge"];ctx.beginPath();ctx.moveTo(x+14,gy);ctx.lineTo(x+14,gy-38);ctx.lineTo(cx,gy-66);ctx.lineTo(x+w-14,gy-38);ctx.lineTo(x+w-14,gy);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.lineWidth=1;for(var k=x+34;k<x+w-14;k+=20){ctx.beginPath();ctx.moveTo(k,gy);ctx.lineTo(k,gy-38-Math.max(0,28*(1-Math.abs(k-cx)/(cx-x-14))));ctx.stroke();}}
+  if(l===2){ctx.fillStyle=TK.wood;ctx.fillRect(x+20,gy-22,w-40,22);ctx.fillStyle=TK.glass;ctx.strokeStyle=TK["glass-edge"];ctx.beginPath();ctx.moveTo(x+20,gy-22);ctx.lineTo(x+w-20,gy-22);ctx.lineTo(x+w-40,gy-46);ctx.lineTo(x+36,gy-36);ctx.closePath();ctx.fill();ctx.stroke();}
+  if(l===3){ctx.fillStyle=TK.soil;ctx.beginPath();ctx.moveTo(x+16,gy);ctx.quadraticCurveTo(cx,gy-26,x+w-16,gy);ctx.closePath();ctx.fill();for(var s=x+34;s<x+w-24;s+=22)stem(s,gy-12,12);}
+  if(l===4){for(var s2=x+18;s2<x+w-10;s2+=16)stem(s2,gy-2,16);}
+  if(l===5){ctx.strokeStyle=TK.line;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(cx,gy);ctx.lineTo(cx,gy-28);ctx.stroke();ctx.beginPath();ctx.arc(cx,gy-44,20,0,7);ctx.stroke();ctx.setLineDash([]);}
+  ctx.restore();
+}
+function stem(x,y,h){ctx.strokeStyle=TK.leaf;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-h);ctx.stroke();ctx.fillStyle=TK.leaf;ctx.beginPath();ctx.ellipse(x-4,y-h+3,4,2,.5,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(x+4,y-h+5,4,2,-.5,0,7);ctx.fill();}
+function elevIcon(l,x,y){ctx.save();ctx.translate(x,y);ctx.scale(.42,.42);elev(l,0,90,44);ctx.restore();}
+
+/* ================= trays ================= */
+function drawTray(g,r,L,opt){
+  opt=opt||{};var l=r.l,a=opt.alpha==null?1:opt.alpha;
+  ctx.save();ctx.globalAlpha=a;
+  var isNol=g&&g.ctx==="NOL";
+  /* shadow */
+  ctx.fillStyle=TK.shadow;rr(r.x+1,r.y+3,r.w,r.h,8);ctx.fill();
+  if(isNol){ctx.fillStyle=TK["nol-soft"];rr(r.x,r.y,r.w,r.h,14);ctx.fill();ctx.setLineDash([5,4]);ctx.strokeStyle=TK.nol;ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);}
+  else{ctx.fillStyle=TK.tray;rr(r.x,r.y,r.w,r.h,8);ctx.fill();ctx.strokeStyle=TK["tray-edge"];ctx.lineWidth=1;ctx.stroke();}
+  /* level strip */
+  ctx.fillStyle=lvC(l);rr(r.x,r.y,7,r.h,4);ctx.fill();
+  /* seedlings in cells (pots for Nolwen) */
+  var cells=3,cx0=r.x+r.w-13,cy=r.y+(phone?46:34);
+  for(var k=0;k<cells;k++){var sx=cx0-k*14;
+    if(isNol){ctx.fillStyle=TK.nol;ctx.globalAlpha=a*.35;ctx.beginPath();ctx.moveTo(sx-6,cy-5);ctx.lineTo(sx+6,cy-5);ctx.lineTo(sx+4,cy+6);ctx.lineTo(sx-4,cy+6);ctx.closePath();ctx.fill();ctx.globalAlpha=a;}
+    else{ctx.strokeStyle=TK["tray-edge"];ctx.lineWidth=1;ctx.strokeRect(sx-6,cy-6,12,12);}
+    seedling(sx,cy-(isNol?3:0),l,.8);}
+  var tw=r.w-22,title=opt.title||g.c.sh,fs=phone?12.5:13.5;
+  ctx.fillStyle=TK["tray-ink"];
+  if(phone){font(12.5,800);var ln=lines(title,tw);if(ln.length>2){font(12,800);ln=lines(title,tw);}
+    ctx.fillText(ln[0],r.x+14,r.y+17);if(ln[1])ctx.fillText(fit(ln.slice(1).join(" "),tw),r.x+14,r.y+32);}
+  else{font(fs,800);while(ctx.measureText(title).width>tw&&fs>11.5){fs-=.5;font(fs,800);}ctx.fillText(fit(title,tw),r.x+14,r.y+20);}
+  font(phone?11.5:12.5,600);
+  var sub=opt.sub||((CTX[g.ctx].n)+" · L"+l+(g.c.cap<4?" · cap L"+g.c.cap:""));
+  ctx.fillStyle=opt.subC||(isNol?TK.nol:TK.muted);ctx.fillText(fit(sub,r.w-22-cells*14-4),r.x+14,r.y+(phone?51:40));
+  ctx.restore();
+}
+function ring(r,c,w,dash){ctx.save();ctx.strokeStyle=c;ctx.lineWidth=w||3;if(dash)ctx.setLineDash(dash);rr(r.x-4,r.y-4,r.w+8,r.h+8,11);ctx.stroke();ctx.restore();}
+function drawChip(g,r){
+  var l=r.l;ctx.fillStyle=g.ctx==="NOL"?TK["nol-soft"]:lvC(l);rr(r.x,r.y,r.w,r.h,6);ctx.fill();
+  if(g.ctx==="NOL"){ctx.strokeStyle=TK.nol;ctx.setLineDash([3,3]);ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);}
+  if(userCtx&&g.ctx!==userCtx&&!(g.ctx==="ALL"||g.ctx==="GRP")){ctx.fillStyle=TK.paper;ctx.globalAlpha=.6;rr(r.x,r.y,r.w,r.h,6);ctx.fill();ctx.globalAlpha=1;}
+  font(11,800);var fg=g.ctx==="NOL"?TK.nol:lvI(l);
+  txt(g.a.code,r.x+r.w/2,r.y+13,fg,"center");font(10,700);txt(CTX[g.ctx].n,r.x+r.w/2,r.y+25,fg,"center");
+}
+
+/* ================= main draw ================= */
+function draw(){
+  if(!W)return;
+  ctx.setTransform(DPR,0,0,DPR,0,0);regs=[];
+  ctx.fillStyle=TK.paper;ctx.fillRect(0,0,W,H);
+  var ag=curAgent();
+  /* header */
+  var hdT,hdS;
+  if(ag==="*launch"){hdT="Brisemont Group · eight agents at launch";hdS="one permission decision per agent";}
+  else if(ag==="*all"){hdT="Brisemont Group · every agent, every market";hdS="47 trays · chips show agent and context";}
+  else{var A=AGI[ag];hdT="Brisemont Group · "+A.name;hdS=A.fn+" · owner: "+A.owner;}
+  if(!phone){font(19,600,FD);txt(hdT,16,28,TK.ink);var hw=ctx.measureText(hdT).width;font(13,600);txt(fit(hdS,W-hw-260),24+hw,28,TK.muted);
+    var frost=beat===5&&(userAgent==null||userAgent==="dem");
+    font(12.5,800);txt((frost?"FROST · 14 OCT · BRAZIL · ":"")+"BEAT "+beat+" OF 9 · ILLUSTRATIVE",W-16,28,frost?TK.frost:TK.faint,"right");}
+  else{var hf=16;font(hf,600,FD);while(ctx.measureText(hdT).width>W-24&&hf>13){hf-=.5;font(hf,600,FD);}txt(fit(hdT,W-24),12,22,TK.ink);font(11.5,600);txt(fit(hdS+" · beat "+beat+"/9",W-24),12,40,TK.muted);}
+  drawGarden();
+  /* weather */
+  if(!phone)weather();
+  /* trays */
+  if(ag==="*launch")drawLaunch();
+  else if(ag==="*all")drawAll();
+  else drawAgent(ag);
+  drawNotebook();
+}
+function weather(){
+  /* sun disc or frost band in the sky */
+  var x=GEO.z[3].x+GEO.z[3].w*.5,y=GEO.sky+24;
+  if(beat===5&&(userAgent==null||userAgent==="dem")){
+    var p=seg(.08,.3);ctx.save();ctx.globalAlpha=p;ctx.fillStyle=TK["frost-soft"];ctx.fillRect(0,GEO.sky,W,GEO.hz-GEO.sky);
+    ctx.strokeStyle=TK.frost;ctx.lineWidth=1.6;for(var i=0;i<14;i++){var fx=40+i*(W-80)/13,fy=GEO.sky+22+(i%3)*16;crystal(fx,fy,6);}ctx.restore();
+  }else{ctx.fillStyle=TK.sun;ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(x,y,13,0,7);ctx.fill();ctx.globalAlpha=1;}
+}
+function crystal(x,y,r){for(var k=0;k<3;k++){var a=k*Math.PI/3;ctx.beginPath();ctx.moveTo(x-Math.cos(a)*r,y-Math.sin(a)*r);ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);ctx.stroke();}}
+function drawLaunch(){
+  var glass=["ded","tcl","dem","sup","art"],field=["cc","lst","it"];
+  function place(ids,l){var r=zoneRect(l);
+    ids.forEach(function(id,i){var A=AGI[id],rc;
+      if(!phone)rc={x:r.x+9,y:r.y+r.h-14-(i+1)*(TH_D+TG_D)+TG_D,w:r.w-18,h:TH_D,l:l};
+      else{var cw=(r.w-34)/2;rc={x:r.x+12+(i%2)*(cw+10),y:r.y+34+Math.floor(i/2)*(TH_P+TG_P),w:cw,h:TH_P,l:l};}
+      drawTray(null,rc,null,{title:A.name,sub:phone?(l===1?"approve all":"broad grant"):(l===1?"approve every action":"one broad grant")});
+      regs.push({x:rc.x,y:rc.y,w:rc.w,h:rc.h,k:"agent",ref:id});
+      if(l===4)ring(rc,TK.down,2,[4,4]);
+    });}
+  place(glass,1);place(field,4);
+  /* annotations */
+  var p=seg(.25,.6);ctx.save();ctx.globalAlpha=p;
+  if(!phone){
+    var r0=zoneRect(0),r2=zoneRect(2),r3=zoneRect(3),r4=zoneRect(4);
+    font(14,800);var yy=wrap("Under glass: 1,240 approvals a day, a median 3 seconds each",r0.x+12,r0.y+r0.h-96,r0.w-22,19,TK.ink);
+    font(20,800);txt("→",r0.x+r0.w-30,yy+6,TK.ink);
+    ctx.fillStyle=TK.paper;ctx.globalAlpha=p*.92;rr(r2.x+r2.w/2-10,r2.y+r2.h/2-40,r2.w+20,74,14);ctx.fill();
+    font(22,600,FD);ctx.globalAlpha=p;txt("Nothing in between",r2.x+r2.w+4,r2.y+r2.h/2-8,TK.ink,"center");
+    font(13.5,700);txt("no cold frame, no open bed, no evidence",r2.x+r2.w+4,r2.y+r2.h/2+16,TK.muted,"center");ctx.globalAlpha=p;
+    font(14,800);wrap("Planted straight out: no fence, no label, one broad permission",r4.x+12,r4.y+26,r4.w-22,19,TK.down);
+  }
+  ctx.restore();
+}
+function agentList(ag){return G.filter(function(g){return g.a.id===ag;});}
+function drawAgent(ag){
+  var list=agentList(ag),e=activeEvent(beat,t),L=levelsAt(beat,t),pos;
+  if(e){var pre=levelsAt(beat,e.t-1e-6),post=levelsAt(beat,e.t),A=traySlots(list,pre),B=traySlots(list,post),p=ease((t-e.t)/.12);
+    pos={};list.forEach(function(g){var a=A[g.id],b=B[g.id];if(a&&b)pos[g.id]=lerpR(a,b,p);else if(b){pos[g.id]=b;pos[g.id].fade=p;}});}
+  else pos=traySlots(list,L);
+  var feat=userAgent&&userAgent!==BAG[beat]?null:FEAT[beat];
+  list.forEach(function(g){var r=pos[g.id];if(!r)return;
+    var dim=userCtx&&g.ctx!==userCtx&&g.ctx!=="ALL"&&g.ctx!=="GRP";
+    var o={alpha:(r.fade!=null?r.fade:1)*(dim?.35:1)};
+    if(feat===g.id&&beat===5&&t>.36){o.sub=CTX[g.ctx].n+(phone?" · pulled back":" · L2 · pulled back");o.subC=TK.down;}
+    if(feat===g.id&&beat===6&&t>=.2&&t<.82&&phone){o.sub=CTX[g.ctx].n+" · L3 · canary";o.subC=TK.canary;}
+    if(feat===g.id&&beat===6&&t>=.82&&phone){o.sub=CTX[g.ctx].n+" · restored";o.subC=TK.ok;}
+    if(feat===g.id&&beat===4&&t>.6){o.sub=CTX[g.ctx].n+" · L3 · signed";o.subC=TK.sign;}
+    drawTray(g,r,L,o);
+    regs.push({x:r.x,y:r.y,w:r.w,h:r.h,k:"grant",ref:g.id});
+    if(sel&&sel.k==="grant"&&sel.ref===g.id)ring(r,TK.ink,2);
+  });
+  if(feat&&pos[feat])featureFx(feat,pos[feat]);
+}
+function featureFx(id,r){
+  if(beat===2||beat===3){ring(r,TK.ink,2.5);}
+  if(beat===4){ring(r,TK.sign,3);}
+  if(beat===5){var p=seg(.12,.32);if(p>0){ctx.save();ctx.globalAlpha=p;ctx.fillStyle=TK["frost-soft"];rr(r.x-6,r.y-6,r.w+12,r.h+12,12);ctx.fill();ctx.strokeStyle=TK.frost;ctx.lineWidth=2.5;ctx.stroke();
+      ctx.lineWidth=1.4;if(!phone)for(var i=0;i<4;i++)crystal(r.x+16+i*((r.w-32)/3),r.y-12,5);ctx.restore();}
+}
+  if(beat===6){var on=t>=.2&&t<.82;ring(r,TK.canary,2.5,on?[6,4]:null);
+    if(on&&!phone){var cr={x:r.x+8,y:r.y-30,w:r.w-16,h:20};ctx.fillStyle=TK["canary-soft"];rr(cr.x,cr.y,cr.w,cr.h,6);ctx.fill();ctx.strokeStyle=TK.canary;ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);
+      font(11,800);txt(fit("TEST ROW · canary 5% · sampling ×3",cr.w-10),cr.x+6,cr.y+14,TK.canary);}
+    else if(t>=.82&&!phone){font(12,800);txt("restored",r.x+r.w-4,r.y-8,TK.ok,"right");}}
+  if(beat===7){ring(r,TK.nol,2.5,[5,4]);}
+}
+function drawAll(){
+  var L=levelsAt(beat,t),pos=chipSlots(L);
+  G.forEach(function(g){var r=pos[g.id];if(!r)return;drawChip(g,r);regs.push({x:r.x,y:r.y,w:r.w,h:r.h,k:"grant",ref:g.id});
+    if(sel&&sel.k==="grant"&&sel.ref===g.id){ctx.strokeStyle=TK.ink;ctx.lineWidth=2;rr(r.x-3,r.y-3,r.w+6,r.h+6,8);ctx.stroke();}});
+  for(var l=0;l<6;l++){var zr=zoneRect(l);regs.push({x:zr.x,y:zr.y,w:zr.w,h:zr.h,k:"zone",ref:l,low:true});}
+  /* key: agent codes */
+  var f=zoneRect(4),n4=0;G.forEach(function(g){if(L[g.id]===4)n4++;});
+  var kx=f.x+12,ky,colW;
+  if(!phone){ky=f.y+24;colW=f.w-20;font(12.5,800);txt("KEY",kx,ky,TK.muted);ky+=20;
+    AG.forEach(function(a){font(12.5,800);txt(a.code,kx,ky,TK.ink);font(12.5,600);txt(fit(a.name.replace(" agent",""),colW-36),kx+30,ky,TK["ink-2"]);ky+=18;});}
+  else{ky=f.y+34+Math.ceil(n4/GEO.per)*38+14;colW=(f.w-24)/2;
+    AG.forEach(function(a,i){var x=kx+(i%2)*colW,y=ky+Math.floor(i/2)*17;font(11.5,800);txt(a.code,x,y,TK.ink);font(11.5,600);txt(fit(a.name.replace(" agent",""),colW-30),x+24,y,TK["ink-2"]);});}
+}
+
+/* ================= notebook ================= */
+function nbBox(){var y=phone?GEO.nb:GEO.nb;return {x:phone?10:14,y:y,w:W-(phone?20:28),h:H-y-12};}
+function drawNotebook(){
+  var b=nbBox();
+  ctx.fillStyle=TK.surface;rr(b.x,b.y,b.w,b.h,14);ctx.fill();ctx.strokeStyle=TK.line;ctx.lineWidth=1;ctx.stroke();
+  /* ruled lines */
+  ctx.save();rr(b.x,b.y,b.w,b.h,14);ctx.clip();ctx.strokeStyle=TK.line;ctx.globalAlpha=.45;for(var y=b.y+52;y<b.y+b.h;y+=26){ctx.beginPath();ctx.moveTo(b.x+12,y);ctx.lineTo(b.x+b.w-12,y);ctx.stroke();}ctx.restore();
+  var ag=curAgent(),n=beat;
+  if(userAgent&&userAgent!==BAG[beat]&&userAgent!=="*all")n=-1;
+  var NBF={1:nb1,2:nb2,3:nb3,4:nb4,5:nb5,6:nb6,7:nb7,8:nb8,9:nb9};
+  nbKey=n<0?"a":n;
+  if(n<0)nbAgent(b,userAgent);else NBF[n](b);
+}
+var SPLIT={1:176,2:196,3:168,4:160,5:250,6:156,7:164,8:172,9:0,a:150},nbKey=1;
+function cols(b){if(!phone)return [{x:b.x+20,y:b.y+18,w:b.w*.42-30},{x:b.x+b.w*.42+10,y:b.y+18,w:b.w*.58-30}];
+  return [{x:b.x+14,y:b.y+14,w:b.w-28},{x:b.x+14,y:b.y+14+SPLIT[nbKey],w:b.w-28}];}
+function head(c,s,col){font(phone?15:17,600,FD);
+  if(phone&&ctx.measureText(s).width>c.w){var ln=lines(s,c.w);txt(ln[0],c.x,c.y+16,col||TK.ink);txt(fit(ln.slice(1).join(" "),c.w),c.x,c.y+35,col||TK.ink);return c.y+56;}
+  txt(fit(s,c.w),c.x,c.y+16,col||TK.ink);return c.y+(phone?30:36);}
+function kv(x,y,w,k,v,vc,vs){font(vs||(phone?14:15.5),800);var vw=ctx.measureText(v).width;txt(v,x+w,y,vc||TK.ink,"right");
+  var ks=phone?12.5:13.5;font(ks,700);while(ctx.measureText(k).width>w-vw-12&&ks>11){ks-=.5;font(ks,700);}txt(fit(k,w-vw-12),x,y,TK.muted);return y+(phone?22:25);}
+function bigNum(x,y,v,l,c,w){font(phone?24:30,600,FD);txt(v,x,y,c||TK.ink);font(phone?11.5:12.5,700);wrap(l,x,y+(phone?18:21),w,15,TK.muted,2);}
+function nb1(b){var c=cols(b);
+  var y=head(c[0],"Approve everything",TK.ink);var w=(c[0].w-16)/3;
+  bigNum(c[0].x,y+22,"1,240",'approvals a day',TK.ink,w);bigNum(c[0].x+w+8,y+22,"3 s","median review",TK.down,w);bigNum(c[0].x+2*(w+8),y+22,"0.3%","edited",TK.ink,w);
+  font(phone?12.5:13.5,600);wrap("Five agents wait for a click on every action. Thousands of three-second approvals are weak evidence of anything.",c[0].x,y+(phone?78:92),c[0].w,phone?17:19,TK["ink-2"],4);
+  y=head(c[1],"Or one broad permission at launch",TK.down);
+  var items=["Three agents act across every task and market on one grant","No limits enforced outside the agent","No record of what each kind of work has earned","Stage S1 in the maturity model: fixed gates decided once"];
+  font(phone?12.5:14,600);items.forEach(function(s){ctx.fillStyle=TK.down;ctx.fillRect(c[1].x,y-8,8,8);y=wrap(s,c[1].x+16,y,c[1].w-16,17,TK["ink-2"],2)+(phone?5:10);});
+}
+var ENV={2:[["Value cap","Up to $2,500 per deduction"],["Rate","300 a day"],["Hours","UK business hours"],["Data","Remittances and promotions, read-only"],["Reversible","Yes: re-bill within 30 days"],["Before it runs","Flags and 10% wait for a person"]],
+ 3:[["Value cap","Up to $5,000 per deduction"],["Rate","600 a day"],["Hours","Weekdays, any time"],["Data","Same, read-only"],["Reversible","Yes: re-bill within 30 days"],["After it runs","5% reviewed"]]};
+function plantLabel(c,lv,title){
+  var x=c.x,y=c.y,w=c.w,rows=ENV[lv],h=(phone?20:23)*rows.length+44;
+  ctx.fillStyle=TK.paper;ctx.strokeStyle=TK["line-2"];ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w,y+h);ctx.lineTo(x+w/2+14,y+h);ctx.lineTo(x+w/2,y+h+14);ctx.lineTo(x+w/2-14,y+h);ctx.lineTo(x,y+h);ctx.closePath();ctx.fill();ctx.stroke();
+  font(phone?13:14,800);txt(fit(title,w-70),x+12,y+22,TK.ink);badge("L"+lv,x+w-46,y+8,lvC(lv),lvI(lv),12);
+  var yy=y+46;rows.forEach(function(r){font(phone?11.5:12.5,700);txt(r[0],x+12,yy,TK.muted);font(phone?12:13,700);txt(fit(r[1],w-(phone?118:128)),x+(phone?106:116),yy,TK.ink);yy+=phone?20:23;});
+}
+function nb2(b){var c=cols(b);
+  plantLabel({x:c[0].x,y:c[0].y,w:c[0].w},2,phone?"Clear a deduction · Larkmere UK":"Clear a matched deduction · Larkmere UK");
+  var y=head(c[1],"Enforced by the gateway, outside the agent");
+  font(phone?12.5:14,600);y=wrap("The label is written in the autonomy policy and enforced where actions run. The agent can't widen it, see around it or argue with it. Anything outside it goes to a person.",c[1].x,y,c[1].w,phone?17:20,TK["ink-2"],phone?3:4)+4;
+  var p=seg(.2,.9),w=c[1].w;
+  y=kv(c[1].x,y+6,w,"Trays for this agent",String(agentList("ded").length));
+  y=kv(c[1].x,y,w,"Proposals over $2,500 routed to an analyst",String(Math.round(212*p)));
+  kv(c[1].x,y,w,"Blocked by envelope this month",String(Math.round(14*p)),TK.down);
+}
+function ledgerGrid(x,y,w,h,p,big){
+  var colsN=big?20:12,rowsN=big?6:5,gap=3,cw=Math.min((w-(colsN-1)*gap)/colsN,(h-(rowsN-1)*gap)/rowsN),n=colsN*rowsN;
+  var settled=Math.floor(n*.47*p+0.0001),bad=[17,61],amb=[38];
+  for(var i=0;i<n;i++){var cx=x+(i%colsN)*(cw+gap),cy=y+Math.floor(i/colsN)*(cw+gap),st="pend";
+    if(bad.indexOf(i)>=0&&p>.3)st="bad";else if(i<settled)st=amb.indexOf(i)>=0?"amb":"held";
+    rr(cx,cy,cw,cw,3);
+    if(st==="held"){ctx.fillStyle=TK.l3;ctx.fill();}
+    else if(st==="bad"){ctx.fillStyle=TK.down;ctx.fill();}
+    else if(st==="amb"){ctx.fillStyle=TK.l0;ctx.fill();}
+    else{ctx.strokeStyle=TK["line-2"];ctx.lineWidth=1.2;ctx.stroke();}
+    regs.push({x:cx,y:cy,w:cw,h:cw,k:"cell",ref:st});
+  }
+  return y+rowsN*(cw+gap);
+}
+function nb3(b){var c=cols(b),p=seg(.05,.85);
+  var y=head(c[0],"Track Record Ledger · UK clearing");
+  var yb=ledgerGrid(c[0].x,y,c[0].w,phone?96:118,p,false);
+  font(phone?11.5:12.5,700);var lx=c[0].x;
+  [[TK.l3,"held up"],[TK.down,"reversed, counted at once"],[TK.l0,"ambiguous"],[null,"still in window"]].forEach(function(it){
+    if(it[0]){ctx.fillStyle=it[0];ctx.fillRect(lx,yb+6,11,11);}else{ctx.strokeStyle=TK["line-2"];ctx.strokeRect(lx+.5,yb+6.5,10,10);}
+    txt(it[1],lx+15,yb+16,TK.muted);lx+=ctx.measureText(it[1]).width+30;});
+  y=head(c[1],"A 90-day window before good news counts");
+  var w=c[1].w;
+  y=kv(c[1].x,y,w,"Executed at L2 since 6 Apr",(Math.round(4906*Math.min(1,.4+p))).toLocaleString("en-US"));
+  y=kv(c[1].x,y,w,"Settled, window closed",(Math.round(2318*p)).toLocaleString("en-US"));
+  y=kv(c[1].x,y,w,"Held up",p>.05?"99.6%":"–",TK.l3);
+  y=kv(c[1].x,y,w,"Reversed or re-raised",String(Math.round(6*cl(p*2))),TK.down);
+  y=kv(c[1].x,y,w,"Ambiguous, never counted good",String(Math.round(3*p)));
+  if(!phone||b.h>380){font(12.5,600);wrap("Each line is hash-chained to the one before it, so it can be appended to and replayed, never edited.",c[1].x,y+4,w,17,TK.muted,2);}
+}
+var BOARD=[["Settled actions","2,318","≥ 2,000"],["Days at L2","152","≥ 60"],["Upheld","98.1%","≥ 97%"],["Held up","99.6%","≥ 99.5%"],["Weighted incidents / 1,000","0.9","≤ 2, none high"],["Edits · median review","1.8% · 47 s","people reading"]];
+function nb4(b){var c=cols(b),w=c[0].w;
+  var y=head(c[0],"Promotion Board · weekly · UK clearing");
+  BOARD.forEach(function(r,i){var on=t>.06+i*.03;font(phone?12:13,700);txt(fit(r[0],w*.5),c[0].x,y,TK.muted);font(phone?12.5:13.5,800);txt(r[1],c[0].x+w*.62,y,TK.ink,"right");font(phone?11.5:12,600);txt(r[2],c[0].x+w*.66,y,TK.faint);if(on){font(14,800);txt("✓",c[0].x+w,y,TK.ok,"right");}y+=phone?19:22;});
+  y=head(c[1],"Recommendation: promote one level",TK.sign);
+  font(phone?12:13.5,600);y=wrap("Evidence and a replayable ledger query attached. Promotions need named people; demotions never wait for one.",c[1].x,y,c[1].w,phone?16:18,TK["ink-2"],phone?3:2)+6;
+  var sw=(c[1].w-20)/2;
+  sig(c[1].x,y+10,sw,seg(.25,.42),"Head of Customer Finance, UK & Ireland","autonomy owner");
+  sig(c[1].x+sw+20,y+10,sw,seg(.42,.58),"Group Financial Controls Lead","risk approver");
+  if(t>.6){font(phone?12:13,800);wrap("Effective Mon 7 Sep 2026, 06:00 London · cap $2,500 → $5,000 · 10% before → 5% after",c[1].x,y+(phone?96:84),c[1].w,17,TK.sign,2);}
+}
+function sig(x,y,w,p,role,kind){
+  ctx.strokeStyle=TK["line-2"];ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y+30);ctx.lineTo(x+w,y+30);ctx.stroke();
+  if(p>0){ctx.save();ctx.strokeStyle=TK.sign;ctx.lineWidth=2;ctx.beginPath();var n=40;for(var i=0;i<=n*p;i++){var u=i/n,xx=x+6+u*(w*.7),yy=y+20-Math.sin(u*Math.PI*5)*7*(1-u*.4)-u*4;if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);}ctx.stroke();ctx.restore();}
+  font(phone?11:12,700);txt(fit(role,w),x,y+46,TK.ink);font(phone?10.5:11.5,600);txt(kind,x,y+61,TK.muted);
+}
+var FROST=[[.06,"29 Sep","Retailer moves a promotion 14 days; the calendar isn't updated"],[.12,"30 Sep","Uplift added to the old weeks, 41 SKUs, three DCs"],[.2,"14 Oct 14:06","Day-7 check: sales at 52% of forecast, ~$310k short-dated stock"],[.3,"14:07:21","Analyst logs a high-severity incident"],[.36,"14:07:22","Severe-incident trigger fires: Brazil uplift L3 → L2"],[.55,"By 21 Oct","Envelope rule: retailer reconfirms within 21 days of start"]];
+function nb5(b){var c=cols(b);
+  var y=head(c[0],"Frost log · Brazil uplift",TK.frost);
+  FROST.forEach(function(r){if(t<r[0])return;font(phone?11.5:12.5,800);txt(r[1],c[0].x,y,r[0]===.36?TK.down:TK.ink);font(phone?11.5:12.5,600);y=wrap(r[2],c[0].x+(phone?84:96),y,c[0].w-(phone?84:96),16,TK["ink-2"],2)+(phone?3:5);});
+  y=head(c[1],"One bed frozen, the others keep their level")+(phone?10:0);
+  var rows=[["EU · Add promotion uplift","L3",3,"kept on its own evidence"],["US · Add promotion uplift","L3",3,"kept on its own evidence"],["BR · Add promotion uplift",t>.36?"L2":"L3",t>.36?2:3,t>.36?"pulled back in < 1 s, no signature":"open bed"]];
+  rows.forEach(function(r){badge(r[1],c[1].x,y-14,lvC(r[2]),lvI(r[2]),12);font(phone?12.5:14,800);txt(fit(r[0],c[1].w-48),c[1].x+40,y,TK.ink);font(phone?11.5:12.5,600);txt(fit(r[3],c[1].w-48),c[1].x+40,y+17,r[0].indexOf("BR")===0&&t>.36?TK.down:TK.muted);y+=phone?40:44;});
+  if(!phone||b.h>380){font(12.5,600);wrap("Review by 21 Oct · Head of Demand Planning, Brazil. Climbs back only on fresh settled evidence.",c[1].x,y,c[1].w,17,TK.muted,2);}
+}
+function nb6(b){var c=cols(b);
+  var y=head(c[0],"New variety · consumer care agent",TK.canary);
+  var w=c[0].w;
+  y=kv(c[0].x,y,w,"Model","m-2026.07 → m-2026.11");
+  y=kv(c[0].x,y,w,"Changed","Mon 2 Nov 2026");
+  y=kv(c[0].x,y,w,"Rule","one level down, never below L1",TK.ink,phone?12:13);
+  y=kv(c[0].x,y,w,"Canary","5% · ≥ 14 days · ≥ 500 actions",TK.ink,phone?12:13);
+  kv(c[0].x,y,w,"Sampling during canary","× 3 (UK answers 2% → 6%)",TK.canary,phone?12:13);
+  y=head(c[1],"Test row: UK answers on the canary");
+  var gx=c[1].x,gw=c[1].w,gh=phone?80:96,gy=y+4,p=cl((t-.2)/.62);
+  ctx.strokeStyle=TK.line;ctx.lineWidth=1;ctx.strokeRect(gx+.5,gy+.5,gw-1,gh);
+  /* bar: actions toward 500 */
+  var acts=Math.round(612*p);var bw=(gw-2)*Math.min(1,acts/612);ctx.fillStyle=TK["canary-soft"];ctx.fillRect(gx+1,gy+1,bw,gh-1);
+  ctx.strokeStyle=TK.canary;ctx.setLineDash([4,3]);var tx=gx+(gw-2)*(500/612);ctx.beginPath();ctx.moveTo(tx,gy);ctx.lineTo(tx,gy+gh);ctx.stroke();ctx.setLineDash([]);
+  font(11.5,800);txt("500",tx-4,gy+14,TK.canary,"right");
+  /* upheld line */
+  ctx.strokeStyle=TK.l3;ctx.lineWidth=2.5;ctx.beginPath();for(var i=0;i<=40*p;i++){var u=i/40,xx=gx+u*(gw-2),yy=gy+gh*.3+Math.sin(u*9)*4+(1-u)*10;if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);}ctx.stroke();
+  font(phone?12.5:13.5,800);txt(acts+" actions · day "+Math.round(15*p)+" · 98.9% upheld",gx,gy+gh+20,TK.ink);
+  if(t>=.82){font(phone?12.5:13.5,800);txt("Bar for L4 met: L4 restored Tue 17 Nov",gx,gy+gh+40,TK.ok);}
+}
+function nb7(b){var c=cols(b);
+  var y=head(c[0],"Nolwen joins · listings",TK.nol);var w=c[0].w;
+  y=kv(c[0].x,y,w,"Brisemont US listings","L3",lvC(3));
+  y=kv(c[0].x,y,w,"Carried over to Nolwen","none",TK.nol);
+  y=kv(c[0].x,y,w,"Same agent, model, prompt","yes");
+  font(phone?12:13,600);wrap("Context doesn't transfer by default. A brand with its own claims, store and customers earns its own record.",c[0].x,y+2,w,17,TK["ink-2"],3);
+  y=head(c[1],"Shadow runs against an 85% bar");
+  var bw=c[1].w-110,runs=[["Run 1 · 3 weeks",.72,"640 proposals",.12],["Run 2 · 2 weeks",.89,"530 proposals",.45]];
+  runs.forEach(function(r){var p=seg(r[3],r[3]+.18);font(phone?12:13,700);txt(r[0],c[1].x,y,TK.muted);
+    var bx=c[1].x,by=y+6,bh=14;ctx.fillStyle=TK["surface-2"];rr(bx,by,bw,bh,4);ctx.fill();ctx.fillStyle=r[1]<.85?TK.down:TK.l3;rr(bx,by,bw*r[1]*p,bh,4);ctx.fill();
+    var tx=bx+bw*.85;ctx.strokeStyle=TK.ink;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tx,by-3);ctx.lineTo(tx,by+bh+3);ctx.stroke();
+    font(phone?14:15,800);txt(p>0?Math.round(r[1]*100*p)+"%":"",bx+bw+10,by+12,r[1]<.85?TK.down:TK.l3);y+=phone?40:44;});
+  font(phone?11.5:12.5,600);y=wrap(t<.45?"Run 1 fails: Nolwen's claims weren't in the library, and old \"eco refill\" wording is banned in the EU since 27 Sep.":"Nolwen's 212 approved claims loaded as a context parameter. Run 2 passes.",c[1].x,y,c[1].w,16,TK["ink-2"],2);
+  if(t>.66){font(phone?12:13.5,800);wrap("L1 from Mon 16 Nov · signed by Nolwen's Head of E-commerce",c[1].x,y+4,c[1].w,17,TK.nol,2);}
+}
+var DESK=[["Customer finance · UK","412","98%","1.8%","47 s",0],["Demand planning · EU","260","96%","3.1%","62 s",0],["Trade claims · Indonesia","380","99%","0.2%","4 s",1],["Consumer care · US","520","93%","2.6%","33 s",0]];
+function nb8(b){var c=cols(b);
+  var y=head(c[0],"Sampling floors, by plot")+(phone?10:0);
+  var fl=[[2,"10%","before it runs"],[3,"5%","after it runs"],[4,"2%","after, plus monthly"]];
+  fl.forEach(function(f){badge("L"+f[0],c[0].x,y-14,lvC(f[0]),lvI(f[0]),12);font(phone?16:18,600,FD);txt(f[1],c[0].x+42,y,TK.ink);font(phone?12:13,600);txt(f[2],c[0].x+96,y,TK.muted);y+=phone?26:30;});
+  font(phone?12:13,700);wrap("Never zero. Fewer than 90% of required samples reviewed in 14 days drops a class to L2.",c[0].x,y,c[0].w,17,TK["ink-2"],3);
+  y=head(c[1],"Oversight Desk · last 14 days");
+  var cx=phone?[0,.56,.7,.86,1]:[0,.46,.62,.78,1],w=c[1].w;
+  font(phone?10.5:11.5,800);(phone?["TEAM","DUE","DONE","EDIT","MED."]:["TEAM","DUE","DONE","EDITED","MEDIAN"]).forEach(function(h,i){txt(h,c[1].x+cx[i]*w,y,TK.faint,i===0?"left":"right");});y+=phone?18:20;
+  DESK.forEach(function(r,i){var on=t>.08+i*.08;if(!on)return;var flag=r[5]&&t>.45;
+    if(flag){ctx.fillStyle=TK["down-soft"];rr(c[1].x-6,y-15,w+12,phone?38:40,6);ctx.fill();}
+    font(phone?11:12.5,700);txt(fit(r[0],phone?w*.47:w*.4),c[1].x,y,TK.ink);font(phone?11.5:13,800);
+    for(var k=1;k<5;k++)txt(r[k],c[1].x+cx[k]*w,y,flag&&k>=3?TK.down:TK.ink,"right");
+    if(flag){font(phone?10.5:11.5,700);txt(fit("weak evidence · review redesigned to ask one question",w),c[1].x,y+17,TK.down);y+=phone?42:44;}else y+=phone?21:24;});
+}
+var OUT=[["47","trays across 8 agents and 7 contexts",null],["1,240 → 380","approvals waiting for a person each day",null],["3 s → 41 s","median review: people read again",null],["38 → 11 days","deduction backlog in the UK",null],["3","automatic demotions in 2026, each under a second",TK.down],["6","classes kept at L1 by policy",null]];
+function nb9(b){var c=cols(b);
+  var x0=b.x+20,y0=b.y+22,cw=phone?(b.w-40)/2:(b.w-40)/3,rh=phone?(b.h-40)/3:(b.h-44)/2;
+  OUT.forEach(function(o,i){var col=i%(phone?2:3),row=Math.floor(i/(phone?2:3)),x=x0+col*cw,y=y0+row*rh;var p=seg(.05+i*.08,.25+i*.08);
+    ctx.save();ctx.globalAlpha=p;font(phone?20:30,600,FD);txt(fit(o[0],cw-14),x,y+(phone?24:34),o[2]||TK["leaf-2"]);font(phone?11.5:13.5,700);wrap(o[1],x,y+(phone?44:58),cw-16,phone?15:18,TK["ink-2"],3);ctx.restore();});
+  font(phone?10.5:12,700);txt("All figures illustrative",b.x+b.w-16,b.y+b.h-12,TK.faint,"right");
+}
+function nbAgent(b,id){var A=AGI[id],c=cols(b),L=levelsAt(beat,t);
+  var y=head(c[0],A.name);var w=c[0].w;
+  y=kv(c[0].x,y,w,"Function",A.fn,TK.ink,phone?12:13);
+  y=kv(c[0].x,y,w,"Action classes",String(A.cls.length));
+  var tr=agentList(id).filter(function(g){return L[g.id]>=0;});
+  y=kv(c[0].x,y,w,"Trays now",String(tr.length));
+  font(phone?12:13,600);wrap("Owner: "+A.owner+". Click a tray for its envelope, window and ceiling.",c[0].x,y+2,w,17,TK["ink-2"],3);
+  y=head(c[1],"Classes, windows and ceilings");
+  A.cls.forEach(function(cc){font(phone?12:13,800);txt(fit(cc.sh,c[1].w*.6),c[1].x,y,TK.ink);font(phone?11.5:12.5,600);txt(fit("cap L"+cc.cap+(cc.win!=="n/a"?" · "+cc.win:""),c[1].w*.4),c[1].x+c[1].w,y,TK.muted,"right");y+=phone?21:24;});
+}
+
+/* ================= details panel ================= */
+var det=document.getElementById("det");
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function showDet(k,ref){
+  var h="";
+  if(k==="grant"){var g=GI[ref],L=levelsAt(beat,t),l=L[g.id];
+    h='<h4>Tray · '+esc(g.a.name)+'</h4><div class="dt">'+esc(g.c.nm)+'</div><dl>'+
+      '<dt>Context</dt><dd>'+esc(CTX[g.ctx].f)+'</dd>'+
+      '<dt>Level now</dt><dd>'+(l>=0?LV[l].n+" "+LV[l].nm+" · "+LV[l].z:"not yet joined")+'</dd>'+
+      '<dt>Ceiling</dt><dd>L'+g.c.cap+(g.c.cap===1?": a person always decides":"")+'</dd>'+
+      '<dt>Envelope</dt><dd>'+esc(g.c.env)+'</dd>'+
+      '<dt>Window</dt><dd>'+esc(g.c.win)+(g.c.bad?"; bad means "+esc(g.c.bad):"")+'</dd>'+
+      '<dt>Sampling</dt><dd>'+(l>=0?LV[l].s:"–")+'</dd>'+
+      '<dt>Owner</dt><dd>'+esc(g.a.owner)+'</dd></dl>';}
+  else if(k==="zone"){var z=LV[ref];h='<h4>Plot</h4><div class="dt">'+z.n+' · '+z.z+' · '+z.nm+'</div><p>'+z.d+'</p><p><b>Sampling floor:</b> '+z.s+'.</p>';}
+  else if(k==="agent"){var A=AGI[ref];h='<h4>At launch</h4><div class="dt">'+A.name+'</div><p>One grant for the whole agent: '+A.cls.length+' kinds of work across every market it serves, decided once. That is the anti-pattern called agent-level trust. From beat 2 it splits into trays.</p>';}
+  else if(k==="cell"){var m={held:["Held up","The verification window closed and nothing came back: no re-raise, re-bill or post-audit claim. It now counts toward promotion."],bad:["Reversed","The retailer re-raised the deduction. Bad news counts the day it arrives, whatever the window."],amb:["Ambiguous","The outcome is unclear, for example a partial re-bill. Reported separately and never counted as good."],pend:["Still in window","Executed, but the 90-day window hasn't closed. It can't count toward a promotion yet."]}[ref];
+    h='<h4>Ledger entry</h4><div class="dt">'+m[0]+'</div><p>'+m[1]+'</p>';}
+  det.innerHTML=h;
+}
+function hit(ev){
+  var rc=cv.getBoundingClientRect(),x=ev.clientX-rc.left,y=ev.clientY-rc.top,best=null;
+  for(var i=regs.length-1;i>=0;i--){var r=regs[i];if(x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h){if(!r.low){best=r;break;}if(!best)best=r;}}
+  if(!best){/* plot under the pointer */for(var l=0;l<6;l++){var z=zoneRect(l);if(x>=z.x&&x<=z.x+z.w&&y>=z.y&&y<=z.y+z.h){best={k:"zone",ref:l};break;}}}
+  return best;
+}
+cv.addEventListener("click",function(ev){var h=hit(ev);if(!h)return;sel={k:h.k,ref:h.ref};showDet(h.k,h.ref);pause();draw();});
+cv.addEventListener("mousemove",function(ev){cv.style.cursor=hit(ev)?"pointer":"default";});
+cv.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){go(beat+1);e.preventDefault();}if(e.key==="ArrowLeft"){go(beat-1);e.preventDefault();}if(e.key===" "){toggle();e.preventDefault();}});
+
+/* ================= controls ================= */
+var playBtn=document.getElementById("playBtn"),beatsEl=document.getElementById("beats"),capH=document.getElementById("capH"),capP=document.getElementById("capP");
+for(var i=1;i<=NB;i++){(function(i){var b=document.createElement("button");b.type="button";b.textContent=i;b.setAttribute("aria-label","Beat "+i+": "+BEATS[i].h);b.addEventListener("click",function(){pause();go(i);});beatsEl.appendChild(b);})(i);}
+var agBox=document.getElementById("agBtns"),ctxBox=document.getElementById("ctxBtns");
+function mkBtn(box,label,fn){var b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed","false");b.addEventListener("click",fn);box.appendChild(b);return b;}
+var agBtn={};agBtn["*"]=mkBtn(agBox,"Follow the story",function(){userAgent=null;syncBtns();draw();});
+AG.forEach(function(a){agBtn[a.id]=mkBtn(agBox,a.name.replace(" agent",""),function(){selectAgent(a.id);});});
+agBtn["*all"]=mkBtn(agBox,"All trays",function(){selectAgent("*all");});
+var cxBtn={};cxBtn["*"]=mkBtn(ctxBox,"All",function(){userCtx=null;syncBtns();draw();});
+CTXS.forEach(function(k){cxBtn[k]=mkBtn(ctxBox,k,function(){userCtx=userCtx===k?null:k;syncBtns();draw();det.innerHTML='<h4>Context</h4><div class="dt">'+CTX[k].f+'</div><p>'+CTX[k].d+'</p>';});});
+function selectAgent(id){userAgent=id;sel=null;pause();syncBtns();draw();}
+function syncBtns(){for(var k in agBtn)agBtn[k].setAttribute("aria-pressed",String((userAgent||"*")===k));for(var c in cxBtn)cxBtn[c].setAttribute("aria-pressed",String((userCtx||"*")===c));
+  [].forEach.call(beatsEl.children,function(b,i){b.setAttribute("aria-current",String(i+1===beat));});
+  capH.textContent=beat+" · "+BEATS[beat].h;capP.textContent=BEATS[beat].p;playBtn.textContent=playing?"Pause":"Play";}
+function go(b){beat=(b<1?NB:(b>NB?1:b));t=playing?0:1;hold=0;sel=null;syncBtns();draw();}
+function play(){if(playing)return;playing=true;if(beat===NB&&t>=1){beat=1;}if(t>=1)t=0;last=0;syncBtns();requestAnimationFrame(tick);}
+function pause(){playing=false;syncBtns();}
+function toggle(){playing?pause():play();}
+playBtn.addEventListener("click",function(){userPaused=playing;toggle();});
+document.getElementById("prevBtn").addEventListener("click",function(){pause();go(beat-1);});
+document.getElementById("nextBtn").addEventListener("click",function(){pause();go(beat+1);});
+var userPaused=false;
+function tick(ts){
+  if(!playing)return;
+  if(!last)last=ts;var dt=Math.min(.1,(ts-last)/1000);last=ts;
+  if(t<1){t=Math.min(1,t+dt/DUR[beat]);}
+  else{hold+=dt;if(hold>1.6){if(beat<NB){beat++;t=0;hold=0;sel=null;syncBtns();}else{pause();}}}
+  draw();requestAnimationFrame(tick);
+}
+
+/* ================= theme + resize ================= */
+var themeBtn=document.getElementById("themeBtn"),sysDark=window.matchMedia("(prefers-color-scheme: dark)");
+function curDark(){var a=root.getAttribute("data-theme");return a?a==="dark":sysDark.matches;}
+function labelTheme(){themeBtn.textContent=curDark()?"Light theme":"Dark theme";}
+themeBtn.addEventListener("click",function(){root.setAttribute("data-theme",curDark()?"light":"dark");});
+new MutationObserver(function(){labelTheme();readTok();draw();}).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+(sysDark.addEventListener?sysDark.addEventListener("change",function(){labelTheme();readTok();draw();}):sysDark.addListener(function(){labelTheme();readTok();draw();}));
+labelTheme();
+var rT=null;window.addEventListener("resize",function(){clearTimeout(rT);rT=setTimeout(resize,80);});
+if(window.ResizeObserver)new ResizeObserver(function(){clearTimeout(rT);rT=setTimeout(resize,60);}).observe(stage);
+syncBtns();resize();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){readTok();resize();});
+/* autoplay once in view, unless reduced motion */
+if(!reduce.matches&&"IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!userPaused&&!playing&&beat===1&&t>=1){t=0;play();io.disconnect();}});},{threshold:.35});
+  io.observe(stage);
+}
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy Automotive</title>
+<meta name="description" content="A motor group&#x27;s AI agents on Proven Autonomy: warranty claims, dealer parts, supplier quality, over-the-air release notes, recall preparation, connected-car support, homologation packs and IT, each holding an approval per market, drawn as a type-approval dossier. Releasing a software wave stays with people. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/industries/automotive/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy Automotive">
+<meta property="og:description" content="A motor group&#x27;s AI agents on Proven Autonomy: warranty claims, dealer parts, supplier quality, over-the-air release notes, recall preparation, connected-car support, homologation packs and IT, each holding an approval per market, drawn as a type-approval dossier. Releasing a software wave stays with people. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/industries/automotive/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/industries/automotive/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&family=Cousine:wght@400;700&display=swap">
+<style>
+/* Automotive edition of Proven Autonomy. Visual world: a type-approval (homologation) dossier.
+   Each agent is a tabbed folder; each action class in each market holds its own approval certificate (a stamp, L0 to L5);
+   the conditions of approval are the envelope, held by the gateway outside the agent; the approval authority's stamp and
+   two signatures are the Promotion Board; a red WITHDRAWN band is an automatic demotion in one market; a dashed canary ring
+   is a version change; Kilowend's column arrives blank. Studio gray and test-track yellow. */
+:root{
+  --bg:#E2E4E6; --paper:#ECEEF0; --surface:#FFFFFF; --surface-2:#E8EAEC; --line:#C7CBD0; --line-2:#959CA3;
+  --ink:#131518; --muted:#474E56; --faint:#5F666E;
+  --yel:#F5C400; --yel-soft:rgba(245,196,0,.24); --yel-ink:#7A5C00; --on-yel:#131100;
+  --red:#C3241C; --red-soft:rgba(195,36,28,.11); --on-red:#FFFFFF;
+  --green:#18774A; --green-soft:rgba(24,119,74,.12);
+  --kw:#0A7584; --kw-soft:rgba(10,117,132,.12); --on-kw:#FFFFFF;
+  --sheet:#FAFAF8; --band:#1A1D21; --band-ink:#F1F2F3;
+  --plate:#CDD2D7; --plate-2:#E4E7EA; --rivet:#8A9198;
+  --shadow:0 10px 26px rgba(18,22,28,.10);
+  --f-sans:"Titillium Web","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"Cousine",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101214; --paper:#15181B; --surface:#1B1F23; --surface-2:#23282E; --line:#2D333A; --line-2:#4A525B;
+    --ink:#ECEDEE; --muted:#AFB5BB; --faint:#8D949B;
+    --yel:#FFD21A; --yel-soft:rgba(255,210,26,.16); --yel-ink:#FFD21A; --on-yel:#131100;
+    --red:#F0493E; --red-soft:rgba(240,73,62,.15); --on-red:#FFFFFF;
+    --green:#3DBE74; --green-soft:rgba(61,190,116,.15);
+    --kw:#2DB8C9; --kw-soft:rgba(45,184,201,.15); --on-kw:#04161A;
+    --sheet:#1D2125; --band:#08090A; --band-ink:#F1F2F3;
+    --plate:#353C43; --plate-2:#272D33; --rivet:#5E666E;
+    --shadow:0 14px 32px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101214; --paper:#15181B; --surface:#1B1F23; --surface-2:#23282E; --line:#2D333A; --line-2:#4A525B;
+  --ink:#ECEDEE; --muted:#AFB5BB; --faint:#8D949B;
+  --yel:#FFD21A; --yel-soft:rgba(255,210,26,.16); --yel-ink:#FFD21A; --on-yel:#131100;
+  --red:#F0493E; --red-soft:rgba(240,73,62,.15); --on-red:#FFFFFF;
+  --green:#3DBE74; --green-soft:rgba(61,190,116,.15);
+  --kw:#2DB8C9; --kw-soft:rgba(45,184,201,.15); --on-kw:#04161A;
+  --sheet:#1D2125; --band:#08090A; --band-ink:#F1F2F3;
+  --plate:#353C43; --plate-2:#272D33; --rivet:#5E666E;
+  --shadow:0 14px 32px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:18.5px;line-height:1.58;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1400px;margin:0 auto;padding-left:max(18px, env(safe-area-inset-left,0px));padding-right:max(18px, env(safe-area-inset-right,0px));padding-block:0 36px}
+a{color:var(--ink);text-decoration-color:var(--yel);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:3px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible,canvas:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:3px}
+b,strong{font-weight:700}
+p{margin:0 0 .9em}
+sup{font-family:var(--f-mono);font-size:.6em;font-weight:700;color:var(--muted);margin-left:2px}
+.mono{font-family:var(--f-mono)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0 14px;border-bottom:1px solid var(--line-2)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;min-width:0}
+.brand i{display:inline-block;width:14px;height:28px;background:var(--yel);border:2px solid var(--ink);flex:none}
+.brand span{font-weight:400;color:var(--muted)}
+.top .r{display:flex;align-items:center;gap:14px;min-width:0}
+.fict{font-size:14px;color:var(--muted);text-align:right;line-height:1.35}
+.tbtn{font-family:var(--f-mono);font-size:13px;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:3px;padding:7px 11px;cursor:pointer;white-space:nowrap}
+
+/* hook */
+.hook{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);gap:52px;padding:56px 0 30px;align-items:start}
+.eyebrow{font-family:var(--f-mono);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.eyebrow:before{content:"";width:40px;height:4px;background:var(--yel);flex:none}
+h1{font-weight:700;font-size:clamp(36px,4.5vw,64px);line-height:1.13;letter-spacing:-.01em;margin:0 0 26px}
+h1 .y{background:linear-gradient(transparent 17%,var(--yel) 17%,var(--yel) 90%,transparent 90%);color:var(--on-yel);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lede{font-size:21px;line-height:1.6;max-width:64ch}
+.answer{border-left:6px solid var(--yel);padding:4px 0 4px 20px;margin:26px 0 18px;font-size:21px;max-width:64ch}
+.answer .tag{display:block;font-weight:700;font-size:26px;margin-top:6px}
+.credit{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+/* the riveted plate */
+.plate{position:relative;background:linear-gradient(160deg,var(--plate-2),var(--plate));border:1px solid var(--line-2);border-radius:10px;padding:26px 28px 20px;box-shadow:var(--shadow)}
+.plate:before,.plate:after{content:"";position:absolute;top:12px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--surface),var(--rivet) 70%);border:1px solid var(--line-2)}
+.plate:before{left:12px}.plate:after{right:12px}
+.plate .rv{position:absolute;bottom:12px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--surface),var(--rivet) 70%);border:1px solid var(--line-2)}
+.plate .rv.l{left:12px}.plate .rv.r{right:12px}
+.plate h3{font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px;text-align:center;color:var(--muted);font-weight:700}
+.prow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;align-items:baseline;border-top:1px solid var(--line-2);padding:12px 0}
+.prow .n{font-family:var(--f-mono);font-weight:700;font-size:34px;line-height:1.05;letter-spacing:-.02em}
+.prow .n small{font-size:18px}
+.prow .t{font-size:16px;line-height:1.38}
+.plate .src{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);text-align:center;border-top:1px solid var(--line-2);padding-top:10px}
+
+/* borrowed */
+.borrow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px;margin:10px 0 44px}
+.bx{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:24px 26px;min-width:0}
+.bx h3{margin:0 0 10px;font-size:22px;line-height:1.25}
+.bx p{font-size:17.5px}
+.bx.sae{background:transparent;border:2px dashed var(--line-2)}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
+.lv{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0}
+.lv .s{width:52px;height:52px}
+.lv b{font-size:15px;line-height:1.15}
+.lv span{font-size:13px;color:var(--muted);line-height:1.25}
+
+/* sections */
+.sec{padding:46px 0 10px;border-top:1px solid var(--line-2)}
+.sh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;margin-bottom:24px}
+.sh .no{font-family:var(--f-mono);font-weight:700;font-size:18px;background:var(--yel);color:var(--on-yel);border:2px solid var(--ink);padding:6px 9px;line-height:1}
+.sh .k{font-family:var(--f-mono);font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+h2{font-size:clamp(28px,3vw,40px);line-height:1.14;margin:4px 0 10px;font-weight:700;letter-spacing:-.005em}
+.intro{font-size:19px;max-width:80ch;color:var(--ink)}
+.intro.m{color:var(--muted)}
+
+/* workforce map */
+.lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tp{position:relative;background:linear-gradient(170deg,var(--plate-2),var(--surface) 60%);border:1px solid var(--line-2);border-radius:8px;padding:20px 20px 16px;min-width:0;display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.tp:hover{border-color:var(--ink)}
+.tp .bl{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.tp .bl b{color:var(--ink)}
+.tp h3{margin:0;font-size:21px;line-height:1.2}
+.tp .ow{font-size:14.5px;color:var(--muted);line-height:1.35}
+.tp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.tp li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;font-size:15px;line-height:1.3;align-items:baseline}
+.tp li .id{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.tp li .cap{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.mstrip{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line-2)}
+.mc{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line-2);border-radius:3px;padding:2px 6px;display:flex;gap:5px;align-items:center;background:var(--surface)}
+.mc b{font-weight:700}
+.mc.l3,.mc.l4{background:var(--yel);color:var(--on-yel);border-color:var(--ink)}
+.mc.l5{background:var(--band);color:#FFD21A;border-color:var(--ink)}
+.mc.kw{border-color:var(--kw);color:var(--kw)}
+.mapnote{font-size:15px;color:var(--muted);margin-top:14px}
+
+/* the dossier stage */
+.stagehead{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:12px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctrl button{font-family:var(--f-sans);font-size:15px;font-weight:600;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:3px;padding:6px 11px;cursor:pointer;line-height:1.2}
+.ctrl button .n{font-family:var(--f-mono);font-weight:400;font-size:12.5px;color:var(--muted);margin-right:4px}
+.ctrl button[aria-pressed="true"],.ctrl button.on{background:var(--yel);color:var(--on-yel);border-color:var(--ink)}
+.ctrl button[aria-pressed="true"] .n,.ctrl button.on .n{color:var(--on-yel)}
+.ctrl .play{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:84px}
+.note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--yel);padding:14px 20px;border-radius:4px;min-height:112px}
+.note .bn{font-family:var(--f-mono);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;padding-top:4px}
+.note h3{margin:0 0 4px;font-size:23px;line-height:1.2}
+.note p{margin:0;font-size:17.5px;line-height:1.5}
+.stage{position:relative;background:var(--paper);border:1px solid var(--line-2);border-radius:6px;padding:14px;margin-top:12px}
+#dz{display:block;margin:0 auto;touch-action:manipulation}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px;color:var(--muted);margin:12px 2px 0;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend svg{width:24px;height:24px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.chips .lab{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:6px;min-width:70px}
+.chips button{font-family:var(--f-sans);font-size:14.5px;background:transparent;color:var(--ink);border:1px solid var(--line-2);border-radius:20px;padding:3px 11px;cursor:pointer}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.insp{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:14px 20px;min-height:92px}
+.insp .k{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.insp h4{margin:2px 0 4px;font-size:19px}
+.insp p{margin:0;font-size:16.5px;line-height:1.5}
+.illu{font-size:14px;color:var(--muted);margin-top:8px}
+
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pn{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px 24px;min-width:0;display:flex;flex-direction:column}
+.pn .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.pn .mk{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line-2);padding:2px 7px;border-radius:3px;color:var(--muted)}
+.pn .fig{font-family:var(--f-mono);font-weight:700;font-size:30px;line-height:1.1;letter-spacing:-.02em}
+.pn h3{font-size:22px;line-height:1.22;margin:10px 0 8px}
+.pn p{font-size:17px;line-height:1.55}
+.pn .with{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font-size:16.5px;line-height:1.5}
+.pn .with b{display:inline-block;background:var(--yel);color:var(--on-yel);padding:0 6px;margin-right:6px;font-size:14px;border-radius:2px}
+
+/* register */
+.reg{width:100%;border-collapse:collapse;font-size:16px;background:var(--surface);border:1px solid var(--line)}
+.reg th{font-family:var(--f-mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:10px 10px;border-bottom:2px solid var(--ink);font-weight:700;background:var(--surface-2)}
+.reg td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.38}
+.reg tr.ag td{background:var(--paper);font-weight:700;font-size:15px;border-bottom:1px solid var(--line-2)}
+.reg tr.ag td span{font-family:var(--f-mono);font-weight:400;color:var(--muted);font-size:12.5px;margin-left:8px}
+.reg .c{font-family:var(--f-mono);font-size:13px;white-space:nowrap}
+.reg .ctx{font-family:var(--f-mono);font-size:13.5px;white-space:nowrap}
+.reg .ctx.kw{color:var(--kw);font-weight:700}
+.st{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;font-family:var(--f-mono);font-weight:700;font-size:14px;border:2px solid var(--ink);background:var(--surface)}
+.st.l0{border-style:dashed;border-color:var(--line-2);color:var(--muted)}
+.st.l1{background:var(--surface-2);border-color:var(--line-2)}
+.st.l3,.st.l4{background:var(--yel);color:var(--on-yel)}
+.st.l4{box-shadow:inset 0 0 0 3px var(--yel),inset 0 0 0 5px var(--ink)}
+.st.l5{background:var(--band);color:#FFD21A}
+.st.p{border-radius:4px;width:auto;padding:0 7px;font-size:11px;letter-spacing:.04em;background:var(--surface-2)}
+.reg .cap{font-family:var(--f-mono);font-size:13.5px;white-space:nowrap}
+.reg .win{font-family:var(--f-mono);font-size:13px;color:var(--muted);white-space:nowrap}
+
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.doc{background:var(--sheet);border:1px solid var(--line-2);border-radius:4px;min-width:0;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.doc .dh{background:var(--band);color:var(--band-ink);padding:14px 20px;border-radius:3px 3px 0 0}
+.doc .dh .ty{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--yel)}
+.doc .dh h3{margin:4px 0 2px;font-size:21px;line-height:1.22}
+.doc .dh .mv{font-family:var(--f-mono);font-size:14px;opacity:.85}
+.doc.wd .dh .ty{color:#FF8A80}
+.doc.kw .dh .ty{color:#7FE3EF}
+.doc ol{list-style:none;margin:0;padding:6px 20px 8px;counter-reset:s}
+.doc li{counter-increment:s;position:relative;padding:12px 0 12px 38px;border-bottom:1px dashed var(--line-2);font-size:16.5px;line-height:1.52}
+.doc li:last-child{border-bottom:0}
+.doc li:before{content:counter(s);position:absolute;left:0;top:12px;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);font-family:var(--f-mono);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.ev div{background:var(--surface-2);border-radius:3px;padding:7px 10px;font-size:14px;line-height:1.3;color:var(--muted)}
+.ev div b{display:block;font-family:var(--f-mono);font-size:20px;color:var(--ink)}
+.doc .sg{margin-top:auto;border-top:2px solid var(--ink);padding:12px 20px 16px;font-size:15.5px;line-height:1.45}
+.doc .sg .k{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:block}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pp{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--ink);border-radius:4px;padding:18px 22px;min-width:0}
+.pp .k{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.pp h3{margin:4px 0 8px;font-size:21px}
+.pp p{font-size:16.5px;line-height:1.52;margin:0}
+.pp.y{border-top-color:var(--yel)}
+
+/* edges */
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.ed{border-top:3px solid var(--ink);padding-top:12px;min-width:0}
+.ed .k{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ed h3{font-size:19px;line-height:1.25;margin:4px 0 6px}
+.ed p{font-size:16px;line-height:1.5;margin:0}
+.related{margin:40px 0 0;padding:16px 20px;border:1px dashed var(--line-2);border-radius:4px;font-size:17px}
+
+/* cta */
+.cta{margin-top:40px;background:var(--band);color:var(--band-ink);border-radius:6px;padding:38px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.cta .k{font-family:var(--f-mono);font-size:13px;color:var(--yel);text-transform:uppercase;letter-spacing:.07em}
+.cta h2{color:var(--band-ink);margin:8px 0 14px}
+.cta p{font-size:18px;color:#D3D7DB}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#FFD21A;color:#131100;font-weight:700;font-size:18px;padding:13px 22px;border-radius:3px;text-decoration:none;border:2px solid #FFD21A;margin:8px 0 10px}
+.btn:hover{background:transparent;color:#FFD21A}
+.cta .fine{font-size:14px;color:#A9AFB5}
+.cta .fine a{color:#F1F2F3}
+.wk{display:flex;flex-direction:column;gap:12px}
+.wk .k2{font-family:var(--f-mono);font-size:12.5px;color:#A9AFB5;text-transform:uppercase;letter-spacing:.06em}
+.wk div.w{border-left:4px solid #FFD21A;padding:4px 0 4px 16px}
+.wk div.w b{display:block;font-family:var(--f-mono);font-size:13px;color:#FFD21A;font-weight:700}
+.wk div.w span{display:block;font-weight:700;font-size:18px;color:#F1F2F3}
+.wk div.w p{font-size:16px;margin:2px 0 0;color:#C9CED3}
+
+/* sources & footer */
+.src ol{margin:0;padding-left:26px;columns:2;column-gap:40px;font-size:15px;line-height:1.5}
+.src li{break-inside:avoid;margin-bottom:8px;color:var(--muted)}
+.src li a{color:var(--ink)}
+footer{margin-top:40px;border-top:2px solid var(--ink);padding:18px 0 8px;font-size:15px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+footer b{color:var(--ink)}
+
+@media (max-width:1180px){
+  .lines{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .edges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stories{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  body{font-size:17.5px}
+  .hook{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:34px}
+  .borrow{grid-template-columns:minmax(0,1fr)}
+  .pains{grid-template-columns:minmax(0,1fr)}
+  .cta{grid-template-columns:minmax(0,1fr);padding:28px 22px;gap:26px}
+  .src ol{columns:1}
+  .top .fict{display:none} .fict-m{display:block!important}
+  .lede,.answer{font-size:19px}
+  .note{grid-template-columns:minmax(0,1fr);gap:4px}
+  .ladder{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
+  /* register as cards */
+  .reg,.reg tbody,.reg tr,.reg td{display:block;width:100%}
+  .reg thead{display:none}
+  .reg tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;padding:12px 12px;border-bottom:1px solid var(--line)}
+  .reg td{border:0;padding:0}
+  .reg tr.ag{display:block;padding:10px 12px;background:var(--paper)}
+  .reg tr.ag td{background:transparent}
+  .reg td.lvl{grid-row:1 / span 3;grid-column:1;align-self:center}
+  .reg td.cl{grid-column:2;grid-row:1}
+  .reg td.cx{grid-column:3;grid-row:1;text-align:right}
+  .reg td.en{grid-column:2 / span 2;grid-row:2;font-size:15px;color:var(--muted)}
+  .reg td.cp{grid-column:2;grid-row:3}
+  .reg td.wn{grid-column:3;grid-row:3;text-align:right}
+  .reg td.cd{display:none}
+}
+@media (max-width:620px){
+  .lines,.edges,.people{grid-template-columns:minmax(0,1fr)}
+  .prow .n{font-size:28px}
+  .prow .n small.wd{display:block;font-size:14px}
+  .stage{padding:8px}
+  .sh{grid-template-columns:minmax(0,1fr);gap:10px}
+  .sh .no{justify-self:start}
+  .top .brand span{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Proven Autonomy</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../../explore/">Explore</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<header class="top">
+  <div class="brand"><i aria-hidden="true"></i>Proven Autonomy <span>· Automotive groups</span></div>
+  <div class="r">
+    <div class="fict">Marovant Motor Group is a fictional composite.<br>Industry facts are sourced; company figures are illustrative.</div>
+    <button class="tbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+  </div>
+</header>
+
+<p class="fict-m" style="display:none;font-size:14px;color:var(--muted);margin:12px 0 0">Marovant Motor Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+<section class="hook" aria-labelledby="h1">
+  <div>
+    <div class="eyebrow">Vehicle makers · AI agents in the back office</div>
+    <h1 id="h1">8.1 million US cars recalled for software in 2025. <span class="y">Your AI agents got one approval, at launch, for every market.</span></h1>
+    <p class="lede">Software and electronics were the largest US recall category in 2025: 119 campaigns and about 8.1 million vehicles, out of more than 28 million recalled in all.<sup>1</sup> Carmakers now run AI agents next to that software. They check warranty claims, order dealer parts, draft 8D reports, recall letters and release notes, and answer drivers in the app. Most of them were approved once, at launch, for every task and every market.</p>
+    <div class="answer">Proven Autonomy approves them the way your homologation team approves a car: one certificate per action class and per market, earned from outcomes that have settled, inside conditions enforced outside the agent, and withdrawn in one market at once when the evidence turns.
+      <span class="tag">Proven per task. Scoped. Revocable.</span></div>
+    <div class="credit">An architecture concept by Muthukumar Subramanian · Agentic AI Architect</div>
+  </div>
+  <aside class="plate" aria-label="Industry context in four figures">
+    <span class="rv l"></span><span class="rv r"></span>
+    <h3>Industry context · 2024 to 2026</h3>
+    <div class="prow"><div class="n">28M+</div><div class="t">US vehicles covered by recalls in 2025, in about 670 campaigns. Half were repaired by February 2026.<sup>1</sup></div></div>
+    <div class="prow"><div class="n">8.1M</div><div class="t">vehicles in software and electronics recalls, the largest category.<sup>1</sup></div></div>
+    <div class="prow"><div class="n">5 <small class="wd">working days</small></div><div class="t">to file a US defect report once a safety defect is determined.<sup>2</sup></div></div>
+    <div class="prow"><div class="n">Jul 2024</div><div class="t">UN R155 and R156 apply to every new car sold in the EU: certified cyber security and software update management.<sup>3</sup></div></div>
+    <div class="src">Sources 1 to 3, listed at the end of the page</div>
+  </aside>
+</section>
+
+<div class="borrow">
+  <div class="bx">
+    <h3>Borrowed from homologation</h3>
+    <p>A car type approved for Europe still has to be approved or certified again for other markets. In the EU, approval comes before sale, and conformity-of-production checks go on after it.<sup>4</sup> The US has no type approval at all: makers self-certify against federal safety standards, and NHTSA tests and enforces after sale.<sup>5</sup> Nobody in the industry assumes that a pass in one market is a pass everywhere.</p>
+    <p style="margin:0">Proven Autonomy brings that habit to AI agents. Each action class holds its own certificate in each market, at one of six levels below a cap. The conditions of approval live in the gateway, where the agent can't widen them. Checks never stop after approval, and one market's certificate can be withdrawn without touching the others.</p>
+    <div class="ladder" aria-label="The six levels">
+      <div class="lv"><svg class="s" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="none" stroke="var(--line-2)" stroke-width="2" stroke-dasharray="4 3"/><text x="26" y="31" text-anchor="middle" font-family="Cousine,monospace" font-weight="700" font-size="15" fill="var(--muted)">L0</text></svg><b>Shadow</b><span>proposes silently</span></div>
+      <div class="lv"><svg class="s" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="2"/><text x="26" y="31" text-anchor="middle" font-family="Cousine,monospace" font-weight="700" font-size="15" fill="var(--ink)">L1</text></svg><b>Draft</b><span>a person approves each</span></div>
+      <div class="lv"><svg class="s" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><text x="26" y="31" text-anchor="middle" font-family="Cousine,monospace" font-weight="700" font-size="15" fill="var(--ink)">L2</text></svg><b>Supervised</b><span>flags and a sample wait</span></div>
+      <div class="lv"><svg class="s" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/><text x="26" y="31" text-anchor="middle" font-family="Cousine,monospace" font-weight="700" font-size="15" fill="var(--on-yel)">L3</text></svg><b>Monitored</b><span>acts, sampled after</span></div>
+      <div class="lv"><svg class="s" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/><circle cx="26" cy="26" r="18" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="26" y="31" text-anchor="middle" font-family="Cousine,monospace" font-weight="700" font-size="15" fill="var(--on-yel)">L4</text></svg><b>Exception-only</b><span>reports exceptions</span></div>
+      <div class="lv"><svg class="s" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="var(--band)" stroke="var(--ink)" stroke-width="2"/><text x="26" y="31" text-anchor="middle" font-family="Cousine,monospace" font-weight="700" font-size="15" fill="#FFD21A">L5</text></svg><b>Delegated</b><span>rare, never unsampled</span></div>
+    </div>
+  </div>
+  <div class="bx sae">
+    <h3>Same digits as SAE levels. A different question.</h3>
+    <p>SAE J3016 grades a driving-automation feature from Level 0, no driving automation, to Level 5, full driving automation.<sup>6</sup> Every carmaker knows that scale.</p>
+    <p style="margin:0">The L0 to L5 on this page grade something else: one back-office task in one market, such as approving a routine warranty claim in the EU. Each level is earned from settled outcomes, tied to the model and prompt version that earned it, and taken back automatically. A car can be Level 2 on the road while the agent that answers its owner's app questions is at L4 in Europe and L1 for a newly acquired business.</p>
+  </div>
+</div>
+
+<section class="sec" id="workforce" aria-labelledby="h-wf">
+  <div class="sh"><div class="no">01</div><div><div class="k">The agent workforce</div><h2 id="h-wf">Eight agents, <span data-n="classes">31</span> action classes, <span data-n="certs">114</span> certificates</h2>
+  <p class="intro">Marovant Motor Group is the group drawn on its Compile-Once page: nine plants in Mexico, the United States, Czechia, Spain, Hungary and Thailand, 2,700 dealers in 30 markets, its own vehicle software and over-the-air updates, a parts business, a captive finance arm and a battery joint venture. Kilowend, the charging-software company it bought in 2026, still runs on its own cloud stack. Each plate below is one agent, labeled with the business line that owns it, with the highest level it holds in each market. Click a plate to open its folder in the dossier.</p></div></div>
+  <div class="lines" id="plates"></div>
+  <p class="mapnote">Contexts: EU, UK, US, Mexico (MX), Thailand (TH), Brazil (BR), India (IN), the group cloud (GRP), the plants (PLT) and Kilowend (KW). India is one market among several. All Marovant levels and limits are illustrative.</p>
+</section>
+
+<section class="sec" id="dossier" aria-labelledby="h-dz">
+  <div class="sh"><div class="no">02</div><div><div class="k">The type-approval dossier · ten sheets</div><h2 id="h-dz">Every agent has a folder. Every task, in every market, has its own certificate.</h2>
+  <p class="intro">Each tab is an agent. Each stamp is a certificate: one action class in one market, at its level, under its cap. The certificate card shows the one in hand, with its conditions of approval. The test log is the Track Record Ledger, where outcomes settle after their verification windows. Press play, step through the sheets, or click a tab, a stamp, a market, a log line or a conformity check.</p></div></div>
+  <div class="stagehead">
+    <div class="ctrl" id="beats" role="group" aria-label="Animation controls">
+      <button class="play" id="play" type="button" aria-label="Play or pause the animation">Play</button>
+      <button id="prev" type="button" aria-label="Previous sheet">◀</button>
+      <button id="next" type="button" aria-label="Next sheet">▶</button>
+    </div>
+    <div class="note" aria-live="polite"><div class="bn" id="bn">Sheet 0 of 9</div><div><h3 id="bt">The dossier at a glance</h3><p id="bx"></p></div></div>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="dz" tabindex="0" role="img" aria-label="Marovant Motor Group's agent type-approval dossier: eight agent folders, a certificate table of action classes by market with level stamps, the certificate in hand with its conditions of approval, a test log of settled outcomes and the conformity checks of the Oversight Desk."></canvas>
+  </div>
+  <div class="legend" aria-label="Legend">
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--yel)" stroke="var(--ink)" stroke-width="1.6"/></svg>certificate at L3 or above</span>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/></svg>L2 and below: a person checks before it runs</span>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.4"/></svg>person only: no agent grant</span>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--red)" stroke-width="1.6"/><path d="M3 17 L21 7" stroke="var(--red)" stroke-width="4"/></svg>withdrawn at once</span>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="3 3"/></svg>canary after a version change</span>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--kw-soft)" stroke="var(--kw)" stroke-width="1.8"/></svg>Kilowend, the acquired business</span>
+  </div>
+  <div class="chips" id="agchips" role="group" aria-label="Open an agent's folder"><span class="lab">Agent</span></div>
+  <div class="chips" id="cxchips" role="group" aria-label="Highlight a market or context"><span class="lab">Context</span></div>
+  <div class="insp" id="insp" aria-live="polite"><div class="k">Inspector</div><h4>Pick anything</h4><p>Click a tab, a stamp, a market heading, a log line or a conformity check to see its level, cap, conditions, verification window, owner and evidence.</p></div>
+  <p class="illu">All Marovant figures in the dossier are illustrative.</p>
+</section>
+
+<section class="sec" id="pains" aria-labelledby="h-pn">
+  <div class="sh"><div class="no">03</div><div><div class="k">Industry context, 2024 to 2026</div><h2 id="h-pn">Where agents are being held back in automotive right now</h2>
+  <p class="intro">Ten pressures on vehicle-maker groups going into 2027, from the recall office to the dealer counter, the plant network and the legal team. Each one says which certificate, condition or cap answers it, or where a person must always decide.</p></div></div>
+  <div class="pains">
+    <article class="pn"><div class="hd"><span class="mk">US · recalls</span><span class="fig">5 days</span></div>
+      <h3>Recall volume and the five-day clock</h3>
+      <p>US recalls in 2025 covered more than 28 million vehicles, and only about half had been repaired by February 2026.<sup>1</sup> Once a maker determines a safety defect, it has five working days to file its report.<sup>2</sup> In November 2024 one carmaker agreed to a consent order with a civil penalty of up to $165 million for recalling too slowly and giving the regulator inaccurate or incomplete information.<sup>7</sup></p>
+      <p class="with"><b>With Proven Autonomy</b>The recall agent may assemble the affected-VIN list (capped at L2) and keep repair status current (L3). Drafting the defect report is capped at L1 by policy: a named person files, and the ledger shows exactly what the agent drafted.</p></article>
+    <article class="pn"><div class="hd"><span class="mk">Software recalls</span><span class="fig">119 campaigns</span></div>
+      <h3>Software is now the biggest recall category</h3>
+      <p>Software and electronics led US recalls in 2025, with 119 campaigns covering about 8.1 million vehicles.<sup>1</sup> Every over-the-air campaign now needs owner notes in every market and language, an approval pack, and a way to stop a wave that goes wrong.</p>
+      <p class="with"><b>With Proven Autonomy</b>The release agent drafts notes at L3 and may pause a wave past its failure limit at L3. Releasing a wave has no agent grant at any level. The software release board releases.</p></article>
+    <article class="pn"><div class="hd"><span class="mk">UNECE · EU</span><span class="fig">July 2024</span></div>
+      <h3>R155 and R156 tie software to type approval</h3>
+      <p>Since July 2024, UN Regulations 155 and 156 apply to every new vehicle sold in the EU, including types approved earlier. Makers need a certified cyber security management system and a software update management system, with records of which software each vehicle runs.<sup>3</sup></p>
+      <p class="with"><b>With Proven Autonomy</b>Version-aware trust: every certificate records the model, prompt and tool versions that earned it. A new model drops one level and runs a canary. The ledger gives auditors the same kind of record R156 asks for. It doesn't make the group compliant on its own.</p></article>
+    <article class="pn"><div class="hd"><span class="mk">EU AI Act</span><span class="fig">2 Aug 2026</span></div>
+      <h3>Drivers must know they're talking to an AI</h3>
+      <p>Article 50 of the AI Act has applied since 2 August 2026: people must be told when they're dealing with an AI system, unless it's obvious. The Digital Omnibus left that date alone, with fines up to €15 million or 3% of global turnover.<sup>8</sup> It moved high-risk duties for AI in regulated products, vehicles among them, to 2 August 2028.<sup>9</sup></p>
+      <p class="with"><b>With Proven Autonomy</b>Disclosure is a condition of approval on every connected-car support certificate, checked in the gateway. The ledger records which version answered and what it said.</p></article>
+    <article class="pn"><div class="hd"><span class="mk">EU · liability</span><span class="fig">9 Dec 2026</span></div>
+      <h3>Software, AI included, becomes a product</h3>
+      <p>The new Product Liability Directive covers software, including AI systems, as a product. It applies to products placed on the EU market from 9 December 2026, and a substantial update after that date can bring an older product into scope.<sup>10</sup></p>
+      <p class="with"><b>With Proven Autonomy</b>Liability stays with the group at every level. What changes is the evidence: who allowed which agent to do what, on what record, under which conditions, and what happened next.</p></article>
+    <article class="pn"><div class="hd"><span class="mk">Aftersales</span><span class="fig">$57.9B</span></div>
+      <h3>Warranty cost and claim leakage</h3>
+      <p>Passenger-car makers paid an estimated $57.9 billion in warranty claims in 2024.<sup>11</sup> That's about 2.2% of industry sales, and above 4% of revenue at some makers.<sup>12</sup> Duplicate claims, labor-time padding and unrecovered supplier costs all hide in that number.</p>
+      <p class="with"><b>With Proven Autonomy</b>Routine-claim approval earns its level market by market (L3 in the EU and US, L1 in Thailand and India). Rejecting a claim is capped at L1: a person decides every rejection.</p></article>
+    <article class="pn"><div class="hd"><span class="mk">Supply</span><span class="fig">4 Oct 2025</span></div>
+      <h3>Chips and single-source parts</h3>
+      <p>After the Dutch government took control of a chipmaker in late September 2025, China blocked exports from its plants there on 4 October. Europe's carmakers' association warned on 16 October that stocks would last only a few weeks and production stoppages were possible.<sup>13</sup></p>
+      <p class="with"><b>With Proven Autonomy</b>Allocating a scarce part across dealers is capped at L1: a person decides who gets it. When a shortage changes the order mix overnight, the drift trigger drops ordering certificates a level until the evidence catches up.</p></article>
+    <article class="pn"><div class="hd"><span class="mk">Dealers</span><span class="fig">~15,000 sites</span></div>
+      <h3>When the dealer systems go dark</h3>
+      <p>On 19 June 2024 a cyberattack shut down a dealer-management software provider used by about 15,000 dealership locations in North America. Dealers fell back to paper for sales, parts and financing for well over a week.<sup>14</sup></p>
+      <p class="with"><b>With Proven Autonomy</b>When a dealer feed goes stale, parts orders for that dealer fall outside the conditions and go to a person. The Oversight Desk freezes a whole context with one control; unfreezing goes through the normal promotion path.</p></article>
+    <article class="pn"><div class="hd"><span class="mk">UK · cyber</span><span class="fig">£1.5bn</span></div>
+      <h3>A plant shutdown with a government guarantee</h3>
+      <p>A cyberattack in late summer 2025 halted a UK carmaker's production for weeks. On 28 September the UK government announced a loan guarantee of up to £1.5 billion to support its supply chain, the first support of its kind after a cyberattack.<sup>15</sup></p>
+      <p class="with"><b>With Proven Autonomy</b>Changing a plant network firewall rule is capped at L1. An agent that keeps probing its limits is demoted and investigated: twenty blocked attempts in seven days is a trigger.</p></article>
+    <article class="pn"><div class="hd"><span class="mk">EU · data</span><span class="fig">12 Sep 2025</span></div>
+      <h3>Owners can ask for their car's data</h3>
+      <p>The EU Data Act has applied since 12 September 2025. Users of connected products, cars included, can access the data they generate and share it with a party they choose, and the Commission issued guidance on vehicle data that month.<sup>16</sup></p>
+      <p class="with"><b>With Proven Autonomy</b>The support agent checks identity and consent and drafts the reply, capped at L1. Legal decides disputed requests. Each market keeps its own certificate.</p></article>
+  </div>
+</section>
+
+<section class="sec" id="register" aria-labelledby="h-rg">
+  <div class="sh"><div class="no">04</div><div><div class="k">The autonomy map · 28 certificates</div><h2 id="h-rg">The certificate register: level, cap and conditions, market by market</h2>
+  <p class="intro">A selection from Marovant's register, at today's position. The level is what the certificate holds now; the cap is the highest it may ever reach, set by policy or law. Certificate numbers match the dossier above. All levels and limits are illustrative.</p></div></div>
+  <table class="reg" id="regt"><thead><tr><th>Level</th><th>Action class</th><th>Context</th><th>Conditions of approval (the envelope)</th><th>Cap</th><th>Window</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section class="sec" id="stories" aria-labelledby="h-st">
+  <div class="sh"><div class="no">05</div><div><div class="k">Three stories · illustrative evidence</div><h2 id="h-st">An extension, a withdrawal and a new market</h2>
+  <p class="intro">Written the way an approval file is: what the task is, the conditions, the evidence, the effect and who signed. The numbers are illustrative; the thresholds come from the architecture's defaults.</p></div></div>
+  <div class="stories">
+    <article class="doc">
+      <div class="dh"><div class="ty">Extension of approval · WAR-1 · EU</div><h3>Routine warranty claims in the EU move to Monitored</h3><div class="mv">L2 Supervised → L3 Monitored</div></div>
+      <ol>
+        <li><b>Task.</b> Approve a routine warranty claim under $1,500 that matches the labor-time guide. Verification window: 120 days. A bad outcome is a dealer-audit reversal, a refused supplier recovery or a duplicate claim found later.</li>
+        <li><b>Conditions at L2.</b> Up to $1,500 a claim, 400 an hour, warranty data read-only apart from the claim status, and reversible until the weekly payment run. Flagged claims and a 10% sample wait for a person.</li>
+        <li><b>Evidence.</b> With a 120-day window, the first claims only settle in month four, so the certificate sat at L2 for 191 days.
+          <div class="ev"><div><b>2,140</b>settled claims (needs 2,000)</div><div><b>99.6%</b>held up (needs 99.5%)</div><div><b>97.8%</b>approved unedited (needs 97%)</div><div><b>52 s</b>median review: people read them</div></div></li>
+        <li><b>Effect.</b> Weighted incidents 0.9 per 1,000, none high. The agent now approves inside its conditions at up to 900 an hour, any hour, with a 5% sample reviewed after payment. The UK stays at L2: its labor-time guide is different and its evidence is its own.</li>
+      </ol>
+      <div class="sg"><span class="k">Signed by</span>Head of Warranty, Europe (autonomy owner) and the Aftersales Risk Lead (risk approver)</div>
+    </article>
+    <article class="doc wd">
+      <div class="dh"><div class="ty">Withdrawal · automatic · PRT-2 · UK</div><h3>A supersession error pulls one market's certificate</h3><div class="mv">L3 Monitored → L2 Supervised</div></div>
+      <ol>
+        <li><b>Task.</b> Replace a superseded part number with its successor on a dealer order. Window: 45 days. A bad outcome is a wrong part returned, fitted and removed, or re-ordered.</li>
+        <li><b>Day 0 to day 21.</b> A catalog update chains a superseded headlamp unit to a successor built for right-hand traffic. In the EU and the US the chain is right. In the UK, cars need the left-hand-traffic unit.
+          <div class="ev"><div><b>41</b>wrong-part returns in the UK</div><div><b>2,870</b>UK swaps in 30 days</div><div><b>1.4%</b>bad (trigger: over 1%)</div><div><b>&lt; 1 s</b>to drop a level</div></div></li>
+        <li><b>Trigger.</b> More than 1% verified bad over 30 days. Bad news counts the day it arrives, so the certificate drops to L2 at once. No signature is needed; people must review it within 7 days.</li>
+        <li><b>The rest of the dossier.</b> The EU and the US keep L3 on their own evidence. A new condition sends every supersession chain that splits by steering side or lighting rules to a person, in every market.</li>
+      </ol>
+      <div class="sg"><span class="k">Signed by</span>Nobody, by design. Reviewed afterward by the Head of Parts Logistics, UK, and the AI Agent Manager</div>
+    </article>
+    <article class="doc kw">
+      <div class="dh"><div class="ty">New market application · Kilowend</div><h3>The acquired charging business starts at L1</h3><div class="mv">L1 Draft, while the EU answers at L4</div></div>
+      <ol>
+        <li><b>Week 1.</b> A forward deployed engineer (an engineer who works inside a business team rather than from a central queue; the title is still settling) sits with Kilowend's support team and defines classes from real tickets: answer a charging question, refund a failed session up to $25, restart a failed feed.</li>
+        <li><b>Conditions.</b> Kilowend's own knowledge base only. No access to Marovant vehicle data: there are no group contracts yet. Refunds only for sessions the charger log marks as failed.</li>
+        <li><b>Weeks 1 to 7.</b> The same agent, model and prompt answer app questions at L4 in the EU. Charging customers, roaming partners and systems are different, so answers start at L1, with a person approving each, and refunds run in shadow at L0.
+          <div class="ev"><div><b>1,180</b>settled answers (needs 1,000)</div><div><b>95.8%</b>approved unedited (needs 95%)</div><div><b>99.3%</b>held up (needs 99%)</div><div><b>380 / 500</b>refund shadow cases so far</div></div></li>
+        <li><b>The rule.</b> The board recommends L2 for answers. Refunds stay in shadow until 500 cases agree with people 85% of the time. The policy may shorten the minimum days for a context that resembles a proven one. It never shortens the evidence.</li>
+      </ol>
+      <div class="sg"><span class="k">Signed by</span>Kilowend's Head of Customer Operations (autonomy owner for the new context)</div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="people" aria-labelledby="h-pp">
+  <div class="sh"><div class="no">06</div><div><div class="k">The people side</div><h2 id="h-pp">Who signs, who reviews, who holds the conditions</h2></div></div>
+  <div class="people">
+    <div class="pp y"><div class="k">One per action class</div><h3>Autonomy owners</h3><p>Usually the person who already owns the process: the Head of Warranty in each region, the Head of Parts Logistics, the Head of Supplier Quality, the Head of Vehicle Software, the Head of Product Safety, the Head of Connected Services, the Head of Homologation and the Head of Group IT Operations. They set contexts, conditions and caps, sign promotions and review withdrawals.</p></div>
+    <div class="pp y"><div class="k">Weekly, and after every incident</div><h3>The Promotion Board</h3><p>The autonomy owner, plus a risk approver from L3 up: the Aftersales Risk Lead for warranty and parts, Product Safety for anything near a recall, the CISO who owns the R155 management system for software and IT. The Group COO joins as executive sponsor for L5. Promotions need signatures. Withdrawals never wait for one.</p></div>
+    <div class="pp"><div class="k">Existing body, new evidence</div><h3>The software release board</h3><p>It already approves every over-the-air campaign, and it stays the only body that releases one. Now each wave arrives with notes, an approval pack and a pause rule whose evidence sits in the ledger.</p></div>
+    <div class="pp"><div class="k">Oversight Desk reviewers</div><h3>The people who still read</h3><p>Warranty auditors, parts planners, supplier quality engineers, release managers, recall coordinators, support leads and homologation engineers decide at L0 and L1 and review samples above. Their edit rates and review times keep the evidence honest; they're never used to rank people.</p></div>
+    <div class="pp"><div class="k">A new title</div><h3>AI Agent Manager</h3><p>Looks after a group of agents the way a team lead looks after a crew: watches the Oversight Desk, makes sure samples get reviewed in every market, investigates every withdrawal and proposes new action classes. Some of these titles are new and still settling across the industry.</p></div>
+    <div class="pp"><div class="k">Runs the machinery</div><h3>AgentOps Engineer</h3><p>Runs the gateway that holds the conditions, the ledger pipeline and the outcome feeds from the warranty system, the parts ERP, the quality system, the OTA backend and Kilowend's stack, plus every canary and version rollout. At Kilowend a forward deployed engineer starts the work and hands over.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="edges" aria-labelledby="h-ed">
+  <div class="sh"><div class="no">07</div><div><div class="k">Edges, honestly</div><h2 id="h-ed">Where this gets hard at a carmaker</h2></div></div>
+  <div class="edges">
+    <div class="ed"><div class="k">E-1</div><h3>Warranty outcomes settle slowly</h3><p>Dealer audits and supplier recoveries take months. A 120-day window means a promotion takes most of a year, and some disputes outlast any window. Ambiguous outcomes stay in their own category and never count as good.</p></div>
+    <div class="ed"><div class="k">E-2</div><h3>Safety decisions stay with people</h3><p>Defect determinations, defect reports, software releases and type-approval submissions are capped at L0 or L1 whatever the record says. Liability stays with the group at every level.</p></div>
+    <div class="ed"><div class="k">E-3</div><h3>Model years move the case mix</h3><p>A new model year, a catalog update or a supersession wave can fire the drift trigger across many certificates at once. Plan these changes like canaries, and accept more reviews in launch months.</p></div>
+    <div class="ed"><div class="k">E-4</div><h3>Rare, severe and low in volume</h3><p>Recall letters and authority queries come a few dozen times a year. They'll never build L3 evidence, and that's the right answer. Caps keep them at L1 or L2.</p></div>
+    <div class="ed"><div class="k">E-5</div><h3>Dealers and Kilowend aren't plants</h3><p>Independent dealers own their data, and competition law limits what flows between them. Kilowend runs its own stack. Outcome feeds have to be built before any promotion there, and some will take quarters.</p></div>
+  </div>
+  <p class="related">Same company, the other architecture: how Compile-Once builds the capsules these agents call. <a href="https://muthu4all.github.io/compile-once-enterprise/industries/automotive/" target="_blank" rel="noopener">Marovant Motor Group on the Compile-Once Enterprise ↗</a></p>
+</section>
+
+<section class="cta" aria-labelledby="h-cta">
+  <div>
+    <div class="k">For COOs, CIOs, aftersales, quality, software and risk leaders at vehicle makers</div>
+    <h2 id="h-cta">Which of your agents should be at L3 by next year?</h2>
+    <p>Bring one agent you already run, a warranty-claim agent in one region for example. In eight weeks you can see what its own evidence says, class by class and market by market, and where a person must keep deciding.</p>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn ↗</a>
+    <p class="fine">An illustrative pilot outline, not a quote or a promise of results. <a href="https://muthu4all.github.io/proven-autonomy/architecture/" target="_blank" rel="noopener">Read the architecture</a></p>
+  </div>
+  <div class="wk">
+    <div class="k2">A first eight weeks · illustrative</div>
+    <div class="w"><b>Weeks 1–2</b><span>One agent, one market, three to five action classes</span><p>Name an owner for each class, set the caps, write the conditions of approval and enforce them in the gateway, outside the agent.</p></div>
+    <div class="w"><b>Weeks 3–6</b><span>Run at L0 and L1 with a ledger</span><p>Every proposal, decision and outcome goes to an append-only log with a verification window per class: 14 days for an evidence request, 120 for a claim approval. Set the sampling floor.</p></div>
+    <div class="w"><b>Weeks 7–8</b><span>The first Promotion Board</span><p>Measure approval time, edit and rejection rates, settled outcomes and blocked attempts, then decide which class, if any, has earned L2.</p></div>
+  </div>
+</section>
+
+<section class="sec src" id="sources" aria-labelledby="h-src" style="margin-top:40px">
+  <div class="sh"><div class="no">08</div><div><div class="k">Sources · checked December 2026</div><h2 id="h-src">Behind every figure, rule and date</h2><p class="intro m">Industry facts only. Marovant Motor Group, Kilowend and all of their figures are illustrative.</p></div></div>
+  <ol>
+    <li>Digital Dealer, "Recalls were up in 2025, but so were completed repairs" (Recall Masters State of Recalls report): <a href="https://digitaldealer.com/news/recalls-were-up-in-2025-but-so-were-completed-repairs-state-of-recalls-report/170858/" target="_blank" rel="noopener">digitaldealer.com</a> · CarPro, "Recalls hit 28 million vehicles in 2025": <a href="https://www.carpro.com/blog/recalls-hit-28-million-vehicles-in-2025" target="_blank" rel="noopener">carpro.com</a></li>
+    <li>eCFR, 49 CFR 573.6, Defect and noncompliance information report and the five-working-day deadline: <a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-573/section-573.6" target="_blank" rel="noopener">ecfr.gov</a></li>
+    <li>UK Vehicle Certification Agency, "Cyber Security and Software Updating" (UN R155 and R156): <a href="https://www.vehicle-certification-agency.gov.uk/connected-and-automated-vehicles/cyber-security-and-software-updating/" target="_blank" rel="noopener">vehicle-certification-agency.gov.uk</a> · INCIBE-CERT, "New 2024 cybersecurity regulations for vehicles": <a href="https://www.incibe.es/en/incibe-cert/blog/new-2024-cybersecurity-regulations-vehicles" target="_blank" rel="noopener">incibe.es</a></li>
+    <li>EUR-Lex, Regulation (EU) 2018/858 on the approval and market surveillance of motor vehicles (including conformity of production): <a href="https://eur-lex.europa.eu/eli/reg/2018/858/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li>Federal Register, NHTSA, "Notice Regarding the Applicability of NHTSA FMVSS Test Procedures to Certifying Manufacturers" (21 Dec 2020), on the self-certification system: <a href="https://www.govinfo.gov/content/pkg/FR-2020-12-21/html/2020-28107.htm" target="_blank" rel="noopener">govinfo.gov</a></li>
+    <li>SAE International, J3016_202104, "Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles": <a href="https://www.sae.org/standards/content/j3016_202104/" target="_blank" rel="noopener">sae.org</a></li>
+    <li>NHTSA press release, consent order with a $165 million civil penalty over a rearview camera recall (14 Nov 2024): <a href="https://www.nhtsa.gov/press-releases/ford-consent-order-165-million-civil-penalty" target="_blank" rel="noopener">nhtsa.gov</a></li>
+    <li>Goodwin, "Not Delayed, Not Deferred: EU AI Act Transparency Obligations Are Now in Force" (Aug 2026): <a href="https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force" target="_blank" rel="noopener">goodwinlaw.com</a> · CMSWire, "Is your contact center ready for Europe's chatbot disclosure rules?": <a href="https://www.cmswire.com/customer-experience/is-your-contact-center-ready-for-europes-chatbot-disclosure-rules/" target="_blank" rel="noopener">cmswire.com</a></li>
+    <li>CMS, "EU AI Act developments: key political agreement on the Digital Omnibus on AI" (13 May 2026): <a href="https://cms.law/en/esp/legal-updates/eu-ai-act-developments-key-political-agreement-on-the-digital-omnibus-on-ai-implementation-timeline-and-transparency-consultation" target="_blank" rel="noopener">cms.law</a></li>
+    <li>European Commission, "Liability for defective products" (Directive (EU) 2024/2853): <a href="https://single-market-economy.ec.europa.eu/single-market/goods/free-movement-sectors/liability-defective-products_en" target="_blank" rel="noopener">single-market-economy.ec.europa.eu</a> · Gibson Dunn, "EU Product Liability Directive: Responding to Software, AI and Complex Supply Chains" (2026): <a href="https://gibsondunn.com/eu-product-liability-directive-responding-to-software-ai-and-complex-supply-chains" target="_blank" rel="noopener">gibsondunn.com</a></li>
+    <li>Warranty Week, Worldwide Auto Warranty Report (30 Oct 2025): <a href="https://www.warrantyweek.com/archive/ww20251030.html" target="_blank" rel="noopener">warrantyweek.com</a></li>
+    <li>McKinsey, "When warranty costs rival R&amp;D spend: Remaking vehicle quality with AI": <a href="https://www.mckinsey.com/industries/automotive-and-assembly/our-insights/when-warranty-costs-rival-r-and-d-spend-remaking-vehicle-quality-with-ai" target="_blank" rel="noopener">mckinsey.com</a></li>
+    <li>ACEA, "ACEA calls for quick resolution to critical chip supply shortage" (16 Oct 2025): <a href="https://www.acea.auto/press-release/acea-calls-for-quick-resolution-to-critical-chip-supply-shortage/" target="_blank" rel="noopener">acea.auto</a> · Euronews, "European carmakers warn of supply shocks as Nexperia halts chip exports to China" (31 Oct 2025): <a href="https://www.euronews.com/2025/10/31/european-carmakers-warn-of-supply-shocks-as-nexperia-halts-chip-exports-to-china" target="_blank" rel="noopener">euronews.com</a></li>
+    <li>CBS News, explainer on the June 2024 cyberattack on dealer-management software: <a href="https://www.cbsnews.com/news/cdk-cyber-attack-outage-auto-dealerships-cbs-news-explains/" target="_blank" rel="noopener">cbsnews.com</a> · TechTarget, "The CDK Global outage: Explaining how it happened": <a href="https://www.techtarget.com/whatis/feature/The-CDK-Global-outage-Explaining-how-it-happened" target="_blank" rel="noopener">techtarget.com</a></li>
+    <li>GOV.UK, government backs a UK carmaker with a £1.5 billion loan guarantee (28 Sep 2025): <a href="https://www.gov.uk/government/news/government-backs-jaguar-land-rover-with-15-billion-loan-guarantee" target="_blank" rel="noopener">gov.uk</a> · Computing, "Government issues £1.5bn loan guarantee after cyberattack halts production": <a href="https://www.computing.co.uk/news/2025/security/government-issues-1-5bn-loan-guarantee-to-jlr-after-cyberattack-halts-production" target="_blank" rel="noopener">computing.co.uk</a></li>
+    <li>European Commission, "Data Act": <a href="https://digital-strategy.ec.europa.eu/en/policies/data-act" target="_blank" rel="noopener">digital-strategy.ec.europa.eu</a> · EUR-Lex, Commission guidance on vehicle data under the Data Act (C/2025/5026): <a href="https://eur-lex.europa.eu/eli/C/2025/5026/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+  </ol>
+</section>
+
+<footer>
+  <div><b>Proven Autonomy</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Marovant Motor Group and Kilowend are fictional composites. Industry facts are sourced; company figures are illustrative. Figures marked illustrative are examples, not measurements.</div>
+  <div>Proven Autonomy is an architecture concept, not a product or a standard. Type-approval and SAE J3016 terms are referenced for context only.</div>
+</footer>
+</div>
+
+<script>
+(()=>{
+"use strict";
+/* ---------- data ---------- */
+const LVN=['Shadow','Draft','Supervised','Monitored','Exception-only','Delegated'];
+const FLOOR=['every case decided by a person','100% approved before it runs','10% before it runs, plus every flag','5% reviewed after it runs','2% after it runs, plus a monthly review','0.5% after it runs, never zero'];
+const CX={EU:['EU','European Union markets'],UK:['UK','United Kingdom'],US:['US','United States'],MX:['MX','Mexico'],TH:['TH','Thailand'],BR:['BR','Brazil'],IN:['IN','India'],KW:['KW','Kilowend · acquired'],GRP:['GRP','Group cloud'],PLT:['PLT','The nine plants']};
+const CXD={EU:'Marovant’s EU markets, from Germany and France to Poland and the Nordics, plus plants in Czechia, Spain and Hungary. Most certificates started here.',UK:'Right-hand-drive market with its own labor-time guide and parts variants. Earns its own levels.',US:'The largest market. Self-certification, NHTSA recall rules and the five-day defect-report clock.',MX:'Two plants and a dealer market. Parts and supplier quality certificates run here.',TH:'Two plants and a growing dealer market; Thai and English release notes. Most certificates are still at L1 or L2.',BR:'Dealer market with its own warranty terms and homologation file.',IN:'One market among several: its own homologation checklist and warranty terms. Certificates are at L1 or L2.',KW:'Kilowend, the charging-software company bought in 2026: 180,000 drivers, roaming in 12 countries, its own cloud stack and no group data contracts yet. Every certificate here starts at L0 or L1.',GRP:'The group’s shared cloud services and dealer-system integrations.',PLT:'The plant networks across nine plants. Operational technology: changes are capped.'};
+const AG=[
+{id:'WAR',no:'01',name:'Warranty claim checks',tab:'Warranty',line:'Parts and service',owner:'Head of Warranty, per region',ver:'model v4 · prompt 17',ctx:['EU','UK','US','BR','TH','IN'],cls:[
+ {id:'WAR-1',s:['Approve a routine claim','under $1,500'],t:'Approve a routine warranty claim under $1,500 that matches the labor-time guide',cap:4,win:120,bad:'a dealer-audit reversal, a refused supplier recovery or a duplicate claim found later',env:[['Value','up to $1,500 a claim'],['Rule','labor time within the guide'],['Rate','900 an hour at L3; 400 at L2'],['Data','warranty.v9 read; claim status write'],['Reversible','until the weekly payment run']],lv:{EU:3,UK:2,US:3,BR:2,TH:1,IN:1}},
+ {id:'WAR-2',s:['Ask a dealer for','missing evidence'],t:'Ask the dealer for missing evidence (photos, a diagnostic log) before a claim is decided',cap:5,win:14,bad:'a dealer complaint or a request that wasn’t needed',env:[['Channel','dealer-portal message only'],['Rate','600 an hour'],['Data','claim record; no customer contact'],['Reversible','message can be withdrawn']],lv:{EU:4,UK:3,US:4,BR:3,TH:2,IN:2}},
+ {id:'WAR-3',s:['Reject a claim outside','warranty terms'],t:'Reject a claim that falls outside the warranty terms',cap:1,win:90,bad:'a dealer appeal that is upheld',env:[['Cap','L1 by policy: a person decides every rejection'],['Agent role','drafts the reason and cites the clause'],['Data','warranty terms by market']],lv:{EU:1,UK:1,US:1,BR:1,TH:1,IN:1}},
+ {id:'WAR-4',s:['Flag a part for','supplier cost recovery'],t:'Flag a failed part for cost recovery from the supplier',cap:3,win:180,bad:'the supplier disputes the charge-back and wins',env:[['Value','recovery cases up to $25,000'],['Data','warranty.v9 and supplier.v5 read'],['Action','opens a recovery case; a buyer sends it']],lv:{EU:2,UK:1,US:2}}]},
+{id:'PRT',no:'02',name:'Dealer parts orders',tab:'Parts',line:'Parts and service',owner:'Head of Parts Logistics',ver:'model v4 · prompt 9',ctx:['EU','UK','US','MX','BR','TH'],cls:[
+ {id:'PRT-1',s:['Replenish dealer stock','inside its stock plan'],t:'Replenish a dealer’s stock order inside its agreed stock plan',cap:4,win:30,bad:'the dealer returns the stock or the order breaks the plan',env:[['Value','up to $8,000 an order'],['Rule','inside the dealer’s agreed stock plan'],['Hours','any time'],['Reversible','cancelable before picking']],lv:{EU:3,UK:3,US:3,MX:3,BR:2,TH:2}},
+ {id:'PRT-2',s:['Swap a superseded part','for its successor'],t:'Replace a superseded part number with its successor on a dealer order',cap:3,win:45,bad:'a wrong part returned, fitted and removed, or re-ordered',env:[['Rule','one-to-one supersession chains only'],['Value','up to $2,000 a line'],['Data','parts.v6 catalog read'],['New','chains that split by steering side or lighting rules go to a person']],lv:{EU:3,UK:2,US:3,MX:2,BR:1,TH:1}},
+ {id:'PRT-3',s:['Expedite a car-off-road','order by air, under $600'],t:'Expedite a vehicle-off-road parts order by air freight, under $600',cap:3,win:30,bad:'air freight that wasn’t needed, or a part that arrived late anyway',env:[['Value','up to $600 freight'],['Rule','only when the customer’s car is off the road'],['Rate','40 a day per market']],lv:{EU:2,UK:2,US:2,MX:1,TH:1}},
+ {id:'PRT-4',s:['Allocate a scarce part','across dealers'],t:'Allocate a constrained part across dealers',cap:1,win:30,bad:'an allocation challenged by a dealer or a region',env:[['Cap','L1 by policy: a person decides who gets scarce parts'],['Agent role','proposes the split with stock and demand']],lv:{EU:1,UK:1,US:1,MX:1,BR:1,TH:1}}]},
+{id:'SQ',no:'03',name:'Supplier quality (8D)',tab:'Supplier 8D',line:'Quality and product safety',owner:'Head of Supplier Quality',ver:'model v4 · prompt 6',ctx:['EU','MX','TH'],sub:{EU:'EU plants',MX:'MX plants',TH:'TH plants'},cls:[
+ {id:'SQ-1',s:['Draft D1 to D4','of an 8D report'],t:'Draft disciplines D1 to D4 of an 8D report (team, problem, containment, root cause) from the problem record',cap:3,win:30,bad:'the quality engineer rewrites the root cause, or the supplier rejects the draft',env:[['Output','draft only, inside the quality system'],['Data','problem record; supplier.v5 read'],['Rule','no root-cause claim without test evidence attached']],lv:{EU:2,MX:2,TH:1}},
+ {id:'SQ-2',s:['Open a supplier','quality notification'],t:'Open a supplier quality notification with a containment request',cap:2,win:60,bad:'a notification withdrawn as unfounded',env:[['Rule','containment request only; no charge-back'],['Rate','10 a day per plant'],['Hours','staffed hours']],lv:{EU:2,MX:1,TH:1}},
+ {id:'SQ-3',s:['Close an 8D after','the fix is verified'],t:'Close an 8D once the corrective action is verified',cap:1,win:180,bad:'the problem recurs within six months',env:[['Cap','L1 by policy: a supplier quality engineer signs every closure']],lv:{EU:1,MX:1,TH:1}}]},
+{id:'OTA',no:'04',name:'OTA release notes',tab:'OTA notes',line:'Software and OTA',owner:'Head of Vehicle Software',ver:'model v4 · prompt 21',ctx:['EU','UK','US','TH'],cls:[
+ {id:'OTA-1',s:['Draft owner release','notes per market'],t:'Draft owner-facing release notes for an over-the-air update, per market and language',cap:4,win:30,bad:'an owner complaint, a correction, or a note that doesn’t match the release scope',env:[['Output','notes for the approved release scope only'],['Language','approved glossary per market'],['Rule','no safety claims; those go to Product Safety']],lv:{EU:3,UK:3,US:3,TH:2}},
+ {id:'OTA-2',s:['Assemble the release','approval pack'],t:'Assemble the release approval pack: eligibility, software IDs and test evidence',cap:2,win:30,bad:'the release board finds a missing or wrong record',env:[['Output','eligibility, software IDs, test evidence'],['Data','software.v3 and campaigns.v2 read'],['Rule','the release board approves every wave']],lv:{EU:2,UK:2,US:2,TH:1}},
+ {id:'OTA-3',s:['Pause a rollout wave','past its failure limit'],t:'Pause a rollout wave when install failures pass the wave’s limit',cap:4,win:7,bad:'a pause that wasn’t needed and delayed a fix',env:[['Rule','pause only; never resume or release'],['Trigger','install failures above the wave limit'],['Hours','any time']],lv:{EU:3,UK:3,US:3,TH:3}},
+ {id:'OTA-4',s:['Release a wave','to vehicles'],t:'Release an over-the-air wave to vehicles',cap:0,person:1,win:0,bad:'',env:[['Cap','no agent grant at any level'],['Who','the software release board releases each wave']],lv:{EU:'P',UK:'P',US:'P',TH:'P'}}]},
+{id:'RCL',no:'05',name:'Recall notice preparation',mid:'Recall notices',tab:'Recalls',line:'Quality and product safety',owner:'Head of Product Safety',ver:'model v4 · prompt 4',ctx:['US','EU','UK'],cls:[
+ {id:'RCL-1',s:['Assemble the affected','VIN list for review'],t:'Assemble the affected-VIN list from build records, for review',cap:2,win:90,bad:'a VIN missed or wrongly included',env:[['Data','vehicle.v7 and production.v8 read'],['Output','a list with evidence per VIN'],['Rule','the Product Safety Committee sets the scope']],lv:{US:2,EU:2,UK:2}},
+ {id:'RCL-2',s:['Draft owner','notification letters'],t:'Draft owner notification letters from the approved recall scope',cap:2,win:60,bad:'a letter corrected after review or after mailing',env:[['Output','drafts from the approved scope'],['Rule','a recall coordinator approves every letter']],lv:{US:1,EU:1,UK:1}},
+ {id:'RCL-3',s:['Draft the defect report','(Part 573 in the US)'],t:'Draft the defect report for the authority (Part 573 in the US)',cap:1,win:90,bad:'an amendment needed after filing',env:[['Cap','L1 by policy: a named person files'],['Clock','US: five working days after a defect determination']],lv:{US:1,EU:1,UK:1}},
+ {id:'RCL-4',s:['Update recall status','after a confirmed repair'],t:'Update the recall-status lookup after a repair is confirmed',cap:4,win:30,bad:'a status that’s wrong when an owner or dealer checks it',env:[['Rule','only after the repair order is closed'],['Data','warranty.v9 repair orders read'],['Rate','5,000 an hour']],lv:{US:3,EU:3,UK:3}}]},
+{id:'CCS',no:'06',name:'Connected-car support',tab:'Car support',line:'Software and OTA',owner:'Head of Connected Services',ver:'model v5 · prompt 12',ctx:['EU','UK','US','TH','KW'],cls:[
+ {id:'CCS-1',s:['Answer an app or','charging question'],t:'Answer an app, feature or charging question from the approved knowledge base',cap:5,win:7,bad:'a repeat contact on the same issue, a complaint, or a wrong answer found in review',env:[['Data','knowledge base only; no vehicle commands'],['Disclosure','tells the person it is an AI agent'],['Rate','3,000 an hour'],['Hours','any time']],lv:{EU:4,UK:4,US:4,TH:3,KW:1}},
+ {id:'CCS-2',s:['Re-pair the app','with a vehicle'],t:'Re-pair the owner’s app with the vehicle (remote-service link reset)',cap:4,win:14,bad:'pairing fails again or the owner disputes it',env:[['Rule','only after the owner passes identity checks'],['Action','reset the link; no remote unlock or start'],['Rate','200 an hour']],lv:{EU:3,UK:3,US:3,TH:2}},
+ {id:'CCS-3',s:['Credit up to $40 on a','subscription or session'],t:'Credit up to $40 on a connected-services subscription or a failed charging session',cap:3,win:60,bad:'a chargeback, a repeat claim or a reversed credit',env:[['Value','up to $40, one per customer a month'],['Data','customer.v4 and charging.v1 read'],['Reversible','until the billing run']],lv:{EU:2,UK:2,US:2,TH:1,KW:0}},
+ {id:'CCS-4',s:['Act on a vehicle-data','access request'],t:'Act on a vehicle-data access request under the EU Data Act',cap:1,win:60,bad:'data shared with the wrong party, or refused wrongly',env:[['Cap','L1 by policy: Legal decides disputed requests'],['Agent role','checks identity and consent, drafts the reply']],lv:{EU:1,UK:1}}]},
+{id:'HOM',no:'07',name:'Homologation packs',tab:'Homologation',line:'Engineering and homologation',owner:'Head of Homologation',ver:'model v4 · prompt 8',ctx:['EU','UK','IN','BR','TH'],cls:[
+ {id:'HOM-1',s:['Index test reports','for an application'],t:'Index test reports and cross-references for a type-approval application',cap:4,win:60,bad:'a technical service returns the index with errors',env:[['Data','compliance.v5 read'],['Output','index and cross-references only']],lv:{EU:3,UK:3,IN:2,BR:2,TH:2}},
+ {id:'HOM-2',s:['Check a pack against','the market checklist'],t:'Check a technical documentation pack against the market’s checklist',cap:3,win:60,bad:'an authority query on an item the check passed',env:[['Output','a gap list for the homologation engineer'],['Rule','checklist version recorded']],lv:{EU:2,UK:2,IN:1,BR:1,TH:1}},
+ {id:'HOM-3',s:['Draft answers to a','technical service query'],t:'Draft answers to a technical service’s queries',cap:2,win:60,bad:'an answer withdrawn or corrected',env:[['Output','drafts; an engineer sends'],['Rule','no new test claims']],lv:{EU:1,UK:1,IN:1}},
+ {id:'HOM-4',s:['Submit an application','to an authority'],t:'Submit a type-approval application to an approval authority',cap:0,person:1,win:0,bad:'',env:[['Cap','no agent grant at any level'],['Who','the homologation engineer of record submits']],lv:{EU:'P',UK:'P',IN:'P',BR:'P',TH:'P'}}]},
+{id:'ITO',no:'08',name:'IT operations',tab:'IT ops',line:'Group IT',owner:'Head of Group IT Operations',ver:'model v4 · prompt 15',ctx:['GRP','PLT','KW'],cls:[
+ {id:'ITO-1',s:['Restart a failed','dealer-system feed'],t:'Restart a failed dealer-system integration feed',cap:5,win:1,winTxt:'24 hours',bad:'the feed fails again or data is duplicated',env:[['Rule','restart only; no configuration change'],['Rate','30 an hour'],['Hours','any time']],lv:{GRP:4,PLT:3,KW:1}},
+ {id:'ITO-2',s:['Scale a cloud service','inside its budget'],t:'Scale a cloud service inside its monthly budget',cap:4,win:7,bad:'a cost overrun or an outage after scaling',env:[['Value','within the service’s monthly budget'],['Rule','every change logged to the change record']],lv:{GRP:3,KW:0}},
+ {id:'ITO-3',s:['Patch a non-production','system'],t:'Patch a non-production system',cap:3,win:14,bad:'a rollback needed',env:[['Scope','test and staging only'],['Hours','change windows only']],lv:{GRP:2,PLT:1}},
+ {id:'ITO-4',s:['Change a plant network','firewall rule'],t:'Change a plant network firewall rule',cap:1,win:30,bad:'a rule that causes an outage or opens access',env:[['Cap','L1 by policy: plant OT security approves every change'],['Agent role','drafts the change with an impact analysis']],lv:{PLT:1}}]}
+];
+const CL={};AG.forEach((a,ai)=>a.cls.forEach(c=>{c.ag=ai;CL[c.id]=c;}));
+const winTxt=c=>c.person?'—':(c.winTxt||(c.win+' days'));
+/* counts */
+let nCls=0,nCert=0,nP=0,nKW=0,nL3=0;
+AG.forEach(a=>a.cls.forEach(c=>{nCls++;for(const k in c.lv){const v=c.lv[k];if(v==='P')nP++;else{nCert++;if(k==='KW')nKW++;if(v>=3)nL3++;}}}));
+document.querySelectorAll('[data-n="classes"]').forEach(e=>e.textContent=nCls);
+document.querySelectorAll('[data-n="certs"]').forEach(e=>e.textContent=nCert);
+
+/* ---------- workforce plates ---------- */
+const plates=document.getElementById('plates');
+AG.forEach((a,ai)=>{
+  const b=document.createElement('button');b.type='button';b.className='tp';
+  b.setAttribute('aria-label','Open the '+a.name+' folder in the dossier');
+  let h='<div class="bl"><b>AG-'+a.no+'</b><span>'+a.line+'</span></div><h3>'+a.name+'</h3><div class="ow">Owner: '+a.owner+'</div><ul>';
+  a.cls.forEach(c=>{h+='<li><span class="id">'+c.id+'</span><span>'+c.s.join(' ')+'</span><span class="cap">'+(c.person?'person only':'cap L'+c.cap)+'</span></li>';});
+  h+='</ul><div class="mstrip">';
+  a.ctx.forEach(k=>{let m=-1;a.cls.forEach(c=>{const v=c.lv[k];if(typeof v==='number'&&v>m)m=v;});
+    h+='<span class="mc'+(m>=3?' l'+m:'')+(k==='KW'?' kw':'')+'"><b>'+k+'</b>'+(m>=0?'L'+m:'—')+'</span>';});
+  h+='</div>';b.innerHTML=h;b.addEventListener('click',()=>{openAgent(ai);document.getElementById('dossier').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+  plates.appendChild(b);
+});
+
+/* ---------- register table ---------- */
+const REG=[
+['WAR-1','EU','Up to $1,500 a claim; labor time within the guide; 900 an hour; reversible until the payment run'],
+['WAR-1','UK','Up to $1,500; UK labor-time guide; flagged claims and a 10% sample checked before payment'],
+['WAR-1','TH','Up to $800 a claim; a person approves every one'],
+['WAR-2','US','Dealer-portal messages only; no customer contact; 600 an hour'],
+['WAR-3','ALL','Drafts the reason and the clause; a person decides every rejection'],
+['PRT-1','MX','Up to $8,000 an order; inside the dealer’s stock plan; cancelable before picking'],
+['PRT-2','EU','One-to-one supersession chains only; up to $2,000 a line'],
+['PRT-2','UK','Split chains go to a person; flagged lines and a 10% sample checked before release'],
+['PRT-4','ALL','Proposes the split; a person decides who gets scarce parts'],
+['SQ-1','EU','Draft only; no root-cause claim without test evidence attached'],
+['SQ-3','ALL','A supplier quality engineer signs every closure'],
+['OTA-1','US','Approved release scope and glossary only; no safety claims'],
+['OTA-1','TH','Thai and English notes; flagged notes and a 10% sample checked before publishing'],
+['OTA-3','ALL','Pause only, never resume or release; any hour'],
+['OTA-4','ALL','No agent grant at any level; the software release board releases'],
+['RCL-1','US','Build records read-only; the Product Safety Committee sets the scope'],
+['RCL-3','US','Draft only; a named person files within five working days'],
+['RCL-4','EU','Only after a closed repair order; 5,000 an hour'],
+['CCS-1','EU','Knowledge base only; says it is an AI agent; no vehicle commands'],
+['CCS-1','KW','Kilowend’s knowledge base only; a person approves every answer'],
+['CCS-3','KW','Refunds up to $25 in shadow; only sessions the charger log marks failed'],
+['CCS-4','EU','Checks identity and consent; Legal decides disputed requests'],
+['HOM-1','UK','Index and cross-references only; compliance data read-only'],
+['HOM-2','IN','Gap list for the engineer; checklist version recorded'],
+['HOM-4','ALL','No agent grant; the homologation engineer of record submits'],
+['ITO-1','GRP','Restart only, no configuration change; 30 an hour'],
+['ITO-1','KW','Kilowend’s own cloud; a person approves each restart'],
+['ITO-4','PLT','Drafts the change with an impact analysis; plant OT security approves']];
+const tb=document.querySelector('#regt tbody');let lastAg=-1;
+REG.forEach(([id,cx,env])=>{
+  const c=CL[id],a=AG[c.ag];
+  if(c.ag!==lastAg){lastAg=c.ag;const tr=document.createElement('tr');tr.className='ag';tr.innerHTML='<td colspan="6">AG-'+a.no+' · '+a.name+'<span>owner: '+a.owner+'</span></td>';tb.appendChild(tr);}
+  const v=cx==='ALL'?c.lv[a.ctx[0]]:c.lv[cx];
+  const st=v==='P'?'<span class="st p">PERSON</span>':'<span class="st l'+v+'" title="L'+v+' '+LVN[v]+'">L'+v+'</span>';
+  const cxl=cx==='ALL'?'all':cx;
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td class="lvl">'+st+'</td><td class="cl"><span class="c">'+id+'</span> '+c.s.join(' ')+'</td><td class="cx"><span class="ctx'+(cx==='KW'?' kw':'')+'">'+cxl+'</span></td><td class="en">'+env+'</td><td class="cp"><span class="cap">'+(c.person?'person only':'cap L'+c.cap)+'</span></td><td class="wn"><span class="win">'+winTxt(c)+'</span></td>';
+  tb.appendChild(tr);
+});
+
+/* ---------- beats ---------- */
+const BEAT=[
+ {k:'Overview',ag:0,f:['WAR-1','EU'],h:'The dossier at a glance',p:'Each tab is one agent. Each stamp is one certificate: an action class in one market, at its own level and under its own cap. Warranty claim checks are open. Routine claims are at L3 in the EU and the US, L2 in the UK and Brazil, and L1 in Thailand and India, each on its own evidence.'},
+ {k:'Today',ag:0,f:null,h:'One approval at launch, for every market',p:'Most agent programs start with one decision. Either every action waits for a person, and 1,940 approvals a day get a median of 3 seconds each, or the agent’s service account can do far more than its job. Neither says how far it may act alone, or in which market.'},
+ {k:'Certificates',ag:0,f:['WAR-1','EU'],h:'A certificate per action class, per market',p:'The launch stamp breaks into certificates. Each action class gets a level in each market, a cap set by policy or law, a verification window, and conditions of approval: value limits, rates, hours, data scope and reversibility. The gateway holds those conditions. The agent can’t widen them.'},
+ {k:'Test log',ag:0,f:['WAR-1','EU'],h:'The test log fills, and outcomes settle later',p:'Every proposal, decision and action goes into the append-only Track Record Ledger. A claim approval counts as held up only after its 120-day window closes with no dealer-audit reversal, refused recovery or duplicate. Bad news counts the day it arrives.'},
+ {k:'Promotion',ag:0,f:['WAR-1','EU'],h:'Routine claims in the EU move up to L3',p:'After 2,140 settled claims, 99.6% held up and 97.8% approved unedited, the board recommends L3 for the EU. The Head of Warranty, Europe, and the Aftersales Risk Lead sign. The UK stays at L2: its labor-time guide is different and its evidence is its own.'},
+ {k:'Withdrawal',ag:1,f:['PRT-2','UK'],h:'A supersession error withdraws one market',p:'A catalog update chains a superseded headlamp to a successor built for right-hand traffic. 41 of 2,870 UK swaps come back as the wrong part: 1.4% in 30 days, over the 1% trigger. The UK certificate drops to L2 within a second, with no signature. The EU and the US keep L3.'},
+ {k:'New version',ag:5,f:['CCS-1','EU'],h:'A new model reopens the file',p:'Connected-car support moves from model v4 to v5. The EU answer certificate drops from L4 to L3 and runs a canary: 5% of traffic, at least 14 days and 500 answers, with three times the sampling. On day 16 the canary meets the L4 criteria, and L4 comes back on its own.'},
+ {k:'New market',ag:5,f:['CCS-1','KW'],h:'Kilowend arrives with no approvals',p:'Kilowend, the charging-software company bought in 2026, brings 180,000 drivers and its own cloud stack. The same agent answers app questions at L4 in the EU. Kilowend’s charging questions start at L1 and session refunds at L0. Trust doesn’t transfer.'},
+ {k:'Oversight',ag:3,f:['OTA-1','TH'],h:'Conformity checks: are people still reading?',p:'Sampling never reaches zero. The Oversight Desk watches review times and edit rates. Release-note reviewers in Thailand approved for three weeks at a median of 4 seconds with 0.2% edits, so those approvals count as weak evidence and any promotion waits. The review now asks one question.'},
+ {k:'Outcome',ag:-1,f:null,h:'Twelve months on, across the group',p:'Illustrative: fewer approvals, read more carefully. Every certificate rests on its own evidence. Three withdrawals happened automatically and were reviewed within a week, and Kilowend climbs on its own record. Some cells never move: people release software, file defect reports and submit type approvals.'}];
+
+/* ---------- canvas ---------- */
+const cv=document.getElementById('dz'),g=cv.getContext('2d');
+const TF='"Titillium Web","Segoe UI",system-ui,sans-serif',MF='Cousine,ui-monospace,Consolas,monospace';
+const C={};
+function readTokens(){const cs=getComputedStyle(document.documentElement);['bg','paper','surface','surface-2','line','line-2','ink','muted','faint','yel','yel-soft','on-yel','red','red-soft','on-red','green','green-soft','kw','kw-soft','on-kw','sheet','band','band-ink'].forEach(k=>C[k]=cs.getPropertyValue('--'+k).trim()||'#888');}
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let W=1400,H=880,ph=false,scale=1,L=null;
+let beat=0,prog=1,playing=false,stopAtEnd=false,last=0,explore=null,ctxHi=null,hits=[],hover=null;
+const DUR=8200;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const F=(w,s,m)=>(w||400)+' '+s+'px '+(m?MF:TF);
+function T(s,x,y,o){o=o||{};g.font=o.f||F(400,15);g.fillStyle=o.c||C.ink;g.textAlign=o.a||'left';g.textBaseline=o.b||'alphabetic';g.fillText(s,x,y);}
+function wrap(s,w,font){g.font=font;const ws=String(s).split(' ');const out=[];let cur='';for(const x of ws){const t=cur?cur+' '+x:x;if(g.measureText(t).width>w&&cur){out.push(cur);cur=x;}else cur=t;}if(cur)out.push(cur);return out;}
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function box(x,y,w,h,r,fill,stroke,lw){rr(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||1;g.stroke();}}
+function line(x1,y1,x2,y2,c,w,d){g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.strokeStyle=c;g.lineWidth=w||1;g.setLineDash(d||[]);g.stroke();g.setLineDash([]);}
+function hit(x,y,w,h,kind,data){hits.push({x,y,w,h,kind,data});}
+
+function layout(){
+  const cw=cv.parentElement.clientWidth-(parseFloat(getComputedStyle(cv.parentElement).paddingLeft)*2||0);
+  ph=cw<1000;
+  if(!ph){W=1400;H=880;scale=cw/W;}
+  else{W=Math.round(Math.max(330,Math.min(cw,620)));scale=1;}
+  if(!ph){L={tabs:{x:0,y:0,w:1400,h:62},sheet:{x:0,y:62,w:900,h:548},card:{x:916,y:62,w:484,h:548},log:{x:0,y:626,w:900,h:254},desk:{x:916,y:626,w:484,h:254}};}
+  else{const tabs={x:0,y:0,w:W,h:112};const sheet={x:0,y:120,w:W,h:56+40+4*108+70};const card={x:0,y:sheet.y+sheet.h+12,w:W,h:500};const log={x:0,y:card.y+card.h+12,w:W,h:404};const desk={x:0,y:log.y+log.h+12,w:W,h:250};L={tabs,sheet,card,log,desk};H=desk.y+desk.h+2;}
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.style.width=Math.round(W*scale)+'px';cv.style.height=Math.round(H*scale)+'px';
+  cv.width=Math.round(W*scale*dpr);cv.height=Math.round(H*scale*dpr);
+  g.setTransform(scale*dpr,0,0,scale*dpr,0,0);
+}
+
+/* state helpers */
+function cur(){if(explore)return{b:0,t:1,ag:explore.ag,f:explore.f,ex:true};const B=BEAT[beat];return{b:beat,t:prog,ag:B.ag,f:B.f,ex:false};}
+function lvAt(c,k,S){
+  let v=c.lv[k];if(v===undefined)return null;if(S.ex)return v;const b=S.b,t=S.t;
+  if(c.id==='WAR-1'&&k==='EU'){if(b>=1&&b<4)v=2;if(b===4)v=t<.6?2:3;}
+  if(c.id==='PRT-2'&&k==='UK'){if(b>=1&&b<5)v=3;if(b===5)v=t<.5?3:2;}
+  if(c.id==='CCS-1'&&k==='EU'&&b===6){v=(t<.3||t>=.86)?4:3;}
+  if(k==='KW'){if(b>=1&&b<7)return null;if(b===7&&t<.36)return 'new';}
+  return v;
+}
+function ctxList(a,S){return a.ctx.filter(k=>!(k==='KW'&&!S.ex&&S.b>=1&&S.b<7));}
+
+/* stamp */
+function stamp(x,y,r,v,o){
+  o=o||{};g.save();g.translate(x,y);if(o.rot)g.rotate(o.rot);if(o.s)g.scale(o.s,o.s);g.globalAlpha=o.a==null?1:o.a;
+  if(v===null){line(-8,0,8,0,C['line-2'],2);g.restore();return;}
+  if(v==='new'){g.beginPath();g.arc(0,0,r,0,7);g.fillStyle=C['kw-soft'];g.fill();g.setLineDash([5,4]);g.strokeStyle=C.kw;g.lineWidth=2;g.stroke();g.setLineDash([]);T('NEW',0,r*.22,{f:F(700,Math.max(11,r*.36),1),c:C.kw,a:'center'});g.restore();return;}
+  if(v==='P'){const w=r*2.1,h=r*1.3;box(-w/2,-h/2,w,h,3,C['surface-2'],C.ink,1.6);g.save();rr(-w/2,-h/2,w,h,3);g.clip();for(let i=-w;i<w;i+=9)line(i,h/2,i+h,-h/2,C.line,1);g.restore();T('PERSON',0,r*.2,{f:F(700,Math.max(10,r*.38),1),c:C.ink,a:'center'});g.restore();return;}
+  const kw=o.kw;let fill=C.surface,ring=C.ink,txt=C.ink,dash=null;
+  if(v===0){fill=kw?C['kw-soft']:'transparent';ring=kw?C.kw:C['line-2'];txt=kw?C.kw:C.muted;dash=[5,4];}
+  else if(v===1){fill=kw?C['kw-soft']:C['surface-2'];ring=kw?C.kw:C['line-2'];txt=kw?C.kw:C.ink;}
+  else if(v===2){fill=C.surface;}
+  else if(v===3||v===4){fill=C.yel;txt=C['on-yel'];}
+  else if(v===5){fill=C.band;txt='#FFD21A';}
+  g.beginPath();g.arc(0,0,r,0,7);g.fillStyle=fill;g.fill();if(dash)g.setLineDash(dash);g.strokeStyle=ring;g.lineWidth=r>40?3:2;g.stroke();g.setLineDash([]);
+  if(v===4||v===5){g.beginPath();g.arc(0,0,r*.8,0,7);g.strokeStyle=v===5?'#FFD21A':C.ink;g.lineWidth=1.4;g.stroke();}
+  T('L'+v,0,r*.24,{f:F(700,Math.round(r*.66),1),c:txt,a:'center'});
+  if(o.halo){g.beginPath();g.arc(0,0,r+6,0,7);g.strokeStyle=o.halo;g.lineWidth=3;g.stroke();}
+  if(o.canary){g.beginPath();g.arc(0,0,r+7,0,7);g.setLineDash([6,5]);g.lineDashOffset=-(performance.now()/40)%11;g.strokeStyle=C.ink;g.lineWidth=2.2;g.stroke();g.setLineDash([]);g.lineDashOffset=0;}
+  if(o.wd){g.beginPath();g.arc(0,0,r,0,7);g.strokeStyle=C.red;g.lineWidth=r>40?3:2.5;g.globalAlpha*=1;g.stroke();g.save();g.translate(0,r*.62);g.rotate(-.12);const bw=Math.max(r*2.5,78),bh=Math.max(16,r*.46);g.globalAlpha*=o.wd;box(-bw/2,-bh/2,bw,bh,2,C.red,null);T('WITHDRAWN',0,bh*.3,{f:F(700,Math.max(10.5,bh*.62),1),c:C['on-red'],a:'center'});g.restore();}
+  g.restore();
+}
+function sigPath(x,y,w,seed,p,col){
+  let s=seed;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280;};
+  const pts=[];const n=42;for(let i=0;i<=n;i++){const u=i/n;pts.push([x+u*w,y+Math.sin(u*14+seed)*6*(1-u*.4)+(rnd()-.5)*5]);}
+  const m=Math.floor(pts.length*p);if(m<2)return;g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<m;i++)g.lineTo(pts[i][0],pts[i][1]);g.strokeStyle=col;g.lineWidth=2;g.lineJoin='round';g.stroke();
+}
+
+/* tabs */
+function drawTabs(S){
+  const R=L.tabs;const n=AG.length;
+  if(!ph){const tw=(R.w-6)/n;
+    AG.forEach((a,i)=>{const sel=i===S.ag;const x=R.x+i*tw+2,y=sel?R.y+2:R.y+8,h=sel?R.h-2:R.h-8;
+      g.beginPath();g.moveTo(x,y+h);g.lineTo(x,y+8);g.quadraticCurveTo(x,y,x+8,y);g.lineTo(x+tw-12,y);g.quadraticCurveTo(x+tw-4,y,x+tw-4,y+8);g.lineTo(x+tw-4,y+h);g.closePath();
+      g.fillStyle=sel?C.yel:C.surface;g.fill();g.strokeStyle=sel?C.ink:C['line-2'];g.lineWidth=sel?2:1;g.stroke();
+      T('AG-'+a.no,x+12,y+19,{f:F(700,12,1),c:sel?C['on-yel']:C.muted});
+      g.font=F(sel?700:600,14.5);const nm=g.measureText(a.name).width<=tw-20?a.name:(a.mid||a.tab);T(nm,x+11,y+42,{f:F(sel?700:600,14.5),c:sel?C['on-yel']:C.ink});
+      hit(x,y,tw-4,h,'agent',i);});
+  }else{const cols=4,tw=(R.w-(cols-1)*6)/cols,th=50;
+    AG.forEach((a,i)=>{const sel=i===S.ag;const x=R.x+(i%cols)*(tw+6),y=R.y+Math.floor(i/cols)*(th+8);
+      box(x,y,tw,th,5,sel?C.yel:C.surface,sel?C.ink:C['line-2'],sel?2:1);
+      T('AG-'+a.no,x+8,y+17,{f:F(700,11.5,1),c:sel?C['on-yel']:C.muted});
+      let fs=13.5;g.font=F(700,fs);while(g.measureText(a.tab).width>tw-12&&fs>10.5){fs-=.5;g.font=F(700,fs);}T(a.tab,x+7,y+38,{f:F(sel?700:600,fs),c:sel?C['on-yel']:C.ink});
+      hit(x,y,tw,th,'agent',i);});
+  }
+}
+
+/* sheet */
+function drawSheet(S){
+  const R=L.sheet;box(R.x,R.y,R.w,R.h,4,C.sheet,C['line-2'],1.2);
+  const bandH=ph?56:52;g.save();rr(R.x,R.y,R.w,bandH,4);g.clip();g.fillStyle=C.band;g.fillRect(R.x,R.y,R.w,bandH);g.restore();
+  if(S.ag<0){drawOutcome(S,R,bandH);return;}
+  const a=AG[S.ag];
+  T('TYPE-APPROVAL DOSSIER · AG-'+a.no,R.x+20,R.y+(ph?22:22),{f:F(700,12.5,1),c:C.yel});
+  if(!ph){T(a.name,R.x+20,R.y+44,{f:F(700,21),c:C['band-ink']});T('Owner: '+a.owner,R.x+R.w-20,R.y+22,{f:F(400,12.5,1),c:C['band-ink'],a:'right'});T('versions: '+(S.b===6&&S.t<.3&&!S.ex?'model v4 · prompt 12':a.ver),R.x+R.w-20,R.y+42,{f:F(400,12.5,1),c:C['band-ink'],a:'right'});}
+  else{T(a.name,R.x+20,R.y+44,{f:F(700,18),c:C['band-ink']});}
+  const cxs=ctxList(a,S);const n=cxs.length;
+  const top=R.y+bandH;const sigH=ph?66:74;
+  let labelW,colX0,colW;
+  if(!ph){labelW=290;colX0=R.x+300;colW=Math.min(118,(R.w-300-20)/n);}else{labelW=0;colX0=R.x+12;colW=(R.w-24)/n;}
+  // header row
+  const hy=top+(ph?26:30);
+  if(!ph)T('ACTION CLASS',R.x+20,hy+4,{f:F(700,12,1),c:C.muted});
+  cxs.forEach((k,i)=>{const cx=colX0+colW*(i+.5);let al=1;if(k==='KW'&&!S.ex&&S.b===7)al=ease(seg(S.t,0,.25));g.globalAlpha=al;
+    const sel=ctxHi===k;if(sel)box(colX0+colW*i+3,top+6,colW-6,R.h-bandH-sigH-10,4,C['yel-soft'],null);
+    T(k,cx,hy,{f:F(700,ph?14:17,1),c:k==='KW'?C.kw:C.ink,a:'center'});
+    const sub=(a.sub&&a.sub[k])||({EU:'Europe',UK:'Britain',US:'United States',MX:'Mexico',TH:'Thailand',BR:'Brazil',IN:'India',KW:'acquired',GRP:'group cloud',PLT:'plants'})[k];
+    if(!ph||colW>70)T(sub,cx,hy+(ph?14:17),{f:F(400,ph?11:12.5),c:C.muted,a:'center'});
+    g.globalAlpha=1;hit(colX0+colW*i,hy-18,colW,30,'ctx',k);});
+  const rowsTop=top+(ph?40:54);const rowH=(R.h-bandH-(ph?40:54)-sigH)/4;
+  line(R.x+14,rowsTop-4,R.x+R.w-14,rowsTop-4,C.ink,1.5);
+  // launch mode
+  const launch=!S.ex&&S.b===1;const pop=!S.ex&&S.b===2;
+  let k=0;const total=a.cls.length*n;
+  a.cls.forEach((c,ri)=>{
+    const ry=rowsTop+ri*rowH;if(ri>0)line(R.x+14,ry,R.x+R.w-14,ry,C.line,1);
+    const fl=S.f&&S.f[0]===c.id;
+    if(!ph){
+      T(c.id,R.x+20,ry+20,{f:F(700,12.5,1),c:C.muted});
+      T(c.s[0],R.x+20,ry+41,{f:F(600,16.5),c:launch?C.faint:C.ink});T(c.s[1],R.x+20,ry+60,{f:F(600,16.5),c:launch?C.faint:C.ink});
+      T(c.person?'person only':'cap L'+c.cap+' · '+winTxt(c),R.x+20,ry+78,{f:F(400,12,1),c:C.faint});
+    }else{
+      T(c.id+'  ·  '+(c.person?'person only':'cap L'+c.cap+' · '+winTxt(c)),R.x+12,ry+17,{f:F(700,11,1),c:C.muted});
+      wrap(c.s.join(' '),R.w-24,F(600,14.5)).slice(0,2).forEach((q,j)=>T(q,R.x+12,ry+35+j*17,{f:F(600,14.5),c:launch?C.faint:C.ink}));
+    }
+    const sy=ph?ry+rowH-23:ry+rowH/2;const r=ph?Math.min(19,colW*.32):Math.min(29,colW*.27);
+    cxs.forEach((kx,ci)=>{
+      const sx=colX0+colW*(ci+.5);let v=lvAt(c,kx,S);const o={kw:kx==='KW'};
+      if(launch){if(v!==null){g.beginPath();g.arc(sx,sy,4,0,7);g.fillStyle=C['line-2'];g.fill();}k++;return;}
+      if(pop){const t0=.12+k*(.6/total);const p=seg(S.t,t0,t0+.12);o.a=p;o.s=1+(1-ease(p))*.6;}
+      if(!S.ex){
+        if(S.b===4&&c.id==='WAR-1'&&kx==='EU'){const p=seg(S.t,.6,.7);if(S.t>=.6){o.s=1+(1-ease(p))*.9;}if(S.t>=.7)o.halo=C.yel;}
+        if(S.b===5&&c.id==='PRT-2'){if(kx==='UK'&&S.t>=.5)o.wd=ease(seg(S.t,.5,.6));if((kx==='EU'||kx==='US')&&S.t>=.62)o.halo=C.green;}
+        if(S.b===6&&c.id==='CCS-1'&&kx==='EU'){if(S.t>=.3&&S.t<.86)o.canary=1;if(S.t>=.86)o.halo=C.green;}
+        if(S.b===7&&kx==='KW'){o.a=(o.a==null?1:o.a)*ease(seg(S.t,0,.25));if(S.t>=.36&&S.t<.5)o.s=1+(1-ease(seg(S.t,.36,.46)))*.6;}
+      }
+      if(fl&&S.f[1]===kx){g.strokeStyle=C.ink;g.lineWidth=2.5;g.setLineDash([]);rr(sx-colW/2+5,sy-r-9,colW-10,2*r+18,6);g.stroke();}
+      stamp(sx,sy,r,v,o);
+      if(v!==null)hit(sx-colW/2,sy-r-8,colW,2*r+16,'cert',[c.id,kx]);
+      k++;
+    });
+  });
+  // launch stamp overlay
+  if(launch){const p=seg(S.t,.08,.22);const cx=R.x+R.w/2,cy=rowsTop+rowH*2;g.save();g.translate(cx,cy);g.rotate(-.16);const s=1+(1-ease(p))*.8;g.scale(s,s);g.globalAlpha=ease(p);
+    const bw=ph?R.w-40:600,bh=ph?120:150;box(-bw/2,-bh/2,bw,bh,6,C['red-soft'],C.red,4);rr(-bw/2+8,-bh/2+8,bw-16,bh-16,4);g.strokeStyle=C.red;g.lineWidth=1.5;g.stroke();
+    T('APPROVED',0,ph?-6:-4,{f:F(700,ph?40:60),c:C.red,a:'center'});T('ALL MARKETS · ALL TASKS · LAUNCH DAY',0,ph?30:42,{f:F(700,ph?12:17,1),c:C.red,a:'center'});g.restore();}
+  // signature block
+  const sy0=R.y+R.h-sigH;line(R.x+14,sy0,R.x+R.w-14,sy0,C.ink,1.5);
+  T('APPROVAL AUTHORITY · PROMOTION BOARD',R.x+20,sy0+19,{f:F(700,11.5,1),c:C.muted});
+  drawSig(S,R,sy0);
+}
+function drawSig(S,R,y){
+  const b=S.ex?0:S.b,t=S.t;const x=R.x+20;const yy=y+(ph?44:48);
+  const msg=(s,c)=>{if(!ph){T(s,x,yy,{f:F(600,16),c:c||C.ink});return;}wrap(s,R.w-40,F(600,13.5)).slice(0,2).forEach((q,j)=>T(q,x,yy-8+j*17,{f:F(600,13.5),c:c||C.ink}));};
+  const two=(p,head)=>{if(!ph){T(head,x,yy,{f:F(600,15),c:C.ink});const sx=R.x+R.w-470;sigPath(sx,yy-10,150,3,p,C.ink);sigPath(sx+230,yy-10,140,7,cl(p*1.4-.4),C.ink);T('Head of Warranty, Europe',sx,yy+14,{f:F(400,12,1),c:C.muted});T('Aftersales Risk Lead',sx+230,yy+14,{f:F(400,12,1),c:C.muted});}
+    else{let fs=13.5;g.font=F(600,fs);while(g.measureText(head).width>R.w-40&&fs>10.5){fs-=.5;g.font=F(600,fs);}T(head,x,yy-8,{f:F(600,fs),c:C.ink});sigPath(x,yy+10,110,3,p,C.ink);sigPath(x+150,yy+10,110,7,cl(p*1.4-.4),C.ink);}};
+  if(b===0&&S.ag===0)two(1,'Last decision: WAR-1 · EU promoted to L3, two signatures');
+  else if(b===0)msg('Click a stamp to see its conditions, owner and evidence.',C.muted);
+  else if(b===1)msg('One signature at launch. No scope, no market, no expiry.',C.red);
+  else if(b===2)msg('Every certificate names an autonomy owner, a cap and a window.');
+  else if(b===3)msg('The board meets weekly. Outcomes count only once their window closes.');
+  else if(b===4){if(t<.6)msg('Board recommends L3 for the EU · awaiting two signatures');else two(seg(t,.62,.86),'Approved: L3 for the EU · effective Monday 06:00');}
+  else if(b===5)msg(t<.5?'Bad outcomes rising in the UK…':'Withdrawn automatically · no signature · review due in 7 days',t<.5?C.ink:C.red);
+  else if(b===6)msg(t<.3?'Model v4 → v5 announced':t<.86?'Partial reset: canary running, sampling ×3':'Restored automatically: the canary met the L4 criteria',t>=.86?C.green:C.ink);
+  else if(b===7)msg('New context: nothing carried over from the EU',C.kw);
+  else if(b===8)msg('Promotion on hold: review evidence too thin in Thailand',C.red);
+}
+
+/* outcome */
+function drawOutcome(S,R,bandH){
+  T(ph?'GROUP REGISTER · 12 MONTHS · ILLUSTRATIVE':'GROUP REGISTER · TWELVE MONTHS ON · ILLUSTRATIVE',R.x+20,R.y+22,{f:F(700,12.5,1),c:C.yel});
+  T('Marovant Motor Group',R.x+20,R.y+44,{f:F(700,ph?18:21),c:C['band-ink']});
+  const p=S.ex?1:ease(seg(S.t,.05,.6));
+  const tiles=[[String(nCert),'certificates, each on its own evidence','across '+nCls+' action classes'],['1,940 → 610','approvals a person clicks each day','the rest run inside their conditions'],['3 s → 41 s','median review time','people read what they approve'],['99.6%','of settled actions held up','at L3 and above'],['3','automatic withdrawals','each reviewed within 7 days'],[String(nP),'cells that stay with a person','release, file, submit']];
+  const cols=ph?2:3;const gx=16,top=R.y+bandH+18;const tw=(R.w-40-(cols-1)*gx)/cols;const th=ph?(R.h-bandH-40-2*gx)/3:(R.h-bandH-50-gx)/2;
+  tiles.forEach((tl,i)=>{const x=R.x+20+(i%cols)*(tw+gx),y=top+Math.floor(i/cols)*(th+gx);const a=cl(p*3-i*.3);g.globalAlpha=a;
+    box(x,y,tw,th,5,i===0?C.yel:C.surface,C.ink,i===0?2:1);
+    let fs=ph?24:40;g.font=F(700,fs,1);while(g.measureText(tl[0]).width>tw-30&&fs>14){fs-=1;g.font=F(700,fs,1);}T(tl[0],x+16,y+(ph?42:62),{f:F(700,fs,1),c:i===0?C['on-yel']:C.ink});
+    const l1=wrap(tl[1],tw-28,F(600,ph?14:17));l1.slice(0,2).forEach((s,j)=>T(s,x+16,y+(ph?66:96)+j*(ph?17:21),{f:F(600,ph?14:17),c:i===0?C['on-yel']:C.ink}));
+    const l2=wrap(tl[2],tw-28,F(400,ph?12.5:14.5));const n2=Math.min(2,l2.length);l2.slice(0,2).forEach((q,j)=>T(q,x+16,y+th-(ph?12:18)-(n2-1-j)*(ph?15:18),{f:F(400,ph?12.5:14.5),c:i===0?C['on-yel']:C.muted}));
+    g.globalAlpha=1;});
+}
+
+/* certificate card */
+function focusCert(S){if(!S.f)return null;const c=CL[S.f[0]];return{c,k:S.f[1],v:lvAt(c,S.f[1],S)};}
+function drawCard(S){
+  const R=L.card;box(R.x,R.y,R.w,R.h,4,C.surface,C['line-2'],1.2);
+  const P=ph?16:24;let x=R.x+P,y=R.y+P,w=R.w-2*P;
+  const b=S.ex?0:S.b,t=S.t;
+  if(!S.ex&&b===1){
+    T('THE LAUNCH DECISION',x,y+10,{f:F(700,12.5,1),c:C.muted});
+    let yy=y+44;wrap('One approval at launch, for every task and market',w,F(700,ph?20:24)).forEach(s=>{T(s,x,yy,{f:F(700,ph?20:24)});yy+=ph?25:30;});
+    yy+=10;
+    const blk=(head,lines,col)=>{box(x,yy,w,ph?118:120,4,col==='r'?C['red-soft']:C['surface-2'],null);T(head,x+14,yy+26,{f:F(700,ph?15:17),c:col==='r'?C.red:C.ink});let y2=yy+50;lines.forEach(s=>{wrap(s,w-28,F(400,ph?13.5:15)).forEach(q=>{T(q,x+14,y2,{f:F(400,ph?13.5:15),c:C.ink});y2+=ph?18:20;});});yy+=(ph?118:120)+12;};
+    blk('Approve everything',['1,940 approvals a day, median 3 seconds, 0.4% edited.','People click yes without reading.'],'r');
+    blk('Or trust everything',['The parts agent’s service account can also cancel dealer orders and change list prices.'],'r');
+    T('Launch figures are illustrative.',x,R.y+R.h-P+2,{f:F(400,13),c:C.muted});
+    return;}
+  if(!S.ex&&b===9){drawRegisterBars(S,R,P);return;}
+  const F0=focusCert(S);if(!F0)return;const {c,k,v}=F0;const a=AG[c.ag];
+  T('CERTIFICATE '+c.id+' · '+k,x,y+10,{f:F(700,ph?12.5:13.5,1),c:k==='KW'?C.kw:C.muted});
+  if(!ph)T(a.name,x+w,y+10,{f:F(400,12.5,1),c:C.muted,a:'right'});
+  let yy=y+(ph?36:40);const tl=wrap(c.t,w,F(600,ph?16:18.5));tl.slice(0,3).forEach(s=>{T(s,x,yy,{f:F(600,ph?16:18.5)});yy+=ph?21:24;});
+  yy+=8;const r=ph?36:46;
+  const sv=v==='new'?'new':v;stamp(x+r+2,yy+r,r,sv,{kw:k==='KW',canary:!S.ex&&b===6&&t>=.3&&t<.86,wd:!S.ex&&b===5&&t>=.5?1:0});
+  const tx=x+2*r+22;
+  if(v==='P'){T('Person only',tx,yy+26,{f:F(700,ph?20:26)});}
+  else if(v==='new'){T('No approval yet',tx,yy+26,{f:F(700,ph?20:26),c:C.kw});}
+  else{T('L'+v+' '+LVN[v],tx,yy+26,{f:F(700,ph?20:26)});}
+  T(c.person?'no agent grant at any level':'cap L'+c.cap+' · window '+winTxt(c),tx,yy+(ph?48:52),{f:F(400,ph?12:14,1),c:C.muted});
+  if(typeof v==='number'){const fl=wrap('Sampling: '+FLOOR[v],w-2*r-24,F(400,ph?13:14.5));fl.slice(0,2).forEach((s,j)=>T(s,tx,yy+(ph?68:76)+j*18,{f:F(400,ph?13:14.5),c:C.muted}));}
+  yy+=ph?Math.max(2*r,96)+8:2*r+22;
+  // mode body
+  const ladderY=R.y+R.h-P-(ph?52:58);
+  const bodyBottom=ladderY-14;
+  if(!S.ex&&b===4)evidence(x,yy,w,bodyBottom,[['Settled claims','2,140','2,000',1],['Held up','99.6%','99.5%',1],['Approved unedited','97.8%','97%',1],['Days at L2','191','60',1]],seg(t,.08,.55),'EVIDENCE FOR L3 · SETTLED OUTCOMES ONLY','Weighted incidents 0.9 per 1,000, none high');
+  else if(!S.ex&&b===5)trigger(x,yy,w,bodyBottom,t);
+  else if(!S.ex&&b===6)evidence(x,yy,w,bodyBottom,[['Canary answers','640','500',1],['Days of canary','16','14',1],['Held up','99.8%','99.7%',1],['Upheld in review','98.6%','98%',1]],seg(t,.32,.84),'CANARY · 5% OF TRAFFIC · SAMPLING ×3','Model v4 → v5: down one level, then earn L4 back');
+  else if(!S.ex&&b===7)newctx(x,yy,w,t);
+  else conditions(x,yy,w,bodyBottom,c,S);
+  ladder(x,ladderY,w,v,c);
+}
+function conditions(x,y,w,bot,c,S){
+  T('CONDITIONS OF APPROVAL · HELD BY THE GATEWAY',x,y+4,{f:F(700,ph?11:12,1),c:C.muted});
+  let yy=y+(ph?26:30);const lw=ph?84:104;
+  const env=c.env.filter(e=>!(e[0]==='New'&&!S.ex&&S.b<5));
+  const hl=!S.ex&&S.b===2;
+  env.forEach((e,i)=>{if(yy>bot-6)return;const vl=wrap(e[1],w-lw-8,F(400,ph?13.5:15.5));const isNew=e[0]==='New';
+    if(hl){const p=seg(S.t,.3+i*.08,.42+i*.08);g.globalAlpha=p;}
+    T(e[0].toUpperCase(),x,yy,{f:F(700,ph?10.5:11.5,1),c:isNew?C.red:C.muted});
+    vl.slice(0,2).forEach((s,j)=>T(s,x+lw,yy+j*(ph?17:19),{f:F(400,ph?13.5:15.5),c:C.ink}));
+    g.globalAlpha=1;yy+=Math.min(2,vl.length)*(ph?17:19)+(ph?7:9);});
+  T('Outside these conditions, the action goes to a person.',x,Math.min(yy+6,bot),{f:F(600,ph?12.5:14),c:C.muted});
+}
+function evidence(x,y,w,bot,rows,p,head,foot){
+  T(head,x,y+4,{f:F(700,ph?11:12,1),c:C.muted});let yy=y+(ph?24:30);const rh=ph?34:38;
+  rows.forEach((r,i)=>{const q=cl(p*1.25-i*.08);T(r[0],x,yy+4,{f:F(600,ph?13.5:15)});T((q>=.999?r[1]:'…')+' / '+r[2],x+w,yy+4,{f:F(700,ph?12.5:14,1),a:'right',c:q>=.999?C.green:C.muted});
+    box(x,yy+11,w,8,4,C['surface-2'],null);box(x,yy+11,Math.max(8,w*q),8,4,q>=.999?C.green:C.yel,null);yy+=rh;});
+  if(yy+6<bot)T(foot,x,yy+8,{f:F(400,ph?12.5:14),c:C.muted});
+}
+function trigger(x,y,w,bot,t){
+  T('WITHDRAWAL TRIGGER · BAD OUTCOMES OVER 30 DAYS',x,y+4,{f:F(700,ph?11:12,1),c:C.muted});
+  let yy=y+(ph?28:34);const val=1.43*ease(seg(t,.05,.48));const lim=1;const sc=w/2;
+  box(x,yy,w,14,7,C['surface-2'],null);box(x,yy,Math.max(10,Math.min(w,val*sc)),14,7,val>lim?C.red:C.yel,null);line(x+lim*sc,yy-6,x+lim*sc,yy+20,C.ink,2);
+  T('limit 1%',x+lim*sc+6,yy-6,{f:F(400,12,1),c:C.muted});T(val.toFixed(2)+'%',x,yy+36,{f:F(700,ph?18:22,1),c:val>lim?C.red:C.ink});
+  T('41 wrong-part returns of 2,870 UK swaps',x+(ph?78:96),yy+34,{f:F(400,ph?12.5:14.5),c:C.ink});
+  yy+=ph?60:66;
+  if(t>=.5){const q=seg(t,.55,.75);g.globalAlpha=q;const s=wrap('New condition, every market: chains that split by steering side or lighting rules go to a person.',w-24,F(600,ph?13.5:15));box(x,yy,w,s.length*(ph?18:20)+16,4,C['red-soft'],null);s.forEach((q2,j)=>T(q2,x+12,yy+22+j*(ph?18:20),{f:F(600,ph?13.5:15),c:C.ink}));g.globalAlpha=1;}
+}
+function newctx(x,y,w,t){
+  T('NEW CONTEXT · TRUST DOESN’T TRANSFER',x,y+4,{f:F(700,ph?11:12,1),c:C.kw});let yy=y+(ph?26:32);
+  const items=[['EU, same agent','L4 Exception-only · model v5'],['Kilowend answers','L1 · a person approves each'],['Kilowend refunds','L0 · shadow, 380 of 500 cases'],['Vehicle data','out of scope: no group contracts yet']];
+  items.forEach((it,i)=>{const q=seg(t,.3+i*.1,.42+i*.1);g.globalAlpha=q;T(it[0],x,yy,{f:F(600,ph?13.5:15),c:i===0?C.muted:C.ink});if(ph){T(it[1],x,yy+17,{f:F(400,12,1),c:i===0?C.muted:C.kw});line(x,yy+26,x+w,yy+26,C.line,1);yy+=44;}else{T(it[1],x+w,yy,{f:F(400,13.5,1),c:i===0?C.muted:C.kw,a:'right'});line(x,yy+9,x+w,yy+9,C.line,1);yy+=32;}g.globalAlpha=1;});
+}
+function ladder(x,y,w,v,c){
+  T('LEVEL AND CAP',x,y-6,{f:F(700,ph?10.5:11.5,1),c:C.muted});
+  const n=6,gap=5,bw=(w-gap*5)/n,bh=ph?34:40;
+  for(let i=0;i<n;i++){const bx=x+i*(bw+gap);const held=typeof v==='number'&&i<=v;const over=i>c.cap;
+    box(bx,y,bw,bh,3,held?(i>=3?C.yel:C['surface-2']):'transparent',over?C.line:C['line-2'],1);
+    if(typeof v==='number'&&i===v){rr(bx,y,bw,bh,3);g.strokeStyle=C.ink;g.lineWidth=2.5;g.stroke();}
+    T('L'+i,bx+bw/2,y+bh/2+5,{f:F(700,ph?13:15,1),c:over?C.line:(held&&i>=3?C['on-yel']:C.ink),a:'center'});}
+  if(!c.person||c.cap>=0){const cx=x+(c.cap+1)*(bw+gap)-gap/2;if(c.cap<5){line(cx,y-8,cx,y+bh+8,C.ink,3);T('CAP',cx+5,y+bh+16,{f:F(700,11,1),c:C.ink});}}
+}
+function drawRegisterBars(S,R,P){
+  const x=R.x+P,w=R.w-2*P;let y=R.y+P;
+  T('LEVELS ACROSS THE GROUP',x,y+10,{f:F(700,12.5,1),c:C.muted});
+  T('Certificates per agent, by level',x,y+38,{f:F(700,ph?17:20)});
+  y+=ph?58:66;const rh=ph?36:44;const p=ease(seg(S.t,.1,.7));
+  const lw=ph?110:150;
+  AG.forEach((a,i)=>{const cnt=[0,0,0,0,0,0];let kw=0;a.cls.forEach(c=>{for(const k in c.lv){const v=c.lv[k];if(typeof v==='number'){cnt[v]++;}}});
+    const tot=cnt.reduce((s,q)=>s+q,0);T(a.tab,x,y+rh/2+4,{f:F(600,ph?13:15)});
+    let bx=x+lw;const bw=(w-lw-30);const unit=bw/24;
+    for(let l=0;l<6;l++){const ww=cnt[l]*unit*p;if(ww<=0)continue;box(bx,y+rh/2-10,ww-1.5,20,2,l>=3?C.yel:(l===2?C['line-2']:C.line),l>=3?C.ink:C['line-2'],1);if(l===5){g.fillStyle=C.band;g.fillRect(bx,y+rh/2-10,ww-1.5,20);}bx+=ww;}
+    T(String(tot),bx+6,y+rh/2+4,{f:F(700,12.5,1),c:C.muted});y+=rh;});
+  y+=8;const lg=[['L0–L1',C.line],['L2',C['line-2']],['L3–L4',C.yel]];let lx=x;lg.forEach(l=>{box(lx,y,14,14,2,l[1],C['line-2'],1);T(l[0],lx+20,y+12,{f:F(400,12.5,1),c:C.muted});lx+=ph?78:96;});
+}
+
+/* test log */
+const LOG={
+ 0:{f:['WAR-1','EU'],span:220,win:120,lines:[['#88412','level-change','WAR-1 · EU','L2 → L3, two signatures','yel'],['#88398','outcome-verified','WAR-1 · US','held up · 120 days clear','green'],['#88371','version-change','CCS-1 · EU','model v4 → v5 · canary passed','ink'],['#88355','proposed','CCS-3 · KW','refund in shadow · L0','kw']],ctr:'settled 2,140 · held up 99.6% · pending 640 · bad 9'},
+ 1:{lines:[['—','approved','WAR · all markets','approved in 3 s','muted'],['—','approved','WAR · all markets','approved in 2 s','muted'],['—','approved','WAR · all markets','approved in 4 s','muted'],['—','—','—','no outcome ever linked back','red']],ctr:'1,940 approvals a day · median 3 s · outcomes not recorded'},
+ 2:{f:['WAR-1','EU'],span:220,win:120,lines:[['#40107','proposed','WAR-1 · EU','claim · $612 · within the guide','ink'],['#40108','blocked-by-envelope','WAR-1 · EU','claim · $2,380, over the $1,500 cap','red'],['#40109','decided','WAR-1 · EU','approved unedited · 48 s','ink'],['#40110','executed','WAR-1 · EU','status set to approved','ink']],ctr:'conditions checked on every action · blocked attempts counted'},
+ 3:{f:['WAR-1','EU'],span:220,win:120,lines:[['#61522','outcome-verified','WAR-1 · EU','held up · 120 days, no reversal','green'],['#61523','outcome-verified','WAR-1 · EU','held up · 120 days, no reversal','green'],['#61530','outcome-verified','WAR-1 · EU','duplicate claim found on day 41','red'],['#61531','sampled-review','WAR-1 · EU','upheld · 52 s','ink']],ctr:null},
+ 4:{f:['WAR-1','EU'],span:220,win:120,lines:[['#88409','board','WAR-1 · EU','recommend L3 · evidence attached','yel'],['#88410','decided','WAR-1 · EU','signed · Head of Warranty, Europe','ink'],['#88411','decided','WAR-1 · EU','signed · Aftersales Risk Lead','ink'],['#88412','level-change','WAR-1 · EU','L2 → L3 · effective Monday','yel']],ctr:'settled 2,140 · held up 99.6% · pending 640 · bad 9'},
+ 5:{f:['PRT-2','UK'],span:120,win:45,lines:[['#90214','outcome-verified','PRT-2 · UK','wrong part returned · bad','red'],['#90230','outcome-verified','PRT-2 · UK','wrong part returned · bad','red'],['#90231','incident','PRT-2 · UK','1.4% bad in 30 days · trigger','red'],['#90232','level-change','PRT-2 · UK','L3 → L2 · automatic','red']],ctr:'30 days: 2,870 swaps · 41 bad · 1.4%'},
+ 6:{f:['CCS-1','EU'],span:40,win:7,lines:[['#91877','version-change','CCS-1 · EU','model v4 → v5','ink'],['#91878','level-change','CCS-1 · EU','L4 → L3 · canary on 5%','yel'],['#93120','sampled-review','CCS-1 · EU','canary sample upheld','green'],['#93544','level-change','CCS-1 · EU','L3 → L4 · canary met the criteria','green']],ctr:'canary: 640 answers · 99.8% held up · 16 days'},
+ 7:{f:['CCS-1','KW'],span:49,win:7,lines:[['#94001','proposed','CCS-1 · KW','charging question · draft','kw'],['#94002','decided','CCS-1 · KW','approved unedited · 44 s','ink'],['#94006','proposed','CCS-3 · KW','refund $11 · shadow only','kw'],['#94010','blocked-by-envelope','CCS-1 · KW','vehicle data not in scope','red']],ctr:'7 weeks: 1,180 settled · 95.8% unedited · 99.3% held up'},
+ 8:{f:['OTA-1','TH'],span:90,win:30,lines:[['#95120','decided','OTA-1 · TH','approved · 3 s','red'],['#95121','decided','OTA-1 · TH','approved · 4 s','red'],['#95122','decided','OTA-1 · TH','approved · 2 s','red'],['#95300','board','OTA-1 · TH','hold: weak review evidence','yel']],ctr:'3 weeks: median review 4 s · 0.2% edited · promotion on hold'},
+ 9:{lines:[['12 mo','summary','group',nCert+' certificates · '+nP+' person-only','ink'],['12 mo','level-change','group',nL3+' certificates at L3 or above','yel'],['12 mo','withdrawal','group','3 automatic · 0 waited for a signature','red'],['12 mo','new context','Kilowend',nKW+' certificates at L0 or L1','kw']],ctr:'every decision replayable from the ledger'}};
+function lcol(k){return k==='yel'?C['on-yel']:k==='green'?C.green:k==='red'?C.red:k==='kw'?C.kw:k==='muted'?C.muted:C.ink;}
+function drawLog(S){
+  const R=L.log;box(R.x,R.y,R.w,R.h,4,C.surface,C['line-2'],1.2);
+  const b=S.ex?0:S.b,t=S.t;const cfg=S.ex?{f:S.f,span:Math.max(40,(CL[S.f[0]].win||10)*1.8),win:CL[S.f[0]].win||7,lines:LOG[0].lines,ctr:null}:LOG[b];
+  const P=ph?14:20;
+  T('TEST LOG · TRACK RECORD LEDGER',R.x+P,R.y+24,{f:F(700,12.5,1),c:C.muted});
+  if(!ph)T('append-only'+(cfg.f?' · '+cfg.f[0]+' · '+cfg.f[1]:''),R.x+R.w-P,R.y+24,{f:F(400,12,1),c:C.muted,a:'right'});
+  // timeline
+  const tx=R.x+P,tw=ph?R.w-2*P:540,ty=R.y+46,th=ph?120:150;
+  if(b===1&&!S.ex){const n=110;for(let i=0;i<n;i++){const xx=tx+(i+.5)/n*tw;const lane=i%4;const a=seg(t,i/n*.8,i/n*.8+.05);g.globalAlpha=a;line(xx,ty+20+lane*22,xx,ty+34+lane*22,C.ink,2);}g.globalAlpha=1;
+    line(tx,ty+th-14,tx+tw,ty+th-14,C['line-2'],1);T(ph?'approved · approved · no outcome linked':'approved · approved · approved · no outcome linked back',tx,ty+th+4,{f:F(400,12.5,1),c:C.red});}
+  else if(b===9&&!S.ex){const p=ease(seg(t,.1,.7));const n=96;for(let i=0;i<n;i++){const xx=tx+(i+.5)/n*tw;const lane=i%4;if(i/n>p)break;const bad=i%37===19;const col=bad?C.red:C.green;g.beginPath();g.arc(xx,ty+24+lane*22,5,0,7);g.fillStyle=col;g.fill();}
+    line(tx,ty+th-14,tx+tw,ty+th-14,C['line-2'],1);T('month 0',tx,ty+th+4,{f:F(400,12,1),c:C.muted});T('month 12',tx+tw,ty+th+4,{f:F(400,12,1),c:C.muted,a:'right'});}
+  else{
+    const span=cfg.span,win=cfg.win;const N=b===7&&!S.ex?26:60;
+    let today=span;if(!S.ex&&b===3)today=span*(.35+.65*ease(seg(t,.04,.9)));if(!S.ex&&b===5)today=span*(.82+.18*ease(seg(t,.02,.48)));if(!S.ex&&b===7)today=span*(.2+.8*ease(seg(t,.1,.9)));
+    const X=d=>tx+d/span*tw;const ax=ty+th-14;line(tx,ax,tx+tw,ax,C.ink,1.2);
+    for(let d=0;d<=span;d+=span>150?30:span>60?15:7){line(X(d),ax,X(d),ax+5,C.ink,1);T('d'+d,X(d),ax+18,{f:F(400,11,1),c:C.muted,a:'center'});}
+    const vcd=b===6&&!S.ex?span*.45:null;
+    if(vcd!=null){line(X(vcd),ty+4,X(vcd),ax,C.ink,1.5,[4,3]);T('v5',X(vcd)+4,ty+14,{f:F(700,12,1)});}
+    for(let i=0;i<N;i++){const d=(i+.5)/N*span*.97+((i*37)%7-3)*.15;if(d>today)continue;const lane=i%4;const yy=ty+22+lane*20;
+      let bad=false,badDay=d+win*.35;if(b===5&&!S.ex){bad=(d>span*.7)&&(i%5===1||i%7===3);badDay=d+2;}else{bad=(i===17||i===43)&&!(b===7);}
+      const settled=d+win<=today;const isBad=bad&&badDay<=today;
+      let fill=null,stroke=C['line-2'];if(isBad){fill=C.red;stroke=C.red;}else if(settled){fill=C.green;stroke=C.green;}
+      if(b===7&&!S.ex&&(i%3===2)){fill=null;stroke=C.kw;}
+      g.beginPath();g.arc(X(d),yy,ph?4.2:5,0,7);if(fill){g.fillStyle=fill;g.fill();}g.strokeStyle=stroke;g.lineWidth=1.6;g.stroke();
+      if(vcd!=null&&d>vcd){g.beginPath();g.arc(X(d),yy,(ph?4.2:5)+3,0,7);g.strokeStyle=C.yel;g.lineWidth=1.5;g.stroke();}}
+    // window bracket
+    const e0=span*.18;if(e0<today){const x0=X(e0),x1=X(Math.min(today,e0+win));line(x0,ty+8,x1,ty+8,C.ink,1.5);line(x0,ty+3,x0,ty+13,C.ink,1.5);line(X(e0+win),ty+3,X(e0+win),ty+13,C.ink,1.5);T('window '+(cfg.f&&CL[cfg.f[0]].winTxt?CL[cfg.f[0]].winTxt:win+' days'),x0+4,ty+2,{f:F(700,11.5,1),c:C.ink});}
+    line(X(today),ty,X(today),ax,C.yel,3);T('today',X(today)-4,ax-4,{f:F(700,11,1),c:C.muted,a:'right'});
+    let ctr=cfg.ctr;if(!ctr){const q=today/span;ctr='settled '+Math.round(2140*cl((q-.55)/.45)).toLocaleString('en-US')+' · held up 99.6% · pending '+Math.round(640*cl(q*1.6)).toLocaleString('en-US');}
+    if(ph){wrap(ctr,tw,F(700,11.5,1)).slice(0,2).forEach((q,j)=>T(q,tx,ty+th+28+j*16,{f:F(700,11.5,1),c:C.ink}));}else T(ctr,tx,ty+th+34,{f:F(700,13,1),c:C.ink});
+  }
+  if(cfg.ctr&&(b===1||b===9)&&!S.ex){wrap(cfg.ctr,tw,F(700,ph?11.5:13,1)).slice(0,2).forEach((q,j)=>T(q,tx,ty+th+(ph?28:34)+j*16,{f:F(700,ph?11.5:13,1),c:b===1?C.red:C.ink}));}
+  // ledger lines
+  const lx=ph?R.x+P:R.x+590,lw=ph?R.w-2*P:R.w-590-P;let ly=ph?ty+th+66:R.y+46;const lh=ph?40:47;
+  cfg.lines.forEach((ln,i)=>{const q=(S.ex||b===0)?1:seg(t,.15+i*.15,.25+i*.15);g.globalAlpha=q;
+    if(ln[4]==='yel'){box(lx-4,ly-2,lw+8,ph?lh-3:lh-6,3,C.yel,null);}
+    T(ln[0]+'  '+ln[1],lx,ly+12,{f:F(400,ph?11:12,1),c:ln[4]==='yel'?C['on-yel']:C.muted});
+    T(ln[2],lx+lw,ly+12,{f:F(700,ph?11:12,1),c:ln[4]==='yel'?C['on-yel']:C.muted,a:'right'});
+    T(ln[3],lx,ly+(ph?28:32),{f:F(600,ph?13.5:15),c:lcol(ln[4])});
+    g.globalAlpha=1;hit(lx-4,ly-2,lw+8,lh-6,'log',ln);ly+=lh;});
+}
+
+/* oversight desk */
+const OV={
+ 0:[['5%','sampled after it runs'],['1.6%','edited by reviewers'],['0.6%','rejected'],['52 s','median review'],'Required samples reviewed: 98%. The floor never reaches zero.',null],
+ 1:[['none','sampling after launch'],['0.4%','edited by reviewers'],['0.1%','rejected'],['3 s','median review'],'Thousands of three-second approvals: rubber-stamp evidence.','r'],
+ 2:[['10%','checked before it runs'],['1.9%','edited by reviewers'],['0.7%','rejected'],['48 s','median review'],'At L2, flagged actions and a 10% sample wait for a person.',null],
+ 3:[['10%','checked before it runs'],['1.7%','edited by reviewers'],['0.6%','rejected'],['52 s','median review'],'Ambiguous outcomes are reported apart and never count as good.',null],
+ 4:[['10% → 5%','before, then after'],['1.6%','edited by reviewers'],['0.6%','rejected'],['52 s','median review'],'Review times show people read before they approved.',null],
+ 5:[['5% → 10%','after, then before'],['3.9%','edited by reviewers'],['1.4%','rejected'],['47 s','median review'],'Withdrawal applied at once; people review it within 7 days.','r'],
+ 6:[['×3','canary sampling'],['1.1%','edited by reviewers'],['0.3%','rejected'],['36 s','median review'],'Canary: 5% of traffic for at least 14 days and 500 answers.',null],
+ 7:[['100%','approved before it runs'],['4.2%','edited by reviewers'],['1.8%','rejected'],['44 s','median review'],'Kilowend’s own reviewers decide every answer at L1.','k'],
+ 8:[['10%','checked before it runs'],['0.2%','edited by reviewers'],['0.0%','rejected'],['4 s','median review'],'Three weeks of 4-second approvals: counted as weak evidence. The review now asks one question.','r'],
+ 9:[['never 0','sampling floor'],['2.0%','edited, group-wide'],['0.7%','rejected'],['41 s','median review'],'Review effort moved to thin records and high stakes.',null]};
+function drawDesk(S){
+  const R=L.desk;box(R.x,R.y,R.w,R.h,4,C.surface,C['line-2'],1.2);
+  const b=S.ex?0:S.b,t=S.t;const P=ph?14:20;let o=OV[b];
+  if(S.ex){const c=CL[S.f[0]],v=lvAt(c,S.f[1],S);o=o.slice();o[0]=[typeof v==='number'?['every case','100%','10%','5%','2%','0.5%'][v]:'—',typeof v==='number'?'sampling floor at L'+v:'person only'];}
+  T('CONFORMITY CHECKS · OVERSIGHT DESK',R.x+P,R.y+24,{f:F(700,12.5,1),c:C.muted});
+  if(!ph)T('freeze: one control',R.x+R.w-P,R.y+24,{f:F(400,12,1),c:C.muted,a:'right'});
+  const gx=10,tw=(R.w-2*P-gx)/2,th=ph?62:64;let alert=o[5]==='r';
+  let vals=o.slice(0,4);if(b===8&&!S.ex&&t>.62){vals=[['10%','checked before it runs'],['2.4%','edited by reviewers'],['0.9%','rejected'],['36 s','median review']];alert=false;}
+  vals.forEach((q,i)=>{const x=R.x+P+(i%2)*(tw+gx),y=R.y+38+Math.floor(i/2)*(th+gx);const AL={1:[0,1,3],5:[1,2],8:[1,3]};const bad=alert&&(AL[b]||[1,3]).includes(i);
+    box(x,y,tw,th,4,bad?C['red-soft']:C['surface-2'],null);T(q[0],x+12,y+(ph?30:32),{f:F(700,ph?20:24,1),c:bad?C.red:C.ink});T(q[1],x+12,y+th-12,{f:F(400,ph?12.5:13.5),c:C.muted});hit(x,y,tw,th,'desk',i);});
+  let note=o[4];if(b===8&&!S.ex&&t>.62)note='Redesigned review: does the note match the release scope? Median 36 s, 2.4% edited.';
+  const ny=R.y+38+2*(th+gx)+(ph?14:16);wrap(note,R.w-2*P,F(600,ph?13:14.5)).slice(0,2).forEach((s,j)=>T(s,R.x+P,ny+j*(ph?17:19),{f:F(600,ph?13:14.5),c:o[5]==='r'&&!(b===8&&t>.62)?C.red:o[5]==='k'?C.kw:C.ink}));
+}
+
+/* main draw */
+function draw(){
+  if(!L)return;hits=[];const S=cur();
+  g.clearRect(0,0,W,H);
+  drawTabs(S);drawSheet(S);drawCard(S);drawLog(S);drawDesk(S);
+}
+/* timeline */
+function frame(now){
+  if(playing){const dt=now-last;last=now;prog+=dt/DUR;if(prog>=1&&stopAtEnd){prog=1;playing=false;stopAtEnd=false;syncUI();}else if(prog>=1){if(beat<BEAT.length-1){beat++;prog=0;syncUI();}else{prog=1;playing=false;syncUI();}}}
+  draw();
+  if(playing||needsTick())requestAnimationFrame(frame);else ticking=false;
+}
+let ticking=false;
+function needsTick(){const S=cur();return !S.ex&&S.b===6&&S.t>=.3&&S.t<.86;}
+function kick(){if(!ticking){ticking=true;last=performance.now();requestAnimationFrame(frame);}}
+function go(i,animate){explore=null;beat=(i+BEAT.length)%BEAT.length;prog=(animate&&!RM.matches)?0:1;syncUI();if(animate&&!RM.matches){playing=true;stopAtEnd=true;}else{playing=false;}kick();}
+function setPlay(p){playing=p;stopAtEnd=false;if(p){explore=null;if(prog>=1&&beat===BEAT.length-1){beat=0;prog=0;}else if(prog>=1){beat=(beat+1)%BEAT.length;prog=0;}}syncUI();kick();}
+
+/* UI */
+const beatsEl=document.getElementById('beats'),playB=document.getElementById('play');
+BEAT.forEach((B,i)=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.innerHTML='<span class="n">'+i+'</span>'+B.k;b.addEventListener('click',()=>{playing=false;go(i,true);});beatsEl.appendChild(b);});
+document.getElementById('prev').addEventListener('click',()=>{playing=false;go(beat-1,true);});
+document.getElementById('next').addEventListener('click',()=>{playing=false;go(beat+1,true);});
+playB.addEventListener('click',()=>setPlay(!playing));
+const agc=document.getElementById('agchips'),cxc=document.getElementById('cxchips');
+AG.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=a.tab;b.dataset.i=i;b.addEventListener('click',()=>openAgent(i));agc.appendChild(b);});
+['EU','UK','US','MX','TH','BR','IN','GRP','PLT','KW'].forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k==='KW'?'Kilowend':CX[k][1].replace(' markets','');b.dataset.k=k;b.addEventListener('click',()=>{ctxHi=ctxHi===k?null:k;showCtx(k);syncUI();kick();});cxc.appendChild(b);});
+function openAgent(i){playing=false;const a=AG[i];const c=a.cls[0];explore={ag:i,f:[c.id,a.ctx.find(k=>c.lv[k]!==undefined)]};syncUI();showAgent(i);kick();}
+function syncUI(){
+  beatsEl.querySelectorAll('button[data-i]').forEach(b=>b.setAttribute('aria-pressed',(!explore&&+b.dataset.i===beat)?'true':'false'));
+  playB.textContent=playing?'Pause':'Play';
+  agc.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(explore?explore.ag:BEAT[beat].ag)===+b.dataset.i));
+  cxc.querySelectorAll('button').forEach(b=>b.classList.toggle('on',ctxHi===b.dataset.k));
+  const B=BEAT[beat];
+  document.getElementById('bn').textContent=explore?'Exploring':'Sheet '+beat+' of 9';
+  document.getElementById('bt').textContent=explore?AG[explore.ag].name+' · today’s position':B.h;
+  document.getElementById('bx').textContent=explore?'You’re browsing the dossier at today’s levels. Click any stamp for its conditions and evidence, or pick a sheet above to return to the story.':B.p;
+}
+const insp=document.getElementById('insp');
+function setInsp(k,h,p){insp.innerHTML='<div class="k"></div><h4></h4><p></p>';insp.querySelector('.k').textContent=k;insp.querySelector('h4').textContent=h;insp.querySelector('p').textContent=p;}
+function showAgent(i){const a=AG[i];let n=0;a.cls.forEach(c=>{for(const k in c.lv)if(c.lv[k]!=='P')n++;});setInsp('Agent · AG-'+a.no,a.name+' · '+a.line,'Owner: '+a.owner+'. '+a.cls.length+' action classes, '+n+' certificates across '+a.ctx.join(', ')+'. Current versions: '+a.ver+'. Every certificate is tied to the versions that earned it.');}
+function showCtx(k){setInsp('Context · '+k,CX[k][1],CXD[k]);}
+function showCert(id,k){const c=CL[id],a=AG[c.ag];const v=c.lv[k];
+  const lv=v==='P'?'Person only, no agent grant':'L'+v+' '+LVN[v]+' (cap L'+c.cap+')';
+  setInsp('Certificate · '+id+' · '+k,lv,c.t+'. Owner: '+a.owner+'. '+(c.person?'':'Verification window: '+winTxt(c)+'; a bad outcome is '+c.bad+'. ')+'Conditions: '+c.env.map(e=>e[0].toLowerCase()+' '+e[1]).join('; ')+'.'+(typeof v==='number'?' Sampling at this level: '+FLOOR[v]+'.':''));}
+const EVD={'proposed':'The agent proposes an action. At L0 it is the only event.','decided':'A person approves, edits or rejects; the review time and edit summary are kept.','executed':'The action ran inside its conditions.','blocked-by-envelope':'The gateway refused an action outside the conditions of approval. Twenty in seven days is a withdrawal trigger.','outcome-verified':'The verification window closed, or bad news arrived early. Bad news counts at once; good news only when the window closes.','sampled-review':'A person reviewed a sampled action after it ran.','incident':'A trigger fired on bad outcomes.','level-change':'A level changed. Promotions carry two named signatures from L3 up; withdrawals carry none.','version-change':'A model, prompt or tool version changed: down one level, canary, then earn it back.','board':'The Promotion Board’s recommendation, with a replayable ledger query attached.','approved':'A launch-era approval with no outcome linked: weak evidence.','summary':'Group totals at the twelve-month mark, illustrative.','withdrawal':'Automatic withdrawals across the group.','new context':'Kilowend climbs on its own evidence.','—':'Outcomes were never linked back to approvals.'};
+function showLog(ln){setInsp('Ledger · '+ln[0],ln[1]+' · '+ln[2],ln[3]+'. '+(EVD[ln[1]]||''));}
+const DSK=['Sampling floor: the share of actions a person reviews at this level. It never reaches zero, and samples over-represent rare, high-value and new cases.','Edit rate: how much reviewers change. A long run of near-zero edits with very short reviews is treated as weak evidence, never as agreement.','Rejection rate: how often reviewers turn the action down. Watched next to the hand-over rate, so an agent can’t look perfect by avoiding hard cases.','Median review time: if people stop reading, the evidence stops counting. If required samples aren’t done, the class drops to L2.'];
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/scale,y=(e.clientY-r.top)/scale;
+  for(let i=hits.length-1;i>=0;i--){const h=hits[i];if(x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h){
+    playing=false;
+    if(h.kind==='agent'){openAgent(h.data);}
+    else if(h.kind==='cert'){const S=cur();if(S.ag<0)return;explore={ag:S.ag,f:h.data};showCert(h.data[0],h.data[1]);syncUI();kick();}
+    else if(h.kind==='ctx'){ctxHi=ctxHi===h.data?null:h.data;showCtx(h.data);syncUI();kick();}
+    else if(h.kind==='log'){showLog(h.data);syncUI();kick();}
+    else if(h.kind==='desk'){setInsp('Oversight Desk','Conformity checks',DSK[h.data]);syncUI();kick();}
+    return;}}});
+cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/scale,y=(e.clientY-r.top)/scale;cv.style.cursor=hits.some(h=>x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h)?'pointer':'default';});
+cv.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){playing=false;go(beat+1,true);e.preventDefault();}else if(e.key==='ArrowLeft'){playing=false;go(beat-1,true);e.preventDefault();}else if(e.key===' '){setPlay(!playing);e.preventDefault();}});
+
+/* theme */
+const root=document.documentElement;
+document.getElementById('theme').addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';});
+new MutationObserver(()=>{readTokens();draw();}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readTokens();draw();});
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{layout();draw();},80);});
+
+/* start */
+readTokens();layout();syncUI();draw();
+if(document.fonts){document.fonts.ready.then(()=>{layout();draw();});document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>draw());}
+if(!RM.matches&&'IntersectionObserver' in window){let started=false;const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&!started&&!explore){started=true;beat=0;prog=0;playing=true;syncUI();kick();io.disconnect();}});},{threshold:.35});io.observe(cv);}
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy Airlines</title>
+<meta name="description" content="An airline group&#x27;s AI agents on Proven Autonomy: disruption rebooking, crew swaps, refunds and compensation, baggage tracing, maintenance task cards, load-sheet checks, loyalty and IT, each earning its level per task and per hub, drawn as flight progress strips on a tower board. Release to service stays with people. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/industries/airlines/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy Airlines">
+<meta property="og:description" content="An airline group&#x27;s AI agents on Proven Autonomy: disruption rebooking, crew swaps, refunds and compensation, baggage tracing, maintenance task cards, load-sheet checks, loyalty and IT, each earning its level per task and per hub, drawn as flight progress strips on a tower board. Release to service stays with people. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/industries/airlines/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/industries/airlines/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400;1,700&family=B612+Mono:wght@400;700&display=swap">
+<style>
+/* Airline edition of Proven Autonomy. Visual world: a control-tower strip board.
+   Each flight progress strip is one action class in one context; the bay it sits in is its level (L0 to L5);
+   the callsign box carries its cap; the gateway under the board enforces every envelope outside the agent.
+   A red holder marks an automatic demotion, blue marks Lindhavn Air (a new context), teal marks a new model on a canary,
+   a supervisor's initials mark a promotion. Releasing an aircraft to service never gets a strip. */
+:root{
+  --bg:#E6E9ED; --paper:#EFF1F4; --surface:#FFFFFF; --surface-2:#E0E4EA; --line:#C6CDD6; --line-2:#93A0AF;
+  --ink:#0E1828; --muted:#3F4D60; --faint:#5A687B;
+  --board:#1F2E45; --bay:#283A55; --bay-2:#22334C; --bay-line:#3E5576; --bay-ink:#D8E2F0; --bay-muted:#9FB0C8; --rail:#56709A;
+  --strip:#EFE4C4; --strip-2:#E2D4AC; --strip-ink:#1E180B; --strip-muted:#5C4F33; --strip-line:#B7A77E;
+  --holder:#6B7A8F;
+  --amber:#F0A500; --amber-ink:#8F5A00; --amber-soft:rgba(240,165,0,.16); --on-amber:#1E1400;
+  --red:#C9302A; --red-ink:#A3231E; --on-red:#FFFFFF; --red-soft:rgba(201,48,42,.12);
+  --go:#1D7F47; --go-ink:#17663A; --on-go:#FFFFFF;
+  --lh:#2B66C9; --lh-ink:#1F4F9E; --on-lh:#FFFFFF; --lh-soft:rgba(43,102,201,.12);
+  --freq:#0D8585; --freq-ink:#0A6767; --on-freq:#FFFFFF;
+  --panel:#F7F8FA; --panel-ink:#0E1828; --panel-line:#CBD2DB;
+  --band:#13213A; --band-ink:#EEF2F8; --band-hi:#F6B21C;
+  --shadow:0 10px 30px rgba(14,24,40,.12);
+  --f-sans:"B612","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"B612 Mono",ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#07101D; --paper:#0B1627; --surface:#0F1D33; --surface-2:#15263F; --line:#22385A; --line-2:#37507A;
+    --ink:#E5EBF4; --muted:#A5B3C8; --faint:#8090A8;
+    --board:#0C192C; --bay:#112238; --bay-2:#0E1D31; --bay-line:#26405F; --bay-ink:#CDD9EA; --bay-muted:#8EA2BF; --rail:#36507A;
+    --strip:#E9DDB9; --strip-2:#DBCCA2; --strip-ink:#1C160A; --strip-muted:#584B30; --strip-line:#AE9E74;
+    --holder:#7487A1;
+    --amber:#FFB524; --amber-ink:#FFC14D; --amber-soft:rgba(255,181,36,.15); --on-amber:#1E1400;
+    --red:#EE4A3F; --red-ink:#FF7A70; --on-red:#FFFFFF; --red-soft:rgba(238,74,63,.15);
+    --go:#38BC72; --go-ink:#5CD08E; --on-go:#04140A;
+    --lh:#5592F5; --lh-ink:#8AB4FF; --on-lh:#06122A; --lh-soft:rgba(85,146,245,.16);
+    --freq:#2CC0C0; --freq-ink:#5AD6D6; --on-freq:#031414;
+    --panel:#0F1D33; --panel-ink:#E5EBF4; --panel-line:#26405F;
+    --band:#050C17; --band-ink:#EEF2F8; --band-hi:#FFB524;
+    --shadow:0 16px 36px rgba(0,0,0,.5);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#07101D; --paper:#0B1627; --surface:#0F1D33; --surface-2:#15263F; --line:#22385A; --line-2:#37507A;
+  --ink:#E5EBF4; --muted:#A5B3C8; --faint:#8090A8;
+  --board:#0C192C; --bay:#112238; --bay-2:#0E1D31; --bay-line:#26405F; --bay-ink:#CDD9EA; --bay-muted:#8EA2BF; --rail:#36507A;
+  --strip:#E9DDB9; --strip-2:#DBCCA2; --strip-ink:#1C160A; --strip-muted:#584B30; --strip-line:#AE9E74;
+  --holder:#7487A1;
+  --amber:#FFB524; --amber-ink:#FFC14D; --amber-soft:rgba(255,181,36,.15); --on-amber:#1E1400;
+  --red:#EE4A3F; --red-ink:#FF7A70; --on-red:#FFFFFF; --red-soft:rgba(238,74,63,.15);
+  --go:#38BC72; --go-ink:#5CD08E; --on-go:#04140A;
+  --lh:#5592F5; --lh-ink:#8AB4FF; --on-lh:#06122A; --lh-soft:rgba(85,146,245,.16);
+  --freq:#2CC0C0; --freq-ink:#5AD6D6; --on-freq:#031414;
+  --panel:#0F1D33; --panel-ink:#E5EBF4; --panel-line:#26405F;
+  --band:#050C17; --band-ink:#EEF2F8; --band-hi:#FFB524;
+  --shadow:0 16px 36px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:17.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1420px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px));padding-block:0 44px}
+a{color:var(--lh-ink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+b,strong{font-weight:700}
+.mono{font-family:var(--f-mono)}
+sup{font-family:var(--f-mono);font-size:.6em;color:var(--amber-ink);margin-left:1px}
+p{margin:0 0 .9em}
+cite{font-style:normal}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0 14px;border-bottom:1.5px solid var(--line-2)}
+.top .brand{font-weight:700;font-size:17px;letter-spacing:.02em}
+.top .brand span{font-weight:400;color:var(--muted)}
+.top .right{display:flex;align-items:center;gap:14px;min-width:0}
+.top .fict{font-size:13.5px;color:var(--muted);text-align:right;line-height:1.4}
+.tbtn{font-family:var(--f-mono);font-size:13px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line-2);border-radius:4px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+
+/* hook */
+.hook{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:46px;padding:50px 0 22px;align-items:start}
+.eyebrow{font-family:var(--f-mono);font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.eyebrow i{display:inline-block;width:36px;height:12px;border-radius:2px;background:var(--strip);border-left:6px solid var(--amber);box-shadow:inset 0 0 0 1px var(--strip-line)}
+h1{font-weight:700;font-size:clamp(34px,4.3vw,60px);line-height:1.1;letter-spacing:-.012em;margin:0 0 24px}
+h1 .hl{background:linear-gradient(transparent 62%, var(--amber-soft) 62%);box-shadow:inset 0 -.1em 0 var(--amber);padding:0 .04em}
+.lede{font-size:19px;line-height:1.65;max-width:62ch}
+/* hero strip */
+.hero{background:var(--board);border-radius:10px;padding:18px 18px 16px;box-shadow:var(--shadow);margin-top:6px}
+.hero .hh{display:flex;justify-content:space-between;gap:10px;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--bay-muted);margin-bottom:12px}
+.hero .hh b{color:var(--band-hi);font-weight:400}
+.hstrip{position:relative;display:grid;grid-template-columns:10px 120px minmax(0,1fr) 110px;background:var(--strip);color:var(--strip-ink);border-radius:3px;min-height:132px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.hstrip .hd{background:var(--red);border-radius:3px 0 0 3px}
+.hstrip .cs{border-right:1.5px solid var(--strip-line);padding:12px 10px;font-family:var(--f-mono)}
+.hstrip .cs b{display:block;font-size:21px;line-height:1.1;white-space:nowrap}
+.hstrip .cs span{font-size:13px;color:var(--strip-muted)}
+.hstrip .md{padding:12px 14px;min-width:0}
+.hstrip .md .t{font-weight:700;font-size:18px;line-height:1.25}
+.hstrip .md .e{font-family:var(--f-mono);font-size:13.5px;color:var(--strip-muted);margin-top:6px;line-height:1.45}
+.hstrip .rt{border-left:1.5px solid var(--strip-line);padding:12px 10px;font-family:var(--f-mono);font-size:12.5px;color:var(--strip-muted);line-height:1.5}
+.hstrip .rt b{display:block;color:var(--strip-ink);font-size:15px}
+.hstrip .stamp{position:absolute;right:120px;bottom:-15px;transform:rotate(-6deg);border:3px solid var(--red);color:var(--red);background:var(--strip);font-family:var(--f-mono);font-weight:700;font-size:14px;letter-spacing:.08em;padding:3px 9px;border-radius:3px}
+.hero .cap{color:var(--bay-ink);font-size:15.5px;line-height:1.5;margin:26px 2px 0}
+.hsplit{margin-top:18px;border-top:1.5px dashed var(--rail);padding-top:14px}
+.hsplit .hh{margin-bottom:10px}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini{display:grid;grid-template-columns:7px minmax(0,1fr);background:var(--strip);color:var(--strip-ink);border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.25);min-width:0}
+.mini i{background:var(--holder);border-radius:3px 0 0 3px}
+.mini.a i{background:var(--amber)} .mini.b i{background:var(--lh)} .mini.r i{background:var(--red)}
+.mini div{padding:7px 9px;min-width:0;font-size:13.5px;line-height:1.3}
+.mini div b{display:block;font-family:var(--f-mono);font-size:14px}
+.mini div span{display:block;font-family:var(--f-mono);font-size:12.5px;color:var(--strip-muted)}
+.hero .cap b{color:var(--band-hi)}
+/* stat strips */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:10px 0 34px}
+.sst{display:grid;grid-template-columns:8px minmax(0,1fr);background:var(--strip);color:var(--strip-ink);border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.18);min-width:0}
+.sst i{border-radius:3px 0 0 3px;background:var(--holder)}
+.sst.r i{background:var(--red)} .sst.a i{background:var(--amber)} .sst.b i{background:var(--lh)} .sst.t i{background:var(--freq)}
+.sst div{padding:12px 14px 14px;min-width:0}
+.sst .k{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--strip-muted);border-bottom:1.5px solid var(--strip-line);padding-bottom:6px;margin-bottom:8px}
+.sst .n{font-weight:700;font-size:34px;line-height:1.05;letter-spacing:-.01em}
+.sst .t{font-size:15.5px;line-height:1.45;margin-top:6px}
+.sst sup{color:var(--strip-muted);font-size:.72em}
+/* answer */
+.answer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-bottom:16px}
+.abox{background:var(--surface);border:1.5px solid var(--line-2);border-radius:8px;overflow:hidden;min-width:0}
+.abox .ah{display:flex;justify-content:space-between;gap:10px;background:var(--band);color:var(--band-ink);font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px}
+.abox .ah span:last-child{color:var(--band-hi)}
+.abox .ab{padding:18px 20px 20px}
+.abox .ab p:last-child{margin-bottom:0}
+.tagline{font-weight:700;font-size:23px;margin-top:10px;letter-spacing:-.005em}
+.credit{font-size:16px;margin-top:14px}
+.rules{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.rules span{font-size:14px;border:1.5px solid var(--line-2);border-radius:3px;padding:3px 8px;color:var(--muted)}
+.credit span{color:var(--muted)}
+.bays{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:14px}
+.bays div{background:var(--board);color:var(--bay-ink);border-radius:4px;padding:7px 4px 8px;text-align:center;font-size:13px;line-height:1.25;min-width:0}
+.bays div b{display:block;font-family:var(--f-mono);font-size:15px;color:var(--band-hi)}
+.ladders{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start;background:var(--surface);border:1.5px solid var(--line-2);border-radius:8px;padding:20px 22px;margin:6px 0 0}
+.ladders h3{margin:0 0 8px;font-size:20px}
+.ladders p{font-size:16.5px}
+.lad2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.lad2 .col{border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;min-width:0}
+.lad2 .col .k{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.lad2 .col div{font-size:15px;line-height:1.4;padding:5px 0;border-top:1px solid var(--line)}
+.lad2 .col div b{font-family:var(--f-mono);margin-right:6px}
+
+/* sections */
+section.sec{padding:66px 0 8px}
+.sh{display:flex;gap:16px;align-items:flex-start;margin-bottom:12px}
+.sh .no{flex:none;font-family:var(--f-mono);font-weight:700;font-size:16px;background:var(--strip);color:var(--strip-ink);border-left:6px solid var(--amber);border-radius:3px;padding:4px 10px;margin-top:6px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.sh .k{font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+h2{font-weight:700;font-size:clamp(27px,3vw,40px);line-height:1.15;margin:4px 0 0;letter-spacing:-.01em}
+.intro{max-width:76ch;font-size:18px;margin:6px 0 22px}
+
+/* workforce scope */
+.scopewrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:start}
+.scopebox{background:var(--board);border-radius:10px;padding:10px;min-width:0}
+.scope-svg{display:block;width:100%;height:auto}
+.agl{display:grid;gap:8px;min-width:0}
+.agbtn{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:6px;padding:8px 12px;font:inherit;font-size:15.5px;cursor:pointer;min-width:0}
+.agbtn .nn{font-family:var(--f-mono);font-weight:700;font-size:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--board);color:var(--band-hi)}
+.agbtn .cc{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.agbtn[aria-pressed="true"]{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)}
+.agdet{margin-top:6px;background:var(--surface);border:1.5px solid var(--line-2);border-left:6px solid var(--amber);border-radius:6px;padding:14px 16px;font-size:16px;line-height:1.55;min-height:120px}
+.agdet b{font-weight:700}
+.agdet .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{font-family:var(--f-mono);font-size:12.5px;border-radius:3px;padding:1px 7px;border:1.5px solid var(--line-2);white-space:nowrap;background:var(--surface-2);color:var(--ink)}
+.chip.c3{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+.chip.c2{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-ink)}
+.chip.c0{background:transparent;border-style:dashed;color:var(--muted)}
+.chip.lh{border-color:var(--lh)}
+.chip.dn{border-color:var(--red)}
+
+/* stage */
+.stage{background:var(--paper);border:1.5px solid var(--line-2);border-radius:10px;overflow:hidden}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-bottom:1.5px solid var(--line-2);background:var(--surface)}
+.ctrl button{font-family:var(--f-sans);font-size:15px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line-2);border-radius:4px;padding:6px 11px;cursor:pointer;line-height:1.2}
+.ctrl button.play{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:92px;font-weight:700}
+.ctrl .beats{display:flex;flex-wrap:wrap;gap:6px}
+.ctrl .beats button{font-size:14.5px;padding:5px 9px}
+.ctrl .beats button i{font-style:normal;font-family:var(--f-mono);color:var(--muted);margin-right:5px;font-size:12.5px}
+.ctrl .beats button[aria-current="true"]{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+.ctrl .beats button[aria-current="true"] i{color:var(--on-amber)}
+.svgbox{background:var(--paper);padding:12px}
+.pa-svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.pa-svg [data-id]{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 16px;border-top:1.5px solid var(--line);font-size:14.5px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.lg{display:inline-block;width:26px;height:13px;border-radius:2px;background:var(--strip);box-shadow:inset 0 0 0 1px var(--strip-line);border-left:6px solid var(--holder)}
+.lg.r{border-left-color:var(--red)} .lg.b{border-left-color:var(--lh)} .lg.t{border-left-color:var(--freq)} .lg.a{border-left-color:var(--amber)}
+.lg.stop{width:6px;height:16px;border:0;background:var(--red);box-shadow:none}
+.filt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 16px;border-top:1.5px solid var(--line);font-size:14.5px}
+.filt .fl{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-right:4px;min-width:66px}
+.filt button{font-family:var(--f-sans);font-size:14px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line-2);border-radius:20px;padding:3px 11px;cursor:pointer}
+.filt button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.below{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-top:1.5px solid var(--line-2)}
+.nar,.insp{padding:16px 20px 20px;min-width:0}
+.nar{border-right:1.5px solid var(--line)}
+.bk{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nar h3,.insp h3{margin:4px 0 8px;font-size:21px;line-height:1.25}
+.nar p,.insp p{font-size:16.5px;line-height:1.6;margin:0 0 .6em}
+.nar .ill{font-size:14px;color:var(--muted)}
+.insp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:6px 0 0;font-size:15.5px;line-height:1.45}
+.insp dt{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;padding-top:3px}
+.insp dd{margin:0;min-width:0}
+
+/* pains as NOTAMs */
+.notams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.notam{background:var(--surface);border:1.5px solid var(--line-2);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.notam .nh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--board);color:var(--bay-ink);padding:8px 14px}
+.notam .nh b{color:var(--band-hi);font-weight:400}
+.notam .nb{padding:14px 18px 6px;flex:1}
+.notam h3{margin:0 0 6px;font-size:19.5px;line-height:1.3}
+.notam p{font-size:16px;line-height:1.6;margin:0 0 .6em}
+.notam .pa{margin:0 12px 12px;background:var(--paper);border:1.5px solid var(--line);border-left:6px solid var(--amber);border-radius:5px;padding:10px 14px}
+.notam .pa .ph{display:flex;justify-content:space-between;gap:8px;align-items:center;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink);margin-bottom:4px}
+.notam .pa p{font-size:15.5px;margin:0}
+
+/* autonomy map as a strip printout */
+.mapkey{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px;color:var(--muted);margin:-6px 0 14px}
+.mapkey span{display:inline-flex;align-items:center;gap:7px}
+.mapg{margin-bottom:14px;background:var(--board);border-radius:8px;padding:10px 10px 4px}
+.mapg .gh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--bay-ink);padding:2px 6px 8px;font-size:16px}
+.mapg .gh b{font-weight:700}
+.mapg .gh span{font-family:var(--f-mono);font-size:12.5px;color:var(--bay-muted)}
+.mrow{display:grid;grid-template-columns:8px 122px minmax(0,1.1fr) 212px minmax(0,1.5fr) 100px;align-items:stretch;background:var(--strip);color:var(--strip-ink);border-radius:3px;margin-bottom:6px;box-shadow:0 2px 0 rgba(0,0,0,.25);min-width:0}
+.mrow > div{padding:8px 10px;min-width:0}
+.mrow .hd{padding:0;border-radius:3px 0 0 3px;background:var(--holder)}
+.mrow.r .hd{background:var(--red)} .mrow.b .hd{background:var(--lh)} .mrow.a .hd{background:var(--amber)} .mrow.t .hd{background:var(--freq)}
+.mrow .cs{font-family:var(--f-mono);border-right:1.5px solid var(--strip-line);line-height:1.25}
+.mrow .cs b{display:block;font-size:15px}
+.mrow .cs span{white-space:nowrap}
+.mrow .cs span{font-size:12.5px;color:var(--strip-muted)}
+.mrow .ac{font-size:15.5px;line-height:1.35;border-right:1.5px solid var(--strip-line)}
+.mrow .ac small{display:block;font-size:13px;color:var(--strip-muted);margin-top:2px}
+.mrow .lv{display:flex;align-items:center;border-right:1.5px solid var(--strip-line)}
+.pips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;width:100%}
+.pips i{font-style:normal;font-family:var(--f-mono);font-size:11.5px;text-align:center;padding:3px 0;border-radius:2px;border:1.5px solid var(--strip-line);color:var(--strip-muted)}
+.pips i.on{background:var(--strip-2)}
+.pips i.cur{background:var(--strip-ink);color:var(--strip);border-color:var(--strip-ink);font-weight:700}
+.pips i.x{background:repeating-linear-gradient(-45deg,transparent 0 4px,rgba(201,48,42,.35) 4px 6px);border-color:rgba(201,48,42,.45);color:var(--red-ink)}
+.mrow .en{font-size:14.5px;line-height:1.45;border-right:1.5px solid var(--strip-line)}
+.mrow .wn{font-family:var(--f-mono);font-size:13px;line-height:1.3;color:var(--strip-muted)}
+.mrow .wn b{display:block;color:var(--strip-ink);font-size:14px}
+.bdg{display:inline-block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.04em;border-radius:3px;padding:0 6px;margin-left:6px;vertical-align:2px;color:#fff}
+.bdg.up{background:var(--amber-ink);color:#fff} .bdg.dn{background:var(--red)} .bdg.nw{background:var(--lh)} .bdg.cv{background:var(--freq)} .bdg.wk{background:#6B5A2E}
+
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.story{background:var(--surface);border:1.5px solid var(--line-2);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.story .sh2{display:grid;grid-template-columns:8px minmax(0,1fr);background:var(--strip);color:var(--strip-ink);border-bottom:1.5px solid var(--strip-line)}
+.story .sh2 i{background:var(--amber)}
+.story.r .sh2 i{background:var(--red)} .story.b .sh2 i{background:var(--lh)}
+.story .sh2 div{padding:12px 16px}
+.story .sh2 .k{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--strip-muted)}
+.story h3{margin:4px 0 4px;font-size:19.5px;line-height:1.3}
+.story .mv{font-family:var(--f-mono);font-size:14px}
+.story ol{list-style:none;margin:0;padding:6px 18px 4px;counter-reset:st;flex:1}
+.story li{position:relative;padding:10px 0 10px 36px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.55;counter-increment:st}
+.story li:first-child{border-top:0}
+.story li:before{content:counter(st);position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:50%;background:var(--board);color:var(--band-hi);font-family:var(--f-mono);font-size:13px;display:grid;place-items:center}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 2px}
+.ev div{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:7px 9px;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.ev div b{display:block;font-size:20px;color:var(--ink)}
+.story .sig{margin:0 18px 16px;padding:10px 12px;border-radius:5px;background:var(--paper);border:1.5px dashed var(--line-2);font-size:15px;line-height:1.5}
+.story .sig span{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.role{background:var(--surface);border:1.5px solid var(--line-2);border-radius:8px;padding:16px 18px;min-width:0}
+.role .k{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink)}
+.role h3{margin:4px 0 6px;font-size:19px}
+.role p{font-size:15.5px;line-height:1.6;margin:0}
+.pnote{font-size:15.5px;color:var(--muted);margin-top:14px;max-width:90ch}
+
+/* edges */
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.edge{background:var(--surface);border:1.5px solid var(--line-2);border-top:6px solid var(--red);border-radius:6px;padding:14px 16px;min-width:0}
+.edge .k{font-family:var(--f-mono);font-size:12.5px;color:var(--red-ink);letter-spacing:.06em}
+.edge h3{margin:4px 0 6px;font-size:17.5px;line-height:1.3}
+.edge p{font-size:15px;line-height:1.55;margin:0}
+
+.related{margin:52px 0 0;padding:15px 20px;border:1.5px dashed var(--line-2);border-radius:6px;font-size:17px}
+
+/* cta */
+.cta{margin-top:38px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1.5px solid var(--line-2);border-radius:10px;overflow:hidden;background:var(--surface)}
+.cta .cl{padding:34px 34px 30px;background:var(--band);color:var(--band-ink)}
+.cta .cl .k{font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--band-hi)}
+.cta h2{color:var(--band-ink);margin:10px 0 14px}
+.cta .cl p{font-size:18px}
+.btn{display:inline-block;background:var(--band-hi);color:#1E1400;font-weight:700;font-size:18px;text-decoration:none;padding:13px 22px;border-radius:4px;margin:8px 0 12px}
+.btn:hover{filter:brightness(1.07)}
+.cta .small{font-size:15px;color:#C3CBD8}
+.cta .small a{color:var(--band-hi)}
+.cta .cr{padding:28px 30px}
+.cta .cr .k{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.step{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.step .w{font-family:var(--f-mono);font-size:13.5px;color:var(--amber-ink)}
+.step b{display:block;font-size:17px;line-height:1.35}
+.step p{font-size:15.5px;margin:4px 0 0}
+
+/* sources, footer */
+.src ol{margin:0;padding-left:30px;font-size:15px;line-height:1.55;columns:2;column-gap:44px}
+.src li{margin-bottom:8px;break-inside:avoid}
+.src li a{word-break:break-word}
+footer{margin-top:54px;padding-top:18px;border-top:1.5px solid var(--line-2);font-size:15px;color:var(--muted)}
+footer p{margin:0 0 6px}
+footer b{color:var(--ink)}
+
+@media (max-width:1180px){
+  .edges{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stories{grid-template-columns:minmax(0,1fr)}
+  .mrow{grid-template-columns:8px 112px minmax(0,1fr) 196px minmax(0,1.2fr) 76px}
+}
+@media (max-width:900px){
+  .hook{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:34px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .answer,.ladders{grid-template-columns:minmax(0,1fr)}
+  .scopewrap{grid-template-columns:minmax(0,1fr)}
+  .notams{grid-template-columns:minmax(0,1fr)}
+  .below{grid-template-columns:minmax(0,1fr)}
+  .nar{border-right:0;border-bottom:1.5px solid var(--line)}
+  .cta{grid-template-columns:minmax(0,1fr)}
+  .src ol{columns:1}
+  .mrow{grid-template-columns:8px 112px minmax(0,1fr);grid-template-areas:"hd cs ac" "hd lv lv" "hd en en" "hd wn wn"}
+  .mrow .hd{grid-area:hd} .mrow .cs{grid-area:cs} .mrow .ac{grid-area:ac;border-right:0} .mrow .lv{grid-area:lv;border-right:0;border-top:1.5px solid var(--strip-line)} .mrow .en{grid-area:en;border-right:0;border-top:1.5px solid var(--strip-line)} .mrow .wn{grid-area:wn;border-top:1.5px solid var(--strip-line)}
+  .mrow .wn b{display:inline;margin-right:8px}
+  .mrow .wn:before{content:"verification window ";font-size:12px}
+}
+@media (max-width:560px){
+  body{font-size:16.5px}
+  .top{flex-wrap:wrap}
+  .top .fict{text-align:left;font-size:12.5px}
+  .top .right{width:100%;justify-content:space-between}
+  h1{font-size:31px}
+  .lede{font-size:17.5px}
+  .hstrip{grid-template-columns:8px 100px minmax(0,1fr)}
+  .hstrip .md{padding-bottom:34px}
+  .hstrip .rt{display:none}
+  .hstrip .cs b{font-size:17px}
+  .hstrip .md .t{font-size:16px}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .sst .n{font-size:30px}
+  .bays{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lad2{grid-template-columns:minmax(0,1fr)}
+  .edges,.people{grid-template-columns:minmax(0,1fr)}
+  .svgbox{padding:0}
+  .hsplit .minis{grid-template-columns:minmax(0,1fr)}
+  .ctrl{padding:10px}
+  .ctrl .beats button{font-size:13.5px;padding:4px 8px}
+  .step{grid-template-columns:minmax(0,1fr);gap:2px}
+  .cta .cl,.cta .cr{padding:24px 20px}
+  .hstrip .stamp{right:14px}
+  .ev div b{font-size:18px}
+  .src ol{padding-left:22px}
+}
+.agdet .hint{margin-top:8px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Proven Autonomy</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../../explore/">Explore</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<header class="top">
+  <div class="brand">Proven Autonomy <span>· Airline groups</span></div>
+  <div class="right">
+    <div class="fict">Oriande Air Group and Lindhavn Air are fictional composites. Industry facts are sourced; company figures are illustrative.</div>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+  </div>
+</header>
+
+<!-- HOOK -->
+<section class="hook" aria-labelledby="h1">
+  <div>
+    <div class="eyebrow"><i></i>Airline groups · AI agents that rebook, refund and reroute</div>
+    <h1 id="h1">A tribunal ruled the airline owns every word its chatbot says. <span class="hl">Now the agents send the refunds.</span></h1>
+    <p class="lede">In February 2024 a Canadian tribunal ordered an airline to pay a passenger about C$812 after its website chatbot gave him the wrong refund rule for a bereavement fare. It rejected the argument that the chatbot was responsible for its own actions.<sup>1</sup></p>
+    <p class="lede">Airline groups now run AI agents that rebook disrupted passengers, decide refunds, trace bags and draft maintenance task cards. Most were given one permission at launch. On a night with thousands of cancellations, nobody can say how far each one may act alone, at which hub, on what evidence.</p>
+  </div>
+  <div class="hero" role="img" aria-label="A flight progress strip for a customer agent cleared for everything at launch: answers, refunds, rebooking and vouchers, at every station, with no value limit, no outcome check and one signature.">
+    <div class="hh"><span>Strip board · launch day</span><b>one strip per agent</b></div>
+    <div class="hstrip">
+      <div class="hd"></div>
+      <div class="cs"><b>CUST-AI</b><span>all stations</span></div>
+      <div class="md"><div class="t">Customer service agent</div><div class="e">cleared: answers, refunds,<br>rebooking, vouchers<br>value limit: none</div></div>
+      <div class="rt">OUTCOME<b>not checked</b>SIGNED<b>once</b></div>
+      <div class="stamp">NO LIMIT · NO EXPIRY</div>
+    </div>
+    <div class="hsplit">
+      <div class="hh"><span>Same agent, split into strips</span><b>earned per context</b></div>
+      <div class="minis">
+        <div class="mini a"><i></i><div><b>RBK1 LIS</b>Rebook, Lisbon<span>L3 · cap L4</span></div></div>
+        <div class="mini b"><i></i><div><b>RBK1 LHV</b>Rebook, Lindhavn<span>L1 · new airline</span></div></div>
+        <div class="mini r"><i></i><div><b>RFD4 ALL</b>Excuse a delay<span>L1 · cap L1</span></div></div>
+      </div>
+    </div>
+    <p class="cap">One strip, cleared for everything, signed once. When it goes wrong, the tribunal's answer applies: <b>the airline carries it.</b></p>
+  </div>
+</section>
+
+<div class="stats" aria-label="Industry readings">
+  <div class="sst r"><i></i><div><div class="k">US DOT · refunds</div><div class="n">7 days</div><div class="t">business days to refund a card payment after a canceled or significantly changed flight, since 28 Oct 2024<sup>2</sup></div></div></div>
+  <div class="sst a"><i></i><div><div class="k">EU · Reg. 2026/2202</div><div class="n">23 Oct 2027</div><div class="t">the revised EU passenger rights apply; compensation still starts at a three-hour delay<sup>4</sup></div></div></div>
+  <div class="sst b"><i></i><div><div class="k">Canada · May 2026</div><div class="n">97,000+</div><div class="t">air passenger complaints waiting at the Canadian Transportation Agency<sup>6</sup></div></div></div>
+  <div class="sst t"><i></i><div><div class="k">EU AI Act · Art. 50</div><div class="n">2 Aug 2026</div><div class="t">people must be told they're dealing with an AI system; the Digital Omnibus didn't delay it<sup>7</sup></div></div></div>
+</div>
+
+<div class="answer">
+  <div class="abox">
+    <div class="ah"><span>The answer</span><span>earned · scoped · revocable</span></div>
+    <div class="ab">
+      <p><b>Proven Autonomy</b> answers that per task. An agent's freedom is earned per action class and per context (a hub, a country's rules, a carrier, the airline you just bought) from outcomes that have settled, inside an envelope enforced outside the agent, and taken back automatically when the evidence turns.</p>
+      <div class="tagline">Proven per task. Scoped. Revocable.</div>
+      <div class="rules"><span>Slow up, fast down</span><span>Trust belongs to versions</span><span>Context doesn't transfer</span><span>Sampling never reaches zero</span></div>
+      <div class="credit">An architecture concept by <b>Muthukumar Subramanian</b> <span>· Agentic AI Architect</span></div>
+    </div>
+  </div>
+  <div class="abox">
+    <div class="ah"><span>Borrowed from the tower</span><span>for people first</span></div>
+    <div class="ab">
+      <p>In a control tower every flight has a strip. Controllers post its clearance on the strip and move it from bay to bay as the flight progresses; the US controller manual still tells them to use flight progress strips for current data and clearances.<sup>21,22</sup></p>
+      <p>Here each strip is one action class in one context, and the bay it sits in is its level. Supervisor's initials move a strip up. A red holder drops it at once. A new model gets a frequency check before it gets its old bay back. The bay names are ours.</p>
+      <div class="bays" aria-label="The six bays">
+        <div><b>L0</b>Shadow</div><div><b>L1</b>Draft</div><div><b>L2</b>Supervised</div><div><b>L3</b>Monitored</div><div><b>L4</b>Exception-only</div><div><b>L5</b>Delegated</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ladders">
+  <div>
+    <h3>Aviation already has AI levels. These are different.</h3>
+    <p>EASA's AI concept paper sorts AI applications by how they work with people: Level 1 assists a person, Level 2 is human-AI cooperation and collaboration, Level 3 is advanced automation. Proposed Issue 03, released for comment on 3 June 2026, adds the Level 3 guidance.<sup>20</sup></p>
+    <p style="margin:0">EASA's levels describe how an application is designed to share work with people. Proven Autonomy decides, inside the airline's own processes, how far one agent may act on one task in one context today, earns that from settled outcomes, and takes it back automatically. A rebooking agent can be designed for human-AI teaming and still hold L3 at Lisbon and L1 at Lindhavn.</p>
+  </div>
+  <div class="lad2">
+    <div class="col"><div class="k">EASA AI levels · design</div>
+      <div><b>1</b>Assistance to a person</div>
+      <div><b>2</b>Human-AI cooperation and collaboration</div>
+      <div><b>3</b>Advanced automation</div>
+      <div style="color:var(--muted)">Set per application, for its approval</div></div>
+    <div class="col"><div class="k">Proven Autonomy · operation</div>
+      <div><b>L0–L5</b>Per action class, per context</div>
+      <div><b>Up</b>Settled outcomes and two signatures</div>
+      <div><b>Down</b>Automatic, at once, one context only</div>
+      <div><b>New</b>Model, prompt or tool resets trust</div></div>
+  </div>
+</div>
+
+<!-- 01 WORKFORCE -->
+<section class="sec" aria-labelledby="s1">
+  <div class="sh"><div class="no">01</div><div><div class="k">The agent workforce</div><h2 id="s1">Eight agents, 29 grants, seven contexts, on one scope</h2></div></div>
+  <p class="intro">Oriande Air Group is the group drawn on its Compile-Once page: a full-service carrier with hubs in Lisbon and Toronto, a low-cost carrier with 14 bases in Europe and North Africa, a regional airline, cargo through Dubai, a loyalty program, engineering bases in Lisbon, Toronto and Kuala Lumpur, and ground handling at nine airports. In 2026 it bought Lindhavn Air, a turboprop operator in Norway and Sweden. Each sector of the scope is one agent; each blip is one action class in one context. <b>Distance from the tower is autonomy</b>: L0 sits next to the tower, L5 at the rim. The thin line runs out to the blip's cap.</p>
+  <div class="scopewrap">
+    <div class="scopebox"><svg id="scope" class="scope-svg" role="img" aria-labelledby="scopeT"><title id="scopeT">A radar scope with eight sectors, one per agent, and rings for levels L0 to L5. Each blip is an action class in a context, placed at its current level, with a line out to its cap.</title></svg></div>
+    <div>
+      <div class="agl" id="agl"></div>
+      <div class="agdet" id="agdet" aria-live="polite"><b>Disruption rebooking</b> holds the widest spread: L3 at the Lisbon hub, L2 in Toronto and in the low-cost carrier, L1 at Lindhavn Air. Pick an agent or a blip.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 THE STRIP BOARD -->
+<section class="sec" aria-labelledby="s2">
+  <div class="sh"><div class="no">02</div><div><div class="k">The strip board · ten beats</div><h2 id="s2">Every grant is a strip. The bay it sits in is how far it may act alone.</h2></div></div>
+  <p class="intro">Eighteen of Oriande's 29 grants, on one board. Strips move one bay at a time when two named people sign, drop at once when a trigger fires, step down for a new model, and arrive low when a new airline joins. The gateway under the board checks every action against its strip's envelope, outside the agent. Press play, step through the beats, or click a strip, a log line, an agent or a context.</p>
+  <div class="stage" id="stage">
+    <div class="ctrl">
+      <button class="play" id="playBtn" type="button" aria-label="Play the animation">Play</button>
+      <button type="button" id="prevBtn" aria-label="Previous beat">◀</button>
+      <button type="button" id="nextBtn" aria-label="Next beat">▶</button>
+      <div class="beats" id="beats"></div>
+    </div>
+    <div class="svgbox"><svg id="board" class="pa-svg" role="img" aria-labelledby="boardT boardD"><title id="boardT">Oriande Air Group's agent strip board</title><desc id="boardD">Eighteen flight progress strips, each an action class in one context, sitting in six bays for levels L0 to L5. A gateway band enforces envelopes. A panel shows the current beat; a tower log lists ledger entries.</desc></svg></div>
+    <div class="legend" aria-label="Legend">
+      <span><i class="lg"></i>strip: one action class in one context</span>
+      <span><i class="lg a"></i>initials: promotion signed</span>
+      <span><i class="lg r"></i>red holder: automatic demotion</span>
+      <span><i class="lg t"></i>teal: new model, canary</span>
+      <span><i class="lg b"></i>blue: Lindhavn Air, new context</span>
+      <span><i class="lg stop"></i>stop bar: at its cap</span>
+    </div>
+    <div class="filt" id="fAg"><span class="fl">Agent</span></div>
+    <div class="filt" id="fCx"><span class="fl">Context</span></div>
+    <div class="below">
+      <div class="nar" aria-live="polite"><div class="bk" id="nBk">Beat 0 of 9 · Board</div><h3 id="nT"></h3><p id="nX"></p><p class="ill">All Oriande figures on the board are illustrative.</p></div>
+      <div class="insp" aria-live="polite" id="insp"><div class="bk">Inspector</div><h3>Pick anything</h3><p>Click a strip, a tower-log line, an agent or a context to see its envelope, verification window, owner and evidence. Clicking pauses the board.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PAINS -->
+<section class="sec" aria-labelledby="s3">
+  <div class="sh"><div class="no">03</div><div><div class="k">Industry context, 2024 to 2026</div><h2 id="s3">Where agents are being held back in airlines right now</h2></div></div>
+  <p class="intro">Ten notices to every airline group planning 2027, from passenger rights to crew rest, hangars, bags and the data center. Each says which strip, envelope or cap answers it, or where a person must always decide.</p>
+  <div class="notams" id="notams"></div>
+</section>
+
+<!-- 04 MAP -->
+<section class="sec" aria-labelledby="s4">
+  <div class="sh"><div class="no">04</div><div><div class="k">The autonomy map · 29 grants</div><h2 id="s4">Every agent, every action class, every context, with its level and its cap</h2></div></div>
+  <p class="intro">Today's position for every grant at Oriande, printed like the strips on the board. The dark cell is the level held now; hatched cells sit above the cap that policy or law sets. All levels and limits are illustrative.</p>
+  <div class="mapkey"><span><i class="lg"></i>held by Oriande</span><span><i class="lg b"></i>Lindhavn Air</span><span><i class="lg r"></i>demoted automatically</span><span><i class="lg a"></i>recently promoted</span><span><i class="lg t"></i>canary passed</span></div>
+  <div id="map"></div>
+</section>
+
+<!-- 05 STORIES -->
+<section class="sec" aria-labelledby="s5">
+  <div class="sh"><div class="no">05</div><div><div class="k">Three stories · illustrative evidence</div><h2 id="s5">A promotion, a red holder and a new airline</h2></div></div>
+  <p class="intro">What the work is, which limits applied, the evidence, the effect and who signed. The numbers are illustrative; the thresholds come from the architecture's defaults.</p>
+  <div class="stories">
+    <article class="story">
+      <div class="sh2"><i></i><div><div class="k">Promotion · signed · RBK1 LIS</div><h3>Lisbon rebooking becomes Monitored</h3><div class="mv">L2 Supervised → L3 Monitored</div></div></div>
+      <ol>
+        <li><b>Work.</b> Rebook a passenger from a canceled or delayed flight onto the group's own flights, same cabin, at the Lisbon hub. Bad outcome: a missed connection, a complaint, a second rebooking by a person, or a rebooked flight that also fails. Window: 7 days.</li>
+        <li><b>Envelope at L2.</b> Departs within 24 hours; fare difference up to $400; groups over nine, unaccompanied minors and passengers who need assistance go to a person. Flagged rebookings and a 10% sample wait for an agent at the transfer desk.</li>
+        <li><b>Evidence, days 1 to 64.</b><div class="ev"><div><b>2,214</b>settled rebookings (needs 2,000)</div><div><b>99.6%</b>held up (needs 99.5%)</div><div><b>97.8%</b>approved unedited (needs 97%)</div><div><b>41 s</b>median review, so people read them</div></div></li>
+        <li><b>Effect.</b> Weighted incidents 1.2 per 1,000, none high. The fare-difference cap rises to $800 and review becomes a 5% sample after the rebooking. Toronto stays at L2 on its own evidence.</li>
+      </ol>
+      <div class="sig"><span>Signed by</span>Director of Customer Operations, Lisbon hub (autonomy owner) and the Operational Risk Lead (risk approver)</div>
+    </article>
+    <article class="story r">
+      <div class="sh2"><i></i><div><div class="k">Demotion · automatic · RFD1 USA</div><h3>US refund decisions drop a bay</h3><div class="mv">L3 Monitored → L2 Supervised</div></div></div>
+      <ol>
+        <li><b>Work.</b> Decide the refund on a canceled or significantly changed flight to or from the US: refund to the original form of payment, or decline when the passenger accepted an alternative. Window: 60 days. Bad outcome: a chargeback, a complaint to the DOT, a decision reversed.</li>
+        <li><b>The rule in motion.</b> DOT paused enforcement of refund rules for flights that are only renumbered, then extended the pause to July 2027 while it rewrites the definition of a cancellation.<sup>3</sup> The pause doesn't cover a renumbered flight that also moves by three hours or more on a domestic trip, or six on an international one.</li>
+        <li><b>Day 0 to day 19.</b> After the winter schedule renumbered 214 flights, the agent applied the pause to 38 of them that had also moved past those thresholds. 61 of 3,480 decisions since the change came back as complaints or chargebacks: 1.75%. Bad news counts at once.</li>
+        <li><b>Trigger.</b> More than 1% bad over 30 days. The strip dropped to L2 in under a second, with no signature. Refunds went out to every affected passenger, and the gateway now sends every decline and every renumbered flight with a significant change to a person. Lisbon and Toronto kept their levels.</li>
+      </ol>
+      <div class="sig"><span>Signed by</span>Nobody, by design. Reviewed within 7 days by the Head of Customer Relations, Americas, and the AI Agent Manager</div>
+    </article>
+    <article class="story b">
+      <div class="sh2"><i></i><div><div class="k">New context · RBK1 LHV</div><h3>Lindhavn Air's rebooking starts at L1</h3><div class="mv">L1 Draft, while Lisbon holds L3</div></div></div>
+      <ol>
+        <li><b>Week 1.</b> A forward deployed engineer (an engineer who works inside a business team instead of a central queue; the title is still settling) sits with Lindhavn's operations control in Oslo and defines classes from real disruptions: winter weather at Tromsø, one daily rotation on many routes, rebooking by road when no seat is left.</li>
+        <li><b>Weeks 1 to 7.</b> The same agent, model and prompt hold L3 at Lisbon. Lindhavn's reservation system, turboprop schedules and passengers are different, so it starts at L1: the agent drafts and a Lindhavn duty officer approves every rebooking.</li>
+        <li><b>Evidence at week 7.</b> Each rebooking settles after 7 days.<div class="ev"><div><b>1,060</b>settled (needs 1,000)</div><div><b>95.6%</b>approved unedited (needs 95%)</div><div><b>99.1%</b>held up (needs 99%)</div><div><b>52 s</b>median review</div></div></li>
+        <li><b>The rule.</b> The policy may shorten the minimum days for a context that closely resembles a proven one. It never shortens the evidence. The board recommends L2; maintenance task cards at Lindhavn stay in shadow at L0.</li>
+      </ol>
+      <div class="sig"><span>Signed by</span>Lindhavn Air's Head of Operations (autonomy owner for the new context)</div>
+    </article>
+  </div>
+</section>
+
+<!-- 06 PEOPLE -->
+<section class="sec" aria-labelledby="s6">
+  <div class="sh"><div class="no">06</div><div><div class="k">The people side</div><h2 id="s6">Who signs, who reads the samples, who runs the gateway</h2></div></div>
+  <div class="people">
+    <div class="role"><div class="k">One per action class</div><h3>Autonomy owners</h3><p>Usually the person who already owns the process: the Director of Customer Operations at each hub, the Head of Crew Planning, the Head of Customer Relations, the Head of Baggage Services, the Head of Maintenance Planning, the Head of Operations Control, the Head of Loyalty Operations and the Head of IT Operations. They set contexts, envelopes and caps, sign promotions and review demotions.</p></div>
+    <div class="role"><div class="k">Weekly, and after every incident</div><h3>The Promotion Board</h3><p>The autonomy owner, plus the Operational Risk Lead as risk approver from L3 up. The Safety Manager and the Compliance Monitoring Manager co-sign anything that touches crew or maintenance. The Group COO joins as executive sponsor for L5. Promotions need signatures; demotions never wait for one.</p></div>
+    <div class="role"><div class="k">Desks, control rooms, hangars</div><h3>Oversight Desk reviewers</h3><p>Transfer-desk agents, crew controllers, refund and claims specialists, baggage agents, maintenance planners, load controllers, loyalty analysts and IT duty managers. They decide at L0 and L1 and review samples above. Their edit rates and review times keep the evidence honest; they're never used to rank people.</p></div>
+    <div class="role"><div class="k">A new title</div><h3>AI Agent Manager</h3><p>Looks after a group of agents the way a duty manager looks after a shift: watches the Oversight Desk, makes sure the 2 a.m. samples get reviewed during a meltdown, investigates every red holder and proposes new classes.</p></div>
+    <div class="role"><div class="k">Runs the machinery</div><h3>AgentOps Engineer</h3><p>Runs the gateway that enforces envelopes, the ledger pipeline and the outcome feeds from reservations, departure control, rostering, baggage tracing, the maintenance system and payments, plus every canary and version rollout.</p></div>
+    <div class="role"><div class="k">Works inside the business</div><h3>Forward deployed engineer</h3><p>Sits with a team instead of taking tickets. At Oriande one works with Lindhavn's operations control to turn real disruptions into action classes, contexts and verification windows, then hands over to the owners.</p></div>
+  </div>
+  <p class="pnote">Certifying staff, load controllers, commanders and crew controllers keep the decisions the rules give them; caps keep those classes at L1 or out of the agents' reach. Internal audit replays any strip's history from the ledger. Some of these titles are new and still settling across the industry; the responsibilities are what matter.</p>
+</section>
+
+<!-- 07 EDGES -->
+<section class="sec" aria-labelledby="s7">
+  <div class="sh"><div class="no">07</div><div><div class="k">Edges, honestly</div><h2 id="s7">Where this gets hard in an airline group</h2></div></div>
+  <div class="edges">
+    <div class="edge"><div class="k">E-1</div><h3>Claims arrive long after the flight</h3><p>Compensation claims, chargebacks and regulator complaints can land months later, and claim time limits differ by country. Windows must match, ambiguous outcomes stay their own category, and refunds settle slower than rebookings.</p></div>
+    <div class="edge"><div class="k">E-2</div><h3>Irregular operations change the case mix overnight</h3><p>A storm, a shutdown cut or an IT failure is exactly when the drift trigger fires and volume peaks. Write disruption-mode envelopes in advance and accept that meltdown nights bring more approvals than quiet ones.</p></div>
+    <div class="edge"><div class="k">E-3</div><h3>The rules name people</h3><p>Release to service, the load sheet, a pilot's fitness to fly and a crew controller's call stay with licensed or named people whatever the record says. Caps exist for this, and liability stays with the airline at every level.</p></div>
+    <div class="edge"><div class="k">E-4</div><h3>Rare and severe never builds evidence</h3><p>A departure-control failover or an MEL deferral happens too rarely to earn L2, and some are too severe to want it. That's the right answer; those strips stay at L1.</p></div>
+    <div class="edge"><div class="k">E-5</div><h3>Crew data and agreements</h3><p>Anything that touches rosters may need agreement with crew representatives, and fatigue reporting depends on trust. A swap agent that is legal on paper can still erode that trust, so fatigue reports linked to swaps count as bad outcomes.</p></div>
+  </div>
+</section>
+
+<p class="related">Same company, the other architecture: how Compile-Once builds the capsules these agents call. <a href="https://muthu4all.github.io/compile-once-enterprise/industries/airlines/" target="_blank" rel="noopener">Oriande Air Group on the Compile-Once Enterprise</a></p>
+
+<section class="cta" aria-labelledby="s8">
+  <div class="cl">
+    <div class="k">For COOs, CIOs, customer, operations and risk leaders at airline groups</div>
+    <h2 id="s8">Which of your agents should be at L3 by next year?</h2>
+    <p>Bring one agent you already run, a disruption-rebooking agent at one hub for example. In eight weeks you can see what its own evidence says, class by class, and where a person must keep deciding.</p>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn ↗</a>
+    <p class="small">An illustrative pilot. Results depend on your agents, your data and your teams. <a href="https://muthu4all.github.io/proven-autonomy/architecture/" target="_blank" rel="noopener">Read the architecture</a></p>
+  </div>
+  <div class="cr">
+    <div class="k">A first eight weeks · illustrative</div>
+    <div class="step"><div class="w">Weeks 1–2</div><div><b>One agent, one hub, three to five action classes</b><p>Name an owner for each class, set the caps, write the envelopes and enforce them in the gateway, outside the agent.</p></div></div>
+    <div class="step"><div class="w">Weeks 3–6</div><div><b>Run at L0 and L1 with a ledger</b><p>Every proposal, decision and outcome goes to an append-only log with a verification window per class: 7 days for a rebooking, 60 for a refund. Set the sampling floor.</p></div></div>
+    <div class="step"><div class="w">Weeks 7–8</div><div><b>The first Promotion Board</b><p>Measure approval time, edit and rejection rates, settled outcomes and blocked attempts, then decide which class, if any, has earned L2.</p></div></div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section class="sec src" aria-labelledby="s9">
+  <div class="sh"><div class="no">08</div><div><div class="k">Sources · checked December 2026</div><h2 id="s9">Behind every figure, rule and date</h2></div></div>
+  <p class="intro">Industry facts only. Oriande Air Group, Lindhavn Air and all of their figures are illustrative.</p>
+  <ol>
+    <li>American Bar Association, Business Law Today, "BC Tribunal Confirms Companies Remain Liable for Information Provided by AI Chatbot" (Feb 2024, on 2024 BCCRT 149): <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/" target="_blank" rel="noopener">americanbar.org</a> · CBC News: <a href="https://amp.cbc.ca/lite/story/1.7116416" target="_blank" rel="noopener">cbc.ca</a></li>
+    <li>US Department of Transportation, "What Airline Passengers Need to Know About DOT's Automatic Refund Rule": <a href="https://www.transportation.gov/briefing-room/what-airline-passengers-need-know-about-dots-automatic-refund-rule" target="_blank" rel="noopener">transportation.gov</a> · Federal Register, "Refunds and Other Consumer Protections" (26 Apr 2024): <a href="https://www.federalregister.gov/documents/2024/04/26/2024-07177/refunds-and-other-consumer-protections" target="_blank" rel="noopener">federalregister.gov</a></li>
+    <li>Federal Register, DOT, "Airline Refunds and Other Consumer Protections", extension of enforcement discretion for renumbered flights (7 Jul 2026, 2026-13675): <a href="https://www.govinfo.gov/content/pkg/FR-2026-07-07/html/2026-13675.htm" target="_blank" rel="noopener">govinfo.gov</a></li>
+    <li>European Parliament, Legislative Train, "Common rules on compensation to passengers" (Regulation (EU) 2026/2202; applies 23 Oct 2027): <a href="https://www.europarl.europa.eu/legislative-train/spotlight-JD21/file-common-rules-on-compensation-to-passengers" target="_blank" rel="noopener">europarl.europa.eu</a> · EUR-Lex: <a href="https://eur-lex.europa.eu/eli/reg/2026/2202/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li>European Commission, "Commission welcomes landmark agreement on revised air passenger rights" (15 Jun 2026): <a href="https://transport.ec.europa.eu/news-events/news/commission-welcomes-landmark-agreement-revised-air-passenger-rights-2026-06-15_en" target="_blank" rel="noopener">transport.ec.europa.eu</a></li>
+    <li>Transport Canada, "Minister MacKinnon highlights plan to clear the backlog of air travel complaints" (1 May 2026): <a href="https://www.canada.ca/en/transport-canada/news/2026/05/minister-mackinnon-highlights-plan-to-clear-the-backlog-of-air-travel-complaints-from-spring-economic-update-2026-canada-strong-for-all.html" target="_blank" rel="noopener">canada.ca</a></li>
+    <li>Goodwin, "Not Delayed, Not Deferred: EU AI Act Transparency Obligations Are Now in Force" (Aug 2026): <a href="https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force" target="_blank" rel="noopener">goodwinlaw.com</a> · EUR-Lex, Regulation (EU) 2024/1689, Articles 50 and 99: <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li>FAA, "DOT &amp; FAA Announce Temporary 10% Reduction in Flights at 40 Airports" (6 Nov 2025): <a href="https://www.faa.gov/newsroom/dot-faa-announce-temporary-10-reduction-flights-40-airports" target="_blank" rel="noopener">faa.gov</a> · NPR (7 Nov 2025): <a href="https://www.npr.org/2025/11/07/nx-s1-5601586/flight-cuts-government-shutdown" target="_blank" rel="noopener">npr.org</a></li>
+    <li>CNBC via NBC New York, "Flights grounded and passengers warned of delays amid unprecedented IT outage" (Cirium figures, 19 Jul 2024): <a href="https://www.nbcnewyork.com/news/business/money-report/flights-grounded-and-passengers-warned-of-delays-amid-unprecedented-it-outage/5612297/" target="_blank" rel="noopener">nbcnewyork.com</a></li>
+    <li>GeekWire, report on the October 2025 data center outage that disrupted 49,000 passengers (Oct 2025): <a href="https://www.geekwire.com/2025/after-latest-outage-disrupts-49000-passengers-alaska-airlines-vows-to-diagnose-our-entire-it-infrastructure/" target="_blank" rel="noopener">geekwire.com</a> · The Register (24 Oct 2025): <a href="https://www.theregister.com/2025/10/24/alaska_airlines_calls_a_ground/" target="_blank" rel="noopener">theregister.com</a></li>
+    <li>Al Jazeera, "Cyberattack on European airports caused by ransomware, EU finds" (22 Sep 2025): <a href="https://www.aljazeera.com/news/2025/9/22/cyberattack-on-european-airports-caused-by-ransomware-eu-finds" target="_blank" rel="noopener">aljazeera.com</a></li>
+    <li>EASA Community, "Part-IS is now fully applicable" (Feb 2026): <a href="https://www.easa.europa.eu/community/topics/part-now-fully-applicable" target="_blank" rel="noopener">easa.europa.eu</a></li>
+    <li>Euronews, "More than half of pilots say they flew while tired as trust in reporting systems remains low" (European Cockpit Association survey, 28 Oct 2026): <a href="https://www.euronews.com/2026/10/28/more-than-half-of-pilots-say-they-flew-while-tired-as-trust-in-reporting-systems-remains-l" target="_blank" rel="noopener">euronews.com</a> · AVweb: <a href="https://avweb.com/aviation-news/survey-fatigue-european-airline-pilots/" target="_blank" rel="noopener">avweb.com</a></li>
+    <li>Commission Regulation (EU) No 83/2014, flight and duty time limitations (ORO.FTL): <a href="https://eur-lex.europa.eu/eli/reg/2014/83/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li>14 CFR Part 117, Flight and duty limitations and rest requirements: flightcrew members: <a href="https://www.law.cornell.edu/cfr/text/14/part-117" target="_blank" rel="noopener">law.cornell.edu</a></li>
+    <li>EASA, FAQ "Part-145: General" (145.A.50, certificate of release to service by authorized certifying staff): <a href="https://www.easa.europa.eu/en/the-agency/faqs/part-145" target="_blank" rel="noopener">easa.europa.eu</a></li>
+    <li>Boeing, "Boeing Forecasts 20-Year Global Demand for Nearly 2.4 Million New Commercial Pilots, Technicians, Cabin Crew" (Jul 2025): <a href="https://investors.boeing.com/investors/news/press-release-details/2025/Boeing-Forecasts-20-Year-Global-Demand-for-Nearly-2-4-Million-New-Commercial-Pilots-Technicians-Cabin-Crew/default.aspx" target="_blank" rel="noopener">boeing.com</a></li>
+    <li>SITA, "Baggage IT Insights 2026": <a href="https://www.sita.aero/globalassets/docs/surveys--reports/sita_2026_it_baggage_report_digital.pdf" target="_blank" rel="noopener">sita.aero</a> · Runway Girl Network, "Mishandled bag rates dropped 23% in 2025, SITA finds" (Jun 2026): <a href="https://runwaygirlnetwork.com/2026/06/mishandled-bag-rates-dropped-23-in-2025-sita-finds/" target="_blank" rel="noopener">runwaygirlnetwork.com</a></li>
+    <li>Canadian Transportation Agency, "Limits of liability for passengers and goods" (Montreal Convention, from 28 Dec 2024): <a href="https://www.otc-cta.gc.ca/eng/limits-liability-passengers-and-goods" target="_blank" rel="noopener">otc-cta.gc.ca</a> · ICAO, 2024 revised limits: <a href="https://www.icao.int/sites/default/files/secretariat/legal/LEB%20Treaty%20Collection%20Documents/2024_Revised_Limits_of_Liability_Under_the_Montreal_Convention_of_1999_en.pdf" target="_blank" rel="noopener">icao.int</a></li>
+    <li>EASA, "EASA releases latest issue of its Concept Paper on Artificial Intelligence for comment" (3 Jun 2026): <a href="https://www.easa.europa.eu/en/newsroom-and-events/news/easa-releases-latest-issue-its-concept-paper-artificial-intelligence-comment" target="_blank" rel="noopener">easa.europa.eu</a></li>
+    <li>FAA, Order JO 7110.65, Chapter 2, Section 3, "Flight Progress Strips": <a href="https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_3.html" target="_blank" rel="noopener">faa.gov</a></li>
+    <li>SKYbrary, "Flight Progress Strips": <a href="https://skybrary.aero/index.php/Flight_Progress_Strips" target="_blank" rel="noopener">skybrary.aero</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p><b>Proven Autonomy</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></p>
+  <p>Oriande Air Group and Lindhavn Air are fictional composites. Industry facts are sourced; company figures are illustrative. Figures marked illustrative are examples; none of them are measurements.</p>
+  <p>Proven Autonomy is an architecture concept, not a product or a standard. Flight progress strips and EASA's AI levels are referenced for context only.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+var LVN = ["Shadow","Draft","Supervised","Monitored","Exception-only","Delegated"];
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function clamp(x,a,b){return x<a?a:(x>b?b:x);}
+function ease(t){t=clamp(t,0,1);return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+function seg(p,a,b){return clamp((p-a)/(b-a),0,1);}
+function fmt(n){return Math.round(n).toLocaleString("en-US");}
+function wrapT(s,n){var w=String(s).split(" "),L=[],c="";for(var i=0;i<w.length;i++){var t=w[i];if(c&&(c+" "+t).length>n){L.push(c);c=t;}else{c=c?c+" "+t:t;}}if(c)L.push(c);return L;}
+
+/* ---------- contexts and agents ---------- */
+var CX = {
+ LIS:{n:"Lisbon hub",d:"Full-service hub under EU rules; also the group's largest engineering base."},
+ YYZ:{n:"Toronto hub",d:"Full-service hub under Canada's passenger rules and flight and duty limits."},
+ USA:{n:"US routes",d:"Every flight to and from the US, under DOT refund rules."},
+ LCC:{n:"Low-cost carrier",d:"14 bases across Europe and North Africa, its own reservation system and fare rules."},
+ KUL:{n:"Kuala Lumpur",d:"Engineering and MRO base serving the long-haul fleet and outside customers."},
+ LHV:{n:"Lindhavn Air",d:"Bought in 2026: turboprops in Norway and Sweden, its own reservation, rostering and maintenance systems."},
+ ALL:{n:"Group-wide",d:"Every carrier and station that the class covers."}
+};
+var CXO=["LIS","YYZ","USA","LCC","KUL","LHV","ALL"];
+var AG = {
+ RBK:{n:"Disruption rebooking",s:"Rebooking",own:"Director of Customer Operations at each hub",line:"Customer operations, every carrier",d:"Rebooks passengers off canceled and badly delayed flights, onto the group's own flights or partners, and issues hotel and meal vouchers."},
+ CRW:{n:"Crew pairing swaps",s:"Crew swaps",own:"Head of Crew Planning",line:"Crew planning and crew control",d:"Handles voluntary swaps and prepares same-day pairing changes. Legality is checked by the rostering system's legality engine, outside the agent."},
+ RFD:{n:"Refunds and compensation",s:"Refunds",own:"Head of Customer Relations",line:"Customer relations, every regime",d:"Decides refunds and pays compensation under US, EU and Canadian rules, and prepares the evidence when a delay may be excused."},
+ BAG:{n:"Baggage tracing",s:"Baggage",own:"Head of Baggage Services",line:"Ground handling and customer care",d:"Matches delayed-bag files to found bags, books deliveries, pays interim expenses and drafts lost-bag settlements."},
+ MTC:{n:"Maintenance task cards",s:"Task cards",own:"Head of Maintenance Planning",line:"Engineering and MRO",d:"Drafts task cards from the maintenance program and prepares MEL deferrals. Certifying staff sign the work and release the aircraft."},
+ LDS:{n:"Fuel and load-sheet checks",s:"Load sheets",own:"Head of Operations Control",line:"Operations control and load control",d:"Cross-checks load sheets against check-in, cargo and fuel figures, and drafts amendments for the load controller."},
+ LOY:{n:"Loyalty disputes",s:"Loyalty",own:"Head of Loyalty Operations",line:"Loyalty program, 21 million members",d:"Credits missing points for flown segments and awards goodwill points after a disruption."},
+ ITO:{n:"IT operations",s:"IT ops",own:"Head of IT Operations",line:"Group IT",d:"Restarts failed airport services, prepares failovers and stages patch rollouts across airport devices."}
+};
+var AGO=["RBK","CRW","RFD","BAG","MTC","LDS","LOY","ITO"];
+
+/* ---------- the 29 grants ---------- */
+/* id, ag, code, cx, lv, cap, short, full class, envelope, envelope short, window, bad outcome, board?, badge */
+var R = [];
+function G(id,ag,code,cx,lv,cap,sh,cls,env,es,win,bad,bd,badge){R.push({id:id,ag:ag,code:code,cx:cx,lv:lv,cap:cap,sh:sh,cls:cls,env:env,es:es,win:win,bad:bad,bd:bd,badge:badge||null});}
+G("RBK1LIS","RBK","RBK1","LIS",3,4,"Rebook own flight","Rebook a disrupted passenger onto the group's own flights, same cabin","Same cabin, departs within 24 h; fare difference up to $800; groups over nine, unaccompanied minors and assisted passengers go to a person; 5% reviewed after","fare ≤$800 · 24 h","7 days","A missed connection, a complaint, a second rebooking by a person, or a rebooked flight that also fails",1,["up","promoted"]);
+G("RBK1YYZ","RBK","RBK1","YYZ",2,4,"Rebook own flight","Rebook a disrupted passenger onto the group's own flights, same cabin","As Lisbon at L2: fare difference up to $400; flagged and 10% wait for the transfer desk","fare ≤$400 · 10% wait","7 days","As Lisbon",1);
+G("RBK1LCC","RBK","RBK1","LCC",2,3,"Rebook own flight","Rebook a disrupted passenger onto the low-cost carrier's own flights","Own network only, next two days; no fare difference above $150; flagged and 10% wait","2 days · ≤$150","7 days","As Lisbon, plus a voucher claimed instead",0);
+G("RBK1LHV","RBK","RBK1","LHV",1,4,"Rebook own flight","Rebook a disrupted passenger onto Lindhavn Air's own flights","Drafts only; a Lindhavn duty officer approves every one; Lindhavn's reservation system through a new connector","drafts · all approved","7 days","As Lisbon, plus a passenger left without onward travel that day",1,["nw","new context"]);
+G("RBK2LIS","RBK","RBK2","LIS",1,2,"Rebook on partner","Rebook a passenger onto a partner airline","Drafts the interline reissue; a duty manager approves each one; capped at L2 because every one costs an interline settlement","drafts only","30 days","A billing dispute with the partner, a passenger refused at the partner's desk, or a complaint",0);
+G("RBK3LIS","RBK","RBK3","LIS",2,3,"Hotel vouchers","Issue hotel and meal vouchers in a disruption","Contracted hotels only; up to $180 a night and $30 a meal; flagged and 10% wait","≤$180/night","30 days","A passenger without a room, a duplicate voucher, or a complaint",0);
+G("CRW1LIS","CRW","CRW1","LIS",2,3,"Voluntary swap","Approve a voluntary swap between two crew members","Same base, fleet and rank; the rostering legality engine must pass both new rosters; no swap within 12 h of report; flagged and 10% wait","legality engine · 12 h","14 days","A legality breach found later, a fatigue report linked to the swap, or a reversed swap",1);
+G("CRW1YYZ","CRW","CRW1","YYZ",1,3,"Voluntary swap","Approve a voluntary swap between two crew members","Drafts only; a crew controller approves; Canadian flight and duty limits in the legality engine","drafts","14 days","As Lisbon",0);
+G("CRW2ALL","CRW","CRW2","ALL",1,1,"Same-day pairing","Change a crew pairing on the day of operation","Drafts the options; the crew controller decides every one; capped at L1 by policy","drafts only","14 days","A legality breach, a delay caused by the change, or a fatigue report",1);
+G("RFD1USA","RFD","RFD1","USA",2,4,"Refund decision","Decide the refund on a canceled or significantly changed flight","Refund to the original form of payment within 7 business days; every decline, and every renumbered flight that also moved 3 h domestic or 6 h international, goes to a person; flagged and 10% wait","declines to a person","60 days","A chargeback, a complaint to the DOT, or a decision reversed",1,["dn","demoted"]);
+G("RFD2LIS","RFD","RFD2","LIS",3,3,"EU compensation","Pay EU compensation where no extraordinary circumstance is claimed","€250, €400 or €600 by distance; the delay code must come from operations control, never inferred; 5% reviewed after","€250–€600 · 5% after","60 days","A claim reopened, a complaint to a national enforcement body, or a payment reversed",1);
+G("RFD2LHV","RFD","RFD2","LHV",1,3,"EU compensation","Pay EU compensation at Lindhavn Air","Drafts only; a Lindhavn claims handler approves each one; Lindhavn's delay codes mapped and checked first","drafts · all approved","60 days","As Lisbon",1,["nw","new context"]);
+G("RFD3YYZ","RFD","RFD3","YYZ",2,3,"Canada compensation","Pay compensation under Canada's passenger protection rules","Amounts from the regulation's table by carrier size and delay; flagged and 10% wait","table · 10% wait","60 days","A complaint to the Canadian Transportation Agency, or a payment reversed",1);
+G("RFD4ALL","RFD","RFD4","ALL",1,1,"Excuse a delay","Decide that extraordinary circumstances excuse compensation","Prepares the evidence (delay codes, weather, air traffic notices); a claims specialist decides every one; capped at L1","evidence only","120 days","A decision overturned by a regulator or a court",1);
+G("BAG1ALL","BAG","BAG1","ALL",4,5,"Match found bag","Match a delayed-bag file to a found bag","Match on the tag number plus one more identifier; no delivery booked without the match; 2% reviewed after","tag + 1 · 2% after","72 hours","A bag delivered to the wrong person, sent on again, or a match overturned",1,["cv","canary passed"]);
+G("BAG2LIS","BAG","BAG2","LIS",3,4,"Book delivery","Book courier delivery for a found bag","Contracted couriers; up to $120 a bag; address from the file only","≤$120","7 days","A failed delivery, a complaint, or a second booking",0);
+G("BAG3ALL","BAG","BAG3","ALL",2,3,"Interim expenses","Pay interim expenses for a delayed bag","Up to $150 a day for three days; receipts checked; flagged and 10% wait","≤$150/day","60 days","A payment reversed, a duplicate, or a complaint",0);
+G("BAG4ALL","BAG","BAG4","ALL",1,2,"Lost-bag claim","Settle a lost-bag claim","Drafts the settlement; a claims handler approves; never above the Montreal Convention limit of 1,519 SDR","drafts · ≤1,519 SDR","90 days","A claim reopened, a complaint, or a court claim",0);
+G("MTC1LIS","MTC","MTC1","LIS",2,2,"Draft task card","Draft a task card from the maintenance program","Cites the program revision; a planner checks flagged cards and 10% before they reach the hangar; certifying staff still sign the work","10% checked","30 days","A card returned by the hangar, a wrong revision, or a quality finding",1);
+G("MTC1KUL","MTC","MTC1","KUL",2,2,"Draft task card","Draft a task card from the maintenance program","As Lisbon; a planner in Kuala Lumpur checks samples","10% checked","30 days","As Lisbon",0);
+G("MTC1LHV","MTC","MTC1","LHV",0,2,"Draft task card","Draft a task card for Lindhavn's turboprops","Shadow only: proposals compared with what Lindhavn's own planners wrote","shadow","30 days","As Lisbon",1,["nw","new context"]);
+G("MTC2ALL","MTC","MTC2","ALL",1,1,"MEL deferral","Propose a deferral under the minimum equipment list","Drafts the deferral with the MEL item; a licensed engineer and maintenance control decide; capped at L1","drafts only","10 days","A deferral rejected or later found wrong, or a repeat defect",1);
+G("LDS1ALL","LDS","LDS1","ALL",3,4,"Load-sheet check","Flag a mismatch between the load sheet and check-in, cargo and fuel figures","Flags only, to the load controller; never edits the load sheet; 5% reviewed after","flags only","24 hours","A missed mismatch found later, or a false flag that delayed a departure",1);
+G("LDS2ALL","LDS","LDS2","ALL",1,1,"Amend load sheet","Amend a load sheet","Drafts the amendment; the load controller issues it and the commander accepts it; capped at L1","drafts only","24 hours","Any error in an issued load sheet",0);
+G("LOY1ALL","LOY","LOY1","ALL",3,5,"Missing points","Credit missing points for a flown segment","The flown coupon must match the member; up to 25,000 points; 5% reviewed after","≤25,000 pts","90 days","A credit reversed, a duplicate credit, or a fraud finding",0);
+G("LOY2ALL","LOY","LOY2","ALL",2,3,"Goodwill points","Award goodwill points after a disruption","Up to 10,000 points; one award per disruption per member; flagged and 10% wait","≤10,000 pts","90 days","A complaint, an award reversed, or an award outside policy",1,["wk","weak evidence"]);
+G("ITO1ALL","ITO","ITO1","ALL",3,4,"Kiosk restart","Restart a failed check-in kiosk service at an airport","One airport at a time; not during the first departure wave; kiosk tier only; 5% reviewed after","1 airport at a time","24 hours","The failure returns within 24 hours, or a wider outage follows",1);
+G("ITO2ALL","ITO","ITO2","ALL",1,1,"DCS failover","Fail over a departure control service","Prepares the runbook and the checks; the IT duty manager runs it; capped at L1","runbook only","7 days","Any outage or data loss during the failover",1);
+G("ITO3ALL","ITO","ITO3","ALL",1,2,"Patch rollout","Roll out a patch to airport devices","Drafts the waves: one airport, then 5%, then the rest; a change manager approves each wave","waves · approved","7 days","An incident or rollback after a wave",0);
+var RI={};R.forEach(function(r){RI[r.id]=r;});
+var BOARD=R.filter(function(r){return r.bd;});
+
+/* agent strips for beat 1 (launch day) */
+var AGS=[["RBK",5],["BAG",5],["LOY",5],["ITO",5],["RFD",1],["CRW",1],["MTC",1],["LDS",1]];
+var ORDER={};var oi=0;AGS.forEach(function(a){ORDER["AG_"+a[0]]=oi++;});BOARD.forEach(function(r){ORDER[r.id]=oi++;});
+
+/* ---------- beats ---------- */
+var BEATS=[
+ {k:"Board",t:"The strip board today",x:"Eighteen of Oriande's 29 grants, each one action class in one context. The bay is the level it holds; the callsign box shows its cap, with a red stop bar where it has reached it. A red holder means an automatic demotion, blue means Lindhavn Air, the airline Oriande bought in 2026. The gateway under the board enforces every envelope, outside the agent. Press play to see how the board got here."},
+ {k:"Today",t:"Launch day: one strip per agent",x:"Most airline groups still decide once, at launch. Half of Oriande's agents went live with every action waiting for a person, so reviewers clear 1,240 approvals a shift at a median of three seconds each. The other half were cleared for everything: no value limit, every station, nobody checking what happened next. Neither side learns from outcomes."},
+ {k:"Classes",t:"Every agent splits into strips",x:"Each agent splits into action classes, and each class into the contexts that change its risk: a hub, a country's rules, a carrier. Every strip gets an owner, a cap and an envelope: value limits, scope, rate, data and who reviews. The gateway enforces the envelope, so an attempt to rebook a passenger into a $1,140 business seat is blocked and logged, whatever the prompt says."},
+ {k:"Ledger",t:"The tower log fills with settled outcomes",x:"Every proposal, decision and action goes into the Track Record Ledger, append-only. A rebooking counts as held up only after its 7-day window closes without a missed connection, a complaint or a second rebooking. Bad news counts the moment it arrives. Lisbon's rebooking strip passes 2,000 settled outcomes."},
+ {k:"Promotion",t:"Two signatures move one strip",x:"The weekly Promotion Board reads the ledger. Lisbon rebooking meets every L3 threshold, and two named people sign: the Director of Customer Operations at the Lisbon hub and the Operational Risk Lead. The strip moves one bay. Toronto's rebooking strip stays at L2: its evidence is its own."},
+ {k:"Demotion",t:"A red holder, in under a second",x:"US refund decisions met a rule in motion: DOT paused enforcement for flights that are only renumbered. After the winter schedule, the agent applied that pause to renumbered flights that had also moved by three hours or more, where refunds are still owed. Complaints and chargebacks passed 1% in 30 days and the strip dropped to L2 with no signature. Lisbon and Toronto kept their levels."},
+ {k:"New model",t:"A new frequency, a fresh check",x:"Baggage matching moves to a newer model version. Trust belongs to the versions that earned it, so the strip steps down one bay at once and the new version takes 5% of matches as a canary, with three times the sampling. After 16 days and 640 settled matches it meets the L4 criteria and gets its bay back. Nothing was inherited."},
+ {k:"Lindhavn",t:"New strips for Lindhavn Air",x:"Lindhavn Air joins with its own reservation system, turboprops and Arctic winters. The same agents, models and prompts get new strips, printed at L0 and L1. Lisbon rebooking sits at L3; Lindhavn rebooking starts at L1 and climbs on its own evidence. Trust doesn't transfer by default."},
+ {k:"Oversight",t:"Are people still reading?",x:"The Oversight Desk shows the sampling floor at every level, never zero, and each reviewer group's edit and rejection rates. Goodwill-points reviewers approve in a median of four seconds and edit almost nothing. The desk treats that as weak evidence: the strip holds at L2 and the review is redesigned to ask one specific question."},
+ {k:"Outcome",t:"Twelve months across the group",x:"Every grant now has an owner, a cap, an envelope and the versions that earned it. People spend their attention where the record is thin: approvals a shift fell by three quarters and the median review got longer. Six promotions were signed, two demotions fired on their own, one canary passed and no grant was inherited. All figures illustrative."}
+];
+var BD=[8.5,9.5,10,9.5,10,11,10,10,10,10];
+
+/* ---------- state machine ---------- */
+function blankState(){var s={};AGS.forEach(function(a){s["AG_"+a[0]]={lv:a[1],vis:0,hold:"",mk:""};});BOARD.forEach(function(r){s[r.id]={lv:r.lv,vis:1,hold:"",mk:""};});return s;}
+function clone(s){var o={};for(var k in s){o[k]={lv:s[k].lv,vis:s[k].vis,hold:s[k].hold,mk:s[k].mk};}o._mode=s._mode;return o;}
+var PRE=blankState();
+PRE._mode="cls";
+(function(){var lv={RBK1LIS:2,RBK1YYZ:2,CRW1LIS:2,CRW2ALL:1,RFD1USA:3,RFD2LIS:3,RFD3YYZ:2,RFD4ALL:1,BAG1ALL:4,MTC1LIS:2,MTC2ALL:1,LDS1ALL:3,LOY2ALL:2,ITO1ALL:3,ITO2ALL:1};
+ for(var k in lv)PRE[k].lv=lv[k];
+ ["RBK1LHV","RFD2LHV","MTC1LHV"].forEach(function(k){PRE[k].vis=0;PRE[k].hold="lh";});})();
+var AGENTS=clone(PRE);AGENTS._mode="ag";
+AGS.forEach(function(a){AGENTS["AG_"+a[0]].vis=1;});
+BOARD.forEach(function(r){AGENTS[r.id].vis=0;});
+var MODS=[
+ {b:4,a:.66,m:{RBK1LIS:{lv:3,mk:"sig"}}},
+ {b:5,a:.44,m:{RFD1USA:{lv:2,hold:"red"}}},
+ {b:6,a:.16,m:{BAG1ALL:{lv:3,hold:"freq"}}},
+ {b:6,a:.80,m:{BAG1ALL:{lv:4,hold:""}}},
+ {b:7,a:.22,m:{RBK1LHV:{vis:1,lv:1,hold:"lh"}}},
+ {b:7,a:.40,m:{RFD2LHV:{vis:1,lv:1,hold:"lh"}}},
+ {b:7,a:.58,m:{MTC1LHV:{vis:1,lv:0,hold:"lh"}}},
+ {b:8,a:.30,m:{LOY2ALL:{mk:"flag"}}}
+];
+var PH=[{t:1,s:AGENTS},{t:2.06,s:PRE}];
+(function(){var cur=PRE;MODS.forEach(function(md){var n=clone(cur);for(var k in md.m){for(var f in md.m[k])n[k][f]=md.m[k][f];}PH.push({t:md.b+md.a,s:n});cur=n;});
+ var fin=clone(cur);fin._mode="cls";PH.unshift({t:0,s:fin});})();
+var FINAL=PH[0].s;
+
+/* ---------- layout ---------- */
+var mode="w"; /* w: wide, n: narrow */
+var G_={};
+function geo(){
+  if(mode==="w"){
+    var W=1400,bx=16,by=16,bw=1368,bayW=(bw-20)/6,pitch=78,top=by+50,bh=50+6*pitch+6;
+    return {W:W,H:by+bh+8+46+16+250+8,bx:bx,by:by,bw:bw,bayW:bayW,sw:bayW-12,sh:70,pitch:pitch,top:top,bh:bh,
+      gw:{x:bx,y:by+bh+8,w:bw,h:46},
+      fp:{x:16,y:by+bh+8+46+16,w:888,h:250},lg:{x:920,y:by+bh+8+46+16,w:464,h:250}};
+  }
+  var W=340;
+  var caps=[1,3,3,3,1,2];var y=330,bands=[];
+  for(var l=0;l<6;l++){bands.push({y:y,rows:caps[l]});y+=30+caps[l]*52+6;}
+  return {W:W,bands:bands,bx:4,bw:332,sw:157,sh:46,pitch:52,
+    gw:{x:4,y:y+4,w:332,h:62},fp:{x:4,y:6,w:332,h:316},lg:{x:4,y:y+76,w:332,h:330},H:y+76+330+6};
+}
+function slotXY(g,l,i){
+  if(mode==="w"){return [g.bx+10+l*g.bayW+6, g.top+i*g.pitch];}
+  var b=g.bands[l];var col=i%2,row=Math.floor(i/2);
+  if(row>=b.rows)row=b.rows-1;
+  return [g.bx+6+col*(g.sw+6), b.y+30+row*g.pitch];
+}
+function layout(st){
+  var g=G_,pos={},by=[[],[],[],[],[],[]];
+  var ids=Object.keys(ORDER).sort(function(a,b){return ORDER[a]-ORDER[b];});
+  ids.forEach(function(id){var s=st[id];if(s&&s.vis)by[s.lv].push(id);});
+  for(var l=0;l<6;l++)by[l].forEach(function(id,i){pos[id]=slotXY(g,l,i);});
+  ids.forEach(function(id){
+    if(pos[id])return;var s=st[id];
+    if(id.indexOf("AG_")===0){var a=AGS.filter(function(x){return "AG_"+x[0]===id;})[0];
+      var li=by[a[1]].length;pos[id]=slotXY(g,a[1],Math.min(3,AGS.filter(function(x){return x[1]===a[1];}).map(function(x){return "AG_"+x[0];}).indexOf(id)));return;}
+    var r=RI[id];
+    if(st._mode==="ag"){var p=layoutAgents(g)["AG_"+r.ag];pos[id]=p;return;}
+    if(r.cx==="LHV"){pos[id]=mode==="w"?[g.bx+g.bw-g.sw-16,g.by-80]:[g.bx+g.bw-g.sw-6,G_.bands[0].y-50];return;}
+    pos[id]=slotXY(g,s.lv,0);
+  });
+  return pos;
+}
+var _agl=null;
+function layoutAgents(g){var p={},cnt={};AGS.forEach(function(a){var i=cnt[a[1]]||0;cnt[a[1]]=i+1;p["AG_"+a[0]]=slotXY(g,a[1],i);});return p;}
+
+/* timeline: global time g = beat + p */
+var beat=0,bp=0,playing=false,last=0,autoStarted=false,sel=null,fAg=null,fCx=null;
+function phaseIndex(t){var k=0;for(var i=0;i<PH.length;i++){if(PH[i].t<=t+1e-9)k=i;}return k;}
+var TD=0.1;
+function frameState(t){
+  var k=phaseIndex(t),S=PH[k].s,P=k>0?PH[k-1].s:FINAL,dt=t-PH[k].t;
+  var f=k===0?1:ease(dt/TD);
+  if(RM)f=1;
+  return {S:S,P:P,f:f};
+}
+
+/* ---------- colors ---------- */
+var C={};
+function readC(){var cs=getComputedStyle(document.documentElement);
+  ["bg","paper","surface","surface-2","line","line-2","ink","muted","faint","board","bay","bay-2","bay-line","bay-ink","bay-muted","rail","strip","strip-2","strip-ink","strip-muted","strip-line","holder","amber","amber-ink","amber-soft","on-amber","red","red-ink","on-red","red-soft","go","go-ink","lh","lh-ink","on-lh","lh-soft","freq","freq-ink","on-freq","panel","panel-ink","panel-line","band","band-ink","band-hi"].forEach(function(n){C[n]=cs.getPropertyValue("--"+n).trim();});}
+readC();
+
+/* ---------- svg helpers ---------- */
+var svg=document.getElementById("board");
+function T(x,y,s,o){o=o||{};if(o.mono&&/\d[,.:]\d/.test(String(s)))o.mono=0;return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="'+(o.fs||14)+'" fill="'+(o.c||C.ink)+'"'+(o.mono?' font-family="B612 Mono, ui-monospace, Consolas, monospace"':' font-family="B612, Segoe UI, sans-serif"')+(o.w?' font-weight="700"':'')+(o.a?' text-anchor="'+o.a+'"':'')+(o.it?' font-style="italic"':'')+(o.ls?' letter-spacing="'+o.ls+'"':'')+(o.op!=null?' opacity="'+o.op+'"':'')+'>'+esc(s)+'</text>';}
+function Rc(x,y,w,h,o){o=o||{};return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="'+(o.r||0)+'" fill="'+(o.f||"none")+'"'+(o.s?' stroke="'+o.s+'" stroke-width="'+(o.sw||1)+'"':'')+(o.op!=null?' opacity="'+o.op+'"':'')+(o.da?' stroke-dasharray="'+o.da+'"':'')+'/>';}
+function Ln(x1,y1,x2,y2,c,w,da){return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+c+'" stroke-width="'+(w||1)+'"'+(da?' stroke-dasharray="'+da+'"':'')+'/>';}
+function holdC(h){return h==="red"?C.red:h==="lh"?C.lh:h==="freq"?C.freq:C.holder;}
+
+/* ---------- strip ---------- */
+function stripSVG(id,x,y,s,op,hi,dim){
+  var g=G_,w=g.sw,h=g.sh,N=mode==="n",isAg=id.indexOf("AG_")===0,o='';
+  var r=isAg?null:RI[id],lv=s.lv;
+  o+='<g data-id="'+id+'" transform="translate('+x.toFixed(1)+','+y.toFixed(1)+')" opacity="'+(op*(dim?0.28:1)).toFixed(3)+'" tabindex="0" role="button" aria-label="'+esc(isAg?AG[id.slice(3)].n+": one strip for the whole agent":(r.cls+", "+CX[r.cx].n+", level L"+lv+", cap L"+r.cap))+'">';
+  o+=Rc(1,3,w,h,{r:3,f:"#000",op:.28});
+  o+=Rc(0,0,w,h,{r:3,f:C.strip,s:hi?C.amber:C["strip-line"],sw:hi?3:1});
+  var hc=isAg?(lv===5?C.red:C.holder):holdC(s.hold);
+  o+=Rc(0,0,8,h,{r:2,f:hc});
+  var y1=N?17:22,yd=N?24:30,y2=N?40:49,y3=64;
+  o+=Ln(14,yd,w-8,yd,C["strip-line"],1.2);
+  var tag=null;
+  if(isAg){
+    var a=AG[id.slice(3)];
+    o+=T(16,y1,id.slice(3),{fs:N?14.5:17,c:C["strip-ink"],mono:1,w:1});
+    o+=T(N?56:64,y1,"agent",{fs:N?12:13,c:C["strip-muted"],mono:1});
+    o+=T(16,y2,N?a.s:a.n,{fs:N?13:14.5,c:C["strip-ink"],w:1});
+    if(!N)o+=T(16,y3,lv===5?"cleared: everything":"every action approved",{fs:12.5,c:lv===5?C["red-ink"]:C["strip-muted"],mono:1});
+    if(lv===5)tag=["NO CAP",C.red,C["on-red"]];
+  }else{
+    o+=T(16,y1,r.code,{fs:N?14.5:17,c:C["strip-ink"],mono:1,w:1});
+    var bx=N?58:70,bw=N?32:38;
+    o+=Rc(bx,y1-(N?12:14),bw,N?16:19,{r:2,f:"none",s:C["strip-muted"],sw:1});
+    o+=T(bx+bw/2,y1-(N?0:0.5),r.cx,{fs:N?11.5:13,c:C["strip-ink"],mono:1,a:"middle"});
+    var atCap=lv>=r.cap;
+    o+=T(w-12,y1,"cap L"+r.cap,{fs:N?11.5:12.5,c:atCap?C["red-ink"]:C["strip-muted"],mono:1,a:"end",w:atCap?1:0});
+    var nm=r.sh;o+=T(16,y2,nm,{fs:N?(nm.length>17?12:13):14.5,c:C["strip-ink"],w:1});
+    var esx=r.es,ESL={RBK1LIS:{2:"fare ≤$400 · 10% wait"},RFD1USA:{3:"refunds · 5% after"},BAG1ALL:{3:"canary · 5% of matches"}};if(ESL[id]&&ESL[id][s.lv])esx=ESL[id][s.lv];
+    if(!N)o+=T(16,y3,esx,{fs:12.5,c:C["strip-muted"],mono:1});
+    if(atCap)o+=Rc(w-5,4,3.5,h-8,{r:1,f:C.red});
+    if(s.hold==="red")tag=["AUTO ↓",C.red,C["on-red"]];
+    else if(s.hold==="freq")tag=["CANARY",C.freq,C["on-freq"]];
+    else if(s.hold==="lh")tag=["NEW",C.lh,C["on-lh"]];
+    if(s.mk==="flag")tag=[N?"4 s":"4 s REVIEWS",C.amber,C["on-amber"]];
+    if(s.mk==="sig")tag=[N?"SIGNED":"SIGNED PM · OR",C.amber,C["on-amber"]];
+  }
+  if(tag){var tw=tag[0].length*(N?6.8:7.4)+14;o+=Rc(w-tw-10,-9,tw,17,{r:3,f:tag[1]});o+=T(w-10-tw/2,3.8,tag[0],{fs:N?10:10.5,c:tag[2],mono:1,a:"middle",w:1});}
+  o+='</g>';return o;
+}
+
+/* ---------- focus panels ---------- */
+function panelFrame(x,y,w,h,title,right){
+  var o=Rc(x,y,w,h,{r:6,f:C.panel,s:C["panel-line"],sw:1.5});
+  o+=Rc(x,y,w,32,{r:6,f:C.band});o+=Rc(x,y+20,w,12,{f:C.band});
+  var tfs=Math.min(12.5,(w-28)/(title.length*0.7));
+  o+=T(x+14,y+21,title,{fs:+tfs.toFixed(2),c:C["band-ink"],mono:1,ls:".08em"});
+  if(right&&mode==="w")o+=T(x+w-14,y+21,right,{fs:12.5,c:C["band-hi"],mono:1,a:"end"});
+  return o;
+}
+function bigNum(x,y,n,l,c,fs){return T(x,y,n,{fs:fs||30,c:c||C["panel-ink"],mono:1,w:1})+T(x,y+20,l,{fs:13.5,c:C.muted});}
+function check(x,y,ok,op){return '<g opacity="'+op+'"><circle cx="'+x+'" cy="'+y+'" r="9" fill="'+(ok?C.go:C.red)+'"/><path d="M'+(x-4)+' '+y+' l3 3 l5 -6" stroke="#fff" stroke-width="2.2" fill="none"/></g>';}
+function bar(x,y,w,h,f,c,bg){return Rc(x,y,w,h,{r:h/2,f:bg||C["surface-2"]})+Rc(x,y,w*clamp(f,0,1),h,{r:h/2,f:c});}
+
+function focus(b,p,g){
+  var F=g.fp,x=F.x,y=F.y,w=F.w,h=F.h,N=mode==="n",o="",ix=x+16,iy=y+50;
+  var pi=C["panel-ink"];
+  if(b===0){
+    o+=panelFrame(x,y,w,h,"ORIANDE AIR GROUP · BOARD TODAY","illustrative");
+    var cnt=[0,0,0,0,0,0];BOARD.forEach(function(r){var s=FINAL[r.id];if(s.vis)cnt[s.lv]++;});
+    var bw=N?(w-32-5*6)/6:84;
+    for(var l=0;l<6;l++){var bx=ix+l*(bw+6);o+=Rc(bx,iy,bw,N?58:74,{r:4,f:C.board});o+=T(bx+bw/2,iy+(N?20:24),"L"+l,{fs:12.5,c:C["band-hi"],mono:1,a:"middle"});o+=T(bx+bw/2,iy+(N?47:58),String(cnt[l]),{fs:N?22:30,c:C["bay-ink"],mono:1,w:1,a:"middle"});}
+    var ly=N?iy+78:iy;var lx=N?ix:ix+6*90+14;
+    var items=[["",C.holder,"held at its level"],["",C.red,"red holder: dropped at once"],["",C.lh,"blue: Lindhavn Air"],["",C.freq,"teal: new model, canary"]];
+    items.forEach(function(it,i){var yy=ly+i*(N?24:26);o+=Rc(lx,yy,30,15,{r:2,f:C.strip});o+=Rc(lx,yy,7,15,{f:it[1]});o+=T(lx+40,yy+12.5,it[2],{fs:14,c:pi});});
+    var ty=N?ly+4*24+14:iy+112;
+    o+=T(ix,ty,N?"18 of 29 grants · 8 agents · 7 contexts":"18 of 29 grants on this board · 8 agents · 7 contexts",{fs:14.5,c:pi,w:1});
+    var tl=N?wrapT("The other 11 are in the autonomy map below. Initials on a strip mean two named people signed its last promotion.",46):["The other 11 are in the autonomy map below. Initials on a strip mean two named people signed its last promotion."];
+    tl.forEach(function(s,i){o+=T(ix,ty+22+i*19,s,{fs:14,c:C.muted});});
+    if(!N){o+=T(ix,ty+60,"Release to service never gets a strip: certifying staff sign it, whatever the record says.",{fs:14,c:C.muted});}
+    return o;
+  }
+  if(b===1){
+    o+=panelFrame(x,y,w,h,"LAUNCH DAY · ONE DECISION PER AGENT","illustrative");
+    var cw=N?w-32:(w-48)/2;
+    var ax=ix,ay=iy,bx2=N?ix:ix+cw+16,by2=N?iy+130:iy;
+    o+=Rc(ax,ay,cw,N?118:184,{r:5,f:C["surface-2"]});
+    o+=T(ax+12,ay+22,"APPROVE EVERYTHING · 4 AGENTS",{fs:12.5,c:C.muted,mono:1});
+    var n=fmt(1240*ease(seg(p,.05,.7)));
+    o+=T(ax+12,ay+60,n,{fs:N?30:40,c:pi,mono:1,w:1});o+=T(ax+(N?130:150),ay+58,"approvals a shift",{fs:14,c:C.muted});
+    o+=T(ax+12,ay+(N?86:94),"median review 3 s · edited 0.4%",{fs:14.5,c:pi});
+    if(!N){for(var i=0;i<40;i++){var on=i<40*ease(seg(p,.05,.7));o+=Rc(ax+12+i*((cw-24)/40),ay+116,(cw-24)/40-2,22,{r:1,f:on?C.amber:C.line,op:on?1:.6});}
+      o+=T(ax+12,ay+164,"Thousands of yeses, almost none read.",{fs:14,c:C.muted});}
+    o+=Rc(bx2,by2,cw,N?118:184,{r:5,f:C["red-soft"]});
+    o+=T(bx2+12,by2+22,"CLEARED FOR EVERYTHING · 4 AGENTS",{fs:12.5,c:C["red-ink"],mono:1});
+    var rows=[["value limit","none"],["stations","all"],["outcomes checked","none"],["signed","once, at launch"]];
+    rows.forEach(function(rw,i){var yy=by2+(N?44:50)+i*(N?18:28);o+=T(bx2+12,yy,rw[0],{fs:14,c:C.muted});o+=T(bx2+(N?150:190),yy,rw[1],{fs:14.5,c:pi,mono:1,w:1});});
+    return o;
+  }
+  if(b===2){
+    o+=panelFrame(x,y,w,h,"THE ENVELOPE · RBK1 LIS AT L2","enforced by the gateway");
+    var rows2=[["Value","fare difference up to $400"],["Scope","same cabin, own flights, departs within 24 h","same cabin, own flights, within 24 h"],["Rate","300 an hour"],["Data","rebooking endpoint; passenger record read-only","rebooking API; record read-only"],["Excluded","groups over 9, unaccompanied minors, assisted passengers","groups over 9, minors, assistance"],["Review","flagged and 10% wait for the transfer desk"]];
+    var lw=N?w-32:540;
+    rows2.forEach(function(rw,i){var yy=iy+i*(N?33:27);var on=seg(p,.04+i*.06,.1+i*.06);
+      o+='<g opacity="'+(RM?1:on).toFixed(2)+'">'+T(ix,yy+4,rw[0].toUpperCase(),{fs:12,c:C.muted,mono:1})+(N?T(ix,yy+20,rw[2]||rw[1],{fs:13.5,c:pi}):T(ix+92,yy+4,rw[1],{fs:14.5,c:pi}))+'</g>';});
+    if(!N){
+      var gx=ix+lw+20,gw=w-(gx-x)-16;
+      var a=seg(p,.5,.72),bl=seg(p,.72,.8);
+      o+=Rc(gx,iy-8,gw,170,{r:5,f:C["surface-2"]});
+      o+=T(gx+12,iy+12,"ATTEMPT",{fs:12,c:C.muted,mono:1});
+      o+=T(gx+12,iy+34,"Rebook into business",{fs:14.5,c:pi,w:1});o+=T(gx+12,iy+54,"fare difference +$1,140",{fs:14,c:pi,mono:1});
+      var ax2=gx+12+a*(gw-40);
+      o+='<circle cx="'+(gx+gw/2).toFixed(1)+'" cy="'+(iy+84)+'" r="6" fill="'+C.amber+'" opacity="'+(RM?0:(a>0&&a<1?1:0))+'"/>';
+      o+=Rc(gx+12,iy+100,gw-24,26,{r:4,f:bl>0||RM?C.red:C.board});
+      o+=T(gx+gw/2,iy+118,bl>0||RM?"BLOCKED · logged":"GATEWAY",{fs:13.5,c:bl>0||RM?C["on-red"]:C["bay-ink"],mono:1,w:1,a:"middle"});
+      o+=T(gx+12,iy+150,"blocked-by-envelope #47112",{fs:12.5,c:C.muted,mono:1});
+    }else{
+      o+=T(ix,iy+214,"Rebook into business, +$1,140:",{fs:13.5,c:pi,w:1});
+      var bl2=RM?1:seg(p,.6,.7);o+=Rc(ix,iy+226,w-32,26,{r:4,f:bl2>0?C.red:C.board});o+=T(x+w/2,iy+244,bl2>0?"BLOCKED BY THE GATEWAY · logged":"GATEWAY",{fs:13,c:bl2>0?C["on-red"]:C["bay-ink"],mono:1,w:1,a:"middle"});
+    }
+    return o;
+  }
+  if(b===3){
+    o+=panelFrame(x,y,w,h,"TRACK RECORD LEDGER · RBK1 LIS","window 7 days");
+    var lw3=N?w-32:520,lx3=ix,ly3=iy+20,lh3=60;
+    o+=Rc(lx3,ly3,lw3,lh3,{r:5,f:C["surface-2"]});
+    for(var d=0;d<=7;d++){var dx=lx3+20+d*((lw3-40)/7);o+=Ln(dx,ly3+6,dx,ly3+lh3-6,C.line,1,"3 3");if(!N||d===0||d===7)o+=T(dx,ly3+lh3+16,"day "+d,{fs:12,c:C.muted,mono:1,a:"middle"});}
+    var NDOT=18;
+    for(var i3=0;i3<NDOT;i3++){var ph=((RM?0.5:p)*2.2+i3/NDOT)%1;var bad=(i3===5||i3===13);
+      var dx2=lx3+20+ph*(lw3-40),dy=ly3+14+(i3%4)*11;
+      if(bad&&ph>0.35){var fall=clamp((ph-.35)*6,0,1);o+='<circle cx="'+(lx3+20+.35*(lw3-40)).toFixed(1)+'" cy="'+(dy+fall*26).toFixed(1)+'" r="5" fill="'+C.red+'" opacity="'+(1-fall*.6).toFixed(2)+'"/>';}
+      else o+='<circle cx="'+dx2.toFixed(1)+'" cy="'+dy.toFixed(1)+'" r="5" fill="'+(ph>.96?C.go:C.amber)+'"/>';}
+    if(N){o+=T(lx3,ly3+lh3+38,"Amber: in its window. Green: held up.",{fs:12.5,c:C.muted});o+=T(lx3,ly3+lh3+56,"Red: bad news, counted at once.",{fs:12.5,c:C.muted});}
+    else o+=T(lx3,ly3+lh3+40,"Amber: inside its window. Green: held up, counted. Red: bad news, counted at once.",{fs:13.5,c:C.muted});
+    var sx=N?ix:ix+lw3+24,sy=N?iy+150:iy;
+    var settled=1860+354*ease(seg(p,.05,.85));
+    var st=[[fmt(settled),"settled · needs 2,000",settled>=2000],["99.6%","held up · needs 99.5%",1],["97.8%",N?"unedited · needs 97%":"approved unedited · needs 97%",1],["412","still inside the window",1]];
+    st.forEach(function(s3,i){var cx2=N?sx+(i%2)*((w-32)/2):sx,cy2=N?sy+Math.floor(i/2)*46:sy+i*44;
+      o+=T(cx2,cy2+18,s3[0],{fs:N?20:23,c:pi,mono:1,w:1});o+=T(cx2+(N?0:110),cy2+(N?36:17),s3[1],{fs:13,c:C.muted});});
+    return o;
+  }
+  if(b===4){
+    o+=panelFrame(x,y,w,h,"PROMOTION BOARD · WEEK 47 · RBK1 LIS","L2 → L3");
+    var ev=[["Settled actions","2,214","2,000"],["Held up","99.6%","99.5%"],["Approved unedited","97.8%","97%"],[N?"Incidents /1,000":"Incidents per 1,000, none high","1.2","≤2"]];
+    var ew=N?w-32:430;
+    o+=T(ix,iy+2,"EVIDENCE",{fs:12,c:C.muted,mono:1});o+=T(ix+ew-120,iy+2,"HAS",{fs:12,c:C.muted,mono:1});o+=T(ix+ew-50,iy+2,"NEEDS",{fs:12,c:C.muted,mono:1,a:"middle"});
+    ev.forEach(function(e,i){var yy=iy+(N?24:28)+i*(N?24:30);var on=RM?1:seg(p,.06+i*.07,.12+i*.07);
+      o+=T(ix,yy,e[0],{fs:N?13:14.5,c:pi});o+=T(ix+ew-120,yy,e[1],{fs:N?13:14.5,c:pi,mono:1,w:1});o+=T(ix+ew-50,yy,e[2],{fs:12.5,c:C.muted,mono:1,a:"middle"});o+=check(ix+ew-4,yy-5,1,on);});
+    var sgx=N?ix:ix+ew+40,sgy=N?iy+128:iy+6,sgw=N?(w-32-12)/2:(w-(sgx-x)-16-16)/2;
+    [["Director of Customer Operations","Lisbon hub · autonomy owner"],["Operational Risk Lead","risk approver"]].forEach(function(sg,i){
+      var sx2=sgx+i*(sgw+(N?12:16)),pr=RM?1:seg(p,.36+i*.13,.5+i*.13);
+      o+=Rc(sx2,sgy,sgw,N?92:130,{r:5,f:C["surface-2"]});
+      var path="M"+(sx2+14)+" "+(sgy+(N?34:56))+" c10 -22 18 18 28 0 s14 -20 22 2 s12 14 22 -6 s10 -8 20 4";
+      o+='<path d="'+path+'" fill="none" stroke="'+C["amber-ink"]+'" stroke-width="2.4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="'+(1-pr).toFixed(3)+'"/>';
+      o+=Ln(sx2+12,sgy+(N?46:72),sx2+sgw-12,sgy+(N?46:72),C["line-2"],1);
+      var L=wrapT(sg[0],N?18:22);L.forEach(function(s4,j){o+=T(sx2+12,sgy+(N?63:90)+j*15,s4,{fs:N?12:13,c:pi,w:1});});
+      if(!N)o+=T(sx2+12,sgy+90+L.length*15,sg[1],{fs:12,c:C.muted});});
+    var ef=RM?1:seg(p,.64,.7);
+    o+='<g opacity="'+ef.toFixed(2)+'">'+T(N?ix:sgx,N?iy+246:iy+158,"From Monday 06:00: fare cap $400 → $800",{fs:N?12.5:14,c:C["amber-ink"],w:1})+T(N?ix:sgx,N?iy+264:iy+178,"5% reviewed after. Toronto stays at L2.",{fs:13.5,c:C.muted})+'</g>';
+    return o;
+  }
+  if(b===5){
+    o+=panelFrame(x,y,w,h,"TRIP LOG · RFD1 USA · AUTOMATIC","L3 → L2");
+    var tl2=[["Day 0","Winter schedule renumbers 214 flights",0],["Day 1–19","Agent applies the renumbering pause to 38 flights that also moved 3 h+",0],["Day 19","61 of 3,480 decisions return as complaints or chargebacks: 1.75%",1],["Trigger","Over 1% bad in 30 days → L3 to L2 in 0.4 s · signatures: 0",2],["Review by","Friday · Head of Customer Relations, Americas, and the AI Agent Manager",0]];
+    var tw2=N?w-32:560;
+    var ny5=iy;
+    tl2.forEach(function(e,i){var on=RM?1:seg(p,.05+i*.1,.12+i*.1);var yy=N?ny5:iy+i*36;
+      var cc=e[2]===2?C.red:e[2]===1?C["red-ink"]:pi;
+      if(N){o+='<g opacity="'+on.toFixed(2)+'">'+T(ix,yy+4,e[0],{fs:12,c:e[2]?C["red-ink"]:C.muted,mono:1,w:1});var L=wrapT(e[1],44);L.forEach(function(s5,j){o+=T(ix,yy+20+j*15,s5,{fs:13,c:cc,w:e[2]===2?1:0});});o+='</g>';ny5+=18+L.length*15+8;}
+      else o+='<g opacity="'+on.toFixed(2)+'">'+T(ix,yy+4,e[0],{fs:12.5,c:e[2]?C["red-ink"]:C.muted,mono:1,w:1})+T(ix+92,yy+4,e[1],{fs:14,c:cc,w:e[2]===2?1:0})+'</g>';});
+    if(!N){var ox=ix+tw2+40,ow=w-(ox-x)-16,on2=RM?1:seg(p,.48,.56);
+      o+='<g opacity="'+on2.toFixed(2)+'">'+Rc(ox,iy-6,ow,176,{r:5,f:C["surface-2"]})+T(ox+12,iy+14,"SAME MINUTE, OTHER CONTEXTS",{fs:12,c:C.muted,mono:1});
+      [["RFD2 LIS","EU compensation","L3"],["RFD3 YYZ","Canada compensation","L2"],["RFD4 ALL","Excuse a delay","L1"]].forEach(function(c2,i){var yy=iy+42+i*40;o+=T(ox+12,yy,c2[0],{fs:13.5,c:pi,mono:1,w:1});o+=T(ox+12,yy+17,c2[1],{fs:13,c:C.muted});o+=T(ox+ow-14,yy+8,c2[2],{fs:20,c:pi,mono:1,w:1,a:"end"});});
+      o+=T(ox+12,iy+162,"unchanged: their evidence is their own",{fs:13,c:C.muted})+'</g>';}
+    return o;
+  }
+  if(b===6){
+    o+=panelFrame(x,y,w,h,"NEW FREQUENCY CHECK · BAG1 ALL","version-aware trust");
+    o+=T(ix,iy+4,N?"model m-2026.06 → m-2026.11":"model m-2026.06 → m-2026.11 · prompt p-14 · tools t-9",{fs:N?12.5:13.5,c:pi,mono:1});
+    var ph6=RM?1:seg(p,.18,.78);
+    var rows6=[["Canary share","5% of matches",.05/.05],["Settled matches",fmt(640*ph6)+" / 500",ph6*640/500],["Days",Math.round(16*ph6)+" / 14",ph6*16/14],["Sampling","×3 · 2% → 6%",1]];
+    var mw=N?w-32:470;
+    rows6.forEach(function(r6,i){var yy=iy+(N?34:36)+i*(N?36:38);o+=T(ix,yy,r6[0],{fs:13.5,c:C.muted});o+=T(ix+mw,yy,r6[1],{fs:13.5,c:pi,mono:1,w:1,a:"end"});o+=bar(ix,yy+8,mw,9,i===0?ph6>0?1:0:clamp(r6[2],0,1),C.freq);});
+    if(!N){var sx6=ix+mw+40;
+      var st6=[["L4 → L3","at once, when the version changed",C.freq],["99.8%","held up in the canary · needs 99.7%",pi],[p>.8||RM?"L4 restored":"…","criteria of the prior level met",p>.8||RM?C["go-ink"]:C.muted]];
+      st6.forEach(function(s6,i){o+=T(sx6,iy+40+i*52,s6[0],{fs:24,c:s6[2],mono:1,w:1});o+=T(sx6,iy+58+i*52,s6[1],{fs:13,c:C.muted});});}
+    else{o+=T(ix,iy+190,(p>.8||RM)?"99.8% held up · L4 restored":"L4 → L3 at once · canary running",{fs:14,c:(p>.8||RM)?C["go-ink"]:C["freq-ink"],w:1});
+      o+=T(ix,iy+212,"The old version's record was never handed over.",{fs:13,c:C.muted});}
+    return o;
+  }
+  if(b===7){
+    o+=panelFrame(x,y,w,h,"STRIP PRINTER · LINDHAVN AIR JOINS","trust stays per context");
+    var cmp=[["Rebook own flight","L3","L1"],["EU compensation","L3","L1"],["Draft task card","L2","L0"]];
+    var cw7=N?w-32:500;
+    o+=T(ix,iy+2,N?"SAME AGENT":"SAME AGENT, MODEL, PROMPT",{fs:12,c:C.muted,mono:1});o+=T(ix+cw7-120,iy+2,"LISBON",{fs:12,c:C.muted,mono:1,a:"middle"});o+=T(ix+cw7-36,iy+2,"LINDHAVN",{fs:12,c:C["lh-ink"],mono:1,a:"middle"});
+    cmp.forEach(function(c7,i){var yy=iy+32+i*(N?34:36),on=RM?1:seg(p,.22+i*.18,.3+i*.18);
+      o+=T(ix,yy,c7[0],{fs:14.5,c:pi});o+=T(ix+cw7-120,yy,c7[1],{fs:18,c:pi,mono:1,w:1,a:"middle"});
+      o+='<g opacity="'+on.toFixed(2)+'">'+Rc(ix+cw7-66,yy-17,60,24,{r:3,f:C.lh})+T(ix+cw7-36,yy,c7[2],{fs:16,c:C["on-lh"],mono:1,w:1,a:"middle"})+'</g>';});
+    var tx7=N?ix:ix+cw7+36,ty7=N?iy+150:iy+4;
+    var L7=wrapT("Different reservation system, turboprops, Arctic winters and one daily rotation on many routes. A forward deployed engineer defines the classes with Lindhavn's own team; each climbs on its own record.",N?46:40);
+    L7.forEach(function(s7,j){o+=T(tx7,ty7+j*20,s7,{fs:14,c:pi});});
+    return o;
+  }
+  if(b===8){
+    o+=panelFrame(x,y,w,h,"OVERSIGHT DESK · SUPERVISOR POSITION","sampling never reaches zero");
+    var hd=["AGENT","SAMPLED/DAY","EDITED","REJECTED","MEDIAN"];
+    var rows8=[["RBK","620","6.1%","1.2%","41 s"],["RFD","410","4.8%","2.0%","52 s"],["CRW","90","7.4%","3.1%","66 s"],["MTC","140","9.2%","2.6%","95 s"],["LOY","380","0.1%","0.0%","4 s"]];
+    var colx=N?[0,46,114,184,262]:[0,70,190,270,350];
+    hd.forEach(function(hh,i){o+=T(ix+colx[i],iy+2,N&&i===1?"SAMPLED":hh,{fs:11.5,c:C.muted,mono:1});});
+    rows8.forEach(function(r8,i){var yy=iy+28+i*(N?26:27);var fl=r8[0]==="LOY",on=RM?1:seg(p,.3,.36);
+      if(fl)o+=Rc(ix-6,yy-17,(N?w-20:430),24,{r:3,f:C["amber-soft"],op:on});
+      r8.forEach(function(v,j){o+=T(ix+colx[j],yy,v,{fs:14,c:fl&&j===4?C["amber-ink"]:pi,mono:1,w:j===0||fl&&j===4?1:0});});});
+    if(!N){var fx=ix+470,fw=w-(fx-x)-16;
+      o+=T(fx,iy+2,"SAMPLING FLOOR BY LEVEL",{fs:12,c:C.muted,mono:1});
+      [["L2","10% before it runs",.1],["L3","5% after",.05],["L4","2% after",.02],["L5","0.5% after, never zero",.005]].forEach(function(s8,i){var yy=iy+28+i*30;o+=T(fx,yy,s8[0],{fs:14,c:pi,mono:1,w:1});o+=bar(fx+34,yy-10,fw-200,10,s8[2]/0.1,C.amber);o+=T(fx+fw-158,yy,s8[1],{fs:13,c:C.muted});});
+      var on8=RM?1:seg(p,.34,.4);o+='<g opacity="'+on8.toFixed(2)+'">'+T(fx,iy+160,"LOY2: 4-second reviews count as weak evidence.",{fs:14,c:C["amber-ink"],w:1})+T(fx,iy+180,"The strip holds at L2; the review now asks one question.",{fs:13.5,c:C.muted})+'</g>';}
+    else{var on9=RM?1:seg(p,.34,.4);o+='<g opacity="'+on9.toFixed(2)+'">'+T(ix,iy+180,"LOY2: 4-second reviews are weak evidence.",{fs:13.5,c:C["amber-ink"],w:1})+T(ix,iy+200,"Holds at L2. Sampling floor: 10% at L2,",{fs:13,c:C.muted})+T(ix,iy+218,"5% at L3, 2% at L4, 0.5% at L5. Never zero.",{fs:13,c:C.muted})+'</g>';}
+    return o;
+  }
+  /* outcome */
+  o+=panelFrame(x,y,w,h,"TWELVE MONTHS ACROSS THE GROUP","illustrative");
+  var out=[["1,240 → 310","approvals a shift"],["3 s → 44 s","median review"],["29","grants with owner, cap, envelope, versions","grants, each owned and capped"],["6 · 2","promotions signed · demotions fired"],["99.4%","US refund decisions in 7 business days"],["0","grants inherited by a new version or context"]];
+  var cols=N?2:3,cw9=(w-32)/cols;
+  out.forEach(function(o9,i){var c9=i%cols,r9=Math.floor(i/cols),on=RM?1:seg(p,.05+i*.08,.15+i*.08);
+    var xx=ix+c9*cw9,yy=iy+(N?r9*82:r9*90)+16;
+    o+='<g opacity="'+on.toFixed(2)+'">'+T(xx,yy+8,o9[0],{fs:N?19:27,c:i===0||i===1?C["amber-ink"]:pi,mono:1,w:1});
+    var L=wrapT(N&&o9[2]?o9[2]:o9[1],N?19:34);L.forEach(function(s9,j){o+=T(xx,yy+30+j*17,s9,{fs:13.5,c:C.muted});});o+='</g>';});
+  return o;
+}
+
+/* ---------- tower log ---------- */
+var LOG=[
+ {b:1,a:.1,seq:"40118",tm:"launch",code:"AGENT",tx:"8 agents cleared, one decision each",k:"launch",d:"One strip per agent, signed once at launch. Four agents send every action for approval; four may do anything at any station."},
+ {b:2,a:.3,seq:"41002",tm:"policy",code:"POLICY",tx:"29 grants; envelopes in the gateway",k:"policy",d:"Each agent split into action classes and contexts, each with an owner, cap, envelope, verification window and sampling floor."},
+ {b:2,a:.8,seq:"47112",tm:"Tue 14:02",code:"RBK1 LIS",tx:"blocked: business seat +$1,140",k:"blocked",d:"blocked-by-envelope. The rule that blocked it: same cabin only at L2. Attempts like this are counted; 20 in a week would demote the class."},
+ {b:3,a:.3,seq:"47390",tm:"Wed 09:15",code:"RBK1 LIS",tx:"outcome: held up after 7 days",k:"outcome",d:"outcome-verified. The window closed with no missed connection, no complaint and no second rebooking. Counted as held up."},
+ {b:3,a:.6,seq:"47391",tm:"Wed 09:16",code:"RBK1 LIS",tx:"outcome: missed connection, day 2",k:"bad",d:"outcome-verified, bad, counted at once on day 2. Severity low. Ledger links it to the proposal, the reviewer verdict and the versions."},
+ {b:4,a:.66,seq:"48211",tm:"Mon 06:00",code:"RBK1 LIS",tx:"L2 → L3 · two signatures",k:"level",d:"level-change, promotion. Evidence: 2,214 settled, 99.6% held up, 97.8% unedited, 41 s median review. Signed by the Director of Customer Operations, Lisbon hub, and the Operational Risk Lead."},
+ {b:5,a:.44,seq:"48960",tm:"Thu 11:42",code:"RFD1 USA",tx:"1.75% bad · automatic L3 → L2",k:"demote",d:"level-change, automatic demotion. Trigger: bad outcomes over 1% in 30 days. No signature. Review due Friday."},
+ {b:6,a:.16,seq:"49310",tm:"Mon 08:00",code:"BAG1 ALL",tx:"m-2026.11 · L4 → L3 · canary 5%",k:"version",d:"version-change. Old and new model versions recorded; one-level reset applied; canary on 5% of matches with sampling tripled."},
+ {b:6,a:.8,seq:"50102",tm:"Wed 08:00",code:"BAG1 ALL",tx:"canary passed · L4 restored",k:"level",d:"level-change. Canary met the L4 criteria: 640 settled matches over 16 days, 99.8% held up, no incident."},
+ {b:7,a:.22,seq:"50440",tm:"Tue 07:30",code:"LHV",tx:"new airline: 3 strips, L0 and L1",k:"context",d:"New context, Lindhavn Air. Rebooking and EU compensation start at L1, task cards at L0. Nothing carried over from Lisbon."},
+ {b:8,a:.3,seq:"50981",tm:"Fri 16:20",code:"LOY2 ALL",tx:"desk flag: 4 s median reviews",k:"desk",d:"Oversight Desk flag. Reviewers approved goodwill awards in a median of 4 seconds with 0.1% edits. The board won't count these approvals toward a promotion until the review is redesigned."},
+ {b:9,a:.2,seq:"51200",tm:"year end",code:"BOARD",tx:"12 months: 6 promotions, 2 demotions",k:"level",d:"Board summary from the ledger. Every decision replays from its events."}
+];
+function logColor(k){return k==="bad"||k==="demote"||k==="blocked"?C["red-ink"]:k==="level"?C["amber-ink"]:k==="version"?C["freq-ink"]:k==="context"?C["lh-ink"]:C.muted;}
+function towerLog(t,g){
+  var L=g.lg,o="",N=mode==="n";
+  o+=panelFrame(L.x,L.y,L.w,L.h,"TOWER LOG · TRACK RECORD LEDGER","append-only");
+  var vis=LOG.filter(function(e){return e.b+e.a<=t+1e-9;});
+  if(t<1)vis=LOG.slice();
+  vis=vis.slice(-6).reverse();
+  vis.forEach(function(e,i){var yy=L.y+(N?54:56)+i*(N?44:32);
+    o+='<g data-log="'+e.seq+'" tabindex="0" role="button" aria-label="Ledger entry '+e.seq+': '+esc(e.tx)+'">';
+    o+=Rc(L.x+8,yy-18,L.w-16,N?42:30,{r:3,f:i===0&&t>=1?C["amber-soft"]:"transparent"});
+    o+=T(L.x+16,yy,"#"+e.seq,{fs:12,c:C.muted,mono:1});
+    o+=T(L.x+(N?72:80),yy,e.code,{fs:12.5,c:logColor(e.k),mono:1,w:1});
+    if(N)o+=T(L.x+(N?200:0),yy,e.tm,{fs:11.5,c:C.muted,mono:1});
+    var tx=e.tx;var maxc=N?44:38;if(tx.length>maxc)tx=tx.slice(0,maxc-1)+"…";
+    o+=T(N?L.x+16:L.x+170,N?yy+19:yy,tx,{fs:N?13:13.5,c:C["panel-ink"]});
+    o+='</g>';});
+  return o;
+}
+
+/* ---------- board frame ---------- */
+function boardFrame(g,t){
+  var o="";
+  if(mode==="w"){
+    o+=Rc(g.bx,g.by,g.bw,g.bh,{r:8,f:C.board});
+    for(var l=0;l<6;l++){var x=g.bx+10+l*g.bayW;
+      o+=Rc(x,g.by+8,g.bayW-4,g.bh-16,{r:5,f:l%2?C["bay-2"]:C.bay});
+      o+=T(x+12,g.by+30,"L"+l,{fs:16,c:C["band-hi"],mono:1,w:1});
+      o+=T(x+40,g.by+30,LVN[l].toUpperCase(),{fs:12.5,c:C["bay-ink"],mono:1,ls:".06em"});
+      for(var s=0;s<6;s++){o+=Ln(x+4,g.top+s*g.pitch+g.sh+3,x+g.bayW-8,g.top+s*g.pitch+g.sh+3,C.rail,1);}
+    }
+    var gw=g.gw;o+=Rc(gw.x,gw.y,gw.w,gw.h,{r:6,f:C.band});
+    o+=T(gw.x+16,gw.y+28,"GATEWAY",{fs:14,c:C["band-hi"],mono:1,w:1,ls:".08em"});
+    o+=T(gw.x+110,gw.y+28,"checks every action against its strip's envelope, outside the agent · today 41,280 checks, 212 blocked",{fs:14,c:C["band-ink"]});
+    o+=Rc(gw.x+gw.w-300,gw.y+7,290,32,{r:4,f:C.bay,s:C.red,sw:1.5,da:"5 4"});
+    o+=T(gw.x+gw.w-155,gw.y+28,"NO STRIP · release to service",{fs:13,c:C["bay-ink"],mono:1,a:"middle"});
+  }else{
+    o+=Rc(g.bx,g.bands[0].y-6,g.bw,g.gw.y-g.bands[0].y+2,{r:8,f:C.board});
+    for(var l2=0;l2<6;l2++){var b=g.bands[l2];
+      o+=Rc(g.bx+3,b.y,g.bw-6,30+b.rows*52-2,{r:5,f:l2%2?C["bay-2"]:C.bay});
+      o+=T(g.bx+12,b.y+20,"L"+l2,{fs:15,c:C["band-hi"],mono:1,w:1});
+      o+=T(g.bx+40,b.y+20,LVN[l2].toUpperCase(),{fs:12,c:C["bay-ink"],mono:1,ls:".06em"});}
+    var gw2=g.gw;o+=Rc(gw2.x,gw2.y,gw2.w,gw2.h,{r:6,f:C.band});
+    o+=T(gw2.x+12,gw2.y+22,"GATEWAY",{fs:13,c:C["band-hi"],mono:1,w:1});
+    o+=T(gw2.x+90,gw2.y+22,"every envelope, outside the agent",{fs:12.5,c:C["band-ink"]});
+    o+=T(gw2.x+12,gw2.y+46,"NO STRIP · release to service",{fs:12,c:C["bay-ink"],mono:1});
+  }
+  return o;
+}
+
+/* ---------- render ---------- */
+var HI={2:["RBK1LIS"],3:["RBK1LIS"],4:["RBK1LIS"],5:["RFD1USA"],6:["BAG1ALL"],7:["RBK1LHV","RFD2LHV","MTC1LHV"],8:["LOY2ALL"]};
+function render(){
+  G_=geo();var g=G_,t=beat+bp;
+  svg.setAttribute("viewBox","0 0 "+g.W+" "+g.H);
+  var fs=frameState(t),A=layout(fs.P),B=layout(fs.S);
+  var o=boardFrame(g,t);
+  var ids=Object.keys(ORDER).sort(function(a,b){return ORDER[a]-ORDER[b];});
+  var hiL=(HI[beat]||[]);
+  var top="";
+  ids.forEach(function(id){
+    var s0=fs.P[id],s1=fs.S[id];if(!s1)return;
+    var op=(s0?s0.vis:0)*(1-fs.f)+s1.vis*fs.f;if(op<0.01)return;
+    var pa=A[id]||B[id],pb=B[id]||A[id],f=fs.f;
+    var x=pa[0]+(pb[0]-pa[0])*f,y=pa[1]+(pb[1]-pa[1])*f;
+    var s=fs.f<.5&&s0?{lv:s1.lv,vis:s1.vis,hold:s0.hold,mk:s0.mk}:s1;
+    if(fs.f<.5&&s0&&s0.lv!==s1.lv)s={lv:s0.lv,vis:s1.vis,hold:s0.hold,mk:s0.mk};
+    var dim=false;
+    if(id.indexOf("AG_")!==0){var r=RI[id];if((fAg&&r.ag!==fAg)||(fCx&&r.cx!==fCx))dim=true;}
+    else if(fAg&&id.slice(3)!==fAg)dim=true;
+    var hi=hiL.indexOf(id)>=0||sel===id;
+    var str=stripSVG(id,x,y,s,op,hi,dim);
+    if(hi)top+=str;else o+=str;
+  });
+  o+=top;
+  o+=focus(beat,bp,g);
+  o+=towerLog(t,g);
+  svg.innerHTML=o;
+}
+
+/* ---------- controls ---------- */
+var beatsEl=document.getElementById("beats"),playBtn=document.getElementById("playBtn");
+BEATS.forEach(function(bt,i){var b=document.createElement("button");b.type="button";b.innerHTML="<i>"+i+"</i>"+bt.k;b.setAttribute("aria-label","Beat "+i+": "+bt.t);b.addEventListener("click",function(){go(i,true);});beatsEl.appendChild(b);});
+function setNar(){
+  var bt=BEATS[beat];document.getElementById("nBk").textContent="Beat "+beat+" of 9 · "+bt.k;
+  document.getElementById("nT").textContent=bt.t;document.getElementById("nX").textContent=bt.x;
+  Array.prototype.forEach.call(beatsEl.children,function(c,i){c.setAttribute("aria-current",i===beat?"true":"false");});
+}
+var stepOnce=false;
+function go(i,user){beat=(i+10)%10;bp=RM?0.999:0;if(beat===0)bp=0.999;stepOnce=user&&!playing;setNar();render();if(stepOnce&&!RM){last=0;requestAnimationFrame(tick);}}
+function tick(ts){
+  if(!playing&&!stepOnce)return;
+  if(!last)last=ts;var dt=Math.min(.1,(ts-last)/1000);last=ts;
+  bp+=dt/BD[beat];
+  if(bp>=1){
+    if(stepOnce&&!playing){bp=0.999;stepOnce=false;render();return;}
+    if(beat===9){beat=0;bp=0;setNar();}
+    else{beat++;bp=0;setNar();}
+  }
+  render();requestAnimationFrame(tick);
+}
+function play(){if(playing)return;playing=true;stepOnce=false;last=0;playBtn.textContent="Pause";playBtn.setAttribute("aria-label","Pause the animation");if(RM){playing=false;go((beat+1)%10,true);playBtn.textContent="Play";return;}requestAnimationFrame(tick);}
+function pause(){playing=false;stepOnce=false;playBtn.textContent="Play";playBtn.setAttribute("aria-label","Play the animation");}
+playBtn.addEventListener("click",function(){if(playing)pause();else{if(beat===0)bp=0;play();}});
+document.getElementById("prevBtn").addEventListener("click",function(){pause();go(beat-1,true);});
+document.getElementById("nextBtn").addEventListener("click",function(){pause();go(beat+1,true);});
+
+/* ---------- inspector ---------- */
+var insp=document.getElementById("insp");
+function showGrant(id){var r=RI[id],s=(beat+bp<1?FINAL:frameState(beat+bp).S)[id]||{lv:r.lv},a=AG[r.ag];
+  var ev={RBK1LIS:"2,214 settled at L2 over 64 days; 99.6% held up; 97.8% unedited; median review 41 s.",RFD1USA:"61 of 3,480 decisions bad after the winter renumbering: 1.75% over 30 days.",BAG1ALL:"Canary on m-2026.11: 640 settled matches over 16 days, 99.8% held up.",RBK1LHV:"1,060 settled drafts by week 7; 95.6% unedited; 99.1% held up.",LOY2ALL:"Median review 4 s, 0.1% edited: weak evidence, not counted toward promotion."}[id]||"Evidence builds in the ledger per context, with the current model, prompt and tool versions.";
+  insp.innerHTML='<div class="bk">Inspector · strip '+esc(r.code+" "+r.cx)+'</div><h3>'+esc(r.cls)+'</h3><dl><dt>Context</dt><dd>'+esc(CX[r.cx].n)+'. '+esc(CX[r.cx].d)+'</dd><dt>Level</dt><dd>L'+s.lv+' '+LVN[s.lv]+' · cap L'+r.cap+'</dd><dt>Envelope</dt><dd>'+esc(r.env)+'</dd><dt>Window</dt><dd>'+esc(r.win)+'. Bad outcome: '+esc(r.bad)+'.</dd><dt>Owner</dt><dd>'+esc(a.own)+'</dd><dt>Evidence</dt><dd>'+esc(ev)+'</dd></dl>';}
+function showLog(seq){var e=LOG.filter(function(x){return x.seq===seq;})[0];if(!e)return;
+  insp.innerHTML='<div class="bk">Inspector · ledger entry #'+e.seq+'</div><h3>'+esc(e.code+" · "+e.tx)+'</h3><p>'+esc(e.d)+'</p><dl><dt>Sequence</dt><dd>'+e.seq+' · previous hash '+(parseInt(e.seq,10)*2654435761%0xffffff).toString(16)+'…</dd><dt>When</dt><dd>'+esc(e.tm)+' (illustrative)</dd></dl>';}
+function showAgent(k){var a=AG[k],rs=R.filter(function(r){return r.ag===k;});
+  insp.innerHTML='<div class="bk">Inspector · agent</div><h3>'+esc(a.n)+'</h3><p>'+esc(a.d)+'</p><dl><dt>Owner</dt><dd>'+esc(a.own)+'</dd><dt>Grants</dt><dd>'+rs.map(function(r){return esc(r.code+" "+r.cx+" L"+r.lv);}).join(" · ")+'</dd></dl>';}
+function showCx(k){var rs=R.filter(function(r){return r.cx===k;});
+  insp.innerHTML='<div class="bk">Inspector · context</div><h3>'+esc(CX[k].n)+'</h3><p>'+esc(CX[k].d)+'</p><dl><dt>Grants</dt><dd>'+rs.map(function(r){return esc(r.code+" "+r.sh+" L"+r.lv);}).join(" · ")+'</dd><dt>Rule</dt><dd>Trust earned in one context never carries over by default.</dd></dl>';}
+function hit(ev){var el=ev.target.closest?ev.target.closest("[data-id],[data-log]"):null;if(!el)return false;
+  pause();var id=el.getAttribute("data-id"),lg=el.getAttribute("data-log");
+  if(lg){showLog(lg);sel=null;}else if(id.indexOf("AG_")===0){showAgent(id.slice(3));sel=null;}else{sel=id;showGrant(id);}
+  render();return true;}
+svg.addEventListener("pointerdown",function(ev){hit(ev);});
+svg.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){if(hit(ev))ev.preventDefault();}});
+
+/* filters */
+function mkFilt(el,list,lab,fn){list.forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=lab(k);b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){fn(k,b);});el.appendChild(b);});}
+var fAgEl=document.getElementById("fAg"),fCxEl=document.getElementById("fCx");
+function clearPressed(el){Array.prototype.forEach.call(el.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed","false");});}
+mkFilt(fAgEl,AGO,function(k){return AG[k].s;},function(k,b){pause();if(fAg===k){fAg=null;clearPressed(fAgEl);}else{fAg=k;fCx=null;clearPressed(fAgEl);clearPressed(fCxEl);b.setAttribute("aria-pressed","true");showAgent(k);}render();});
+mkFilt(fCxEl,CXO,function(k){return CX[k].n;},function(k,b){pause();if(fCx===k){fCx=null;clearPressed(fCxEl);}else{fCx=k;fAg=null;clearPressed(fAgEl);clearPressed(fCxEl);b.setAttribute("aria-pressed","true");showCx(k);}render();});
+
+/* layout + theme reactions */
+var stage=document.getElementById("stage");
+function checkLayout(){var w=stage.clientWidth,l=w<760?"n":"w";if(l!==mode){mode=l;render();drawScope();}}
+if(window.ResizeObserver){new ResizeObserver(checkLayout).observe(stage);}else{window.addEventListener("resize",checkLayout);}
+function retheme(){readC();render();drawScope();}
+if(window.matchMedia){var mq=matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",retheme);else if(mq.addListener)mq.addListener(retheme);}
+new MutationObserver(retheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+
+/* ---------- radar scope (section 01) ---------- */
+var scope=document.getElementById("scope"),agl=document.getElementById("agl"),agdet=document.getElementById("agdet");
+var scSel="RBK";
+function blipCol(r){return r.badge&&r.badge[0]==="dn"?C.red:r.cx==="LHV"?C.lh:r.badge&&r.badge[0]==="up"?C.amber:r.badge&&r.badge[0]==="cv"?C.freq:C["bay-ink"];}
+function spread(rs){var a=rs.slice().sort(function(x,y){return y.lv-x.lv;}),out=[];
+  while(a.length){var prev=out.length?out[out.length-1].lv:-1,k=0;for(var i=0;i<a.length;i++){if(a[i].lv!==prev){k=i;break;}}out.push(a.splice(k,1)[0]);}return out;}
+function drawScope(){
+  var N=scope.parentNode.clientWidth<560;
+  var S=N?360:900,H=N?360:820,cx=S/2,cy=H/2,r0=N?18:44,st=N?26:50,R5=r0+5*st,o="";
+  scope.setAttribute("viewBox","0 0 "+S+" "+H);
+  for(var l=5;l>=0;l--){var rr=r0+l*st;o+='<circle cx="'+cx+'" cy="'+cy+'" r="'+rr+'" fill="'+(l%2?C.bay:C["bay-2"])+'" stroke="'+C.rail+'" stroke-width="1"/>';}
+  AGO.forEach(function(k,i){var a0=(-90-22.5+i*45)*Math.PI/180;
+    if(scSel===k){var a1=a0+45*Math.PI/180;o+='<path d="M'+cx+' '+cy+' L'+(cx+R5*Math.cos(a0)).toFixed(1)+' '+(cy+R5*Math.sin(a0)).toFixed(1)+' A'+R5+' '+R5+' 0 0 1 '+(cx+R5*Math.cos(a1)).toFixed(1)+' '+(cy+R5*Math.sin(a1)).toFixed(1)+' Z" fill="'+C["amber-soft"]+'"/>';}
+    o+=Ln(cx,cy,cx+R5*Math.cos(a0),cy+R5*Math.sin(a0),C.rail,1);});
+  /* ring labels along the boundary between sectors 1 and 2 */
+  var la0=(-90+22.5)*Math.PI/180;
+  for(var l3=0;l3<6;l3++){var rr3=r0+l3*st;o+=T(cx+rr3*Math.cos(la0)+(N?3:5),cy+rr3*Math.sin(la0)-(N?2:3),"L"+l3,{fs:N?11:13,c:C["band-hi"],mono:1});}
+  o+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(N?8:13)+'" fill="'+C["band-hi"]+'"/>';
+  var labels="";
+  AGO.forEach(function(k,i){var rs=spread(R.filter(function(r){return r.ag===k;})),n=rs.length,ac=-90+i*45;
+    rs.forEach(function(r,j){var off=n>1?-18+36*j/(n-1):0,a=(ac+off)*Math.PI/180;var isS=scSel===k;
+      var rl=r0+r.lv*st,rc=r0+r.cap*st,bx=cx+rl*Math.cos(a),by=cy+rl*Math.sin(a);
+      var dim=scSel&&scSel!==k;
+      o+='<g data-b="'+r.id+'" tabindex="0" role="button" aria-label="'+esc(r.cls+", "+CX[r.cx].n+", L"+r.lv+", cap L"+r.cap)+'" opacity="'+(dim?.35:1)+'" style="cursor:pointer"><title>'+esc(r.code+" "+r.cx+" · L"+r.lv+" · cap L"+r.cap)+'</title>';
+      o+=Ln(cx+r0*.7*Math.cos(a),cy+r0*.7*Math.sin(a),cx+rc*Math.cos(a),cy+rc*Math.sin(a),C["bay-muted"],1.2,"2 3");
+      var tx=-Math.sin(a),ty=Math.cos(a),tl=N?5:7;o+=Ln(cx+rc*Math.cos(a)+tx*tl,cy+rc*Math.sin(a)+ty*tl,cx+rc*Math.cos(a)-tx*tl,cy+rc*Math.sin(a)-ty*tl,C.red,2.5);
+      var br=isS?(N?8:12):(N?5.5:8);
+      o+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+br+'" fill="'+blipCol(r)+'" stroke="'+C.board+'" stroke-width="2"/>';
+      if(isS)o+=T(bx,by+(N?4:4.5),String(j+1),{fs:N?10.5:13,c:C.board,mono:1,w:1,a:"middle"});
+      o+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(N?12:16)+'" fill="transparent"/></g>';
+    });
+    var la=ac*Math.PI/180,LR=R5+(N?16:28),lx2=cx+LR*Math.cos(la),ly2=cy+LR*Math.sin(la);
+    o+='<g data-a="'+k+'" tabindex="0" role="button" aria-label="'+esc(AG[k].n)+'" style="cursor:pointer">';
+    if(N){o+='<circle cx="'+lx2.toFixed(1)+'" cy="'+ly2.toFixed(1)+'" r="12" fill="'+(scSel===k?C.amber:C.band)+'" stroke="'+C["band-hi"]+'" stroke-width="1.5"/>'+T(lx2,ly2+4.5,String(i+1),{fs:13,c:scSel===k?C["on-amber"]:C["band-hi"],mono:1,w:1,a:"middle"});}
+    else{var anc=Math.abs(Math.cos(la))<.3?"middle":(Math.cos(la)>0?"start":"end");var L=wrapT(AG[k].n,13);
+      var y0=ly2+(Math.sin(la)<-.5?-(L.length-1)*18:Math.sin(la)>.5?16:6-(L.length-1)*9);
+      o+=T(lx2,y0-19,String(i+1).padStart(2,"0"),{fs:12.5,c:C["band-hi"],mono:1,a:anc});
+      L.forEach(function(s,j){o+=T(lx2,y0+j*18,s,{fs:16,c:scSel===k?C["band-hi"]:C["bay-ink"],w:1,a:anc});});}
+    o+='</g>';});
+  scope.innerHTML='<title id="scopeT">A radar scope with eight sectors, one per agent, and rings for levels L0 to L5. Each blip is an action class in a context, placed at its current level, with a dotted line out to its cap.</title>'+o+labels;
+}
+AGO.forEach(function(k,i){var b=document.createElement("button");b.type="button";b.className="agbtn";b.setAttribute("aria-pressed","false");
+  var n=R.filter(function(r){return r.ag===k;}).length;
+  b.innerHTML='<span class="nn">'+(i+1)+'</span><span>'+esc(AG[k].n)+'</span><span class="cc">'+n+' grants</span>';
+  if(k===scSel)b.setAttribute("aria-pressed","true");
+  b.addEventListener("click",function(){selAgent(k);});agl.appendChild(b);});
+function chipFor(r,j){var c=r.lv>=3?"c3":r.lv===2?"c2":r.lv===0?"c0":"";return '<span class="chip '+c+(r.cx==="LHV"?" lh":"")+(r.badge&&r.badge[0]==="dn"?" dn":"")+'">'+(j!=null?(j+1)+" · ":"")+esc(r.code+" "+r.cx+" L"+r.lv)+'</span>';}
+function selAgent(k){scSel=scSel===k?null:k;Array.prototype.forEach.call(agl.children,function(b,i){b.setAttribute("aria-pressed",AGO[i]===scSel?"true":"false");});
+  if(scSel){var a=AG[k],rs=spread(R.filter(function(r){return r.ag===k;}));agdet.innerHTML="<b>"+esc(a.n)+"</b> · "+esc(a.line)+". "+esc(a.d)+" <b>Owner:</b> "+esc(a.own)+'.<div class="chips">'+rs.map(chipFor).join("")+"</div>";}
+  drawScope();}
+function selBlip(id){var r=RI[id];scSel=r.ag;Array.prototype.forEach.call(agl.children,function(b,i){b.setAttribute("aria-pressed",AGO[i]===scSel?"true":"false");});
+  agdet.innerHTML="<b>"+esc(r.cls)+"</b> · "+esc(CX[r.cx].n)+" · L"+r.lv+" "+LVN[r.lv]+", cap L"+r.cap+". <b>Envelope:</b> "+esc(r.env)+". <b>Window:</b> "+esc(r.win)+".";drawScope();}
+function scopeHit(ev){var el=ev.target.closest?ev.target.closest("[data-a],[data-b]"):null;if(!el)return false;var a=el.getAttribute("data-a"),b=el.getAttribute("data-b");if(b)selBlip(b);else if(a)selAgent(a);return true;}
+scope.addEventListener("pointerdown",scopeHit);
+(function(){var k=scSel;scSel=null;selAgent(k);agdet.insertAdjacentHTML("beforeend",'<div class="hint">Numbers match the blips in the amber sector. Pick another agent or a blip.</div>');})();
+scope.addEventListener("keydown",function(ev){if((ev.key==="Enter"||ev.key===" ")&&scopeHit(ev))ev.preventDefault();});
+
+/* ---------- pains (NOTAMs) ---------- */
+var PAINS=[
+ ["PA-01/26","Liability","Canada","The agent's words are the airline's words","On 14 February 2024 a Canadian tribunal held an airline liable for what its website chatbot told a passenger about bereavement fares, about C$812 in all, and rejected the argument that the chatbot was responsible for its own actions.<sup>1</sup> Agents that act carry the same rule at a larger scale.","Every promise that commits money is an action class with an owner and an envelope. An agent can only commit what the gateway lets it pay, and anything outside written policy goes to a person and is logged as blocked.","outside the envelope"],
+ ["PA-02/26","Refunds","United States","Automatic refunds, and a definition in motion","Since 28 October 2024 US carriers must refund automatically when a flight is canceled or significantly changed (3 hours domestic, 6 international) and the passenger declines alternatives: within 7 business days for card payments, 20 calendar days otherwise.<sup>2</sup> On 5 December 2025 DOT paused enforcement for flights that are only renumbered, and in July 2026 extended the pause to 7 July 2027 while it rewrites the definition of a cancellation.<sup>3</sup>","US refund decisions dropped from L3 to L2 automatically when the renumbering pause was misapplied. Every decline, and every renumbered flight with a significant change, now goes to a person. Ceiling L4.","L2 after demotion"],
+ ["PA-03/26","Passenger rights","European Union","New EU rules on a fixed date","Regulation (EU) 2026/2202, published on 2 October 2026, revises the EU's air passenger rights and applies from 23 October 2027.<sup>4</sup> Compensation still starts at a three-hour delay, at €250, €400 or €600 by distance, and airlines must tell passengers their rights and how to claim within 96 hours.<sup>5</sup>","EU compensation at Lisbon holds L3 with the amounts as a dated envelope. 23 October 2027 sits in the policy calendar as a known drift event, so the class steps down a level for the change and earns it back on a canary. Deciding that extraordinary circumstances excuse a delay stays at L1.","cap L1 on exemptions"],
+ ["PA-04/26","Complaints","Canada","A complaints backlog with fines behind it","On 1 May 2026 Canada's transport minister said nearly 100,000 air passenger complaints were waiting at the Canadian Transportation Agency, and announced plans for fines of up to C$1 million for systemic violations of the Air Passenger Protection Regulations.<sup>6</sup>","Compensation at the Toronto hub sits at L2: amounts come from the regulation's table inside the gateway, flagged payments and a 10% sample wait for a person, and a rising complaint rate demotes the strip before it becomes a regulator's case.","L2 · cap L3"],
+ ["PA-05/26","AI regulation","European Union","Telling people they're talking to AI","Since 2 August 2026 the EU AI Act requires that people be told when they're interacting with an AI system, unless it's obvious; the Digital Omnibus didn't delay that duty.<sup>7</sup> Transparency failures can draw fines of up to €15 million or 3% of worldwide annual turnover.","Disclosure is part of every customer-facing envelope and is checked by the gateway, not left to the prompt. A message without it is blocked and logged as blocked-by-envelope, and a run of blocked attempts demotes the strip.","enforced in the gateway"],
+ ["PA-06/26","Disruption","United States · worldwide","Nights with thousands of rebookings","On 7 November 2025 the FAA began cutting flights at 40 high-traffic US airports, phased up to 10%, during the government shutdown.<sup>8</sup> On 19 July 2024 a faulty software update had already led to 4,295 cancellations worldwide by 5 p.m. London time, 3.9% of the day's flights.<sup>9</sup>","Disruption-mode envelopes are written in advance. Lisbon rebooking may run at L3 through a meltdown, but the drift trigger watches the case mix, and rebooking onto a partner airline stays at L1 with the duty manager.","drift trigger"],
+ ["PA-07/26","IT and cyber","United States · Europe","When the data center or check-in fails","In October 2025 a primary data center failure grounded one US carrier's flights for about eight hours, with more than 400 cancellations and about 49,000 passengers disrupted.<sup>10</sup> In September 2025 ransomware at a third-party check-in and boarding provider disrupted several European airports, ENISA confirmed.<sup>11</sup> EASA's Part-IS information security rules have applied to airlines since 22 February 2026.<sup>12</sup>","Restarting a kiosk service is L3, one airport at a time. Failing over a departure control service is capped at L1: the agent prepares the runbook, the IT duty manager runs it. In a suspected cyber event one control on the Oversight Desk freezes every strip at a station.","cap L1 on failover"],
+ ["PA-08/26","Crew","Europe · United States","Fatigue behind a legal roster","In a European Cockpit Association survey published in October 2026, 76.8% of responding pilots reported at least one microsleep while operating an aircraft in the previous four weeks.<sup>13</sup> Every swap must also respect flight and duty limits such as EASA's ORO.FTL or the FAA's Part 117.<sup>14,15</sup>","Legality is never the agent's judgment: the rostering legality engine checks every swap, outside the agent. Voluntary swaps at Lisbon sit at L2, changing a pairing on the day of operation is capped at L1, and a fatigue report linked to a swap counts as a bad outcome.","cap L1 on the day"],
+ ["PA-09/26","Maintenance","Worldwide","A signature that never moves","Under EASA Part-145 a certificate of release to service is issued by appropriately authorized certifying staff (145.A.50).<sup>16</sup> Boeing's 2025 outlook puts the need for new maintenance technicians at 710,000 worldwide over the next 20 years.<sup>17</sup>","Drafting task cards reaches L2 at most, with planners checking samples, so scarce engineers spend less time typing. MEL deferrals are capped at L1. Releasing an aircraft to service is never an agent class: no strip is ever printed for it.","no strip"],
+ ["PA-10/26","Baggage","Worldwide","Fewer lost bags, still a $6.3 billion problem","SITA counted 4.9 mishandled bags per 1,000 passengers in 2025, down 23%, at an estimated cost of $6.3 billion, about $260 a bag; transfers caused 39%.<sup>18</sup> The Montreal Convention limit for baggage rose to 1,519 SDR per passenger on 28 December 2024.<sup>19</sup>","Matching a found bag reaches L4 group-wide on 72-hour outcomes and passed its canary after a model change. Settling a lost-bag claim stays at L1, with the Montreal limit written into the envelope.","L4 · L1"]
+];
+document.getElementById("notams").innerHTML=PAINS.map(function(p){return '<article class="notam"><div class="nh"><span><b>NOTAM '+p[0]+'</b> · '+esc(p[1])+'</span><span>'+esc(p[2])+'</span></div><div class="nb"><h3>'+esc(p[3])+'</h3><p>'+p[4]+'</p></div><div class="pa"><div class="ph"><span>With Proven Autonomy</span><span class="chip">'+esc(p[6])+'</span></div><p>'+esc(p[5])+'</p></div></article>';}).join("");
+
+/* ---------- autonomy map ---------- */
+var mh="";
+AGO.forEach(function(k){var a=AG[k],rs=R.filter(function(r){return r.ag===k;});
+  mh+='<div class="mapg"><div class="gh"><b>'+esc(a.n)+'</b><span>owner: '+esc(a.own)+' · '+rs.length+' grants</span></div>';
+  rs.forEach(function(r){var cl=r.cx==="LHV"?" b":r.badge&&r.badge[0]==="dn"?" r":r.badge&&r.badge[0]==="up"?" a":r.badge&&r.badge[0]==="cv"?" t":"";
+    var pp='<div class="pips">';for(var i=0;i<6;i++){var c=i>r.cap?"x":(i<r.lv?"on":"");if(i===r.lv)c="cur";pp+='<i class="'+c+'">L'+i+'</i>';}pp+="</div>";
+    var bd=r.badge&&r.cx!=="LHV"?'<span class="bdg '+r.badge[0]+'">'+esc(r.badge[1])+'</span>':(r.cx==="LHV"?'<span class="bdg nw">new context</span>':"");
+    mh+='<div class="mrow'+cl+'"><div class="hd"></div><div class="cs"><b>'+esc(r.code)+'</b><span>'+esc(r.cx)+' · cap L'+r.cap+'</span></div><div class="ac">'+esc(r.cls)+bd+'<small>'+esc(CX[r.cx].n)+'</small></div><div class="lv">'+pp+'</div><div class="en">'+esc(r.env)+'</div><div class="wn"><b>'+esc(r.win)+'</b></div></div>';});
+  mh+="</div>";});
+document.getElementById("map").innerHTML=mh;
+
+/* ---------- theme toggle ---------- */
+document.getElementById("themeBtn").addEventListener("click",function(){
+  var r=document.documentElement,cur=r.getAttribute("data-theme");
+  var dark=cur?cur==="dark":(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+  r.setAttribute("data-theme",dark?"light":"dark");
+});
+
+/* ---------- start ---------- */
+mode=stage.clientWidth<760?"n":"w";
+beat=0;bp=0.999;setNar();render();drawScope();
+if(window.IntersectionObserver&&!RM){
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting&&x.intersectionRatio>0.3&&!autoStarted){autoStarted=true;bp=0;play();}});},{threshold:[0.3]});
+  io.observe(stage);
+}
+})();
+</script>
+
+</body>
+</html>
