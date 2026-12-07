@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy Payments</title>
+<meta name="description" content="A payments group&#x27;s AI agents on Proven Autonomy: merchant onboarding, chargebacks, AML alert triage, payout holds, merchant support, scheme fees, agent-payment tokens and IT, each earning its level per task and per region, drawn as card controls on a phone. Suspicious-activity reports stay with people. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/industries/payments/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy Payments">
+<meta property="og:description" content="A payments group&#x27;s AI agents on Proven Autonomy: merchant onboarding, chargebacks, AML alert triage, payout holds, merchant support, scheme fees, agent-payment tokens and IT, each earning its level per task and per region, drawn as card controls on a phone. Suspicious-activity reports stay with people. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/industries/payments/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/industries/payments/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+Mono:wght@400;500;600&display=swap">
+<style>
+/* Payments edition of Proven Autonomy. Visual world: card controls on a phone.
+   Each AI agent carries its own card. Each row on the card is one action class in one context, with a level (L0 to L5)
+   and a cap. The limits under the card are the envelope, held by the gateway outside the agent. A promotion is a signed
+   limit increase, a demotion is an automatic step down, a new model is a replacement card that starts one level lower,
+   and the acquired business (Zentimo) gets a card with everything off. The activity feed is the Track Record Ledger:
+   pending until the verification window closes. */
+:root{
+  --bg:#EDF4F0; --paper:#F5F9F6; --surface:#FFFFFF; --surface-2:#E3ECE7; --line:#C9D7D0; --line-2:#9AAEA4;
+  --ink:#1B2225; --muted:#45525A; --faint:#5C6A71;
+  --mint:#14A473; --mint-ink:#0A6B4A; --mint-soft:rgba(20,164,115,.13); --mint-hi:#BDF0DA; --on-mint:#04140D;
+  --graphite:#232A2E; --graphite-2:#333C41; --on-graphite:#EEF5F1; --on-graphite-2:#B9C7C0;
+  --red:#C63A2E; --red-ink:#A32A20; --red-soft:rgba(198,58,46,.11); --on-red:#FFFFFF;
+  --amber:#E0A21A; --amber-ink:#7E5600; --amber-soft:rgba(224,162,26,.17); --on-amber:#1E1500;
+  --blue:#2D66C9; --blue-ink:#1F4F9F; --blue-soft:rgba(45,102,201,.12); --on-blue:#FFFFFF;
+  --lv0:#DCE7E1; --lv1:#B4E2CD; --lv2:#7ED2AC; --lv3:#3DBB89; --lv4:#14996A; --lv5:#0B6E4C;
+  --lvt0:#34433B; --lvt1:#123B2A; --lvt2:#0B2E20; --lvt3:#062317; --lvt4:#FFFFFF; --lvt5:#FFFFFF;
+  --pip-off:#E4ECE8; --pip-line:#A3B6AC; --hz-bg:#EFF4F1; --hz-ln:#B5C6BD;
+  --screen:#FFFFFF; --screen-2:#F0F6F2; --screen-line:#D8E3DD; --bezel:#1F2629; --bezel-hi:#3D484E;
+  --cf-onb:#34488A; --cf-cbk:#2E3A40; --cf-aml:#1C5C6E; --cf-pay:#0B6E4C; --cf-sup:#6E4F27; --cf-fee:#4D5B64; --cf-agt:#5A3D6B; --cf-ops:#2D4A3D; --cf-zen:#2D66C9;
+  --cf-ink:#F3F8F5; --cf-ink-2:#C9D8D0; --chip-gold:#D7B56A; --chip-gold-2:#B8964C;
+  --shadow:0 12px 30px rgba(25,40,34,.10);
+  --f-sans:"Outfit","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Noto Sans Mono",ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121619; --paper:#161B1E; --surface:#1B2226; --surface-2:#232B30; --line:#2D373C; --line-2:#475359;
+    --ink:#E9F0EC; --muted:#AAB7B1; --faint:#8D9B95;
+    --mint:#45D29C; --mint-ink:#6FE2B4; --mint-soft:rgba(69,210,156,.15); --mint-hi:#1E5A44; --on-mint:#03150D;
+    --graphite:#2A3237; --graphite-2:#38434A; --on-graphite:#EEF5F1; --on-graphite-2:#B3C1BA;
+    --red:#EE6A5A; --red-ink:#FF8D80; --red-soft:rgba(238,106,90,.16); --on-red:#1A0503;
+    --amber:#F2B83A; --amber-ink:#F6C65C; --amber-soft:rgba(242,184,58,.16); --on-amber:#1E1500;
+    --blue:#6A9EF5; --blue-ink:#8DB5FA; --blue-soft:rgba(106,158,245,.16); --on-blue:#06101F;
+    --lv0:#2A3439; --lv1:#1F4A3A; --lv2:#23694F; --lv3:#2C9168; --lv4:#3EBF8B; --lv5:#7FE6BC;
+    --lvt0:#B7C4BE; --lvt1:#D6F3E6; --lvt2:#E8FFF5; --lvt3:#03150D; --lvt4:#03150D; --lvt5:#03150D;
+    --pip-off:#263035; --pip-line:#46545A; --hz-bg:#1B2226; --hz-ln:#3A474D;
+    --screen:#0F1417; --screen-2:#182024; --screen-line:#27323A; --bezel:#2E373C; --bezel-hi:#4C585F;
+    --cf-onb:#3A5096; --cf-cbk:#36444B; --cf-aml:#20687C; --cf-pay:#0E7A55; --cf-sup:#7A592D; --cf-fee:#55646E; --cf-agt:#654576; --cf-ops:#335445; --cf-zen:#3570D6;
+    --shadow:0 14px 34px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121619; --paper:#161B1E; --surface:#1B2226; --surface-2:#232B30; --line:#2D373C; --line-2:#475359;
+  --ink:#E9F0EC; --muted:#AAB7B1; --faint:#8D9B95;
+  --mint:#45D29C; --mint-ink:#6FE2B4; --mint-soft:rgba(69,210,156,.15); --mint-hi:#1E5A44; --on-mint:#03150D;
+  --graphite:#2A3237; --graphite-2:#38434A; --on-graphite:#EEF5F1; --on-graphite-2:#B3C1BA;
+  --red:#EE6A5A; --red-ink:#FF8D80; --red-soft:rgba(238,106,90,.16); --on-red:#1A0503;
+  --amber:#F2B83A; --amber-ink:#F6C65C; --amber-soft:rgba(242,184,58,.16); --on-amber:#1E1500;
+  --blue:#6A9EF5; --blue-ink:#8DB5FA; --blue-soft:rgba(106,158,245,.16); --on-blue:#06101F;
+  --lv0:#2A3439; --lv1:#1F4A3A; --lv2:#23694F; --lv3:#2C9168; --lv4:#3EBF8B; --lv5:#7FE6BC;
+  --lvt0:#B7C4BE; --lvt1:#D6F3E6; --lvt2:#E8FFF5; --lvt3:#03150D; --lvt4:#03150D; --lvt5:#03150D;
+  --pip-off:#263035; --pip-line:#46545A; --hz-bg:#1B2226; --hz-ln:#3A474D;
+  --screen:#0F1417; --screen-2:#182024; --screen-line:#27323A; --bezel:#2E373C; --bezel-hi:#4C585F;
+  --cf-onb:#3A5096; --cf-cbk:#36444B; --cf-aml:#20687C; --cf-pay:#0E7A55; --cf-sup:#7A592D; --cf-fee:#55646E; --cf-agt:#654576; --cf-ops:#335445; --cf-zen:#3570D6;
+  --shadow:0 14px 34px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-weight:400;font-size:18.5px;line-height:1.58;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1400px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px));padding-block:0 40px}
+a{color:var(--mint-ink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:6px}
+b,strong{font-weight:600}
+cite{font-style:normal}
+.mono{font-family:var(--f-mono)}
+sup{font-family:var(--f-mono);font-size:.6em;color:var(--mint-ink);margin-left:1px;font-weight:600}
+p{margin:0 0 .9em}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0 14px;border-bottom:1px solid var(--line-2)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:19px;min-width:0}
+.brand .mk{width:34px;height:22px;border-radius:5px;background:var(--graphite);position:relative;flex:none}
+.brand .mk:after{content:"";position:absolute;left:5px;top:6px;width:10px;height:8px;border-radius:2px;background:var(--chip-gold)}
+.brand span{font-weight:400;color:var(--muted)}
+.brand .bt{font-weight:600;color:inherit;min-width:0;white-space:nowrap}
+.top .right{display:flex;align-items:center;gap:14px;min-width:0}
+.fict{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);text-align:right;line-height:1.45}
+.tbtn{font-family:var(--f-mono);font-size:13px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line-2);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+
+/* hook */
+.hook{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;padding:56px 0 30px;align-items:start}
+.eyebrow{font-family:var(--f-mono);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.eyebrow i{display:inline-block;width:36px;height:20px;border-radius:999px;background:var(--mint);position:relative;flex:none}
+.eyebrow i:after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--surface)}
+h1{font-weight:600;font-size:clamp(36px,4.6vw,66px);line-height:1.06;letter-spacing:-.018em;margin:0 0 26px}
+h1 .q{display:block;font-weight:400;font-size:.62em;line-height:1.2;margin-top:18px;letter-spacing:-.01em}
+h1 .q b{font-weight:600;background:linear-gradient(transparent 60%, var(--mint-hi) 60%);padding:0 .08em}
+.lede{font-size:20.5px;line-height:1.6;max-width:62ch}
+.lede b{font-weight:600}
+/* lock screen in the hook */
+.lock{position:relative;background:linear-gradient(170deg,#2A3439 0%,#1A2023 55%,#12322A 100%);border-radius:44px;padding:16px;box-shadow:var(--shadow);border:10px solid var(--bezel);max-width:420px;margin-left:auto}
+.lock .ls{color:#EEF5F1;text-align:center;padding:26px 8px 18px}
+.lock .tm{font-weight:300;font-size:76px;line-height:1;letter-spacing:-.02em}
+.lock .dt{font-size:17px;color:#BFD0C7;margin-top:6px}
+.nt{background:rgba(244,250,247,.94);color:#1B2225;border-radius:20px;padding:13px 16px 14px;margin:0 0 10px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.nt .ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:12px;font-weight:600;color:#fff}
+.nt .ic.v{background:#2C3E8F}.nt .ic.e{background:#155F8A}.nt .ic.u{background:#0B6E4C}
+.nt .h{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:#4A575D;font-family:var(--f-mono)}
+.nt .b{font-size:16.5px;line-height:1.38;margin-top:2px}
+.nt .b b{font-weight:600}
+.nt sup{color:#0A6B4A}
+.lock .foot{text-align:center;font-family:var(--f-mono);font-size:12px;color:#BFD0C7;padding:4px 0 6px}
+/* stat row */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:6px 0 30px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-width:0;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--mint)}
+.stat .k{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-family:var(--f-mono);font-weight:600;font-size:34px;line-height:1.15;margin:6px 0 4px;letter-spacing:-.02em}
+.stat .d{font-size:16px;line-height:1.42;color:var(--muted)}
+/* answer band */
+.answer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;background:var(--graphite);color:var(--on-graphite);border-radius:26px;padding:34px 38px;margin:0 0 20px}
+.answer p{font-size:20px;line-height:1.6;margin:0 0 12px}
+.answer .tag{font-weight:600;font-size:30px;line-height:1.2;color:var(--on-graphite);margin:4px 0 12px}
+.answer .tag span{color:#8FE8C2}
+.answer .cred{font-family:var(--f-mono);font-size:13.5px;color:var(--on-graphite-2)}
+.answer .lv{display:grid;grid-template-columns:1fr;gap:8px;align-content:start}
+.answer .lvr{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;font-size:16.5px;line-height:1.35}
+.answer .lvr i{font-style:normal;font-family:var(--f-mono);font-weight:600;font-size:14px;text-align:center;border-radius:8px;padding:5px 0}
+.answer .lvr b{font-weight:600}
+.answer .lvr span{color:var(--on-graphite-2)}
+:root .answer{--on-graphite-2:#B9C7C0}
+.borrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding:26px 4px 10px}
+.borrow h3{font-size:22px;font-weight:600;margin:0 0 10px}
+.borrow p{font-size:18px;color:var(--ink)}
+
+/* sections */
+.sec{padding:66px 0 10px}
+.sh{display:flex;gap:18px;align-items:flex-start;margin-bottom:18px}
+.sh .no{flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--graphite);color:var(--on-graphite);border-radius:999px;padding:4px 14px 4px 4px;font-family:var(--f-mono);font-size:14px;font-weight:600;margin-top:6px}
+.sh .no:before{content:"";width:24px;height:24px;border-radius:50%;background:var(--mint)}
+.sh .k{font-family:var(--f-mono);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+h2{font-weight:600;font-size:clamp(28px,3.1vw,42px);line-height:1.12;letter-spacing:-.012em;margin:0}
+.intro{font-size:19px;max-width:80ch;color:var(--ink);margin:0 0 24px}
+
+/* workforce */
+.lines{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 18px}
+.lines span{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 8px}
+.lines span i{width:12px;height:12px;border-radius:50%;flex:none}
+.wf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.wfc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);min-width:0;transition:transform .2s,box-shadow .2s}
+.wfc:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.wfc:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.wfc.sel{outline:3px solid var(--mint);outline-offset:2px}
+.wfc .face{position:relative;color:var(--cf-ink);padding:16px 18px 14px;min-height:148px;display:flex;flex-direction:column}
+.wfc .face .tp{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--cf-ink-2)}
+.wfc .face .cp{width:36px;height:27px;border-radius:6px;background:linear-gradient(135deg,var(--chip-gold),var(--chip-gold-2));margin:12px 0 10px}
+.wfc .face .nm{font-weight:600;font-size:20.5px;line-height:1.18}
+.wfc .face .num{font-family:var(--f-mono);font-size:13.5px;color:var(--cf-ink-2);margin-top:auto;padding-top:10px}
+.wfc .body{padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.wfc .ln{display:flex;flex-wrap:wrap;gap:6px}
+.wfc .ln i{width:12px;height:12px;border-radius:50%}
+.wfc .ln small{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-left:2px}
+.wfc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.wfc li{font-size:15.5px;line-height:1.3;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.wfc li span{min-width:0}
+.wfc li em{font-style:normal;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:52%}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:12px;font-weight:600;border-radius:6px;padding:2px 6px;line-height:1.35;white-space:nowrap}
+.chip.l0{background:var(--lv0);color:var(--lvt0)}.chip.l1{background:var(--lv1);color:var(--lvt1)}.chip.l2{background:var(--lv2);color:var(--lvt2)}
+.chip.l3{background:var(--lv3);color:var(--lvt3)}.chip.l4{background:var(--lv4);color:var(--lvt4)}.chip.l5{background:var(--lv5);color:var(--lvt5)}
+.chip.zn{box-shadow:inset 0 0 0 2px var(--blue)}
+.wfkey{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:15px;color:var(--muted);margin-top:16px}
+.wfdet{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--mint);border-radius:14px;padding:14px 18px;font-size:17px;line-height:1.55}
+
+/* stage */
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.ctrl button{font-family:var(--f-sans);font-size:15.5px;font-weight:500;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;line-height:1.2}
+.ctrl button.play{background:var(--graphite);color:var(--on-graphite);border-color:var(--graphite);min-width:86px;font-weight:600}
+.beats{display:flex;flex-wrap:wrap;gap:6px}
+.beats button{font-size:14.5px;padding:6px 12px}
+.beats button span{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-right:5px}
+.beats button.on{background:var(--mint);color:var(--on-mint);border-color:var(--mint)}
+.beats button.on span{color:var(--on-mint)}
+.svgbox{padding:20px 20px 6px}
+.pa-svg{display:block;width:100%;height:auto;font-family:var(--f-sans)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:8px 20px 12px;font-size:15px;color:var(--muted)}
+.legend i{display:inline-block;width:16px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:7px}
+.legend .on{background:var(--lv3)}.legend .hz{background:repeating-linear-gradient(45deg,var(--hz-bg) 0 3px,var(--hz-ln) 3px 5px);border:1px solid var(--pip-line)}
+.legend .dn{background:var(--red)}.legend .cv{background:var(--amber)}.legend .up{background:var(--mint)}.legend .nw{background:var(--blue)}.legend .pd{border:2px dashed var(--amber)}
+.filt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 20px 10px}
+.filt .fl{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px;min-width:76px}
+.filt button{font-family:var(--f-sans);font-size:14.5px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filt button.sel{background:var(--graphite);color:var(--on-graphite);border-color:var(--graphite)}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line);background:var(--surface)}
+.below > div{padding:20px 24px 22px;min-width:0}
+.below .insp{border-left:1px solid var(--line)}
+.bk{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.below h3{font-size:23px;font-weight:600;margin:4px 0 8px;line-height:1.2}
+.below p{font-size:17.5px;line-height:1.56;margin:0 0 8px}
+.below .il{font-size:14.5px;color:var(--faint)}
+.insp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:8px 0 0;font-size:16px;line-height:1.45}
+.insp dt{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.insp dd{margin:0}
+
+/* SVG text and shapes */
+.pa-svg .m{font-family:var(--f-mono)}
+.s-lab{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.07em;fill:var(--muted)}
+.s-labw{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.07em;fill:var(--on-graphite-2)}
+.s-ttl{font-size:17px;font-weight:600;fill:var(--ink)}
+.s-ttlw{font-size:16px;font-weight:600;fill:var(--on-graphite)}
+.s-b{font-size:15px;font-weight:500;fill:var(--ink)}
+.s-b2{font-size:14px;font-weight:400;fill:var(--muted)}
+.s-m{font-family:var(--f-mono);font-size:12.5px;fill:var(--muted)}
+.s-mi{font-family:var(--f-mono);font-size:12.5px;fill:var(--ink)}
+.s-big{font-family:var(--f-mono);font-size:26px;font-weight:600;fill:var(--ink)}
+.s-mid{font-family:var(--f-mono);font-size:20px;font-weight:600;fill:var(--ink)}
+.panel{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.panel-h{fill:var(--graphite)}
+.scr{fill:var(--screen)}
+.scr2{fill:var(--screen-2)}
+.scrl{stroke:var(--screen-line);stroke-width:1;fill:none}
+.bez{fill:var(--bezel)}
+.bezhi{fill:none;stroke:var(--bezel-hi);stroke-width:2}
+.st-t{font-family:var(--f-mono);font-size:13px;font-weight:600;fill:var(--ink)}
+.st-i{fill:var(--ink)}
+.s-h{font-size:20px;font-weight:600;fill:var(--ink)}
+.cfl{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;fill:var(--cf-ink-2)}
+.cfn{font-size:20px;font-weight:600;fill:var(--cf-ink)}
+.cfm{font-family:var(--f-mono);font-size:14.5px;fill:var(--cf-ink-2)}
+.cfv{fill:rgba(255,255,255,.16)}
+.cfvt{font-family:var(--f-mono);font-size:12px;font-weight:600;fill:var(--cf-ink)}
+.chipg{fill:var(--chip-gold)}
+.chipl{stroke:var(--chip-gold-2);stroke-width:1.2;fill:none}
+.rw{fill:var(--screen-2)}
+.rw.f{fill:var(--mint-soft);stroke:var(--mint);stroke-width:1.6}
+.rw.dn{fill:var(--red-soft);stroke:var(--red);stroke-width:1.8}
+.rw.nw{fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.8}
+.rw.cv{fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.8}
+.rn{font-size:14.5px;font-weight:600;fill:var(--ink)}
+.rl{font-family:var(--f-mono);font-size:12px;font-weight:600;fill:var(--muted)}
+.cx{fill:var(--surface);stroke:var(--line-2);stroke-width:1}
+.cx.zn{stroke:var(--blue);stroke-width:1.6}
+.cxt{font-family:var(--f-mono);font-size:12px;font-weight:600;fill:var(--ink)}
+.capt{font-family:var(--f-mono);font-size:12px;fill:var(--faint)}
+.pp{fill:var(--pip-off);stroke:var(--pip-line);stroke-width:1}
+.pp.hz{fill:url(#pz);stroke:var(--pip-line)}
+.pp.l0{fill:var(--lv0)}.pp.l1{fill:var(--lv1)}.pp.l2{fill:var(--lv2)}.pp.l3{fill:var(--lv3)}.pp.l4{fill:var(--lv4)}.pp.l5{fill:var(--lv5)}
+.pp.cur{stroke:var(--ink);stroke-width:2}
+.hzb{fill:var(--hz-bg)}.hzl{fill:var(--hz-ln)}
+.sq0{fill:var(--lv0)}.sq1{fill:var(--lv1)}.sq2{fill:var(--lv2)}.sq3{fill:var(--lv3)}.sq4{fill:var(--lv4)}.sq5{fill:var(--lv5)}
+.sqt0{fill:var(--lvt0)}.sqt1{fill:var(--lvt1)}.sqt2{fill:var(--lvt2)}.sqt3{fill:var(--lvt3)}.sqt4{fill:var(--lvt4)}.sqt5{fill:var(--lvt5)}
+.sqt{font-family:var(--f-mono);font-size:12px;font-weight:600}
+.ring-up{fill:none;stroke:var(--mint-hi);stroke-width:2.5}
+.ring-dn{fill:none;stroke:#FF8D80;stroke-width:2.5}
+.ring-cv{fill:none;stroke:var(--amber);stroke-width:2.5}
+.ring-nw{fill:none;stroke:#9CC0FF;stroke-width:2.5}
+.wsel{fill:none;stroke:var(--mint);stroke-width:3}
+.wname{font-size:16.5px;font-weight:600;fill:var(--cf-ink)}
+.wsub{font-family:var(--f-mono);font-size:12px;fill:var(--cf-ink-2)}
+.wlink{stroke:var(--mint);stroke-width:2;stroke-dasharray:5 5;fill:none}
+.trk{fill:var(--screen-line)}
+.trkf{fill:var(--mint)}
+.trkf.am{fill:var(--amber)}
+.thumb{fill:var(--screen);stroke:var(--mint);stroke-width:2.5}
+.sw-on{fill:var(--mint)}.sw-off{fill:var(--line-2)}.sw-k{fill:#FFFFFF}
+.lk{fill:none;stroke:var(--ink);stroke-width:2}
+.lkb{fill:var(--ink)}
+.frz{fill:none;stroke:var(--red);stroke-width:1.6}
+.frzt{font-size:13.5px;font-weight:600;fill:var(--red-ink)}
+.apc{fill:var(--surface);stroke:var(--line-2)}
+.apt{font-size:13px;font-weight:500;fill:var(--ink)}
+.ok{fill:var(--mint)}.okt{fill:var(--on-mint);font-size:12px;font-weight:700}
+.ban{fill:var(--surface);stroke:var(--line-2);stroke-width:1}
+.ban-dn{fill:var(--red)}.ban-cv{fill:var(--amber)}.ban-up{fill:var(--mint)}.ban-nw{fill:var(--blue)}
+.bant{font-size:14.5px;font-weight:600;fill:var(--ink)}
+.banm{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;fill:var(--muted)}
+.bans{font-size:13.5px;fill:var(--muted)}
+.sheet{fill:var(--surface);stroke:var(--line-2);stroke-width:1}
+.grab{fill:var(--line-2)}
+.ev-t{font-size:14px;font-weight:500;fill:var(--ink)}
+.ev-v{font-family:var(--f-mono);font-size:12.5px;font-weight:600;fill:var(--ink)}
+.sig{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pill{stroke-width:1.4}
+.pill.held{fill:var(--mint-soft);stroke:var(--mint)}
+.pill.pend{fill:var(--amber-soft);stroke:var(--amber)}
+.pill.bad{fill:var(--red-soft);stroke:var(--red)}
+.pill.blk{fill:var(--surface-2);stroke:var(--line-2)}
+.pill.samp{fill:var(--blue-soft);stroke:var(--blue)}
+.pill.lvl{fill:var(--mint);stroke:var(--mint)}
+.pill.trig{fill:var(--red);stroke:var(--red)}
+.pill.ok2{fill:var(--surface);stroke:var(--ink)}
+.pill.weak{fill:var(--amber);stroke:var(--amber)}
+.pt{font-family:var(--f-mono);font-size:11.5px;font-weight:600;letter-spacing:.03em;fill:var(--ink)}
+.pt.w{fill:var(--on-mint)}.pt.r{fill:var(--on-red)}.pt.a{fill:var(--on-amber)}
+.led-r{fill:transparent}
+.led-r:hover{fill:var(--surface-2)}
+.ldiv{stroke:var(--line);stroke-width:1}
+.wbar{fill:var(--line)}
+.wbarf{fill:var(--amber)}
+.wbarf.g{fill:var(--mint)}
+.wbarf.r{fill:var(--red)}
+.tile{fill:var(--surface-2)}
+.tile.hi{fill:var(--amber-soft);stroke:var(--amber)}
+.flb{fill:var(--mint)}.flb.a{fill:var(--lv2)}
+.ovl{fill:var(--screen)}
+.sumv{font-family:var(--f-mono);font-size:22px;font-weight:600;fill:var(--ink)}
+.sumv.g{fill:var(--mint-ink)}
+.sumt{font-size:13.5px;fill:var(--muted)}
+.red-t{fill:var(--red-ink)}.am-t{fill:var(--amber-ink)}.mn-t{fill:var(--mint-ink)}.bl-t{fill:var(--blue-ink)}
+.btn-u{fill:var(--mint)}.btn-e{fill:var(--surface);stroke:var(--line-2)}.btn-r{fill:var(--surface);stroke:var(--red)}
+.btt{font-size:14px;font-weight:600;fill:var(--ink)}.btt.w{fill:var(--on-mint)}
+.hit{cursor:pointer}
+.hit:focus{outline:none}
+.hit:focus-visible .rw,.hit:focus-visible .fr{stroke:var(--mint);stroke-width:3}
+.fr{fill:transparent}
+/* motion */
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes fo{from{opacity:1}to{opacity:0}}
+@keyframes su{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes sd{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:none}}
+@keyframes sr{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes gx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes drawsig{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}
+.anim .a-fi{animation:fi .5s ease both}
+.anim .a-fo{animation:fo .4s ease both}
+.anim .a-su{animation:su .7s cubic-bezier(.2,.8,.2,1) both}
+.anim .a-sd{animation:sd .6s cubic-bezier(.2,.8,.2,1) both}
+.anim .a-sr{animation:sr .7s cubic-bezier(.2,.8,.2,1) both}
+.anim .a-gx{transform-box:fill-box;transform-origin:left center;animation:gx 1.1s cubic-bezier(.3,.7,.3,1) both}
+.anim .a-pop{transform-box:fill-box;transform-origin:center;animation:pop .5s ease both}
+.anim .a-sig{stroke-dasharray:240;animation:drawsig 1.2s ease both}
+.a-pulse{animation:pulse 1.6s ease-in-out infinite}
+
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pain{background:var(--surface);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.pain .fig{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:18px 22px 12px;border-bottom:1px dashed var(--line-2)}
+.pain .fig .v{font-family:var(--f-mono);font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-.02em}
+.pain .fig .c{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:right}
+.pain .bd{padding:14px 22px 6px}
+.pain h3{font-size:21px;font-weight:600;line-height:1.25;margin:0 0 6px}
+.pain .bd p{font-size:17px;line-height:1.55}
+.pain .ans{margin:auto 14px 14px;background:var(--surface-2);border-radius:16px;padding:12px 16px 12px}
+.pain .ans .ah{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mint-ink);margin-bottom:4px;font-weight:600}
+.pain .ans .ah i{display:inline-block;width:30px;height:17px;border-radius:999px;background:var(--mint);position:relative;flex:none}
+.pain .ans .ah i:after{content:"";position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:var(--surface)}
+.pain .ans p{font-size:16.5px;line-height:1.5;margin:0}
+
+/* map */
+.map{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.mrow{display:grid;grid-template-columns:58px minmax(0,2.1fr) 170px 56px minmax(0,2.4fr) 92px;gap:14px;align-items:center;padding:11px 18px;border-top:1px solid var(--line)}
+.mrow.mh{border-top:0;background:var(--surface-2);font-family:var(--f-mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-block:10px}
+.mgrp{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);font-weight:600;font-size:18px;background:var(--paper)}
+.mgrp .sw{display:inline-block;width:30px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:10px}
+.mgrp small{font-family:var(--f-mono);font-size:12.5px;font-weight:400;color:var(--muted)}
+.mrow .no{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.mrow .ac{font-size:16.5px;line-height:1.35;min-width:0}
+.mrow .ac small{display:block;font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-top:2px}
+.mrow .en{font-size:15.5px;line-height:1.42;color:var(--ink);min-width:0}
+.mrow .wn,.mrow .cp{font-family:var(--f-mono);font-size:13px;color:var(--ink)}
+.mp{display:flex;gap:3px}
+.mp i{font-style:normal;flex:1;font-family:var(--f-mono);font-size:11px;text-align:center;border-radius:4px;padding:3px 0;background:var(--pip-off);color:var(--faint);border:1px solid var(--pip-line)}
+.mp i.on0{background:var(--lv0);color:var(--lvt0)}.mp i.on1{background:var(--lv1);color:var(--lvt1)}.mp i.on2{background:var(--lv2);color:var(--lvt2)}.mp i.on3{background:var(--lv3);color:var(--lvt3)}.mp i.on4{background:var(--lv4);color:var(--lvt4)}.mp i.on5{background:var(--lv5);color:var(--lvt5)}
+.mp i.cap{background:repeating-linear-gradient(45deg,var(--hz-bg) 0 3px,var(--hz-ln) 3px 5px);color:transparent}
+.mp i.cur{outline:2px solid var(--ink);outline-offset:-1px;font-weight:700}
+.bdg{display:inline-block;font-family:var(--f-mono);font-size:11.5px;font-weight:600;border-radius:5px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+.bdg.up{background:var(--mint);color:var(--on-mint)}.bdg.dn{background:var(--red);color:var(--on-red)}.bdg.cv{background:var(--amber);color:var(--on-amber)}.bdg.nw{background:var(--blue);color:var(--on-blue)}.bdg.cp1{background:var(--graphite);color:var(--on-graphite)}
+
+/* stories: statements */
+.stmts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.stmt{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.stmt .hd{padding:18px 22px 16px;color:var(--cf-ink)}
+.stmt .hd .t1{display:flex;justify-content:space-between;gap:10px;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.07em;color:var(--cf-ink-2)}
+.stmt .hd h3{font-size:22px;font-weight:600;line-height:1.22;margin:10px 0 8px;color:var(--cf-ink)}
+.stmt .hd .lvchg{font-family:var(--f-mono);font-size:14.5px;font-weight:600;display:inline-block;background:rgba(255,255,255,.16);border-radius:8px;padding:4px 10px}
+.stmt ol{list-style:none;margin:0;padding:6px 22px 4px}
+.stmt li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px dashed var(--line-2);font-size:16.5px;line-height:1.5}
+.stmt li .wk{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);padding-top:3px;line-height:1.35}
+.stmt .evl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin-top:8px;font-family:var(--f-mono);font-size:13.5px}
+.stmt .evl span:nth-child(even){text-align:right;font-weight:600}
+.stmt .sg{margin-top:auto;padding:14px 22px 18px;background:var(--surface-2);font-size:16px;line-height:1.45}
+.stmt .sg b{display:block;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:3px}
+
+/* people */
+.ppl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.role{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px;min-width:0}
+.role .rk{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mint-ink);font-weight:600}
+.role h3{font-size:21px;font-weight:600;margin:6px 0 8px;line-height:1.25}
+.role p{font-size:16.5px;line-height:1.55;margin:0}
+.pnote{font-size:17px;color:var(--muted);margin-top:18px;max-width:90ch}
+
+/* edges */
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.edge{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--amber);border-radius:18px;padding:18px 20px;min-width:0}
+.edge .ek{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.edge h3{font-size:19.5px;font-weight:600;line-height:1.25;margin:6px 0 8px}
+.edge p{font-size:16px;line-height:1.55;margin:0}
+
+.related{margin:46px 0 0;padding:16px 22px;border:1px dashed var(--line-2);border-radius:16px;font-size:17.5px;background:var(--surface)}
+
+/* CTA */
+.cta{margin-top:40px;background:var(--graphite);color:var(--on-graphite);border-radius:30px;padding:42px 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
+.cta .k{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#B9C7C0}
+.cta h2{color:var(--on-graphite);margin:8px 0 14px}
+.cta p{font-size:19px;line-height:1.58;color:var(--on-graphite)}
+.cta .btn{display:inline-flex;align-items:center;gap:10px;background:var(--mint);color:var(--on-mint);font-weight:600;font-size:19px;text-decoration:none;border-radius:999px;padding:14px 26px;margin:8px 0 12px}
+.cta .btn:focus-visible{outline:3px solid var(--on-graphite);outline-offset:3px}
+.cta .sm{font-size:15px;color:#B9C7C0}
+.cta .sm a{color:#BDF0DA}
+.pilot{display:flex;flex-direction:column;gap:12px}
+.pilot .pk{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#B9C7C0}
+.pstep{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 18px}
+.pstep b{display:block;font-family:var(--f-mono);font-size:13px;color:#BDF0DA;font-weight:600;letter-spacing:.04em}
+.pstep h3{font-size:19px;font-weight:600;margin:3px 0 4px;color:var(--on-graphite)}
+.pstep p{font-size:16.5px;line-height:1.5;margin:0;color:#D5E1DB}
+
+/* sources */
+.src ol{margin:0;padding-left:26px;display:grid;gap:7px}
+.src li{font-size:15.5px;line-height:1.5;color:var(--ink)}
+.src li::marker{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.src a{word-break:break-word}
+footer{margin-top:50px;border-top:1px solid var(--line-2);padding:20px 0 10px;font-size:15px;color:var(--muted);line-height:1.6}
+footer p{margin:0 0 6px}
+
+/* responsive */
+@media (max-width:1180px){
+  .wf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .edges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stmts{grid-template-columns:1fr}
+  .ppl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:980px){
+  .hook{grid-template-columns:1fr;gap:34px}
+  .lock{margin:0 auto}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .answer,.borrow,.cta{grid-template-columns:1fr;gap:24px}
+  .pains{grid-template-columns:1fr}
+  .mrow{grid-template-columns:52px minmax(0,1fr) 150px 52px;grid-template-areas:"no ac gr cp" "no en en en" "no wn wn wn"}
+  .mrow .no{grid-area:no;align-self:start}.mrow .ac{grid-area:ac}.mrow .gr{grid-area:gr}.mrow .cp{grid-area:cp}.mrow .en{grid-area:en}.mrow .wn{grid-area:wn}
+  .mrow.mh{display:none}
+  .mrow .wn:before{content:"Window: ";color:var(--muted)}
+  .below{grid-template-columns:1fr}
+  .below .insp{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .brand .bt{white-space:normal}
+  .pain .fig{flex-direction:column;align-items:flex-start;gap:4px}
+  .pain .fig .c{text-align:left}
+  body{font-size:17.5px}
+  .wrap{padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+  .top{flex-direction:column;align-items:flex-start}
+  .top .right{width:100%;justify-content:space-between}
+  .fict{text-align:left;font-size:12px}
+  .hook{padding-top:34px}
+  h1{font-size:34px}
+  .lede{font-size:18.5px}
+  .lock{border-width:8px;border-radius:38px;padding:12px}
+  .lock .tm{font-size:60px}
+  .nt .b{font-size:15.5px}
+  .stats{grid-template-columns:1fr}
+  .answer{padding:26px 22px}
+  .answer .tag{font-size:25px}
+  .wf{grid-template-columns:1fr}
+  .stage{border-radius:20px}
+  .svgbox{padding:12px 8px 4px}
+  .ctrl{padding:12px}
+  .beats button{font-size:13.5px;padding:5px 10px}
+  .filt{padding:4px 12px 10px}
+  .filt .fl{min-width:0;width:100%}
+  .legend{padding:8px 12px 12px;font-size:14px}
+  .below > div{padding:16px 16px 18px}
+  .mrow{grid-template-columns:44px minmax(0,1fr);grid-template-areas:"no ac" "no gr" "no cp" "no en" "no wn";gap:6px 10px;padding:12px 14px}
+  .mrow .cp:before{content:"Cap: ";color:var(--muted)}
+  .mrow .gr{max-width:260px}
+  .edges,.ppl{grid-template-columns:1fr}
+  .stmt li{grid-template-columns:1fr;gap:2px}
+  .cta{padding:30px 22px}
+  .sh{gap:12px}
+  h2{font-size:27px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Proven Autonomy</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../../explore/">Explore</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<header class="top">
+  <div class="brand"><span class="mk" aria-hidden="true"></span><span class="bt">Proven Autonomy <span>· Payments and fintech groups</span></span></div>
+  <div class="right">
+    <div class="fict">Orsalis Payments Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</div>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+  </div>
+</header>
+
+<!-- HOOK -->
+<section class="hook" aria-labelledby="h1">
+  <div>
+    <div class="eyebrow"><i aria-hidden="true"></i>Payments and fintech · AI agents next to the money</div>
+    <h1 id="h1">Visa expects millions of shoppers to let AI agents pay by this holiday season. <span class="q">Inside your own group, <b>who decides how far each agent may go?</b></span></h1>
+    <p class="lede">On 18 December 2025 Visa said <b>hundreds of agent-initiated transactions</b> had been completed with partners, and predicted that <b>millions of consumers</b> would use AI agents to complete purchases by the 2026 holiday season.<sup>1</sup> Mastercard said in September 2025 that all US Mastercard cardholders would be enabled for its Agent Pay program by the 2025 holiday season.<sup>2</sup></p>
+    <p class="lede">Payments groups run their own agents too: drafting chargeback responses, triaging monitoring alerts, releasing held payouts, answering merchants. Most were approved once, at launch. That single yes can't tell you how far each one may act alone, in which country, on what evidence.</p>
+  </div>
+  <div class="lock" role="img" aria-label="A phone lock screen with three notifications: Visa's agentic payments milestone, the EU ten-second instant payment rule with payee checks, and the UK's 85,000 pound scam reimbursement limit with 2025 losses.">
+    <div class="ls"><div class="tm mono">14:52</div><div class="dt">December 2026</div></div>
+    <div class="nt"><div class="ic v">AI</div><div><div class="h"><span>Agent payments</span><span>18 Dec 2025</span></div><div class="b"><b>Hundreds of agent-initiated transactions completed.</b> Millions of shoppers expected to pay through AI agents by the 2026 holiday season.<sup>1</sup></div></div></div>
+    <div class="nt"><div class="ic e">EU</div><div><div class="h"><span>Instant payments</span><span>since 9 Oct 2025</span></div><div class="b"><b>A euro transfer must land within ten seconds,</b> and the payee's name is checked before it is sent.<sup>3,4</sup></div></div></div>
+    <div class="nt"><div class="ic u">UK</div><div><div class="h"><span>APP scams</span><span>since 7 Oct 2024</span></div><div class="b"><b>Up to £85,000 reimbursed per claim.</b> £576.4 million lost to authorized push payment scams in 2025, up 19%.<sup>5,6</sup></div></div></div>
+    <div class="foot">No time to ask a person. No room for a guess.</div>
+  </div>
+</section>
+
+<div class="stats" aria-label="Industry figures">
+  <div class="stat"><div class="k">Card disputes</div><div class="v">1.5%</div><div class="d">Visa's excessive-merchant threshold in Asia-Pacific, Canada, the EU and the US from 1 April 2026.<sup>10</sup></div></div>
+  <div class="stat"><div class="k">Chargebacks</div><div class="v">324m</div><div class="d">disputes a year forecast globally by 2028, worth $41.69 billion.<sup>9</sup></div></div>
+  <div class="stat"><div class="k">EU AML rulebook</div><div class="v">10 Jul 2027</div><div class="d">the single AML Regulation applies; AMLA supervises 40 groups directly from 2028.<sup>11,12</sup></div></div>
+  <div class="stat"><div class="k">EU AI Act</div><div class="v">2 Dec 2027</div><div class="d">high-risk duties apply to AI that scores the creditworthiness of people.<sup>15,16</sup></div></div>
+</div>
+
+<section class="answer" aria-label="The answer">
+  <div>
+    <p>Proven Autonomy answers that per task. An agent's freedom is earned per <b>action class</b> and per <b>context</b> (a country, a scheme region, the acquired business), from outcomes that have settled, inside an <b>envelope</b> enforced outside the agent, and taken back automatically when the evidence turns.</p>
+    <div class="tag">Proven per task. <span>Scoped. Revocable.</span></div>
+    <div class="cred">An architecture concept by Muthukumar Subramanian · Agentic AI Architect</div>
+  </div>
+  <div class="lv" aria-label="The Autonomy Ladder">
+    <div class="lvr"><i class="chip l0">L0</i><div><b>Shadow</b> <span>proposes silently; people decide</span></div></div>
+    <div class="lvr"><i class="chip l1">L1</i><div><b>Draft</b> <span>a person approves every action</span></div></div>
+    <div class="lvr"><i class="chip l2">L2</i><div><b>Supervised</b> <span>acts; flagged and sampled wait</span></div></div>
+    <div class="lvr"><i class="chip l3">L3</i><div><b>Monitored</b> <span>acts; a sample is reviewed after</span></div></div>
+    <div class="lvr"><i class="chip l4">L4</i><div><b>Exception-only</b> <span>reports exceptions</span></div></div>
+    <div class="lvr"><i class="chip l5">L5</i><div><b>Delegated</b> <span>rare; sampling never reaches zero</span></div></div>
+  </div>
+</section>
+
+<div class="borrow">
+  <div>
+    <h3>Borrowed from the app in every pocket</h3>
+    <p>Most banking apps let a cardholder set a spending limit, switch off a country or a merchant type, and freeze a card in one tap. Visa's agent-payment program lets a shopper set limits and conditions for their own AI agent in the same spirit.<sup>17</sup> Payments people already think this way about cards.</p>
+  </div>
+  <div>
+    <h3>What the toggle on a phone doesn't do</h3>
+    <p>Proven Autonomy gives each of the group's own agents a card of controls, one row per action class and country, and adds three things a phone toggle lacks. A limit rises only on settled outcomes and named signatures. It steps down on its own when the evidence turns. And the agent never holds its own controls: the gateway does.</p>
+  </div>
+</div>
+
+<!-- 01 WORKFORCE -->
+<section class="sec" aria-labelledby="s1">
+  <div class="sh"><span class="no">01</span><div><div class="k">The agent workforce</div><h2 id="s1">Eight agents, 29 grants, seven contexts</h2></div></div>
+  <p class="intro">Orsalis Payments Group is the group drawn on its Compile-Once page: merchant acquiring in 22 countries, issuer processing for 140 bank and fintech clients, cross-border remittance, instant account-to-account payments, credit and buy now, pay later, and merchant software, with shared risk, compliance, treasury, finance and disputes teams. Zentimo, the QR wallet business it bought in 2026, runs in Indonesia, the Philippines and Vietnam. Each agent carries its own card. The dots show which business lines it serves; the chips show its level in each context. Click a card for its owner and what counts as a bad outcome.</p>
+  <div class="lines" id="lines" aria-label="Business lines"></div>
+  <div class="wf" id="wf"></div>
+  <div class="wfkey"><span class="chip l0">L0</span> shadow <span class="chip l1">L1</span> draft <span class="chip l2">L2</span> supervised <span class="chip l3">L3</span> monitored <span class="chip l4">L4</span> exception-only <span class="chip l1 zn">ZEN</span> blue ring: Zentimo, the acquired business</div>
+  <div class="wfdet" id="wfdet" aria-live="polite"><b>Payout holds and releases</b> is open on the phone below. Click any card for details.</div>
+</section>
+
+<!-- 02 ANIMATION -->
+<section class="sec" aria-labelledby="s2">
+  <div class="sh"><span class="no">02</span><div><div class="k">Card controls · nine beats</div><h2 id="s2">Every agent gets a card. Every row on it earns its own limit.</h2></div></div>
+  <p class="intro">On the left, the group's wallet: one card per agent, each square a grant (an action class in one context) shaded by level. In the middle, the card controls of the agent in focus: its rows, their levels and caps, the limits the gateway holds, and who approved them. On the right, the activity feed is the Track Record Ledger, where every action stays pending until its verification window closes, and the Oversight Desk below it. Press play, step through the beats, or click a card, a row, a context or an activity line.</p>
+  <div class="stage" id="stage">
+    <div class="ctrl">
+      <button class="play" id="playBtn" type="button" aria-label="Play the animation">Play</button>
+      <button id="prevBtn" type="button" aria-label="Previous beat">&#9664;</button>
+      <button id="nextBtn" type="button" aria-label="Next beat">&#9654;</button>
+      <div class="beats" id="beats" role="group" aria-label="Beats"></div>
+    </div>
+    <div class="svgbox"><svg class="pa-svg" id="cc" role="img" aria-labelledby="ccT ccD"><title id="ccT">Orsalis Payments Group: AI agent card controls</title><desc id="ccD">A wallet of eight agent cards, a phone showing one agent's card controls with action classes, levels per country, caps, gateway-held limits and approvers, an activity feed of pending and settled outcomes, and the Oversight Desk.</desc></svg></div>
+    <div class="legend" aria-label="Legend">
+      <span><i class="on"></i>level held</span>
+      <span><i class="hz"></i>above the cap</span>
+      <span><i class="up"></i>promotion, signed</span>
+      <span><i class="dn"></i>automatic step down</span>
+      <span><i class="cv"></i>new version, canary</span>
+      <span><i class="nw"></i>new context: Zentimo</span>
+      <span><i class="pd"></i>pending: window still open</span>
+    </div>
+    <div class="filt" id="filtA"><span class="fl">Open a card</span></div>
+    <div class="filt" id="filtC"><span class="fl">Context</span></div>
+    <div class="below">
+      <div class="nar" aria-live="polite"><div class="bk" id="narK">Overview</div><h3 id="narT">The wallet at a glance</h3><p id="narP"></p><p class="il">All Orsalis and Zentimo figures in the animation are illustrative.</p></div>
+      <div class="insp" id="insp" aria-live="polite"><div class="bk">Inspector</div><h3>Pick anything</h3><p>Click a card in the wallet, a row on the phone, a context or an activity line to see its limits, verification window, owner and evidence.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PAINS -->
+<section class="sec" aria-labelledby="s3">
+  <div class="sh"><span class="no">03</span><div><div class="k">Industry context, 2024 to 2027</div><h2 id="s3">Where agents are being held back in payments right now</h2></div></div>
+  <p class="intro">Ten pressures on payments and fintech groups going into 2027: agents that pay, ten-second transfers, scam liability, disputes, money laundering rules, credit, resilience and fees. Each says which action class, limit or cap answers it, or where a person must always decide.</p>
+  <div class="pains" id="pains"></div>
+</section>
+
+<!-- 04 MAP -->
+<section class="sec" aria-labelledby="s4">
+  <div class="sh"><span class="no">04</span><div><div class="k">The autonomy map · 29 grants</div><h2 id="s4">Every agent, every action class, every context, with its level and its cap</h2></div></div>
+  <p class="intro">Today's position for every grant at Orsalis. Shaded cells are the level held now, outlined at the current one; striped cells sit above the cap that policy or law sets. Grant numbers match the phone above. All levels and limits are illustrative.</p>
+  <div class="map" id="map"></div>
+</section>
+
+<!-- 05 STORIES -->
+<section class="sec" aria-labelledby="s5">
+  <div class="sh"><span class="no">05</span><div><div class="k">Three stories · illustrative evidence</div><h2 id="s5">A limit raised, a step down and a new card</h2></div></div>
+  <p class="intro">Written the way a card statement reads: what happened, in order, with the numbers and who signed. The numbers are illustrative; the thresholds come from the architecture's defaults.</p>
+  <div class="stmts">
+    <article class="stmt">
+      <div class="hd" style="background:var(--cf-pay)"><div class="t1"><span>STATEMENT · G16</span><span>LIMIT RAISED</span></div><h3>UK payout releases under $5,000 move up</h3><span class="lvchg">L2 Supervised → L3 Monitored</span></div>
+      <ol>
+        <li><span class="wk">The work</span><span>Release a merchant payout that a risk rule held, once the reason clears: an invoice arrives, a delivery is proven, a dispute ratio returns to normal. Bad outcome within 90 days: a negative balance not recovered, confirmed fraud or a recall.</span></li>
+        <li><span class="wk">Limits at L2</span><span>Under $5,000 a release, 300 a day, staffed hours. Merchants on the books for 90 days or more. Never to a settlement account changed in the last 30 days. Flagged releases and a 10% sample wait for a payout analyst.</span></li>
+        <li><span class="wk">Days 1 to 164</span><span>Each release counts only after its 90-day window.
+          <span class="evl"><span>Settled releases</span><span>2,310 / 2,000</span><span>Held up</span><span>99.6% / 99.5%</span><span>Approved unedited</span><span>98.2% / 97%</span><span>Median review</span><span>44 s</span><span>Weighted incidents</span><span>0.9 per 1,000</span></span></span></li>
+        <li><span class="wk">Effect</span><span>Up to 600 releases a day, any hour. Review becomes a 5% sample after release. The $5,000 cap and the account rule stay exactly as they were. Brazil holds L2 on its own evidence.</span></li>
+      </ol>
+      <div class="sg"><b>Signed by</b>Head of Payout Risk, UK (autonomy owner) and the Operational Risk Lead (risk approver)</div>
+    </article>
+    <article class="stmt">
+      <div class="hd" style="background:var(--cf-cbk)"><div class="t1"><span>STATEMENT · G08</span><span>AUTOMATIC</span></div><h3>Representments in Europe step down</h3><span class="lvchg">L3 Monitored → L2 Supervised</span></div>
+      <ol>
+        <li><span class="wk">The work</span><span>Send a representment for "not received" and "not as described" disputes under $500, with the evidence pack. Bad outcome: lost because evidence was missing or the wrong rules applied, or a merchant complaint. The window runs until the scheme decides.</span></li>
+        <li><span class="wk">Day 0</span><span>A card scheme changes the evidence it expects for one reason code in Europe (illustrative). The agent keeps sending the old pack.</span></li>
+        <li><span class="wk">Days 0 to 12</span><span>38 of the 2,640 representments sent since the change come back lost for missing evidence: 1.4%. Bad news counts the moment it is known.
+          <span class="evl"><span>Trigger</span><span>&gt;1% bad / 30 days</span><span>Effect</span><span>L3 → L2, 0.4 s</span><span>Signature needed</span><span>none</span><span>Review due</span><span>within 7 days</span></span></span></li>
+        <li><span class="wk">The rest</span><span>The US and Asia-Pacific keep L3, because their evidence is their own. A new limit holds packs for any reason code changed in the last 30 days until a disputes analyst approves the template.</span></li>
+      </ol>
+      <div class="sg"><b>Signed by</b>Nobody, by design. Reviewed afterward by the Head of Disputes and the AI Agent Manager</div>
+    </article>
+    <article class="stmt">
+      <div class="hd" style="background:var(--cf-zen)"><div class="t1"><span>STATEMENT · G04</span><span>NEW CARD</span></div><h3>Zentimo's merchant onboarding starts at L1</h3><span class="lvchg">L1 Draft, while the UK holds L2</span></div>
+      <ol>
+        <li><span class="wk">Week 1</span><span>A forward deployed engineer (an engineer who works inside a business team; the title is still settling) sits with Zentimo's onboarding team and defines the contexts: Indonesia, the Philippines and Vietnam. QR merchants are often micro-businesses with different registries and documents.</span></li>
+        <li><span class="wk">Limits</span><span>QR acceptance only, expected volume under $2,000 a month, no card acquiring. Every draft approved by Zentimo's team. Owner checks run in shadow at L0.</span></li>
+        <li><span class="wk">Weeks 1 to 8</span><span>The same agent, model and prompt approve low-risk merchants in the UK at L2. Here the record starts empty.
+          <span class="evl"><span>Drafts reviewed</span><span>1,460</span><span>Approved unedited</span><span>91% / 95%</span><span>Median review</span><span>52 s</span><span>Outcomes settled</span><span>0 of 1,460</span></span></span></li>
+        <li><span class="wk">The rule</span><span>Edits cluster on Vietnamese business registration documents. Merchant outcomes settle after 120 days, so the earliest board that could consider L2 meets in month six. The policy may shorten the days for a similar context. It never shortens the evidence.</span></li>
+      </ol>
+      <div class="sg"><b>Signed by</b>Zentimo's Head of Merchant Onboarding (autonomy owner for the new context) and the Group Head of Merchant Risk</div>
+    </article>
+  </div>
+</section>
+
+<!-- 06 PEOPLE -->
+<section class="sec" aria-labelledby="s6">
+  <div class="sh"><span class="no">06</span><div><div class="k">The people side</div><h2 id="s6">Who signs, who reviews, who holds the controls</h2></div></div>
+  <div class="ppl">
+    <div class="role"><div class="rk">One per action class</div><h3>Autonomy owners</h3><p>Usually the person who already owns the process: the Group Head of Merchant Risk, the Head of Disputes, the Group Money Laundering Reporting Officer, the Head of Payout Risk, the Head of Merchant Care, the Group Financial Controller, the Head of Issuer Processing and the Head of Payments Infrastructure. They set contexts, limits and caps, sign promotions and review demotions.</p></div>
+    <div class="role"><div class="rk">Weekly, and after every incident</div><h3>The Promotion Board</h3><p>The autonomy owner, plus the Operational Risk Lead as risk approver from L3 up. The Group MLRO co-signs anything in financial crime, the Chief Compliance Officer anything that touches agent payments, and the Group COO joins as executive sponsor for L5. Promotions need signatures. Demotions never wait for one.</p></div>
+    <div class="role"><div class="rk">Ops floors in five regions</div><h3>Oversight Desk reviewers</h3><p>Payout analysts, disputes analysts, financial crime analysts, merchant-care advisers, finance analysts and on-call engineers decide at L0 and L1 and review samples above. Their edit rates and review times keep the evidence honest. They are never used to rank people.</p></div>
+    <div class="role"><div class="rk">A new title</div><h3>AI Agent Manager</h3><p>Looks after a group of agents the way a team lead looks after analysts: watches the desk, makes sure sampled reviews happen in every time zone, investigates every step down and proposes new classes when the work changes.</p></div>
+    <div class="role"><div class="rk">Holds the controls</div><h3>AgentOps Engineer</h3><p>Runs the gateway that enforces the limits, the ledger pipeline and the outcome feeds: chargebacks and pre-arbitration results from the schemes, negative balances from the merchant ledger, QA verdicts from financial crime, plus every canary and version rollout.</p></div>
+    <div class="role"><div class="rk">Outside the group</div><h3>Client banks and schemes</h3><p>As an issuer processor, Orsalis works inside each client bank's rules. A client can cap a class lower than the group's own policy, and the card schemes set their own conditions for agent payments. Their cap wins.</p></div>
+  </div>
+  <p class="pnote">A scheme-rules specialist keeps the rule calendar, so known changes are marked as drift events before they land. Internal audit replays any grant's history from the ledger. Some of these titles are new and still settling across the industry; the responsibilities are what matter.</p>
+</section>
+
+<!-- 07 EDGES -->
+<section class="sec" aria-labelledby="s7">
+  <div class="sh"><span class="no">07</span><div><div class="k">Edges, honestly</div><h2 id="s7">Where this gets hard in a payments group</h2></div></div>
+  <div class="edges">
+    <div class="edge"><div class="ek">E-1</div><h3>Money proves itself slowly</h3><p>Dispute rights run for months after a purchase, so a payout release or an agent purchase takes a quarter to settle. Classes climb slowly, and that's the correct result. Ambiguous outcomes stay in their own category.</p></div>
+    <div class="edge"><div class="ek">E-2</div><h3>Fraud learns the limits</h3><p>A known cap becomes a target: fraudsters test just under it. Watch for clustering below each limit, keep limits out of anything a customer or the agent can read, and let the drift trigger step a class down.</p></div>
+    <div class="edge"><div class="ek">E-3</div><h3>The rules never stop changing</h3><p>Scheme bulletins, regulator deadlines and new reason codes arrive every quarter. A rule calendar marks them as drift events in advance, and some classes hold or step down through them on purpose.</p></div>
+    <div class="edge"><div class="ek">E-4</div><h3>Some calls stay human</h3><p>Filing suspicious activity reports, changing where a merchant is paid, closing a merchant and deciding credit need a person whatever the record says. Caps exist for this, and they cost approval time.</p></div>
+    <div class="edge"><div class="ek">E-5</div><h3>Liability doesn't move</h3><p>When an agent releases money that is lost, the group pays, whatever the level. The ladder changes who reviews and when. It never changes who is accountable to the merchant, the cardholder or the regulator.</p></div>
+  </div>
+</section>
+
+<p class="related">Same company, the other architecture: how Compile-Once builds the capsules these agents call. <a href="https://muthu4all.github.io/compile-once-enterprise/industries/payments/" target="_blank" rel="noopener">Orsalis Payments Group on the Compile-Once Enterprise</a></p>
+
+<section class="cta" aria-labelledby="s8">
+  <div>
+    <div class="k">For COOs, CROs, CIOs and heads of payments operations</div>
+    <h2 id="s8">Which of your agents should be at L3 by next year?</h2>
+    <p>Bring one agent you already run, a payout-hold agent in one country for example. In eight weeks you can see what its own evidence says, class by class, and where a person must keep deciding.</p>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn <span aria-hidden="true">↗</span></a>
+    <p class="sm">An illustrative pilot. Results depend on your agents, your data and your teams. <a href="https://muthu4all.github.io/proven-autonomy/architecture/" target="_blank" rel="noopener">Read the architecture</a></p>
+  </div>
+  <div class="pilot">
+    <div class="pk">A first eight weeks · illustrative</div>
+    <div class="pstep"><b>Weeks 1–2</b><h3>One agent, one context, three to five action classes</h3><p>Name an owner for each class, set the caps, write the limits and enforce them in the gateway, outside the agent.</p></div>
+    <div class="pstep"><b>Weeks 3–6</b><h3>Run at L0 and L1 with a ledger</h3><p>Every proposal, decision and outcome goes to an append-only log with a verification window per class: 90 days for a payout release, until the scheme decides for a representment. Set the sampling floor.</p></div>
+    <div class="pstep"><b>Weeks 7–8</b><h3>The first Promotion Board</h3><p>Measure approval time, edit and rejection rates, settled outcomes and blocked attempts, then decide which class, if any, has earned L2.</p></div>
+  </div>
+</section>
+
+<!-- 08 SOURCES -->
+<section class="sec src" aria-labelledby="s9">
+  <div class="sh"><span class="no">08</span><div><div class="k">Sources · checked December 2026</div><h2 id="s9">Behind every figure, rule and date</h2></div></div>
+  <p class="intro">Industry facts only. Orsalis Payments Group, Zentimo and all of their figures are illustrative.</p>
+  <ol>
+    <li>Visa, "Visa and Partners Complete Secure AI Transactions, Setting the Stage for Mainstream Adoption in 2026" (18 Dec 2025): <a href="https://investor.visa.com/news/news-details/2025/Visa-and-Partners-Complete-Secure-AI-Transactions-Setting-the-Stage-for-Mainstream-Adoption-in-2026/default.aspx" target="_blank" rel="noopener">investor.visa.com</a></li>
+    <li>Mastercard, "Mastercard unveils new tools and collaborations to power smarter, safer agentic commerce" (10 Sep 2025): <a href="https://www.mastercard.com/global/en/news-and-trends/press/2025/september/mastercard-unveils-new-tools-and-collaborations-to-power-smarter%2C-safer-agentic-commerce.html" target="_blank" rel="noopener">mastercard.com</a></li>
+    <li>European Parliament, "Ensuring euro money transfers arrive within ten seconds" (7 Feb 2024): <a href="https://www.europarl.europa.eu/news/en/press-room/20240202IPR17318/ensuring-euro-money-transfers-arrive-within-ten-seconds" target="_blank" rel="noopener">europarl.europa.eu</a></li>
+    <li>European Central Bank, "Instant Payments Regulation" (deadlines; Verification of Payee from 9 Oct 2025 in the euro area; payment and e-money institutions from 9 Apr 2027; Article 5d daily sanctions screening): <a href="https://www.ecb.europa.eu/paym/retail/instant_payments/html/instant_payments_regulation.en.html" target="_blank" rel="noopener">ecb.europa.eu</a></li>
+    <li>Payment Systems Regulator, "PSR confirms its decision on APP scams reimbursement" (25 Sep 2024; £85,000 maximum from 7 Oct 2024): <a href="https://www.psr.org.uk/news-and-updates/latest-news/news/psr-confirms-its-decision-on-app-scams-reimbursement/" target="_blank" rel="noopener">psr.org.uk</a></li>
+    <li>UK Finance, Annual Fraud Report 2026 press release (15 Jun 2026; APP losses £576.4m in 2025, up 19%): <a href="https://www.ukfinance.org.uk/news-and-insight/press-release/fraud-report-2026-press-release" target="_blank" rel="noopener">ukfinance.org.uk</a></li>
+    <li>European Parliament, "Payment services deal: more protection from online fraud and hidden fees" (27 Nov 2025): <a href="https://www.europarl.europa.eu/news/en/press-room/20251121IPR31540/payment-services-deal-more-protection-from-online-fraud-and-hidden-fees" target="_blank" rel="noopener">europarl.europa.eu</a></li>
+    <li>Addleshaw Goddard, "PSD3: a new era for EU payment services regulation" (15 Sep 2026; final texts April 2026, Official Journal expected end of Q4 2026, 21-month implementation, Articles 50 and 59 PSR): <a href="https://www.addleshawgoddard.com/en/insights/insights-briefings/2026/financial-regulation/financial-regulation-in-the-know-payments-september-2026/psd3-new-era-eu-payment-services-regulation/" target="_blank" rel="noopener">addleshawgoddard.com</a></li>
+    <li>Tearsheet, "With chargeback volume set to hit 324 million in 2028…" (15 Apr 2025), reporting Datos Insights with Mastercard, "2025 State of Chargebacks": <a href="https://tearsheet.co/payments/with-chargeback-volume-set-to-hit-324-million-in-2028-merchants-and-issuers-need-to-find-a-way-to-protect-their-bottom-line/" target="_blank" rel="noopener">tearsheet.co</a></li>
+    <li>Visa, "Visa Acquirer Monitoring Program fact sheet 2025" (excessive-merchant threshold reduced to 150 bps in AP, Canada, EU and US on 1 Apr 2026): <a href="https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf" target="_blank" rel="noopener">corporate.visa.com</a></li>
+    <li>eucrim, "The EU's New AML Single Rulebook Regulation" (Regulation (EU) 2024/1624 applies from 10 Jul 2027): <a href="https://eucrim.eu/news/the-eu-new-aml-single-rulebook-regulation/" target="_blank" rel="noopener">eucrim.eu</a></li>
+    <li>AMLA, "AMLA takes major step in preparing for direct supervision" (18 Dec 2025; 40 institutions or groups directly supervised from 2028): <a href="https://www.amla.europa.eu/amla-takes-major-step-toward-harmonised-eu-supervision_en" target="_blank" rel="noopener">amla.europa.eu</a></li>
+    <li>eCFR, 31 CFR 1022.320, reports by money services businesses of suspicious transactions (file within 30 calendar days of initial detection): <a href="https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1022/subpart-C/section-1022.320" target="_blank" rel="noopener">ecfr.gov</a></li>
+    <li>Cifas, "Fraudscape 2026" (12 Mar 2026; 106,000+ misuse-of-facility cases in 2025, up 43%; 22,000+ money mule cases): <a href="https://www.cifas.org.uk/newsroom/fraudscape2026" target="_blank" rel="noopener">cifas.org.uk</a></li>
+    <li>EU AI Act, Annex III, point 5(b) (creditworthiness and credit scoring of natural persons; fraud detection excepted): <a href="https://artificialintelligenceact.eu/annex/3/" target="_blank" rel="noopener">artificialintelligenceact.eu</a></li>
+    <li>EUR-Lex, Regulation (EU) 2026/1744 (Digital Omnibus on AI): <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a> · Lewis Silkin, "The Digital Omnibus on AI enters into force today" (27 Jul 2026; Annex III duties from 2 Dec 2027): <a href="https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today" target="_blank" rel="noopener">lewissilkin.com</a></li>
+    <li>Visa, "Find and buy with AI: Visa unveils new era of commerce" (2025; consumers set limits and conditions for agent purchases): <a href="https://investor.visa.com/news/news-details/2025/Find-and-Buy-with-AI-Visa-Unveils-New-Era-of-Commerce/default.aspx" target="_blank" rel="noopener">investor.visa.com</a></li>
+    <li>DLA Piper, "Seconds matter: understanding DORA's real-time response requirements" (13 May 2025; DORA applies from 17 Jan 2025; initial notification within 4 hours of classification and 24 hours of discovery): <a href="https://www.dlapiper.com/en/insights/publications/derisk-newsletter/2025/seconds-matter-understanding-dora-s-real-time-response-requirements" target="_blank" rel="noopener">dlapiper.com</a></li>
+    <li>Payment Systems Regulator, market review of card scheme and processing fees, final report (6 Mar 2025; fees up more than 25% in real terms 2017 to 2023, at least £170m a year): <a href="https://www.psr.org.uk/news-and-updates/latest-news/news/psr-finds-market-isn-t-working-well-for-card-scheme-and-processing-services" target="_blank" rel="noopener">psr.org.uk</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Proven Autonomy · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · linkedin.com/in/muthu4all</p>
+  <p>Orsalis Payments Group and Zentimo are fictional composites. Industry facts are sourced; company figures are illustrative. Figures marked illustrative are examples, not measurements.</p>
+  <p>Proven Autonomy is an architecture concept, not a product or a standard. Card controls and card-scheme program names are referenced for context only.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function wrap(s,n){var w=String(s).split(" "),L=[],c="";for(var i=0;i<w.length;i++){var t=w[i];if(c&&(c+" "+t).length>n){L.push(c);c=t;}else{c=c?c+" "+t:t;}}if(c)L.push(c);return L;}
+function r1(v){return Math.round(v*10)/10;}
+function T(x,y,s,c,ex){return '<text x="'+r1(x)+'" y="'+r1(y)+'" class="'+c+'"'+(ex?" "+ex:"")+'>'+esc(s)+'</text>';}
+function TL(x,y,L,lh,c,ex){var o="";for(var i=0;i<L.length;i++)o+=T(x,y+i*lh,L[i],c,ex);return o;}
+function R(x,y,w,h,rx,c,ex){return '<rect x="'+r1(x)+'" y="'+r1(y)+'" width="'+r1(Math.max(0,w))+'" height="'+r1(Math.max(0,h))+'"'+(rx?' rx="'+rx+'"':"")+(c?' class="'+c+'"':"")+(ex?" "+ex:"")+'/>';}
+var ANIM=false;
+function dl(d){return ' style="animation-delay:'+d+'s"';}
+function an(spec){return ANIM?' style="animation:'+spec+'"':' style="display:none"';}
+function fillS(v){return 'style="fill:var(--cf-'+v+')"';}
+var END=' text-anchor="end"', MID=' text-anchor="middle"';
+var LVN=["Shadow","Draft","Supervised","Monitored","Exception-only","Delegated"];
+
+/* ---------- data ---------- */
+var LN={ACQ:["Merchant acquiring","var(--mint)"],ISS:["Issuer processing","var(--cf-onb)"],REM:["Cross-border remittance","var(--amber)"],A2A:["Instant account-to-account","var(--cf-aml)"],CRE:["Credit and BNPL","var(--cf-agt)"],SW:["Merchant software","var(--cf-sup)"],ZEN:["Zentimo (acquired 2026)","var(--blue)"],GRP:["Group functions","var(--muted)"]};
+var LNO=["ACQ","ISS","REM","A2A","CRE","SW","ZEN","GRP"];
+var AG={
+ ONB:{n:"Merchant onboarding checks",w:"Merchant onboarding",s:"Onboarding",no:"2101",cf:"onb",ln:["ACQ","SW","ZEN"],own:"Group Head of Merchant Risk",ows:"Head of Merchant Risk",line:"Merchant acquiring and merchant software",ver:"v4 · prompt 9",d:"Checks new merchants before they can take payments: documents, owners, business category and expected volume.",bad:"chargebacks above 0.9% in a merchant's first 120 days, confirmed fraud or mule activity, or a forced closure",hero:3},
+ CBK:{n:"Chargeback representment",w:"Chargeback representment",s:"Chargebacks",no:"2102",cf:"cbk",ln:["ACQ"],own:"Head of Disputes",ows:"Head of Disputes",line:"Merchant acquiring · disputes",ver:"v4 · prompt 15",d:"Builds and sends the merchant's response when a cardholder disputes a payment.",bad:"a representment lost because evidence was missing or the wrong rules applied, or a merchant complaint",hero:8},
+ AML:{n:"Transaction monitoring alert triage",w:"AML alert triage",s:"Alert triage",no:"2103",cf:"aml",ln:["ACQ","REM","A2A","CRE","ZEN","GRP"],own:"Group Money Laundering Reporting Officer",ows:"Group MLRO",line:"Group compliance · financial crime",ver:"v4 · prompt 21",d:"Works the alerts that monitoring rules raise on payments: enriches them, closes clear false positives and escalates the rest.",bad:"a closed alert later reopened by quality assurance or linked to a report, or a supervisor's finding",hero:12},
+ PAY:{n:"Payout holds and releases",w:"Payout holds and releases",s:"Payouts",no:"2104",cf:"pay",ln:["ACQ","SW","REM"],own:"Head of Payout Risk (per country)",ows:"Head of Payout Risk, UK",line:"Treasury and payout risk",ver:"v4 · prompt 12",d:"Places protective holds on merchant payouts and releases them when the reason clears.",bad:"a negative balance not recovered, confirmed fraud or a recall within 90 days",hero:16},
+ SUP:{n:"Merchant support",w:"Merchant support",s:"Support",no:"2105",cf:"sup",ln:["ACQ","SW"],own:"Head of Merchant Care",ows:"Head of Merchant Care",line:"Merchant software and acquiring",ver:"v3 · prompt 30",d:"Answers merchants in chat and email: payout status, terminal orders and software billing.",bad:"a repeat contact on the same issue, a complaint or wrong information",hero:20},
+ FEE:{n:"Scheme fee reconciliation",w:"Scheme fee reconciliation",s:"Scheme fees",no:"2106",cf:"fee",ln:["ACQ","ISS","GRP"],own:"Group Financial Controller",ows:"Financial Controller",line:"Group finance",ver:"v4 · prompt 6",d:"Checks card scheme invoices line by line against the fees the group expected to pay.",bad:"a match found wrong at month-end close, or a billing query lost or withdrawn",hero:23},
+ AGT:{n:"Agent-payment token desk",w:"Agent-payment tokens",s:"Agent tokens",no:"2107",cf:"agt",ln:["ISS"],own:"Head of Issuer Processing",ows:"Head of Issuer Processing",line:"Issuer processing for client banks",ver:"v4 · prompt 4",d:"Handles shopping agents that pay for the cardholders of client banks: issues agent tokens inside each cardholder's own limits and asks the cardholder when a purchase falls outside them.",bad:"an agent purchase the cardholder disputes as unauthorized, a token used outside its limits, or a client bank complaint",hero:24},
+ OPS:{n:"IT operations",w:"IT operations",s:"IT operations",no:"2108",cf:"ops",ln:["GRP","ACQ","ISS","A2A"],own:"Head of Payments Infrastructure",ows:"Head of Payments Infra",line:"Group technology",ver:"v4 · prompt 18",d:"Watches the payment platforms overnight and fixes the common faults.",bad:"the fault returns, a customer-impacting outage or a manual rollback",hero:27}
+};
+var AGO=["ONB","CBK","AML","PAY","SUP","FEE","AGT","OPS"];
+var CX={UK:{n:"United Kingdom",l:"UK",d:"Faster Payments payouts, card acquiring and the UK's APP scam reimbursement rules."},EU:{n:"European Union",l:"EU",d:"Euro instant payments with payee checks, DORA, the AML Regulation from July 2027 and the AI Act."},US:{n:"United States",l:"US",d:"Card acquiring and issuer-processing clients; money services business rules."},BR:{n:"Brazil",l:"BR",d:"Pix payouts for merchants and marketplace sellers."},AP:{n:"Asia-Pacific",l:"APAC",d:"Card acquiring in Singapore, Australia and Japan."},ZEN:{n:"Zentimo",l:"ZENTIMO",d:"The QR wallet and merchant business bought in 2026, in Indonesia, the Philippines and Vietnam. Its own systems, documents and customers, so its record starts empty."},ALL:{n:"Group-wide",l:"ALL",d:"One grant for every country where the class runs, because the risk doesn't change by country."}};
+var CXO=["UK","EU","US","BR","AP","ZEN","ALL"];
+function G(no,ag,cls,sh,ctx,lvl,cap,win,env,bd){return {no:no,ag:ag,cls:cls,sh:sh,ctx:ctx,lvl:lvl,cap:cap,win:win,env:env,bd:bd||null};}
+var GR=[
+ G(1,"ONB","Request missing KYB documents from a new merchant","Request KYB documents","EU",4,5,"14 days","Approved templates only; never fees or contract terms; three reminders at most"),
+ G(2,"ONB","Verify beneficial owners against company registries","Verify beneficial owners","UK",3,4,"90 days","Read-only registry calls; any mismatch goes to an analyst; 5% reviewed after"),
+ G(3,"ONB","Approve a low-risk merchant","Approve low-risk merchant","UK",2,3,"120 days","Low-risk categories; expected volume under $50,000 a month; reserve set by rule; flagged and 10% wait"),
+ G(4,"ONB","Approve a low-risk merchant","Approve low-risk merchant","ZEN",1,3,"120 days","Drafts only; QR acceptance, expected volume under $2,000 a month; Zentimo's team approves each",["nw","new context"]),
+ G(5,"ONB","Verify beneficial owners against registries","Verify beneficial owners","ZEN",0,3,"90 days","Shadow: proposals compared with the team's own checks",["nw","new context"]),
+ G(6,"ONB","Decline or close a merchant","Decline or close merchant","ALL",1,1,"30 days","Drafts the decision and the letter; a risk analyst decides every one",["cp1","cap L1"]),
+ G(7,"CBK","Assemble the dispute evidence pack","Assemble evidence pack","ALL",4,4,"45 days","Reads authorization, delivery and refund records; writes only to the case"),
+ G(8,"CBK","Send a representment under $500 (not received, not as described)","Send representment <$500","EU",2,4,"Until decided","Two reason-code families; codes changed in the last 30 days held for an analyst; flagged and 10% wait",["dn","stepped down"]),
+ G(9,"CBK","Send a representment under $500","Send representment <$500","US",3,4,"Until decided","Same codes; 400 a day; 5% reviewed after"),
+ G(10,"CBK","Send a representment under $500","Send representment <$500","AP",3,4,"Until decided","Same codes, scheme rules per market; 5% reviewed after"),
+ G(11,"AML","Enrich an alert with history and counterparties","Enrich an alert","ALL",4,4,"30 days","Read-only; writes case notes only"),
+ G(12,"AML","Close a false-positive alert with a written rationale","Close false-positive alert","UK",3,3,"90 days","Six named scenarios; no prior report on the customer; 5% quality assurance after",["cv","v5 canary passed"]),
+ G(13,"AML","Close a false-positive alert with a written rationale","Close false-positive alert","EU",2,3,"90 days","Same scenarios; flagged and 10% wait for an analyst"),
+ G(14,"AML","Draft a suspicious activity report","Draft a SAR","ALL",1,1,"n/a","Drafts with the evidence attached; a person decides and files every report",["cp1","cap L1"]),
+ G(15,"PAY","Place a protective hold on a payout","Place protective hold","ALL",4,4,"30 days","Up to 10 days; the merchant is told why; the release path stays open"),
+ G(16,"PAY","Release a held payout under $5,000","Release held payout <$5k","UK",3,4,"90 days","Merchants on the books 90+ days; never to an account changed in 30 days; 600 a day; 5% reviewed after",["up","promoted"]),
+ G(17,"PAY","Release a held payout under $5,000","Release held payout <$5k","BR",2,4,"90 days","Pix payouts; same rules; 300 a day; flagged and 10% wait"),
+ G(18,"PAY","Release a held payout of $5,000 to $50,000","Release payout $5k–$50k","ALL",1,2,"90 days","Drafts with the evidence; a payout analyst approves each"),
+ G(19,"SUP","Answer a payout-status question","Answer payout question","ALL",4,5,"7 days","Reads settlement status; no promises outside the payout schedule"),
+ G(20,"SUP","Refund a software subscription fee up to $100","Refund software fee ≤$100","US",3,4,"60 days","Once per merchant a year; 5% reviewed after"),
+ G(21,"SUP","Change a merchant's settlement bank account","Change settlement account","ALL",1,1,"90 days","Prepares the request; a person verifies by call-back to a known number",["cp1","cap L1"]),
+ G(22,"FEE","Match scheme invoice lines to expected fees","Match scheme invoice lines","ALL",4,5,"35 days","Read-only on invoices and the fee schedule"),
+ G(23,"FEE","Raise a billing query with a scheme under $10,000","Raise scheme billing query","ALL",2,3,"60 days","Standard query form only; flagged and 10% wait"),
+ G(24,"AGT","Issue a payment token to a registered shopping agent, inside the cardholder's limits","Issue agent token","US",2,3,"120 days","Registered agents only; up to the cardholder's own limit and never above $250 a purchase; the client bank's rules first"),
+ G(25,"AGT","Issue a payment token to a registered shopping agent","Issue agent token","EU",1,3,"120 days","Drafts only while client banks set their rules; a person approves each"),
+ G(26,"AGT","Ask the cardholder to confirm a purchase outside the agent's limits","Ask cardholder to confirm","ALL",4,5,"7 days","Sends the confirmation request only; never approves the purchase"),
+ G(27,"OPS","Restart a stuck settlement-file job","Restart settlement job","ALL",3,4,"24 hours","Outside scheme cut-off windows; one retry; never edits a file"),
+ G(28,"OPS","Roll back a configuration change on the authorization switch","Roll back switch config","ALL",1,2,"24 hours","Drafts the rollback; the change board approves"),
+ G(29,"OPS","Draft the initial DORA major-incident notification","Draft DORA notification","EU",1,1,"n/a","Drafts from the ledger; a person classifies the incident and files",["cp1","cap L1"])
+];
+var GB={};GR.forEach(function(g){GB[g.no]=g;});
+function gno(n){return "G"+(n<10?"0":"")+n;}
+
+var LIM={
+ 3:{s:[["Expected volume","< $50,000/mo",.5],["Low-risk categories","41",.4],["Per day","150",.3]],sw:"Rolling reserve set by rule"},
+ 4:{s:[["Expected volume","< $2,000/mo",.15],["Acceptance","QR only",.25],["Per day","40",.1]],sw:"Zentimo's team approves every draft"},
+ 8:{s:[["Per case","$500",.5],["Per day","400",.4],["Reason codes","2 families",.3]],sw:"Rule-calendar check on each code"},
+ 12:{s:[["Scenarios","6 named",.35],["Per day","900",.45],["QA sample after","5%",.08]],sw:"No prior report on the customer"},
+ 16:{s:[["Per release","$5,000",.5],["Per day","300",.3],["Hours","07:00–20:00",.55]],sw:"Never to an account changed in 30 days"},
+ 20:{s:[["Per refund","$100",.1],["Per merchant","1 a year",.12],["Sample after","5%",.08]],sw:"Software fees only"},
+ 23:{s:[["Per query","$10,000",.4],["Per day","25",.2],["Form","Standard only",.3]],sw:"Flagged queries wait for a person"},
+ 24:{s:[["Per purchase","≤ $250",.25],["Agents","Registered only",.3],["Limit","Cardholder's own",.5]],sw:"Client bank's rules come first"},
+ 27:{s:[["Retries","1",.1],["Window","Outside cut-offs",.6],["Per night","12",.2]],sw:"Never edits a settlement file"}
+};
+function limFor(no,lv){var L=LIM[no];if(!L)return null;var s=L.s.map(function(r){return r.slice();});
+ if(no===16&&lv>=3){s[1]=["Per day","600",.6];s[2]=["Hours","Any time",1];}
+ return {s:s,sw:L.sw};}
+
+function stateAt(b){
+ var s={lv:{},pv:{},ab:{},fl:{}};
+ GR.forEach(function(g){s.lv[g.no]=g.lvl;});
+ if(b>=1&&b<=6){s.ab[4]=1;s.ab[5]=1;}
+ if(b===7){s.fl[4]="nw";s.fl[5]="nw";}
+ if(b>=1&&b<=3){s.lv[16]=2;}
+ if(b===4){s.lv[16]=3;s.pv[16]=2;s.fl[16]="up";}
+ if(b>=1&&b<=4){s.lv[8]=3;}
+ if(b===5){s.lv[8]=2;s.pv[8]=3;s.fl[8]="dn";}
+ if(b===6){s.fl[12]="cv";}
+ return s;
+}
+var FOCUS_AG={0:"PAY",2:"PAY",3:"PAY",4:"PAY",5:"CBK",6:"AML",7:"ONB"};
+var FOCUS_G={0:16,2:16,3:16,4:16,5:8,6:12,7:4};
+var CHG_D={4:5.6,5:2.4};
+var BEATS=["Overview","Today","Classes","Ledger","Promotion","Demotion","New version","New context","Oversight","Outcome"];
+var DUR=[6000,8500,8500,8500,9800,9000,9800,8800,8800,8500];
+var NAR=[
+ ["Overview","The wallet at a glance","Eight AI agents, each with its own card. Every square in the wallet is one action class in one context, with its own level. The payout agent is open on the phone: four classes, four different levels, limits held by the gateway and the people who approved them. Press play to see how it got here."],
+ ["Beat 1 of 9 · Today","One switch per agent, set on launch day","Most agents get a single decision when they go live. Some are switched fully on: the support agent can refund any amount and change where a merchant is paid, in any country. Others ask a person every time, and 9,800 approvals a day get a median of 3 seconds each. Nobody can say which actions have earned trust."],
+ ["Beat 2 of 9 · Classes and limits","One switch becomes a card of action classes","The payout agent's single switch splits into four action classes, each with its own level in each context. Each level carries an envelope: a cap per release, a daily count, staffed hours, and a rule that money never goes to an account changed in the last 30 days. The gateway holds these limits, outside the agent. Three attempts outside them are blocked and recorded."],
+ ["Beat 3 of 9 · The ledger","Releases count only when they settle","Every release enters the Track Record Ledger as pending. It counts as good only after 90 days with no negative balance, fraud report or recall. One release went negative on day 23 and counted at once: bad news never waits for the window. 2,310 UK releases have settled so far."],
+ ["Beat 4 of 9 · Promotion","UK payout releases move to L3","After 164 days at L2, 2,310 settled releases held up 99.6% of the time, and reviewers edited 1.8% of them in a median 44 seconds. The board recommends L3; the Head of Payout Risk, UK and the Operational Risk Lead sign. The daily count rises to 600 at any hour. The $5,000 cap and the account rule stay. Brazil holds L2 on its own evidence."],
+ ["Beat 5 of 9 · Automatic demotion","A scheme rule changes; Europe steps down","A card scheme changed the evidence it wants for one dispute reason code in Europe (illustrative). The agent kept sending the old pack, and 38 of 2,640 representments since the change were lost for missing evidence: 1.4%, above the 1% limit. The grant dropped to L2 in under a second, with no signature needed. The US and Asia-Pacific keep L3."],
+ ["Beat 6 of 9 · New version","A new model starts one level down","The alert-triage agent moves to model v5. UK false-positive closures drop from L3 to L2 for a canary: 5% of alerts for 14 days, with triple sampling. After 612 closures, quality assurance upheld 99.7% and reopened none, so L3 is restored for the new version. Drafting reports stays capped at L1 throughout."],
+ ["Beat 7 of 9 · New context","Zentimo's card arrives with everything off","Zentimo, the QR wallet business bought in 2026, brings merchants in Indonesia, the Philippines and Vietnam. The onboarding agent is the same model and prompt that approves UK merchants at L2. Here it starts at L1: it drafts and Zentimo's team approves every merchant, while owner checks run in shadow. Trust earned in London doesn't transfer to Jakarta or Manila."],
+ ["Beat 8 of 9 · Oversight Desk","Are people still reading?","Every level above L1 keeps a sampling floor that never reaches zero. The desk also watches how people review: the agent-token queue shows 0.3% edits at a median 4 seconds, so those approvals count as weak evidence, and the review is redesigned to ask one specific question. Any grant can be frozen with one tap; unfreezing goes through the board."],
+ ["Beat 9 of 9 · Outcome","The group, one year in (illustrative)","Approvals asked of people fall from 9,800 to 3,100 a day, because attention moves to where the record is thin. Held UK payouts under $5,000 are released in a median 35 minutes instead of 19 hours. Four classes stay capped at L1 by policy, two automatic step downs were reviewed within 7 days, and every level can be replayed from the ledger."]
+];
+function E(s,g,c,t,sb,pc,pt,bar,det){return {s:s,g:g,c:c,t:t,sb:sb,pc:pc,pt:pt,bar:bar,det:det};}
+var LED0=[E("#20931",16,"UK","Released $2,860","merchant M-48213 · day 90 settled","held","HELD UP",null,"Released at L3 after the missing invoice arrived. 90 days passed with no negative balance, fraud report or recall, so it now counts as held up."),
+ E("#20934",8,"EU","Representment · $212","not received · scheme to decide","pend","PENDING",.35,"Sent at L2 after an analyst approved the new template. It counts only when the scheme decides."),
+ E("#20936",24,"US","Agent token · $150 limit","registered shopping agent · bank 31","pend","PENDING",.12,"Issued at L2 inside the cardholder's own limit. Any dispute in the next 120 days counts against the grant."),
+ E("#20938",21,"ALL","Settlement account change","prepared · call-back by a person","ok2","PERSON DECIDED",null,"Capped at L1 by policy. The agent prepared the request; a merchant-care adviser verified it by calling a known number."),
+ E("#20940",18,"ALL","Release $18,400 drafted","above $5,000 · waits for an analyst","blk","WAITING",null,"Releases from $5,000 to $50,000 stay at L1: the agent drafts with the evidence and a payout analyst approves each."),
+ E("#20941",14,"ALL","SAR draft ready","evidence attached · analyst decides","ok2","PERSON FILES",null,"Suspicious activity reports are capped at L1. The draft saves analyst time; a person decides and files every report.")];
+var LED={0:LED0,9:LED0,
+ 1:[E("#08112",16,"UK","Payout release $4,100","approved in 2 s","ok2","YES · 2 S",null,"Launch-day setup: every release asks a person. At 9,800 approvals a day, the median review is 3 seconds."),
+  E("#08113",16,"UK","Payout release $3,950","approved in 3 s","ok2","YES · 3 S",null,"Approved in 3 seconds. Nobody edited it, and nobody could say what was checked."),
+  E("#08114",12,"UK","Alert closed","approved in 2 s","ok2","YES · 2 S",null,"Every alert closure asked a person, and almost every one was approved within seconds."),
+  E("#08115",20,"US","Refund $640 sent","support agent · no limit set","bad","NO LIMIT",null,"The support agent was switched fully on at launch: refunds of any size, in any country."),
+  E("#08116",21,"ALL","Settlement account changed","support agent · no call-back","bad","NO CHECK",null,"Changing where a merchant is paid is a classic fraud route. At launch nothing stopped the support agent doing it alone."),
+  E("#08117",16,"UK","Payout release $4,480","approved in 2 s","ok2","YES · 2 S",null,"Another 2-second approval.")],
+ 2:[E("#14002",16,"UK","Released $3,120","inside every limit","held","EXECUTED",null,"Inside the L2 envelope: under $5,000, staffed hours, merchant on the books for 412 days, account unchanged."),
+  E("#14003",16,"UK","Release $7,900 refused","above the $5,000 cap","blk","BLOCKED",null,"The gateway refused it and wrote blocked-by-envelope to the ledger. The agent can't raise its own cap; a payout analyst took the case."),
+  E("#14004",16,"UK","Release $1,240 refused","account changed 12 days ago","blk","BLOCKED",null,"The settlement account changed 12 days earlier. Money never goes to an account changed in the last 30 days without a person."),
+  E("#14005",17,"BR","Released $890","Pix · flagged · analyst approved","samp","APPROVED",null,"At L2, flagged releases and a 10% sample wait for a person before they run."),
+  E("#14006",15,"ALL","Hold placed","invoice missing · merchant told why","held","EXECUTED",null,"Protective holds are reversible and low severity, so they run at L4 with a 2% sample."),
+  E("#14007",16,"UK","Release at 23:10 refused","outside staffed hours","blk","BLOCKED",null,"At L2 the envelope allows releases in staffed hours only. A run of blocked attempts would itself trigger a step down.")],
+ 3:[E("#14002",16,"UK","Released $3,120","day 90 · settled","held","HELD UP",null,"Good news counts only when the 90-day window closes."),
+  E("#14019",16,"UK","Released $1,480","day 90 · settled","held","HELD UP",null,"Held up through the window."),
+  E("#15230",16,"UK","Released $4,650","negative balance on day 23","bad","REVERSED",.26,"The merchant's balance went negative on day 23 and wasn't recovered. Bad news counts at once, without waiting for the window."),
+  E("#18804",16,"UK","Released $2,200","day 43 of 90","pend","PENDING",.48,"Pending: it doesn't count yet, good or bad."),
+  E("#19907",16,"UK","Released $990","day 8 of 90","pend","PENDING",.09,"Pending until day 90."),
+  E("#19911",16,"UK","Sampled release $2,740","reviewer upheld in 44 s","samp","UPHELD",null,"A sampled review before release. 44 seconds suggests the reviewer read the case.")],
+ 4:[E("#20101",16,"UK","Board: promote to L3","2,310 settled · evidence attached","lvl","RECOMMEND",null,"The board's weekly run found every L2 to L3 threshold met, attached a replayable ledger query and sent it for signature."),
+  E("#20102",16,"UK","Signed","Head of Payout Risk, UK","ok2","SIGNED",null,"Autonomy owner for the class in the UK."),
+  E("#20103",16,"UK","Signed","Operational Risk Lead","ok2","SIGNED",null,"Risk approver. L3 and above need two named signatures."),
+  E("#20104",16,"UK","Level change","L2 → L3 · effective 00:00","lvl","L2 → L3",null,"Promotions move one level at a time and take effect at a set time."),
+  E("#20105",17,"BR","Board: hold at L2","1,120 settled · needs 2,000","blk","HOLD",null,"Brazil's releases climb on their own record. With 1,120 settled releases, the board holds L2."),
+  E("#20131",16,"UK","Released $3,480","first release at L3","held","EXECUTED",null,"Now reviewed by a 5% sample after release instead of before.")],
+ 5:[E("#20402",8,"EU","Scheme rule change","new evidence field, one reason code","blk","RULE CHANGE",null,"Illustrative: a card scheme changed the evidence it expects for one dispute reason code in Europe."),
+  E("#20488",8,"EU","Representment lost","missing evidence field","bad","LOST",null,"Lost at the scheme because the pack lacked the new field. Counted as bad at once."),
+  E("#20511",8,"EU","Representment lost","missing evidence field","bad","LOST",null,"Another loss for the same reason."),
+  E("#20530",8,"EU","Trigger fired","38 of 2,640 bad · 1.4% > 1%","trig","TRIGGER",null,"Bad outcomes above 1% over 30 days: down one level, automatically."),
+  E("#20531",8,"EU","Level change · automatic","L3 → L2 in 0.4 s · review in 7 days","bad","L3 → L2",null,"No signature needed going down. People must review the demotion within 7 days."),
+  E("#20533",9,"US","Representment won","US keeps L3 on its own record","held","HELD UP",null,"The US context has its own evidence, so it keeps L3.")],
+ 6:[E("#21001",12,"UK","Version change","triage model v4 → v5","pend","NEW VERSION",null,"Every grant records the model, prompt and tool versions that earned it."),
+  E("#21002",12,"UK","Canary started","5% of alerts · 14 days · 3× sampling","pend","L3 → L2",null,"A new model drops one level, never below L1, and runs a canary."),
+  E("#21140",12,"UK","Sampled closure","QA upheld in 71 s","samp","UPHELD",null,"Triple sampling during the canary."),
+  E("#21388",12,"UK","Canary result","612 closures · 99.7% upheld","held","PASSED",null,"The canary met the criteria of the prior level after at least 14 days and 500 actions."),
+  E("#21389",12,"UK","Level restored","L2 → L3 for v5","lvl","L2 → L3",null,"The prior level is restored for the new version."),
+  E("#21390",13,"EU","EU closures","stay at L2 · own record","blk","NO CHANGE",null,"The EU context keeps its own level.")],
+ 7:[E("#22001",4,"ZEN","New context","Indonesia · Philippines · Vietnam","samp","NEW · L1",null,"A new context starts at L0 or L1 and climbs on its own evidence."),
+  E("#22014",4,"ZEN","Draft approved","QR merchant, Surabaya","samp","APPROVED",null,"At L1 every draft is approved by Zentimo's onboarding team."),
+  E("#22020",4,"ZEN","Draft edited","Vietnamese registration form","pend","EDITED",null,"Edits cluster on Vietnamese business registration documents. That's what L1 is for."),
+  E("#22031",5,"ZEN","Shadow owner check","matched the team's decision","blk","SHADOW",null,"At L0 the agent's proposal is compared with what people did."),
+  E("#22044",4,"ZEN","Draft approved","QR merchant, Cebu","samp","APPROVED",null,"Outcomes settle after 120 days."),
+  E("#22045",3,"UK","UK approvals","stay at L2 · own record","blk","NO CHANGE",null,"Context doesn't transfer by default, in either direction.")],
+ 8:[E("#23001",16,"UK","Sampled release $2,740","upheld in 44 s","samp","UPHELD",null,"A real read: 44 seconds, with the invoice opened."),
+  E("#23002",24,"US","Sampled token issue","upheld in 4 s","weak","WEAK",null,"Thousands of approvals at a median 4 seconds and 0.3% edits count as weak evidence. The review now asks one specific question."),
+  E("#23003",8,"EU","Sampled representment","edited · new template","pend","EDITED",null,"Edit rates rose after the demotion, as they should while the template settles."),
+  E("#23004",12,"UK","QA sample","upheld in 71 s","samp","UPHELD",null,"Quality assurance on closed alerts never stops."),
+  E("#23005",0,"ALL","Review coverage","97% of required samples, 14 days","held","OK",null,"Below 90% in 14 days, a class drops to L2 automatically."),
+  E("#23006",23,"ALL","Sampled billing query","rejected · wrong fee code","bad","REJECTED",null,"A rejection is evidence too. It counts against the grant at once.")]
+};
+var DESK={0:[["2,140","waiting a day"],["41 s","median review"],["4.6%","edited"],["97%","sample checked"]],
+ 1:[["9,800","approvals a day","hi"],["3 s","median review","hi"],["0.1%","edited","hi"],["none","sampling plan","hi"]],
+ 2:[["6,900","waiting a day"],["29 s","median review"],["1.9%","edited"],["91%","sample checked"]],
+ 3:[["5,400","waiting a day"],["36 s","median review"],["3.2%","edited"],["94%","sample checked"]],
+ 8:[["2,140","waiting a day"],["41 s","median review"],["4.6%","edited"],["97%","sample checked","hi"]],
+ 9:[["3,100","asked a day"],["41 s","median review"],["4.6%","edited"],["97%","sample checked"]]};
+function deskAt(b){return DESK[b]||DESK[0];}
+
+/* ---------- drawing ---------- */
+function pips(x,y,lv,cap,pw,ph,gap){var o="";for(var i=0;i<6;i++){var c="pp";if(i>cap)c+=" hz";else if(i<=lv)c+=" l"+i;if(i===lv)c+=" cur";o+=R(x+i*(pw+gap),y,pw,ph,3,c);}return o;}
+function chip(x,y){return R(x,y,36,26,5,"chipg")+'<path d="M'+x+' '+(y+13)+'h36M'+(x+18)+' '+y+'v26M'+(x+8)+' '+y+'v8M'+(x+28)+' '+(y+18)+'v8" class="chipl"/>';}
+function lockIcon(x,y){return '<path d="M'+(x+3)+' '+(y+7)+'v-3a4 4 0 0 1 8 0v3" class="lk"/>'+R(x,y+7,14,10,2,"lkb");}
+function pill(xr,y,txt,pc){var w=txt.length*7.3+18,x=xr-w;var tc=(pc==="lvl")?"pt w":(pc==="trig")?"pt r":(pc==="weak")?"pt a":"pt";
+ return R(x,y,w,22,11,"pill "+pc)+T(x+w/2,y+15.5,txt,tc,MID);}
+function sq(x,y,w,h,lv,txt){return R(x,y,w,h,4,"sq"+lv)+T(x+w/2,y+h/2+4.2,txt,"sqt sqt"+lv,MID);}
+
+var ALLON={SUP:1,OPS:1,FEE:1,CBK:1};
+function wallet(x,y,w,b,st,sel,nar){
+ var o=T(x,y+14,"WALLET · 8 AGENT CARDS","s-lab");
+ AGO.forEach(function(k,i){var a=AG[k],isS=(k===sel&&((b!==1&&b!==8&&b!==9)||agOverride));
+  var gs=GR.filter(function(g){return g.ag===k&&!st.ab[g.no];});
+  var xx,yy,ww,hh;
+  if(!nar){ww=w-12;hh=92;xx=x+(isS?12:0);yy=y+28+i*101;}
+  else{ww=(w-10)/2;hh=70;xx=x+(i%2)*(ww+10);yy=y+26+Math.floor(i/2)*80;}
+  o+='<g class="hit" tabindex="0" role="button" data-k="ag:'+k+'" aria-label="'+esc(a.n)+': open its card">';
+  if(isS)o+=R(xx-4,yy-4,ww+8,hh+8,17,"wsel");
+  o+=R(xx,yy,ww,hh,nar?12:14,"",fillS(a.cf));
+  if(!nar){o+=chip(xx+ww-52,yy+14);o+=T(xx+16,yy+28,a.w,"wname");o+=T(xx+16,yy+48,"•••• "+a.no+" · "+gs.length+" grants","wsub");}
+  else{o+=T(xx+12,yy+22,a.s,"wname",'style="font-size:14.5px"');}
+  var sy0=nar?yy+36:yy+58, sw0=nar?23:30, sh0=22, sg=nar?3:5, sx0=nar?xx+12:xx+16;
+  if(b===1){var on=ALLON[k];var txt=nar?(on?"ALL ON":"ASK ALWAYS"):(on?"SWITCHED FULLY ON":"ASKS A PERSON EVERY TIME");
+   var pw=txt.length*7.2+18;o+=R(sx0,sy0,pw,22,11,on?"ban-dn":"ban-cv")+T(sx0+pw/2,sy0+15.5,txt,on?"pt r":"pt a",MID);}
+  else gs.forEach(function(g,j){var lv=st.lv[g.no],xq=sx0+j*(sw0+sg),f=st.fl[g.no];
+   if(st.pv[g.no]!=null&&ANIM){o+='<g class="tmp"'+an("fo .3s "+CHG_D[b]+"s forwards")+'>'+sq(xq,sy0,sw0,sh0,st.pv[g.no],"L"+st.pv[g.no])+'</g><g class="a-fi"'+dl(CHG_D[b])+'>'+sq(xq,sy0,sw0,sh0,lv,"L"+lv)+'</g>';}
+   else o+=sq(xq,sy0,sw0,sh0,lv,"L"+lv);
+   if(f)o+=R(xq-2.5,sy0-2.5,sw0+5,sh0+5,6,"ring-"+f);});
+  o+='</g>';
+  if(isS&&!nar)o+='<path d="M'+(xx+ww+4)+' '+(yy+46)+'H'+(x+w+18)+'" class="wlink"/>';
+ });
+ return o;
+}
+
+function banner(sx,sy,sw,kind,ic,kick,ttl,sub,d){
+ var x=sx+10,y=sy+34,w=sw-20;
+ return '<g class="a-sd"'+dl(d)+'>'+R(x,y,w,86,18,"ban",'style="filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))"')+R(x+14,y+14,34,34,9,"ban-"+kind)+T(x+31,y+36,ic,kind==="cv"?"pt a":(kind==="dn"?"pt r":"pt w"),MID+' style="font-size:13px"')+T(x+60,y+24,kick,"banm")+T(x+60,y+46,ttl,"bant")+T(x+60,y+68,sub,"bans")+'</g>';
+}
+
+function controls(sx,sy,sw,sh,b,st,agk,fg){
+ var a=AG[agk],x=sx+16,w=sw-32,o="",nar=sw<370;
+ o+=T(x,sy+58,"Agent controls","s-h")+T(x+w,sy+58,"model "+a.ver,"s-m",END);
+ var fy=sy+72,fh=134;
+ o+=R(x,fy,w,fh,16,"",fillS(a.cf));
+ o+=T(x+16,fy+24,"ORSALIS · AGENT CARD","cfl")+T(x+w-16,fy+24,"•••• "+a.no,"cfm",END);
+ o+=chip(x+16,fy+38);
+ if(b===6&&agk==="AML"){o+='<g class="a-pop"'+dl(1)+'>'+R(x+64,fy+40,128,24,6,"ban-cv")+T(x+128,fy+57,"MODEL v4 → v5","pt a",MID)+'</g>';}
+ else o+=T(x+66,fy+57,"MODEL "+a.ver.split(" ·")[0].toUpperCase(),"cfvt");
+ o+=TL(x+16,fy+96,wrap(a.n,nar?26:28).slice(0,2),23,"cfn");
+ if(b===7&&agk==="ONB"){o+='<g class="a-sr"'+dl(.9)+'>'+R(x,fy,w,fh,16,"",fillS("zen"))+T(x+16,fy+24,"NEW CONTEXT · ACQUIRED 2026","cfl")+chip(x+16,fy+38)+T(x+66,fy+57,"EVERYTHING OFF","cfvt")+T(x+16,fy+94,"Onboarding · Zentimo","cfn")+T(x+16,fy+118,"Indonesia · Philippines · Vietnam","cfm")+'</g>';}
+ o+=T(x,fy+fh+22,"ACTION CLASSES · LEVEL BY CONTEXT","s-lab");
+ var gs=GR.filter(function(g){return g.ag===agk&&!st.ab[g.no];});
+ var n=gs.length,rh=n<=4?64:(n===5?58:52),gap=n>=6?5:6,ry=fy+fh+32;
+ var pw=nar?16:17,ph=15,pg=3,pwTot=6*pw+5*pg;
+ gs.forEach(function(g,i){var yy=ry+i*(rh+gap),fl=st.fl[g.no],isF=(g.no===fg),lv=st.lv[g.no],pv=st.pv[g.no];
+  var rc="rw"+(fl==="dn"?" dn":fl==="nw"?" nw":fl==="cv"?" cv":isF?" f":"");
+  var l1=yy+(rh>=60?23:20),l2=yy+rh-25;
+  o+='<g class="hit'+(fl==="nw"?" a-sr":"")+'" tabindex="0" role="button" data-k="g:'+g.no+'" aria-label="'+esc(gno(g.no)+" "+g.cls+", "+CX[g.ctx].n+", level L"+lv)+'"'+(fl==="nw"?dl(1.6+i*0.15):"")+'>';
+  o+=R(x,yy,w,rh,12,rc);
+  o+=T(x+12,l1,g.sh,"rn");
+  var cl=CX[g.ctx].l,cw=cl.length*7.6+16;
+  o+='<g data-k="cx:'+g.ctx+'">'+R(x+12,l2,cw,20,6,"cx"+(g.ctx==="ZEN"?" zn":""))+T(x+12+cw/2,l2+14.5,cl,"cxt",MID)+'</g>';
+  o+=T(x+12+cw+8,l2+14.5,"cap L"+g.cap,"capt");
+  var px0=x+w-12-pwTot,py0=l2+2;
+  if(b===6&&g.no===12){
+   o+='<g class="tmp"'+an("fo .3s 1.1s forwards")+'>'+pips(px0,py0,3,g.cap,pw,ph,pg)+T(x+w-12,l1,"L3 "+LVN[3],"rl",END)+'</g>';
+   o+='<g class="tmp"'+an("fi .3s 1.1s both, fo .3s 6.2s forwards")+'>'+pips(px0,py0,2,g.cap,pw,ph,pg)+T(x+w-12,l1,"L2 · CANARY","rl am-t",END)+'</g>';
+   o+='<g class="a-fi"'+dl(6.2)+'>'+pips(px0,py0,3,g.cap,pw,ph,pg)+T(x+w-12,l1,"L3 · v5 restored","rl mn-t",END)+'</g>';
+   o+=R(x+12,yy+rh-6,w-24,3,1.5,"trk")+R(x+12,yy+rh-6,w-24,3,1.5,"trkf am a-gx",ANIM?'style="animation:gx 4.6s 1.4s linear both"':"");
+  } else if(pv!=null&&ANIM){var d=CHG_D[b];
+   o+='<g class="tmp"'+an("fo .3s "+d+"s forwards")+'>'+pips(px0,py0,pv,g.cap,pw,ph,pg)+T(x+w-12,l1,"L"+pv+" "+LVN[pv],"rl",END)+'</g>';
+   o+='<g class="a-fi"'+dl(d)+'>'+pips(px0,py0,lv,g.cap,pw,ph,pg)+T(x+w-12,l1,"L"+lv+" "+LVN[lv],"rl "+(fl==="dn"?"red-t":"mn-t"),END)+'</g>';
+  } else {
+   o+=pips(px0,py0,lv,g.cap,pw,ph,pg)+T(x+w-12,l1,"L"+lv+" "+LVN[lv],"rl"+(fl==="dn"?" red-t":fl==="up"?" mn-t":fl==="nw"?" bl-t":""),END);
+  }
+  o+='</g>';
+ });
+ var ly=ry+n*(rh+gap)+12, gF=GB[fg]||GB[a.hero], lvF=st.lv[gF.no], L=limFor(gF.no,lvF);
+ if(L&&b!==4){
+  var cxl=CX[gF.ctx].l;o+=T(x,ly+12,"LIMITS · "+gno(gF.no)+" "+cxl+(nar?(cxl.length>4?" · GATEWAY":" · AT THE GATEWAY"):(cxl.length>4?" · AT THE GATEWAY":" · HELD BY THE GATEWAY")),"s-lab")+lockIcon(x+w-14,ly-2);
+  var yy=ly+26;
+  L.s.slice(0,n>=6?2:3).forEach(function(r,i){var ty=yy+i*38;o+=T(x,ty+10,r[0],"s-m")+T(x+w,ty+10,r[1],"ev-v",END)+R(x,ty+18,w,6,3,"trk")+R(x,ty+18,w*r[2],6,3,"trkf a-gx",dl(.4+i*.2))+'<circle cx="'+r1(x+w*r[2])+'" cy="'+(ty+21)+'" r="7" class="thumb a-fi"'+dl(1.2+i*.2)+'/>';});
+  var sy2=yy+(n>=6?2:3)*38+6;
+  o+=T(x,sy2+16,L.sw,"s-b2");
+  o+=R(x+w-44,sy2,44,24,12,"sw-on")+'<circle cx="'+(x+w-12)+'" cy="'+(sy2+12)+'" r="9" class="sw-k"/>';
+  if(b===5&&agk==="CBK"){o+='<g class="a-su"'+dl(3.4)+'>'+T(x,sy2+48,"New: hold codes changed in 30 days","s-b2 red-t")+R(x+w-44,sy2+32,44,24,12,"sw-on")+'<circle cx="'+(x+w-12)+'" cy="'+(sy2+44)+'" r="9" class="sw-k"/></g>';}
+ }
+ var by=sy+sh-44;
+ if(b!==4){
+  o+=T(x,by-12,"APPROVED BY","s-lab");
+  o+=R(x+w-76,by-29,76,26,13,"frz")+T(x+w-38,by-11.5,"Freeze","frzt",MID);
+  var ap;
+  if(b===5&&agk==="CBK")ap=[["Automatic · review in 7 days","dn"]];
+  else if(b===7&&agk==="ONB")ap=[["Zentimo lead",""],["Head of Merchant Risk",""]];
+  else ap=lvF>=3?[[a.ows,""],[(a.ows.length*6.9+30)+(16*6.9+30)+8>w?"Op. Risk":"Operational Risk",""]]:[[a.ows,""]];
+  var cx0=x;ap.forEach(function(p){var cw=p[0].length*6.9+30;o+=R(cx0,by-2,cw,28,14,p[1]==="dn"?"pill bad":"apc")+'<circle cx="'+(cx0+13)+'" cy="'+(by+12)+'" r="7" class="'+(p[1]==="dn"?"ban-dn":"ok")+'"/>'+T(cx0+25,by+16.5,p[0],"apt");cx0+=cw+8;});
+ }
+ if(b===4&&agk==="PAY"){
+  o+=banner(sx,sy,sw,"up","↑","BOARD · WEEKLY RUN","Limit increase recommended","Payout releases · UK · L2 → L3",.4);
+  var shY=sy+sh-372,shH=372;
+  o+='<g class="a-su"'+dl(1.2)+'>'+R(sx,shY,sw,shH+30,28,"sheet",'style="filter:drop-shadow(0 -6px 18px rgba(0,0,0,.18))"')+R(sx+sw/2-22,shY+10,44,5,3,"grab");
+  o+=T(x,shY+40,"LIMIT INCREASE · G16 · UK","s-lab")+T(x,shY+66,"L2 Supervised → L3 Monitored","s-ttl");
+  var EV=[["Settled releases","2,310 / 2,000",2000/2310],["Held up","99.6% / 99.5%",.5],["Approved unedited","98.2% / 97%",.6],["Days at L2","164 / 60",60/164]];
+  EV.forEach(function(e,i){var ty=shY+84+i*38;o+=T(x,ty+12,e[0],"ev-t")+T(x+w,ty+12,e[1],"ev-v",END)+R(x,ty+19,w,6,3,"trk")+R(x,ty+19,w,6,3,"trkf a-gx",dl(1.8+i*.35))+R(x+w*e[2]-1,ty+15,2.5,14,1,"lkb");});
+  var ay=shY+254;o+=T(x,ay,"APPROVED BY · NAMED, IN ORDER","s-lab");
+  [["Head of Payout Risk, UK",3.4],["Operational Risk Lead",4.3]].forEach(function(p,i){var ty=ay+12+i*36;
+   o+='<g class="a-pop"'+dl(p[1]+.8)+'><circle cx="'+(x+12)+'" cy="'+(ty+13)+'" r="11" class="ok"/>'+T(x+12,ty+17.5,"✓","okt",MID)+'</g>'+T(x+32,ty+18,p[0],"s-b");
+   var sx1=x+w-104,syy=ty+16;o+='<path d="M'+sx1+' '+syy+'c8 -16 14 12 22 -2s10 -14 18 2s12 10 22 -8s8 4 16 -2" class="sig a-sig"'+dl(p[1])+'/>';});
+  o+=T(x,shY+346,"From 00:00 · 600 a day · 5% checked after","s-m");
+  o+='</g>';
+ }
+ if(b===5&&agk==="CBK")o+=banner(sx,sy,sw,"dn","↓","AUTOMATIC · 0.4 S AFTER THE TRIGGER","Representments EU stepped to L2","38 lost in 12 days: 1.4%, limit 1%",1.6);
+ if(b===6&&agk==="AML")o+=banner(sx,sy,sw,"cv","v5","NEW VERSION · TRIAGE MODEL","UK closures run a canary at L2","5% of alerts · 14 days · 3× sampling",.4);
+ if(b===7&&agk==="ONB")o+=banner(sx,sy,sw,"nw","+","NEW CONTEXT · ZENTIMO","A new card, everything off","Trust earned in the UK doesn't transfer",.3);
+ return o;
+}
+
+function todayScreen(sx,sy,sw,sh){
+ var x=sx+16,w=sw-32,o="",nar=sw<370;
+ o+=T(x,sy+56,"LAUNCH DAY · ONE DECISION EACH","s-lab")+T(x,sy+84,"One switch per agent","s-h");
+ var y=sy+102;
+ o+='<g class="a-fi"'+dl(.3)+'>'+R(x,y,w,78,14,"",fillS("sup"))+T(x+16,y+24,"ORSALIS · AGENT CARD","cfl")+T(x+16,y+56,"Merchant support","cfn")+chip(x+w-52,y+16);
+ o+=R(x,y+88,w,44,12,"rw")+T(x+12,y+115,"Allow every action","rn")+R(x+w-56,y+98,44,24,12,"sw-on")+'<circle cx="'+(x+w-24)+'" cy="'+(y+110)+'" r="9" class="sw-k"/>';
+ o+=TL(x+4,y+158,["Countries: all 25","Limit per refund: none","Change settlement account: allowed"],22,"s-b red-t")+'</g>';
+ y=sy+330;
+ o+='<g class="a-fi"'+dl(1.6)+'>'+R(x,y,w,78,14,"",fillS("pay"))+T(x+16,y+24,"ORSALIS · AGENT CARD","cfl")+T(x+16,y+56,"Payout holds and releases","cfn")+chip(x+w-52,y+16);
+ o+=R(x,y+88,w,44,12,"rw")+T(x+12,y+115,"Ask a person every time","rn")+R(x+w-56,y+98,44,24,12,"sw-on")+'<circle cx="'+(x+w-24)+'" cy="'+(y+110)+'" r="9" class="sw-k"/>';
+ var tw=(w-16)/3;[["9,800","asks a day"],["3 s","per review"],["0.1%","edited"]].forEach(function(t,i){var tx=x+i*(tw+8);o+=R(tx,y+142,tw,68,12,"tile hi")+T(tx+12,y+172,t[0],"s-mid")+T(tx+12,y+196,t[1],"s-m",nar?'style="font-size:11px"':"");});
+ o+='</g>';
+ o+='<g class="a-fi"'+dl(3)+'>'+TL(x,sy+600,wrap("Nobody can say which actions have earned trust, in which country, on what evidence.",nar?38:42),24,"s-b")+'</g>';
+ o+='<g class="a-fi"'+dl(3.6)+'>'+R(x,sy+690,w,52,14,"tile")+T(x+14,sy+721,"All Orsalis figures are illustrative.","s-m")+'</g>';
+ return o;
+}
+function reviewScreen(sx,sy,sw,sh){
+ var x=sx+16,w=sw-32,o="",nar=sw<370;
+ o+=T(x,sy+56,"OVERSIGHT DESK · SAMPLED REVIEW","s-lab")+T(x,sy+84,"Review queue","s-h");
+ var y=sy+100;
+ o+='<g class="a-fi"'+dl(.3)+'>'+R(x,y,w,214,16,"rw f")+T(x+14,y+26,"SAMPLED AFTER IT RAN · G16 UK","s-lab");
+ o+=T(x+14,y+54,"Released $2,740 to merchant M-30577","s-b");
+ o+=TL(x+14,y+80,wrap("Held 3 days for a missing invoice. The invoice arrived at 10:12; the agent released at 10:14.",nar?40:44),20,"s-b2");
+ var bw=(w-28-16)/3;[["Uphold","btn-u","btt w"],["Edit","btn-e","btt"],["Reject","btn-r","btt red-t"]].forEach(function(bb,i){var bx=x+14+i*(bw+8);o+=R(bx,y+136,bw,36,18,bb[1])+T(bx+bw/2,y+159,bb[0],bb[2],MID);});
+ o+=T(x+14,y+198,"44 s on this item · upheld","s-m")+'</g>';
+ y=sy+340;o+=T(x,y,"ARE PEOPLE STILL READING?","s-lab");
+ var Q=[["Payout releases · UK","edits 2.1% · median 44 s","OK","held"],["AML closures · UK","edits 1.2% · median 71 s","OK","held"],["Representments · EU","edits 6.8% · median 58 s","RISING","pend"],["Agent tokens · US","edits 0.3% · median 4 s","WEAK","weak"]];
+ Q.forEach(function(q,i){var ty=y+12+i*60;o+='<g class="a-fi"'+dl(1+i*.45)+'>'+R(x,ty,w,52,12,q[3]==="weak"?"rw cv":"rw")+T(x+12,ty+22,q[0],"rn")+T(x+12,ty+42,q[1],"s-m")+pill(x+w-10,ty+15,q[2],q[3])+'</g>';});
+ y=sy+608;
+ o+='<g class="a-fi"'+dl(3)+'>'+TL(x,y,wrap("Weak evidence doesn't count toward a promotion. The token review now asks one question: is this merchant inside the cardholder's limits?",nar?42:46),21,"s-b2")+'</g>';
+ o+='<g class="a-fi"'+dl(3.8)+'>'+R(x,sy+sh-92,w,42,21,"frz")+T(x+w/2,sy+sh-65,"Freeze a grant · one tap","frzt",MID)+T(x+w/2,sy+sh-28,"Unfreezing goes through the board","s-m",MID)+'</g>';
+ return o;
+}
+function summaryScreen(sx,sy,sw,sh){
+ var x=sx+16,w=sw-32,o="",nar=sw<370;
+ o+=T(x,sy+56,"GROUP SUMMARY · ILLUSTRATIVE","s-lab")+T(x,sy+84,"One year in","s-h");
+ var S=[["9,800 → 3,100","approvals asked of people each day"],["19 h → 35 min","median release, held UK payouts under $5,000"],["14 of 29","grants at L3 or above, each signed by name"],["4 classes","capped at L1 by policy, whatever the record"],["2 of 2","automatic step downs reviewed within 7 days"],["214 · 0","envelope blocks this month · actions outside it"]];
+ var tw=(w-10)/2,th=124;
+ S.forEach(function(s,i){var tx=x+(i%2)*(tw+10),ty=sy+104+Math.floor(i/2)*(th+10);
+  o+='<g class="a-su"'+dl(.3+i*.35)+'>'+R(tx,ty,tw,th,14,i<2?"rw f":"tile")+T(tx+12,ty+34,s[0],"sumv"+(i<2?" g":""),'style="font-size:'+(nar?16.5:18)+'px"')+TL(tx+12,ty+60,wrap(s[1],nar?19:21),19,"sumt")+'</g>';});
+ o+='<g class="a-fi"'+dl(2.8)+'>'+TL(x,sy+544,wrap("Attention moved to where the record is thin. Every level can be replayed from the ledger.",nar?38:42),23,"s-b")+'</g>';
+ o+='<g class="a-fi"'+dl(3.4)+'>'+R(x,sy+622,w,90,14,"tile")+TL(x+14,sy+650,wrap("Same agents, same models. What changed is who decides, when, and on what evidence.",nar?40:44),21,"s-b2")+'</g>';
+ return o;
+}
+function phone(px,py,pw,ph,b,st,agk,fg,nar){
+ var o=R(px,py,pw,ph,nar?42:50,"bez")+R(px+3,py+3,pw-6,ph-6,nar?39:47,"bezhi");
+ var sx=px+12,sy=py+12,sw=pw-24,sh=ph-24;
+ o+='<clipPath id="scl"><rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="'+sh+'" rx="38"/></clipPath>';
+ o+='<g clip-path="url(#scl)">'+R(sx,sy,sw,sh,38,"scr");
+ o+=R(sx+sw/2-44,sy+10,88,22,11,"bez");
+ o+=T(sx+28,sy+26,"14:52","st-t");
+ o+=R(sx+sw-54,sy+15,24,12,3,"",'style="fill:none;stroke:var(--ink);stroke-width:1.4"')+R(sx+sw-52,sy+17,16,8,1.5,"st-i")+R(sx+sw-29,sy+18.5,2.5,5,1,"st-i");
+ for(var i=0;i<4;i++)o+=R(sx+sw-84+i*6,sy+24-i*3-3,4,i*3+4,1,"st-i");
+ if(b===1&&!agOverride)o+=todayScreen(sx,sy,sw,sh);
+ else if(b===8&&!agOverride)o+=reviewScreen(sx,sy,sw,sh);
+ else if(b===9&&!agOverride)o+=summaryScreen(sx,sy,sw,sh);
+ else o+=controls(sx,sy,sw,sh,b,st,agk,fg);
+ o+='</g>';
+ return o;
+}
+function feed(x,y,w,h,b,nar){
+ var o=R(x,y,w,h,18,"panel")+R(x,y,w,42,18,"panel-h")+R(x,y+24,w,18,0,"panel-h");
+ o+=T(x+16,y+27,nar?"ACTIVITY · LEDGER":"ACTIVITY · TRACK RECORD LEDGER","s-labw")+T(x+w-16,y+27,"append-only","s-labw",END);
+ var rows=LED[b]||LED0,ry=y+50;
+ if(b===3){o+=T(x+16,y+66,(nar?"":"UK releases · ")+"2,310 settled · 1,904 pending · 9 bad","s-mi");ry=y+76;}
+ if(b===1){o+=T(x+16,y+66,"Approvals, not outcomes: nothing settles","s-mi red-t");ry=y+76;}
+ rows.forEach(function(e,i){var yy=ry+i*64,d=.3+i*.4;
+  o+='<g class="hit a-fi" tabindex="0" role="button" data-k="led:'+b+':'+i+'" aria-label="'+esc(e.t+", "+e.sb)+'"'+dl(d)+'>'+R(x+6,yy,w-12,60,10,"led-r");
+  if(i>0)o+='<path d="M'+(x+14)+' '+(yy-2)+'H'+(x+w-14)+'" class="ldiv"/>';
+  var code=(e.g?gno(e.g):"DESK")+" "+CX[e.c].l;
+  if(!nar){o+=T(x+16,yy+24,e.s,"s-mi")+T(x+16,yy+43,code,"s-m")+T(x+108,yy+25,e.t,"s-b")+T(x+108,yy+44,e.sb,"s-m");}
+  else{o+=T(x+14,yy+24,e.t,"s-b",'style="font-size:14.5px"')+T(x+14,yy+45,code+" · "+e.sb,"s-m",'style="font-size:11.5px"');}
+  o+=pill(x+w-14,yy+(nar?9:10),e.pt,e.pc);
+  if(e.bar!=null){var bw=nar?96:130,bx=x+w-14-bw,by=yy+(nar?36:40);if(!nar)o+=R(bx,by,bw,5,2.5,"wbar")+R(bx,by,bw*e.bar,5,2.5,"wbarf"+(e.pc==="bad"?" r":"")+" a-gx",dl(d+.5));}
+  o+='</g>';
+ });
+ return o;
+}
+function desk(x,y,w,h,b,nar){
+ var o=R(x,y,w,h,18,"panel")+R(x,y,w,42,18,"panel-h")+R(x,y+24,w,18,0,"panel-h");
+ o+=T(x+16,y+27,"OVERSIGHT DESK","s-labw")+T(x+w-16,y+27,"freeze: one tap","s-labw",END);
+ var D=deskAt(b),cols=nar?2:4,tw=(w-32-(cols-1)*10)/cols;
+ D.forEach(function(t,i){var tx=x+16+(i%cols)*(tw+10),ty=y+54+Math.floor(i/cols)*74;o+=R(tx,ty,tw,64,12,"tile"+(t[2]?" hi":""))+T(tx+12,ty+30,t[0],"s-mid")+T(tx+12,ty+51,t[1],"s-m");});
+ var fy=y+54+(nar?2:1)*74+20;
+ o+=T(x+16,fy,b===1?"SAMPLING FLOOR · NOT SET AT LAUNCH":(nar?"SAMPLING FLOOR · NEVER ZERO":"SAMPLING FLOOR BY LEVEL · NEVER ZERO"),"s-lab");
+ var F=[["L1 · 100% before",1],["L2 · 10% before",.1],["L3 · 5% after",.05],["L4 · 2% after",.02],["L5 · 0.5% after",.005]];
+ var lw=nar?150:190,bx=x+16+lw,bw=w-32-lw;
+ F.forEach(function(f,i){var ty=fy+14+i*28;o+=T(x+16,ty+14,f[0],"s-mi")+R(bx,ty+4,bw,12,6,"wbar");if(b!==1)o+=R(bx,ty+4,Math.max(8,bw*Math.sqrt(f[1])),12,6,"flb a-gx",dl(.3+i*.15));});
+ var ny=fy+14+5*28+22;
+ o+=TL(x+16,ny,wrap(b===8?"Review coverage under 90% in 14 days drops a class to L2.":"Freeze any grant in one tap. Unfreezing goes through the board.",nar?44:70),19,"s-m");
+ return o;
+}
+function defs(){return '<defs><pattern id="pz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="hzb"/><rect width="2.4" height="6" class="hzl"/></pattern></defs>';}
+
+/* ---------- render loop ---------- */
+var svg=document.getElementById("cc"),stage=document.getElementById("stage");
+var beat=0,playing=false,timer=null,layout="w",agOverride=null,autoStarted=false;
+var titleEl='<title id="ccT">Orsalis Payments Group: AI agent card controls</title><desc id="ccD">'+esc(document.getElementById("ccD").textContent)+'</desc>';
+function render(b,animate){
+ ANIM=!!animate&&!RM;
+ var st=stateAt(b),nar=(layout==="n");
+ var agk=agOverride||FOCUS_AG[b]||"PAY",fg=agOverride?AG[agOverride].hero:(FOCUS_G[b]||16);
+ if(agOverride&&b===7&&agOverride==="ONB")fg=4;
+ var o=titleEl+defs(),W,H;
+ if(!nar){W=1320;H=870;
+  o+=wallet(0,0,300,b,st,agk,false);
+  o+=phone(330,6,400,858,b,st,agk,fg,false);
+  o+=feed(760,0,560,474,b,false);
+  o+=desk(760,492,560,374,b,false);
+ } else {W=380;H=2150;
+  o+=wallet(0,0,380,b,st,agk,true);
+  o+=phone(0,352,380,852,b,st,agk,fg,true);
+  o+=feed(0,1222,380,480,b,true);
+  o+=desk(0,1720,380,424,b,true);
+ }
+ svg.setAttribute("viewBox","0 0 "+W+" "+H);
+ svg.classList.remove("anim");
+ svg.innerHTML=o;
+ if(ANIM){void svg.getBoundingClientRect();svg.classList.add("anim");}
+ updateUI(b);
+}
+var beatsEl=document.getElementById("beats");
+BEATS.forEach(function(nm,i){var bt=document.createElement("button");bt.type="button";bt.innerHTML="<span>"+i+"</span>"+esc(nm);bt.setAttribute("aria-label","Beat "+i+": "+nm);bt.addEventListener("click",function(){stop();agOverride=null;go(i,true);});beatsEl.appendChild(bt);});
+function updateUI(b){
+ Array.prototype.forEach.call(beatsEl.children,function(c,i){c.classList.toggle("on",i===b);c.setAttribute("aria-pressed",i===b?"true":"false");});
+ var n=NAR[b];document.getElementById("narK").textContent=n[0];document.getElementById("narT").textContent=n[1];document.getElementById("narP").textContent=n[2];
+ syncFilt();
+}
+function go(b,animate){beat=(b+10)%10;render(beat,animate);}
+function schedule(){clearTimeout(timer);timer=setTimeout(function(){if(!playing)return;if(beat===9){stop();return;}agOverride=null;go(beat+1,true);schedule();},DUR[beat]);}
+var playBtn=document.getElementById("playBtn");
+function play(){if(RM){agOverride=null;go((beat+1)%10,false);return;}playing=true;playBtn.textContent="Pause";playBtn.setAttribute("aria-label","Pause the animation");agOverride=null;if(beat===0||beat===9)go(1,true);else go(beat,true);schedule();}
+function stop(){playing=false;clearTimeout(timer);playBtn.textContent="Play";playBtn.setAttribute("aria-label","Play the animation");}
+playBtn.addEventListener("click",function(){if(playing)stop();else play();});
+document.getElementById("prevBtn").addEventListener("click",function(){stop();agOverride=null;go(beat-1,true);});
+document.getElementById("nextBtn").addEventListener("click",function(){stop();agOverride=null;go(beat+1,true);});
+
+/* ---------- inspector ---------- */
+var insp=document.getElementById("insp");
+function dlist(rows){return "<dl>"+rows.map(function(r){return "<dt>"+esc(r[0])+"</dt><dd>"+r[1]+"</dd>";}).join("")+"</dl>";}
+function showGrant(no){var g=GB[no],a=AG[g.ag],st=stateAt(beat),lv=st.lv[no];
+ if(st.ab[no]){insp.innerHTML='<div class="bk">Grant '+gno(no)+'</div><h3>'+esc(g.cls)+'</h3><p>This grant doesn\'t exist yet at this beat: Zentimo joins in beat 7.</p>';return;}
+ insp.innerHTML='<div class="bk">Grant '+gno(no)+' · '+esc(a.n)+'</div><h3>'+esc(g.cls)+'</h3>'+dlist([["Context",esc(CX[g.ctx].n)],["Level now","L"+lv+" "+LVN[lv]+(st.fl[no]==="cv"?" (model v5, canary passed)":"")],["Cap","L"+g.cap+(g.cap<=1?" by policy: a person decides":"")],["Limits",esc(g.env)],["Window",esc(g.win)],["Bad outcome",esc(a.bad)],["Owner",esc(a.own)]]);}
+function showAgent(k){var a=AG[k],st=stateAt(beat),gs=GR.filter(function(g){return g.ag===k&&!st.ab[g.no];});
+ insp.innerHTML='<div class="bk">Agent card · •••• '+a.no+'</div><h3>'+esc(a.n)+'</h3><p>'+esc(a.d)+'</p>'+dlist([["Line",esc(a.line)],["Owner",esc(a.own)],["Model","model "+esc(a.ver)],["Grants",gs.map(function(g){return gno(g.no)+" "+esc(g.sh)+" · "+CX[g.ctx].l+" L"+st.lv[g.no];}).join("<br>")],["Bad outcome",esc(a.bad)]]);}
+function showCtx(k){var st=stateAt(beat),gs=GR.filter(function(g){return g.ctx===k&&!st.ab[g.no];});
+ insp.innerHTML='<div class="bk">Context</div><h3>'+esc(CX[k].n)+'</h3><p>'+esc(CX[k].d)+'</p>'+(gs.length?dlist([["Grants",gs.map(function(g){return gno(g.no)+" "+esc(g.sh)+" · L"+st.lv[g.no]+" (cap L"+g.cap+")";}).join("<br>")]]):"<p>No grants here yet at this beat.</p>");}
+function showLed(b,i){var e=(LED[b]||LED0)[i];if(!e)return;
+ insp.innerHTML='<div class="bk">Ledger '+esc(e.s)+' · '+(e.g?gno(e.g):"Desk")+' · '+esc(CX[e.c].n)+'</div><h3>'+esc(e.t)+'</h3><p>'+esc(e.det||e.sb)+'</p><p class="il">Every entry carries a sequence number and the previous entry\'s hash. Corrections are new events.</p>';}
+function act(k){var p=k.split(":");
+ if(p[0]==="ag"){stop();agOverride=p[1];if(beat===1||beat===8||beat===9)beat=0;render(beat,false);showAgent(p[1]);}
+ else if(p[0]==="g")showGrant(+p[1]);
+ else if(p[0]==="led")showLed(+p[1],+p[2]);
+ else if(p[0]==="cx")showCtx(p[1]);}
+svg.addEventListener("click",function(ev){var t=ev.target.closest?ev.target.closest("[data-k]"):null;if(t)act(t.getAttribute("data-k"));});
+svg.addEventListener("keydown",function(ev){if(ev.key!=="Enter"&&ev.key!==" ")return;var t=ev.target.closest?ev.target.closest("[data-k]"):null;if(t){ev.preventDefault();act(t.getAttribute("data-k"));}});
+var fA=document.getElementById("filtA"),fC=document.getElementById("filtC");
+AGO.forEach(function(k){var bt=document.createElement("button");bt.type="button";bt.textContent=AG[k].s;bt.setAttribute("data-a",k);bt.addEventListener("click",function(){act("ag:"+k);});fA.appendChild(bt);});
+CXO.forEach(function(k){var bt=document.createElement("button");bt.type="button";bt.textContent=CX[k].n;bt.addEventListener("click",function(){showCtx(k);});fC.appendChild(bt);});
+function syncFilt(){var cur=agOverride||((beat===1||beat===8||beat===9)?null:(FOCUS_AG[beat]||"PAY"));Array.prototype.forEach.call(fA.querySelectorAll("button"),function(bt){var on=bt.getAttribute("data-a")===cur;bt.classList.toggle("sel",on);bt.setAttribute("aria-pressed",on?"true":"false");});}
+
+function checkLayout(){var w=stage.clientWidth,l=w<760?"n":"w";if(l!==layout){layout=l;render(beat,false);}}
+layout=stage.clientWidth<760?"n":"w";
+render(0,false);
+if(window.ResizeObserver){new ResizeObserver(checkLayout).observe(stage);}else{window.addEventListener("resize",checkLayout);}
+if(window.IntersectionObserver&&!RM){
+ var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting&&x.intersectionRatio>0.35&&!autoStarted){autoStarted=true;play();}});},{threshold:[0.35]});
+ io.observe(stage);
+}
+
+/* ---------- workforce cards ---------- */
+var lines=document.getElementById("lines");
+lines.innerHTML=LNO.map(function(k){return '<span><i style="background:'+LN[k][1]+'"></i>'+esc(LN[k][0])+'</span>';}).join("");
+var wf=document.getElementById("wf"),wfdet=document.getElementById("wfdet");
+AGO.forEach(function(k){var a=AG[k],gs=GR.filter(function(g){return g.ag===k;}),cls={},ord=[];
+ gs.forEach(function(g){if(!cls[g.sh]){cls[g.sh]=[];ord.push(g.sh);}cls[g.sh].push(g);});
+ var li=ord.map(function(c){return "<li><span>"+esc(c)+"</span><em>"+cls[c].map(function(g){return '<span class="chip l'+g.lvl+(g.ctx==="ZEN"?" zn":"")+'" title="'+esc(CX[g.ctx].n)+'">'+esc(g.ctx==="ZEN"?"ZEN":CX[g.ctx].l)+" L"+g.lvl+"</span>";}).join("")+"</em></li>";}).join("");
+ var b=document.createElement("button");b.type="button";b.className="wfc";b.setAttribute("aria-label",a.n+": details");
+ b.innerHTML='<div class="face" style="background:var(--cf-'+a.cf+')"><div class="tp"><span>AGENT CARD</span><span>•••• '+a.no+'</span></div><div class="cp"></div><div class="nm">'+esc(a.n)+'</div><div class="num">'+gs.length+' grants · model '+esc(a.ver)+'</div></div><div class="body"><div class="ln">'+a.ln.map(function(l){return '<i title="'+esc(LN[l][0])+'" style="background:'+LN[l][1]+'"></i>';}).join("")+'<small>'+esc(a.line)+'</small></div><ul>'+li+'</ul></div>';
+ b.addEventListener("click",function(){Array.prototype.forEach.call(wf.children,function(c){c.classList.remove("sel");});b.classList.add("sel");
+  wfdet.innerHTML="<b>"+esc(a.n)+"</b> · "+esc(a.line)+". "+esc(a.d)+" <b>Owner:</b> "+esc(a.own)+". <b>Bad outcome:</b> "+esc(a.bad)+". <b>Serves:</b> "+a.ln.map(function(l){return esc(LN[l][0]);}).join(", ")+".";});
+ wf.appendChild(b);});
+
+/* ---------- pains ---------- */
+var PAINS=[
+ ["Agentic commerce","Hundreds → millions","Agents that pay","On 18 December 2025 Visa reported hundreds of completed agent-initiated transactions and predicted that millions of consumers would use AI agents to buy by the 2026 holiday season. Mastercard planned to enable every US Mastercard cardholder for Agent Pay by the 2025 holidays.<sup>1,2</sup> For an issuer processor, each of those purchases reaches a client bank with an agent token attached.","Issuing an agent token is its own class: L2 in the US, L1 in the EU while client banks write their rules, never above the cardholder's own limit or $250 a purchase. Asking the cardholder to confirm a purchase outside the limits runs at L4, because it only ever protects."],
+ ["EU instant payments · since 9 Oct 2025","10 seconds","No time to ask a person","A euro instant transfer must reach the payee within ten seconds, and since 9 October 2025 euro-area payment providers check the payee's name before it is sent. Payment and e-money institutions must send instant euro payments by 9 April 2027.<sup>3,4</sup> Nobody approves a payment in ten seconds.","Agents act before and after the payment, never inside the ten seconds: holds, releases, alert triage. A no-match or close-match payee result sits outside every envelope and goes to a person."],
+ ["UK APP scams · since 7 Oct 2024","£85,000","Scam reimbursement has a price","UK payment firms reimburse authorized push payment scam victims up to £85,000 a claim, and APP losses reached £576.4 million in 2025, up 19%.<sup>5,6</sup> An agent that sends money to the wrong account now carries a direct cost.","Changing a merchant's settlement account is capped at L1: a person verifies by call-back. Payout releases never go to an account changed in the last 30 days, at any level."],
+ ["EU PSD3 and PSR · deal 27 Nov 2025","Art. 59","Impersonation refunds and payee checks for all","The EU deal makes providers refund customers tricked by someone posing as their provider, if they report it to the police and the provider, and extends payee name checks to all credit transfers. Final texts were published in April 2026; publication in the Official Journal was expected at the end of 2026, with about 21 months to apply.<sup>7,8</sup>","Each obligation goes into the rule calendar as a known drift event. Classes that touch payee checks or refunds hold their level through the change, and the board reviews them before the new rules apply."],
+ ["Card disputes · from 1 Apr 2026","1.5%","Disputes, deadlines and the VAMP ratio","Visa's monitoring program lowered its excessive-merchant threshold to 1.5% in Asia-Pacific, Canada, the EU and the US on 1 April 2026.<sup>10</sup> Datos Insights, working with Mastercard, forecast 324 million chargebacks a year by 2028, worth $41.69 billion.<sup>9</sup>","Representments climb per scheme region, on outcomes the scheme decides. A case lost for missing evidence counts as bad at once, and a rule change in one region steps only that region down."],
+ ["EU AML · from 10 Jul 2027","10 Jul 2027","One AML rulebook, a new supervisor","The EU's AML Regulation applies from 10 July 2027, and from 2028 the new authority, AMLA, will directly supervise 40 of the most complex high-risk financial groups.<sup>11,12</sup> In the US, a money services business must file a suspicious activity report within 30 calendar days of initial detection.<sup>13</sup>","Enriching alerts runs at L4. Closing a clear false positive is capped at L3, with quality assurance at every level. Drafting a report is capped at L1: a person decides and files every one."],
+ ["Money mules · UK, 2025","106,000+","Mules inside the merchant base","Cifas members recorded more than 106,000 misuse-of-facility cases in 2025, up 43%, and more than 22,000 money mule cases in a new filing category.<sup>14</sup> In a payments group the mule can be a wallet, a seller's payout account or a brand-new merchant.","Merchant approvals stay at L2 in the UK on a 120-day window that waits for chargebacks and closures. A protective hold is reversible, so it runs at L4. Releasing a large hold stays with an analyst."],
+ ["EU AI Act · Annex III","2 Dec 2027","Credit decisions are high-risk AI","AI that evaluates the creditworthiness of people or sets their credit score is high-risk under the EU AI Act, with an exception for detecting financial fraud.<sup>15</sup> After the Digital Omnibus, those duties apply from 2 December 2027.<sup>16</sup> Buy now, pay later decisions sit inside that scope.","No Orsalis agent holds a credit-decision class today. When one comes, it starts capped at L1, where a person decides, and the ledger's edit rates and review times show human oversight working in practice."],
+ ["DORA · since 17 Jan 2025","4 hours","Resilience when an agent touches production","DORA has applied to EU financial entities since 17 January 2025. A major ICT-related incident needs an initial notification within 4 hours of being classified as major and no later than 24 hours after discovery.<sup>18</sup>","Restarting a stuck settlement job runs at L3, outside scheme cut-off windows. Rolling back switch configuration is capped at L2 behind the change board, and drafting the incident notification is capped at L1."],
+ ["Scheme fees · UK PSR, 6 Mar 2025","25%+","Fees nobody has time to check","The UK regulator found core card scheme and processing fees rose by more than 25% in real terms between 2017 and 2023, costing UK businesses at least £170 million a year.<sup>19</sup> Scheme invoices run to thousands of lines a month.","Matching invoice lines to expected fees is read-only and can reach L4. Raising a billing query sits at L2 with a 10% sample. Negotiating with a scheme is never an agent class."]
+];
+document.getElementById("pains").innerHTML=PAINS.map(function(p){return '<article class="pain"><div class="fig"><span class="v">'+esc(p[1])+'</span><span class="c">'+esc(p[0])+'</span></div><div class="bd"><h3>'+esc(p[2])+'</h3><p>'+p[3]+'</p></div><div class="ans"><div class="ah"><i aria-hidden="true"></i>With Proven Autonomy</div><p>'+p[4]+'</p></div></article>';}).join("");
+
+/* ---------- map ---------- */
+var mh='<div class="mrow mh"><div>No.</div><div>Action class · context</div><div>Level now</div><div>Cap</div><div>Envelope today</div><div>Window</div></div>';
+AGO.forEach(function(k){var a=AG[k];
+ mh+='<div class="mgrp"><span><span class="sw" style="background:var(--cf-'+a.cf+')"></span>'+esc(a.n)+'</span><small>owner: '+esc(a.own)+'</small></div>';
+ GR.filter(function(g){return g.ag===k;}).forEach(function(g){
+  var pp='<div class="mp" aria-label="Level L'+g.lvl+', cap L'+g.cap+'">';for(var i=0;i<6;i++){var c=i>g.cap?"cap":(i<=g.lvl?"on"+i:"");if(i===g.lvl)c+=" cur";pp+='<i class="'+c+'">L'+i+'</i>';}pp+='</div>';
+  mh+='<div class="mrow"><div class="no">'+gno(g.no)+'</div><div class="ac">'+esc(g.cls)+(g.bd?'<span class="bdg '+g.bd[0]+'">'+esc(g.bd[1])+'</span>':'')+'<small>'+esc(CX[g.ctx].n)+'</small></div><div class="gr">'+pp+'</div><div class="cp">L'+g.cap+'</div><div class="en">'+esc(g.env)+'</div><div class="wn">'+esc(g.win)+'</div></div>';
+ });});
+document.getElementById("map").innerHTML=mh;
+
+/* ---------- theme ---------- */
+document.getElementById("themeBtn").addEventListener("click",function(){
+ var r=document.documentElement,cur=r.getAttribute("data-theme");
+ var dark=cur?cur==="dark":(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+ r.setAttribute("data-theme",dark?"light":"dark");
+});
+})();
+</script>
+
+</body>
+</html>

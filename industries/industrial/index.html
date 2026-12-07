@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy Industrial</title>
+<meta name="description" content="An industrial group&#x27;s AI agents on Proven Autonomy: maintenance planning, spare parts, supplier quality, service quotes, scheduling, safety reporting, engineering changes and IT/OT, each earning its level per task and per plant, drawn as the ILUO skills matrix on a factory whiteboard. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/industries/industrial/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy Industrial">
+<meta property="og:description" content="An industrial group&#x27;s AI agents on Proven Autonomy: maintenance planning, spare parts, supplier quality, service quotes, scheduling, safety reporting, engineering changes and IT/OT, each earning its level per task and per plant, drawn as the ILUO skills matrix on a factory whiteboard. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/industries/industrial/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/industries/industrial/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Anonymous+Pro:wght@400;700&display=swap">
+<style>
+/* Industrial edition of Proven Autonomy. Visual world: the ILUO skills matrix on a factory whiteboard.
+   Each row is an action class, each column a site; each circle is one grant, filled a quarter at a time (L1 to L4),
+   with a dot for shadow (L0) and an outer ring for L5. Red hatching marks quarters above the cap.
+   A quality escape empties a quarter at once (automatic demotion); a yellow sticky note marks requalification after a model change;
+   the acquired Tolvara Services gets its own, empty board. Whiteboard white, safety green, marker colors. */
+:root{
+  --bg:#E9ECEA; --wall:#E1E5E3; --surface:#FFFFFF; --surface-2:#F2F4F3; --line:#CFD6D4; --line-2:#A8B2B1;
+  --ink:#14191C; --muted:#465056; --faint:#636D73;
+  --board:#FCFDFC; --board-2:#F1F4F3; --frame:#A9B2B5; --frame-2:#8C969A; --grid:#C8D3D4; --head:#EDF1F0;
+  --green:#0D7A43; --green-ink:#0A6537; --green-soft:rgba(13,122,67,.11); --on-green:#FFFFFF; --fill:#13894B;
+  --mk:#1B2024; --mk-blue:#1C58B5; --mk-red:#C8291F; --red-soft:rgba(200,41,31,.10); --hatch:#D8473D;
+  --amber:#C98500; --amber-ink:#7E5300; --amber-soft:rgba(201,133,0,.14);
+  --sticky:#FFE27A; --sticky-ink:#3A2F00; --sticky-edge:#E7C44A;
+  --blue-soft:rgba(28,88,181,.10);
+  --magnet:#252B30; --magnet-ink:#F3F5F4; --magnet-hi:#FFD54A;
+  --hl:rgba(19,137,75,.20);
+  --shadow:0 10px 26px rgba(18,28,26,.10);
+  --f-sans:"Rubik","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Anonymous Pro",ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1011; --wall:#121617; --surface:#181D1F; --surface-2:#1F2528; --line:#2A3235; --line-2:#3F494D;
+    --ink:#ECEFEE; --muted:#AEB7BA; --faint:#88939A;
+    --board:#161B1D; --board-2:#1C2225; --frame:#3C464B; --frame-2:#525D63; --grid:#2D383B; --head:#1D2427;
+    --green:#38C47E; --green-ink:#62D89C; --green-soft:rgba(56,196,126,.14); --on-green:#05140C; --fill:#33B573;
+    --mk:#E6EBE9; --mk-blue:#6EA8FF; --mk-red:#FF5D50; --red-soft:rgba(255,93,80,.13); --hatch:#FF6A5E;
+    --amber:#F2B23A; --amber-ink:#F2B23A; --amber-soft:rgba(242,178,58,.16);
+    --sticky:#E3C750; --sticky-ink:#241D00; --sticky-edge:#BFA232;
+    --blue-soft:rgba(110,168,255,.14);
+    --magnet:#E6EBE9; --magnet-ink:#111517; --magnet-hi:#9A6A00;
+    --hl:rgba(56,196,126,.22);
+    --shadow:0 14px 34px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1011; --wall:#121617; --surface:#181D1F; --surface-2:#1F2528; --line:#2A3235; --line-2:#3F494D;
+  --ink:#ECEFEE; --muted:#AEB7BA; --faint:#88939A;
+  --board:#161B1D; --board-2:#1C2225; --frame:#3C464B; --frame-2:#525D63; --grid:#2D383B; --head:#1D2427;
+  --green:#38C47E; --green-ink:#62D89C; --green-soft:rgba(56,196,126,.14); --on-green:#05140C; --fill:#33B573;
+  --mk:#E6EBE9; --mk-blue:#6EA8FF; --mk-red:#FF5D50; --red-soft:rgba(255,93,80,.13); --hatch:#FF6A5E;
+  --amber:#F2B23A; --amber-ink:#F2B23A; --amber-soft:rgba(242,178,58,.16);
+  --sticky:#E3C750; --sticky-ink:#241D00; --sticky-edge:#BFA232;
+  --blue-soft:rgba(110,168,255,.14);
+  --magnet:#E6EBE9; --magnet-ink:#111517; --magnet-hi:#9A6A00;
+  --hl:rgba(56,196,126,.22);
+  --shadow:0 14px 34px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-weight:400;font-size:18px;line-height:1.58;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1400px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px));padding-block:0 36px}
+a{color:var(--green-ink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--mk-blue);outline-offset:3px;border-radius:4px}
+b,strong{font-weight:600}
+p{margin:0 0 .9em}
+sup{font-family:var(--f-mono);font-weight:700;font-size:.66em;color:var(--green-ink);margin-left:1px}
+.mono{font-family:var(--f-mono)}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0 14px;border-bottom:3px solid var(--ink)}
+.brand{font-weight:600;font-size:17px;display:flex;align-items:center;gap:10px;min-width:0}
+.brand .dot{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);background:conic-gradient(var(--fill) 0 75%, transparent 75% 100%);flex:0 0 auto}
+.brand span{font-weight:400;color:var(--muted)}
+.top .right{display:flex;align-items:center;gap:14px;min-width:0}
+.fict{font-family:var(--f-mono);font-size:14px;color:var(--muted);text-align:right}
+.tbtn{font-family:var(--f-mono);font-size:14px;font-weight:700;background:var(--surface);color:var(--ink);border:2px solid var(--line-2);border-radius:6px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+
+/* hook */
+.hook{padding:46px 0 20px}
+.eyebrow{font-family:var(--f-mono);font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-ink);margin-bottom:18px}
+.hook h1{font-size:clamp(34px,4.6vw,62px);line-height:1.06;font-weight:700;max-width:1180px;letter-spacing:-.022em}
+.hook h1 .mark{background:linear-gradient(transparent 58%, var(--hl) 58% 92%, transparent 92%);padding:0 .06em}
+.hook h1 .q{display:block;font-weight:400;color:var(--muted);margin-top:.18em;font-size:.8em}
+.hook-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;margin-top:30px;align-items:start}
+.lead{font-size:19.5px;color:var(--ink)}
+.lead p{margin-bottom:.8em}
+.answer{border-left:6px solid var(--green);background:var(--surface);padding:22px 24px 18px;box-shadow:var(--shadow);border-radius:0 8px 8px 0}
+.answer p{font-size:18.5px;margin-bottom:.7em}
+.answer .tag{font-size:24px;font-weight:700;color:var(--green-ink);margin:.2em 0 .45em}
+.credit{font-family:var(--f-mono);font-size:15px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:34px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--surface)}
+.stat{padding:16px 18px 16px;border-right:2px solid var(--line);min-width:0}
+.stat:last-child{border-right:0}
+.stat .k{font-family:var(--f-mono);font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-size:38px;font-weight:700;line-height:1.1;margin:.12em 0 .12em;letter-spacing:-.02em}
+.stat .d{font-size:16px;color:var(--muted);line-height:1.42}
+.stat.red .v{color:var(--mk-red)}
+.stat.grn .v{color:var(--green-ink)}
+.stat.blu .v{color:var(--mk-blue)}
+.fnote{font-family:var(--f-mono);font-size:14px;color:var(--faint);margin-top:12px}
+
+/* borrowed section */
+.borrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin:40px 0 10px;padding:28px 30px;background:var(--surface);border:2px solid var(--line);border-radius:10px;align-items:center}
+.borrow h2{font-size:26px;margin-bottom:10px}
+.borrow p{font-size:17.5px;color:var(--ink)}
+.iluo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.iluo > div{display:flex;gap:14px;align-items:center;min-width:0}
+.iluo > div > div{min-width:0}
+.iluo svg{flex:0 0 auto}
+.iluo b{display:block;font-size:17px}
+.iluo span{display:block;font-size:14.5px;color:var(--muted);line-height:1.3}
+
+/* sections */
+.sec{padding:62px 0 8px}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:24px}
+.kick{font-family:var(--f-mono);font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-ink);display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.kick i{font-style:normal;display:inline-grid;place-items:center;min-width:34px;height:28px;border:2px solid var(--green);border-radius:5px;color:var(--green-ink);padding:0 4px}
+.sec h2{font-size:clamp(28px,3.1vw,42px);line-height:1.12}
+.sec-h p{font-size:17.5px;color:var(--muted);margin:0}
+
+/* crew board */
+.crew{border:2px solid var(--frame);border-radius:12px;background:var(--board);box-shadow:var(--shadow);overflow:hidden}
+.crow{display:grid;grid-template-columns:minmax(0,330px) repeat(8,minmax(0,1fr));border-bottom:1.5px solid var(--grid);min-width:0}
+.crow:last-child{border-bottom:0}
+.crow.hd{background:var(--head);font-family:var(--f-mono);font-weight:700}
+.crow.hd > div{padding:12px 6px;text-align:center;font-size:15px}
+.crow.hd > div small{display:block;font-weight:400;font-size:13px;color:var(--muted);line-height:1.2}
+.crow.hd > div:first-child{text-align:left;padding-left:18px;font-size:14px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.crow.ag{cursor:pointer}
+.crow.ag:hover{background:var(--board-2)}
+.crow.ag.sel{background:var(--green-soft)}
+.cmeta{padding:12px 16px 12px 18px;min-width:0;border-right:1.5px solid var(--grid)}
+.cmeta b{display:block;font-size:17px;line-height:1.25}
+.cmeta span{display:block;font-size:14.5px;color:var(--muted);line-height:1.35}
+.ccell{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:center;padding:8px 4px;border-right:1px dashed var(--grid);min-width:0}
+.ccell:last-child{border-right:0}
+.ccell.tol{background:var(--blue-soft)}
+.ccell .nil{width:14px;height:2px;background:var(--grid);border-radius:2px}
+.crew-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px;color:var(--muted);align-items:center}
+.crew-legend span{display:inline-flex;align-items:center;gap:7px}
+.crew-note{margin-top:14px;padding:14px 18px;border-left:5px solid var(--green);background:var(--surface);font-size:16.5px;border-radius:0 6px 6px 0}
+
+/* stage */
+.stagebox{border:2px solid var(--ink);border-radius:12px;background:var(--wall);overflow:hidden}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-bottom:2px solid var(--line);background:var(--surface)}
+.ctrls button{font-family:var(--f-sans);font-size:15px;font-weight:500;background:var(--surface);color:var(--ink);border:2px solid var(--line-2);border-radius:6px;padding:6px 11px;cursor:pointer;line-height:1.2}
+.ctrls button:hover{border-color:var(--ink)}
+.ctrls .play{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:700;min-width:84px}
+.beats{display:flex;flex-wrap:wrap;gap:6px}
+.beats button i{font-style:normal;font-family:var(--f-mono);font-weight:700;margin-right:5px;color:var(--muted)}
+.beats button.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.beats button.on i{color:var(--on-green)}
+#stage{padding:14px;min-width:0}
+#svg{display:block;width:100%;height:auto;font-family:var(--f-sans)}
+.cap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);border-top:2px solid var(--line);background:var(--surface)}
+.cap > div{padding:18px 22px;min-width:0}
+.cap > div + div{border-left:2px solid var(--line)}
+.cap .k{font-family:var(--f-mono);font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green-ink)}
+.cap h3{font-size:23px;margin:.2em 0 .35em}
+.cap p{font-size:17px;margin-bottom:.6em}
+.cap .ill{font-family:var(--f-mono);font-size:14px;color:var(--faint)}
+#insp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:8px 0 0;font-size:16px}
+#insp dt{font-family:var(--f-mono);font-weight:700;color:var(--muted);font-size:14.5px;padding-top:2px}
+#insp dd{margin:0;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 16px;font-size:15px;color:var(--muted);border-top:2px solid var(--line);background:var(--surface)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+
+/* svg classes */
+.bd-frame{fill:var(--frame)}
+.bd-surf{fill:var(--board)}
+.bd-head{fill:var(--head)}
+.bd-zebra{fill:var(--board-2)}
+.bd-grid{stroke:var(--grid);stroke-width:1.2;fill:none}
+.bd-gridd{stroke:var(--grid);stroke-width:1;stroke-dasharray:3 4;fill:none}
+.bd-sep{stroke:var(--line-2);stroke-width:1.6}
+.sv-title{font-size:20px;font-weight:700;fill:var(--ink);letter-spacing:.02em}
+.sv-meta{font-family:var(--f-mono);font-size:14px;fill:var(--muted)}
+.sv-sub{font-size:15px;fill:var(--muted)}
+.sv-col{font-family:var(--f-mono);font-size:16px;font-weight:700;fill:var(--ink)}
+.sv-colsub{font-size:13px;fill:var(--muted)}
+.sv-lbl{font-size:15.5px;font-weight:500;fill:var(--ink)}
+.sv-tag{font-family:var(--f-mono);font-size:13.5px;fill:var(--muted)}
+.sv-tagb{font-family:var(--f-mono);font-size:13.5px;font-weight:700;fill:var(--green-ink)}
+.sv-lv{font-family:var(--f-mono);font-size:14px;font-weight:700;fill:var(--ink)}
+.sv-lv.red{fill:var(--mk-red)} .sv-lv.amb{fill:var(--amber-ink)} .sv-lv.blu{fill:var(--mk-blue)} .sv-lv.grn{fill:var(--green-ink)}
+.sv-cap{font-family:var(--f-mono);font-size:14px;font-weight:700;fill:var(--mk-red)}
+.sv-date{font-family:var(--f-mono);font-size:14px;fill:var(--muted)}
+.sv-date.grn{fill:var(--green-ink);font-weight:700} .sv-date.red{fill:var(--mk-red);font-weight:700} .sv-date.amb{fill:var(--amber-ink);font-weight:700}
+.sv-leg{font-size:14px;fill:var(--muted)}
+.sv-legb{font-family:var(--f-mono);font-size:14px;font-weight:700;fill:var(--ink)}
+.q-bg{fill:var(--board)}
+.q-fill{fill:var(--fill)}
+.q-can{fill:var(--amber)}
+.q-new{fill:var(--mk-blue)}
+.q-cap{fill:url(#hatch)}
+.q-x{stroke:var(--grid);stroke-width:1.2}
+.q-ring{fill:none;stroke:var(--mk);stroke-width:2.2}
+.q-ring5{fill:none;stroke:var(--fill);stroke-width:3}
+.q-dot{fill:var(--mk)}
+.q-ghost{fill:none;stroke:var(--mk-red);stroke-width:1.6;stroke-dasharray:3 3}
+.q-ghosta{fill:none;stroke:var(--amber);stroke-width:1.6;stroke-dasharray:3 3}
+.q-canring{fill:none;stroke:var(--amber);stroke-width:2.4;stroke-dasharray:5 4}
+.q-newring{fill:none;stroke:var(--mk-blue);stroke-width:2.4;stroke-dasharray:5 4}
+.q-esc{fill:var(--mk-red)}
+.hatch-l{stroke:var(--hatch);stroke-width:1.6;opacity:.75}
+.cellhit{fill:transparent;cursor:pointer}
+.cellhit:hover,.cellsel{fill:var(--hl)}
+.nil{stroke:var(--grid);stroke-width:2;stroke-linecap:round}
+.mag{fill:var(--magnet)}
+.mag-t{font-family:var(--f-mono);font-size:15px;font-weight:700;fill:var(--magnet-ink);letter-spacing:.04em}
+.mag-s{font-size:13.5px;fill:var(--magnet-ink);opacity:.82}
+.mag-red{fill:var(--mk-red)}
+.mag-tw{fill:#FFFFFF}
+.card{fill:var(--surface);stroke:var(--line-2);stroke-width:1.5}
+.card-h{fill:var(--ink)}
+.card-ht{font-family:var(--f-mono);font-size:14.5px;font-weight:700;fill:var(--surface);letter-spacing:.05em}
+.card-hs{font-family:var(--f-mono);font-size:13.5px;fill:var(--surface);opacity:.8}
+.c-t{font-size:16px;font-weight:600;fill:var(--ink)}
+.c-tb{font-size:19px;font-weight:700;fill:var(--ink)}
+.c-p{font-size:14.5px;fill:var(--ink)}
+.c-m{font-size:14px;fill:var(--muted)}
+.c-mono{font-family:var(--f-mono);font-size:14px;fill:var(--muted)}
+.c-monob{font-family:var(--f-mono);font-size:14px;font-weight:700;fill:var(--ink)}
+.c-big{font-size:30px;font-weight:700;fill:var(--ink);letter-spacing:-.01em}
+.c-big.grn{fill:var(--green-ink)} .c-big.red{fill:var(--mk-red)} .c-big.amb{fill:var(--amber-ink)} .c-big.blu{fill:var(--mk-blue)}
+.c-ok{fill:var(--green-ink);font-family:var(--f-mono);font-size:14px;font-weight:700}
+.c-bad{fill:var(--mk-red);font-family:var(--f-mono);font-size:14px;font-weight:700}
+.c-row{fill:var(--surface-2)}
+.c-line{stroke:var(--line);stroke-width:1.2}
+.c-chip{fill:var(--green-soft);stroke:var(--green);stroke-width:1.2}
+.c-chipt{font-family:var(--f-mono);font-size:13.5px;font-weight:700;fill:var(--green-ink)}
+.lg-hit{fill:transparent;cursor:pointer}
+.lg-hit:hover{fill:var(--hl)}
+.lg-seq{font-family:var(--f-mono);font-size:13.5px;fill:var(--faint)}
+.lg-ev{font-family:var(--f-mono);font-size:13.5px;font-weight:700;fill:var(--muted)}
+.lg-d{font-size:14.5px;fill:var(--ink)}
+.lg-st{font-family:var(--f-mono);font-size:13.5px;font-weight:700;text-anchor:end}
+.st-g{fill:var(--green-ink)} .st-r{fill:var(--mk-red)} .st-a{fill:var(--amber-ink)} .st-b{fill:var(--mk-blue)} .st-m{fill:var(--muted)}
+.tal-g{stroke:var(--fill);stroke-width:2.6;stroke-linecap:round}
+.tal-p{stroke:var(--line-2);stroke-width:2.6;stroke-linecap:round}
+.tal-r{stroke:var(--mk-red);stroke-width:3;stroke-linecap:round}
+.bar-bg{fill:var(--surface-2);stroke:var(--line);stroke-width:1}
+.bar-g{fill:var(--fill)} .bar-a{fill:var(--amber)}
+.sig{fill:none;stroke:var(--mk-blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sig-line{stroke:var(--line-2);stroke-width:1.2}
+.redtag{fill:var(--mk-red)}
+.redtag-t{font-family:var(--f-mono);font-size:15px;font-weight:700;fill:#FFFFFF;letter-spacing:.05em}
+.sticky{fill:var(--sticky);stroke:var(--sticky-edge);stroke-width:1}
+.sticky-t{font-size:14.5px;fill:var(--sticky-ink)}
+.sticky-tb{font-family:var(--f-mono);font-size:14.5px;font-weight:700;fill:var(--sticky-ink)}
+.paper{fill:var(--surface);stroke:var(--line-2);stroke-width:1.2}
+.tape{fill:var(--amber-soft);stroke:var(--amber);stroke-width:1}
+.audit{fill:var(--mk-blue)}
+.selrow{fill:var(--hl)}
+.focus{fill:none;stroke:var(--mk-blue);stroke-width:2.6;stroke-dasharray:7 5}
+.clk{cursor:pointer}
+
+/* animation */
+@keyframes qIn{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes erase{0%{opacity:1}35%{opacity:1}100%{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes slap{0%{opacity:0;transform:translateY(-14px) rotate(-3deg)}70%{opacity:1;transform:translateY(2px) rotate(1deg)}100%{opacity:1;transform:none}}
+.qi{animation:qIn .8s cubic-bezier(.2,.8,.2,1) both}
+.qe{animation:erase 1.4s ease both}
+.an{animation:fadeUp .6s ease both}
+.af{animation:fadeIn .6s ease both}
+.ad{stroke-dasharray:var(--len);animation:draw 1.1s ease both}
+.ag{transform-box:fill-box;transform-origin:left center;animation:grow 1.2s ease both}
+.as{transform-box:fill-box;transform-origin:center;animation:slap .7s ease both}
+
+/* pains: A3 problem / countermeasure */
+.a3{border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--surface)}
+.a3-h,.a3-r{display:grid;grid-template-columns:minmax(0,.3fr) minmax(0,.4fr) minmax(0,.4fr)}
+.a3-h{background:var(--ink);color:var(--surface);font-family:var(--f-mono);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.a3-h > div{padding:10px 18px}
+.a3-r{border-top:1.5px solid var(--line)}
+.a3-r > div{padding:18px 18px;min-width:0}
+.a3-r > div + div{border-left:1.5px dashed var(--line)}
+.a3-n{display:flex;gap:12px;align-items:baseline}
+.a3-n i{font-style:normal;font-family:var(--f-mono);font-weight:700;color:var(--faint);font-size:15px}
+.a3-term{font-size:19px;font-weight:600;line-height:1.25}
+.a3-fig{font-size:32px;font-weight:700;letter-spacing:-.02em;color:var(--mk-red);line-height:1.1;margin-top:6px}
+.a3-r p{font-size:16.5px;margin:0}
+.a3-cm{background:var(--green-soft)}
+.a3-cm b{display:block;font-family:var(--f-mono);font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--green-ink);margin-bottom:4px}
+.a3-foot{font-family:var(--f-mono);font-size:14px;color:var(--faint);margin-top:12px}
+
+/* autonomy map */
+.map{border:2px solid var(--frame);border-radius:10px;overflow:hidden;background:var(--board)}
+.mrow{display:grid;grid-template-columns:64px minmax(0,1.45fr) minmax(0,.8fr) 150px 64px minmax(0,1.9fr);align-items:center;border-top:1px solid var(--grid)}
+.mrow > div{padding:9px 10px;min-width:0;font-size:16px}
+.mrow.hd{background:var(--head);border-top:0;font-family:var(--f-mono);font-weight:700;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.mrow.hd > div{font-size:13.5px}
+.mgrp{padding:11px 14px;background:var(--board-2);border-top:2px solid var(--line-2);font-weight:600;font-size:16.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mgrp span{font-weight:400;color:var(--muted);font-size:15px}
+.mno{font-family:var(--f-mono);font-size:14px;color:var(--faint);white-space:nowrap}
+.mctx{font-family:var(--f-mono);font-weight:700;font-size:15px}
+.mctx small{display:block;font-family:var(--f-sans);font-weight:400;font-size:13.5px;color:var(--muted)}
+.mlv{display:flex;align-items:center;gap:9px}
+.mlv b{font-family:var(--f-mono);font-size:15px}
+.mlv span{display:block;font-size:13.5px;color:var(--muted);line-height:1.2}
+.mcap{font-family:var(--f-mono);font-weight:700;color:var(--mk-red);font-size:15px}
+.menv{font-size:15px !important;color:var(--muted)}
+.mrow.tol{background:var(--blue-soft)}
+
+/* stories */
+.stories{display:grid;gap:22px}
+.story{display:grid;grid-template-columns:minmax(0,.36fr) minmax(0,.64fr);border:2px solid var(--line-2);border-radius:10px;background:var(--surface);overflow:hidden}
+.story-l{padding:22px 24px;border-right:2px solid var(--line);background:var(--board-2);min-width:0}
+.story-l .k{font-family:var(--f-mono);font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.story-l .k.g{color:var(--green-ink)} .story-l .k.r{color:var(--mk-red)} .story-l .k.b{color:var(--mk-blue)}
+.story-l h3{font-size:25px;line-height:1.2;margin:.3em 0 .4em}
+.story-l .mv{font-family:var(--f-mono);font-size:16px;font-weight:700;margin-bottom:14px}
+.story-l .signed{font-size:15.5px;color:var(--muted);border-top:1.5px dashed var(--line-2);padding-top:12px;margin-top:14px}
+.story-l .signed b{color:var(--ink);display:block;font-family:var(--f-mono);font-size:13.5px;letter-spacing:.05em;text-transform:uppercase}
+.story ol{list-style:none;margin:0;padding:8px 24px 18px;counter-reset:st}
+.story li{position:relative;padding:14px 0 14px 54px;border-bottom:1.5px dashed var(--line);font-size:16.5px}
+.story li:last-child{border-bottom:0}
+.story li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:12px;width:36px;height:36px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font-family:var(--f-mono);font-weight:700;font-size:16px}
+.story li b.t{display:block;font-size:14px;font-family:var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.ev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.ev div{border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--board-2);min-width:0}
+.ev b{display:block;font-size:24px;font-weight:700;line-height:1.1}
+.ev span{font-size:14px;color:var(--muted);line-height:1.3;display:block}
+
+/* people */
+.ppl{border-top:3px solid var(--ink)}
+.prow{display:grid;grid-template-columns:minmax(0,.3fr) minmax(0,.7fr);gap:24px;padding:18px 0;border-bottom:1.5px solid var(--line)}
+.prow h3{font-size:20px}
+.prow .w{font-family:var(--f-mono);font-size:14px;color:var(--green-ink);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.prow p{font-size:17px;margin:0}
+.ppl-note{font-size:16px;color:var(--muted);margin-top:14px}
+
+/* edges */
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:2px solid var(--line-2);border-radius:10px;overflow:hidden;background:var(--surface)}
+.edge{padding:20px 18px;border-right:1.5px solid var(--line);min-width:0}
+.edge:last-child{border-right:0}
+.edge .n{font-family:var(--f-mono);font-weight:700;font-size:15px;color:var(--mk-red)}
+.edge h3{font-size:19px;line-height:1.25;margin:.3em 0 .45em}
+.edge p{font-size:16px;margin:0;color:var(--ink)}
+
+.related{margin:46px 0 0;padding:16px 20px;border:2px dashed var(--line-2);border-radius:8px;font-size:17px}
+
+/* CTA */
+.cta{margin-top:46px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--surface)}
+.cta-l{padding:34px 34px 30px;min-width:0}
+.cta-l .k{font-family:var(--f-mono);font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green-ink)}
+.cta-l h2{font-size:clamp(30px,3.2vw,44px);line-height:1.1;margin:.3em 0 .45em}
+.cta-l p{font-size:18px}
+.btn{display:inline-block;background:var(--green);color:var(--on-green);font-weight:700;font-size:18px;text-decoration:none;padding:14px 22px;border-radius:8px;margin:6px 0 12px}
+.btn:hover{filter:brightness(1.08)}
+.cta-l .small{font-size:15px;color:var(--muted)}
+.cta-r{padding:30px 32px;background:var(--board-2);border-left:2px solid var(--line);min-width:0}
+.cta-r .k{font-family:var(--f-mono);font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.wk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1.5px dashed var(--line-2)}
+.wk b.w{font-family:var(--f-mono);font-size:16px}
+.wk h3{font-size:18px;margin-bottom:4px}
+.wk p{font-size:16px;margin:0;color:var(--ink)}
+
+/* sources + footer */
+.src ol{margin:0;padding-left:28px;font-size:15.5px;columns:2;column-gap:44px}
+.src li{margin-bottom:9px;break-inside:avoid}
+.src li::marker{font-family:var(--f-mono);font-weight:700;color:var(--green-ink)}
+.foot{margin-top:46px;padding-top:18px;border-top:3px solid var(--ink);font-size:15.5px;color:var(--muted)}
+.foot p{margin:0 0 6px}
+.foot b{color:var(--ink)}
+
+@media (max-width:1100px){
+  .hook-grid,.borrow,.sec-h,.cta{grid-template-columns:minmax(0,1fr)}
+  .borrow{gap:22px}
+  .sec-h{gap:10px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:2px solid var(--line)}
+  .edges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .edge{border-bottom:1.5px solid var(--line)}
+  .cta-r{border-left:0;border-top:2px solid var(--line)}
+  .src ol{columns:1}
+}
+@media (max-width:860px){
+  .crow{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .cmeta{grid-column:1 / -1;border-right:0;border-bottom:1px dashed var(--grid)}
+  .crow.hd > div:first-child{display:none}
+  .ccell{padding:8px 1px;gap:2px}
+  .ccell svg{width:24px;height:24px}
+  .crow.hd > div{padding:10px 1px;font-size:13.5px}
+  .crow.hd > div small{display:none}
+  .cap{grid-template-columns:minmax(0,1fr)}
+  .cap > div + div{border-left:0;border-top:2px solid var(--line)}
+  .a3-h{display:none}
+  .a3-r{grid-template-columns:minmax(0,1fr)}
+  .a3-r > div + div{border-left:0;border-top:1.5px dashed var(--line)}
+  .mrow.hd{display:none}
+  .mrow{grid-template-columns:52px minmax(0,1fr) auto;grid-template-areas:"no cls lv" "no ctx cap" "no env env";padding:6px 0}
+  .mrow > div{padding:3px 8px}
+  .mrow .c1{grid-area:no;align-self:start;padding-top:6px}
+  .mrow .c2{grid-area:cls;font-weight:500}
+  .mrow .c3{grid-area:ctx}
+  .mrow .c4{grid-area:lv}
+  .mrow .c5{grid-area:cap;text-align:right}
+  .mrow .c6{grid-area:env}
+  .story{grid-template-columns:minmax(0,1fr)}
+  .story-l{border-right:0;border-bottom:2px solid var(--line)}
+  .ev{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prow{grid-template-columns:minmax(0,1fr);gap:6px}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .edge{border-right:0}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .top{flex-wrap:wrap}
+  .top .fict{display:none}
+  .hook{padding-top:30px}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .stat{border-right:0 !important;border-bottom:2px solid var(--line)}
+  .stat:last-child{border-bottom:0}
+  .borrow{padding:20px 16px}
+  .answer{padding:18px 16px 14px}
+  #stage{padding:8px}
+  .ctrls{padding:10px}
+  .cap > div{padding:16px}
+  .story ol{padding:4px 14px 12px}
+  .story-l{padding:18px 16px}
+  .cta-l,.cta-r{padding:24px 18px}
+  .wk{grid-template-columns:minmax(0,1fr);gap:2px}
+  .iluo{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Proven Autonomy</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../../explore/">Explore</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<header class="top">
+  <div class="brand"><i class="dot" aria-hidden="true"></i>Proven Autonomy <span>· Industrial manufacturing</span></div>
+  <div class="right">
+    <div class="fict">Strathlund Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</div>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="Switch between light and dark">Light / dark</button>
+  </div>
+</header>
+
+<section class="hook" aria-labelledby="h1">
+  <div class="eyebrow">Industrial manufacturing · AI agents on the plant floor and around it</div>
+  <h1 id="h1">A stopped line at a large car plant costs <span class="mark">$2.3 million an hour</span>.<span class="q">So who decided how far your AI agent may move the schedule?</span></h1>
+  <div class="hook-grid">
+    <div class="lead">
+      <p>Siemens puts an idle hour at a large automotive plant at $2.3 million, and reckons the world's 500 biggest companies lose 11% of revenue to unplanned downtime.<sup>1</sup> Industrial groups already run AI agents that plan maintenance, reorder spare parts, chase suppliers and resequence lines. Most were approved once, at launch, as a whole.</p>
+      <p>Gartner expects more than 40% of agentic AI projects to be canceled by the end of 2027, with inadequate risk controls among the reasons.<sup>2</sup> A launch-day approval can't say how far each agent may act alone, at which plant, on what evidence.</p>
+    </div>
+    <div class="answer">
+      <p><b>Proven Autonomy answers that per task.</b> An agent's freedom is earned per action class and per context (a plant, a service region, the acquired business), from outcomes that have settled, inside an envelope enforced outside the agent, and taken back automatically when the evidence turns.</p>
+      <div class="tag">Proven per task. Scoped. Revocable.</div>
+      <div class="credit">An architecture concept by Muthukumar Subramanian · Agentic AI Architect</div>
+    </div>
+  </div>
+  <div class="stats" role="list">
+    <div class="stat blu" role="listitem"><div class="k">EU machinery rules</div><div class="v">20 Jan 2027</div><div class="d">Regulation (EU) 2023/1230 applies. Machine-learning safety components need a notified body.<sup>3</sup></div></div>
+    <div class="stat red" role="listitem"><div class="k">OT ransomware, 2025</div><div class="v">3,300</div><div class="d">industrial organizations hit, more than two-thirds of them manufacturers.<sup>6</sup></div></div>
+    <div class="stat" role="listitem"><div class="k">EU product liability</div><div class="v">9 Dec 2026</div><div class="d">Software, AI systems included, counts as a product for anything placed on the market from this date.<sup>5</sup></div></div>
+    <div class="stat grn" role="listitem"><div class="k">US manufacturing jobs</div><div class="v">1.9M</div><div class="d">roles that may go unfilled between 2024 and 2033.<sup>12</sup></div></div>
+  </div>
+  <div class="fnote">Strathlund Group and Tolvara Services are fictional composites. Industry facts are sourced; company figures are illustrative.</div>
+
+  <div class="borrow">
+    <div>
+      <h2>Borrowed from the shop floor</h2>
+      <p>Factories already extend trust to people this way. A skills matrix hangs beside the line: one row per person, one column per operation, and a circle that fills a quarter at a time. I, in training. L, works under supervision. U, works alone. O, can train others.<sup>13</sup> A supervisor signs each step, and a quality escape can empty a circle the same day.</p>
+      <p>Proven Autonomy borrows the circle for software agents, with two changes: a quarter fills only on outcomes that have settled, and some quarters are hatched off for good. The ladder has six levels, so a dot means shadow and an outer ring would mean L5; the fourth quarter here means exception-only. Driving-automation levels such as SAE J3016 grade a vehicle feature;<sup>14</sup> these grade one task at one site.</p>
+    </div>
+    <div class="iluo" id="iluoLegend" aria-label="How the circles map to the Autonomy Ladder"></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-h">
+    <div><div class="kick"><i>01</i>The agent workforce</div><h2 id="s1">Eight agents, thirty grants, eight contexts</h2></div>
+    <p>Strathlund Group is the group drawn on its Compile-Once page: engineered packages from Germany, standard pumps from plants in Czechia, the US and Mexico among twelve countries, automation and IoT, and an aftermarket with technicians in 60 countries. Tolvara Services, the service company it bought in 2026, still runs its own job system. Each row is one agent; each circle is one task it holds at that site. Click a row.</p>
+  </div>
+  <div class="crew" id="crew" role="table" aria-label="Where each agent works and how far it is trusted"></div>
+  <div class="crew-legend" id="crewLegend"></div>
+  <div class="crew-note" id="crewNote" aria-live="polite"><b>Spare-parts agent</b> works in more contexts than any other: plant stores, two aftermarket regions and Tolvara. Click any row for its tasks.</div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-h">
+    <div><div class="kick"><i>02</i>The skills matrix · nine beats</div><h2 id="s2">Every task at every site earns its circle, a quarter at a time</h2></div>
+    <p>The big board is the matrix: one row per action class, one column per site. The observation log is the Track Record Ledger. One card changes with each beat, and Tolvara's own board waits for its turn. Press play, step through the beats, or click a circle, a row, a site or a log line.</p>
+  </div>
+  <div class="stagebox">
+    <div class="ctrls">
+      <button type="button" class="play" id="playBtn" aria-label="Play the animation">Play</button>
+      <button type="button" id="prevBtn" aria-label="Previous beat">&#9664;</button>
+      <button type="button" id="nextBtn" aria-label="Next beat">&#9654;</button>
+      <div class="beats" id="beats" role="group" aria-label="Beats"></div>
+    </div>
+    <div id="stage"><svg id="svg" viewBox="0 0 1360 900" role="img" aria-label="Strathlund Group agent skills matrix"></svg></div>
+    <div class="cap">
+      <div aria-live="polite"><div class="k" id="capK">Beat 0 of 9 · Overview</div><h3 id="capT">The matrix at a glance</h3><p id="capP"></p><div class="ill">All Strathlund and Tolvara figures on the board are illustrative.</div></div>
+      <div id="insp" aria-live="polite"><div class="k">Inspector</div><h3>Pick anything</h3><p>Click a circle, a task name, a site code or a log line to see its level, cap, envelope, verification window, owner and evidence.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-h">
+    <div><div class="kick"><i>03</i>Industry context, 2025 to 2026</div><h2 id="s3">Where agents are being held back in industrial manufacturing right now</h2></div>
+    <p>Written the way a plant team writes an A3: the problem with its evidence, then the countermeasure. Ten pressures from the maintenance shop, the parts store, the line, the safety office, the plant network and the regulator. Each says which class, envelope, cap or rule answers it, or where a person must always decide.</p>
+  </div>
+  <div class="a3" id="a3"></div>
+  <div class="a3-foot">Figures are industry context from the cited sources. Nothing here describes a real company.</div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-h">
+    <div><div class="kick"><i>04</i>The autonomy map · 30 grants</div><h2 id="s4">Every agent, every task, every site, with its level and its cap</h2></div>
+    <p>Today's position for every grant at Strathlund. The circle is the level held now; red hatching marks the quarters policy or law will never allow. Grant numbers match the inspector above. All levels and limits are illustrative.</p>
+  </div>
+  <div class="map" id="map" role="table" aria-label="Autonomy map"></div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-h">
+    <div><div class="kick"><i>05</i>Three stories · illustrative evidence</div><h2 id="s5">A promotion, an escape and a new board</h2></div>
+    <p>Each one written like a page from the shift log: the task, the limits, the evidence, the effect and who signed. The numbers are illustrative; the thresholds are the architecture's defaults.</p>
+  </div>
+  <div class="stories">
+    <article class="story">
+      <div class="story-l">
+        <div class="k g">Promotion · signed · G-06</div>
+        <h3>Spare-parts reorders at the Czechia plant fill a third quarter</h3>
+        <div class="mv">L2 Supervised → L3 Monitored</div>
+        <p style="font-size:16px;margin:0">Mexico's plant stores stay at L2 on their own evidence. Aftermarket Europe already holds L4.</p>
+        <div class="signed"><b>Signed by</b>Head of Maintenance, Czechia plant (autonomy owner) and the Supply Chain Risk Lead (risk approver), effective 12 October 2026</div>
+      </div>
+      <ol>
+        <li><b class="t">The task</b>Reorder a stocked spare part when it falls below its minimum, at the contract price, from an approved supplier. Bad outcome inside the 30-day window: a stockout on that part, a duplicate of an open order, a price off contract, or more than 12 months of cover.</li>
+        <li><b class="t">Limits at L2</b>Up to $2,500 per order and 60 orders a day, contract prices only, approved suppliers only. Flagged orders and a 10% sample wait for a buyer before they go. A $5,200 order was blocked by the gateway and logged; the agent never saw a way around it.</li>
+        <li><b class="t">Evidence, 71 days at L2</b>Every reorder settles 30 days after it's placed.
+          <div class="ev"><div><b>2,310</b><span>settled orders (needs 2,000)</span></div><div><b>99.6%</b><span>held up (needs 99.5%)</span></div><div><b>97.8%</b><span>approved unedited (needs 97%)</span></div><div><b>36 s</b><span>median review, so buyers read them</span></div></div></li>
+        <li><b class="t">Effect</b>Weighted incidents 0.9 per 1,000, none high. The cap rises to $4,000 per order; review becomes a 5% sample after the order goes. Nine bad outcomes were counted the day they were found, including two duplicates; the duplicate check now runs in the gateway.</li>
+      </ol>
+    </article>
+    <article class="story">
+      <div class="story-l">
+        <div class="k r">Quality escape · automatic · G-18</div>
+        <h3>Resequencing at the Czechia plant loses a quarter</h3>
+        <div class="mv">L3 Monitored → L2 Supervised</div>
+        <p style="font-size:16px;margin:0">The US plant keeps L3 on its own evidence. Nobody had to sign the demotion; people had seven days to review it.</p>
+        <div class="signed"><b>Signed by</b>Nobody, by design. Reviewed by 10 November by the Plant Operations Director, Czechia, and the AI Agent Manager</div>
+      </div>
+      <ol>
+        <li><b class="t">The task</b>Resequence orders inside a shift on one assembly line, outside the frozen four-hour zone. Window: 7 days. Bad outcome: a changeover error, a missed ship date, or a quality escape traced to the sequence.</li>
+        <li><b class="t">Day 0</b>A late supplier delivery opened a gap. The agent pulled an order for seawater pumps forward, straight after a standard run. The routing called for a seal-kit change between them; the kitting cart at the line still held standard kits.</li>
+        <li><b class="t">Day 2</b>Six pumps left for a distributor with standard seals before the test-data review caught it. One high-severity incident fires the trigger: Czechia resequencing drops from L3 to L2 within seconds. Bad news counts at once.
+          <div class="ev"><div><b>6</b><span>pumps shipped, recalled from the distributor</span></div><div><b>1</b><span>high-severity incident</span></div><div><b>&lt;1 s</b><span>from trigger to new level</span></div><div><b>L3</b><span>kept at the US plant</span></div></div></li>
+        <li><b class="t">The fix</b>A new envelope rule: any resequence that crosses material families goes to a planner, at every level. Czechia earns L3 back on fresh evidence; the board can't restore it by hand.</li>
+      </ol>
+    </article>
+    <article class="story">
+      <div class="story-l">
+        <div class="k b">New context · G-08, G-15, G-16</div>
+        <h3>Tolvara gets its own board, and starts at L1</h3>
+        <div class="mv">L1 Draft, and L0 Shadow for other makers' pumps</div>
+        <p style="font-size:16px;margin:0">The same spare-parts agent holds L4 in Aftermarket Europe. None of that carries over.</p>
+        <div class="signed"><b>Signed by</b>Tolvara's Head of Service (autonomy owner for the new context), with the group's Head of Service Sales</div>
+      </div>
+      <ol>
+        <li><b class="t">Week 1</b>A forward deployed engineer (an engineer who works inside a business team instead of a central queue; the title is still settling) sits with Tolvara's service coordinators in Santiago and Lima. Together they write the classes from real jobs: reorder a stocked part, quote a standard repair, quote a repair on another maker's pump.</li>
+        <li><b class="t">Why L1</b>Tolvara's stock counts live in spreadsheets, half its work is on other makers' pumps, and its mine contracts carry their own price terms. The agent drafts and a coordinator approves every one. Quotes on other makers' pumps run in shadow at L0, compared against what coordinators send.</li>
+        <li><b class="t">Evidence at week 8</b>Quotes settle 45 days after they go out.
+          <div class="ev"><div><b>640</b><span>settled quotes (L2 needs 1,000)</span></div><div><b>93.1%</b><span>approved unedited (needs 95%)</span></div><div><b>52 s</b><span>median review</span></div><div><b>Hold</b><span>board decision: stay at L1</span></div></div></li>
+        <li><b class="t">The rule</b>The policy may shorten the minimum days for a context that closely resembles a proven one. It never shortens the evidence. Tolvara's board fills on Tolvara's record.</li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-h">
+    <div><div class="kick"><i>06</i>The people side</div><h2 id="s6">Who signs the matrix, who reviews, who keeps it honest</h2></div>
+    <p>Plants already run this for people: a supervisor signs each step on the skills matrix, layered audits check the work every shift, and management of change governs anything that alters a running process. The same habits carry over to agents.</p>
+  </div>
+  <div class="ppl">
+    <div class="prow"><div><div class="w">One per action class</div><h3>Autonomy owners</h3></div><p>Usually the person who already owns the process: each plant's Head of Maintenance, the Director of Aftermarket Supply, the VP Supplier Quality, the Head of Service Sales, the Plant Operations Directors, the Group EHS Director, the VP Engineering and the OT Security Lead. They set contexts, envelopes and caps, sign promotions and review demotions.</p></div>
+    <div class="prow"><div><div class="w">Weekly, and after every incident</div><h3>The Promotion Board</h3></div><p>The autonomy owner, plus a risk approver from L3 up: the Supply Chain Risk Lead, the Operational Risk Lead or the Group Quality Director, depending on the class. The OT Security Lead co-signs anything near a plant network; the Group EHS Director co-signs anything that touches safety. The Group COO joins as executive sponsor for L5. Promotions need signatures. Demotions never wait for one.</p></div>
+    <div class="prow"><div><div class="w">Planners, buyers, engineers</div><h3>Oversight Desk reviewers</h3></div><p>Maintenance planners, buyers, supplier quality engineers, service coordinators, production planners and EHS advisers decide at L0 and L1 and review samples above. Their review time and edit rate keep the evidence honest; they're never used to rank people. Sampled reviews are scheduled like a layered process audit, so they happen on night shifts too.</p></div>
+    <div class="prow"><div><div class="w">A new title</div><h3>AI Agent Manager</h3></div><p>Looks after a group of agents the way a shift lead looks after a crew: watches the Oversight Desk, makes sure samples get reviewed, investigates every escape and proposes new classes.</p></div>
+    <div class="prow"><div><div class="w">Runs the gateway</div><h3>AgentOps Engineer</h3></div><p>Runs the gateway that enforces the envelopes, the ledger pipeline and the outcome feeds from the maintenance system, the ERPs, the MES, final test, the EHS system and the service tools, plus every canary and version rollout. Feeds from plant systems come through read-only replicas agreed with the OT Security Lead.</p></div>
+    <div class="prow"><div><div class="w">Works inside the business</div><h3>Forward deployed engineer</h3></div><p>Sits with a business team at the start, at Strathlund with Tolvara's coordinators in Santiago and Lima, to turn real jobs into action classes, contexts and verification windows, then hands over to the owners.</p></div>
+  </div>
+  <p class="ppl-note">Internal audit replays any grant's history from the ledger. In some countries, worker representatives will want a say in how review times are measured. Some of these titles are new and still settling across the industry; the responsibilities are what matter.</p>
+</section>
+
+<section class="sec" aria-labelledby="s7">
+  <div class="sec-h">
+    <div><div class="kick"><i>07</i>Edges, honestly</div><h2 id="s7">Where this gets hard in an industrial group</h2></div>
+    <p>An architecture is credible when it says where it stops. These are the places Strathlund would feel friction first.</p>
+  </div>
+  <div class="edges">
+    <div class="edge"><div class="n">E-1</div><h3>A good work order proves itself by nothing happening</h3><p>A preventive job's value shows when a bearing doesn't fail months later. A 30-day window catches the obvious misses, not the slow ones. Ambiguous outcomes stay in their own category and never count as good.</p></div>
+    <div class="edge"><div class="n">E-2</div><h3>Rare, severe and low in volume</h3><p>Lockout/tagout steps, injury filings and engineering releases will never build L3 evidence, and that's the right answer. Caps keep them at L1 whatever the record shows.</p></div>
+    <div class="edge"><div class="n">E-3</div><h3>Twelve plants, twelve habits</h3><p>Because trust doesn't transfer, every plant climbs on its own record. That makes rollout slower than a launch-day switch. It's also why an escape in Czechia doesn't touch the US plant's grade, or anyone else's.</p></div>
+    <div class="edge"><div class="n">E-4</div><h3>Outcome data lives behind the plant firewall</h3><p>Final test, the MES and historians hold the outcomes. Feeding them to the ledger pulls the pipeline into OT security scope. Some plants will refuse, and their classes stay lower.</p></div>
+    <div class="edge"><div class="n">E-5</div><h3>The reviewers are the scarce people</h3><p>The planners who review agents are the people industry can't hire fast enough. Sampling costs their hours, and a tired reviewer rubber-stamps. Liability stays with the group at every level.</p></div>
+  </div>
+  <p class="related">Same company, the other architecture: how Compile-Once builds the capsules these agents call. <a href="https://muthu4all.github.io/compile-once-enterprise/industries/industrial/" target="_blank" rel="noopener">Strathlund Group on the Compile-Once Enterprise</a></p>
+</section>
+
+<section class="cta" aria-labelledby="s8">
+  <div class="cta-l">
+    <div class="k">For COOs, CIOs, plant, supply chain, quality and EHS leaders</div>
+    <h2 id="s8">Which of your agents should be at L3 by next year?</h2>
+    <p>Bring one agent you already run, a maintenance-planning or spare-parts agent at one plant for example. In eight weeks you can see what its own evidence says, task by task, and where a person must keep deciding.</p>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn ↗</a>
+    <p class="small">An illustrative pilot. Results depend on your agents, your data and your teams. <a href="https://muthu4all.github.io/proven-autonomy/architecture/" target="_blank" rel="noopener">Read the architecture</a></p>
+  </div>
+  <div class="cta-r">
+    <div class="k">A first eight weeks · illustrative</div>
+    <div class="wk"><b class="w">Weeks 1–2</b><div><h3>One agent, one plant, three to five action classes</h3><p>Name an owner for each class, set the caps, write the envelopes and enforce them in the gateway, outside the agent.</p></div></div>
+    <div class="wk"><b class="w">Weeks 3–6</b><div><h3>Run at L0 and L1 with a ledger</h3><p>Every proposal, decision and outcome goes to an append-only log, with a verification window per class: 7 days for a resequence, 30 for a reorder. Set the sampling floor.</p></div></div>
+    <div class="wk"><b class="w">Weeks 7–8</b><div><h3>The first Promotion Board</h3><p>Measure approval time, edit and rejection rates, settled outcomes and blocked attempts, then decide which class, if any, has earned L2.</p></div></div>
+  </div>
+</section>
+
+<section class="sec src" aria-labelledby="s9">
+  <div class="sec-h">
+    <div><div class="kick"><i>08</i>Sources · checked December 2026</div><h2 id="s9">Behind every figure, rule and date</h2></div>
+    <p>Industry facts only. Strathlund Group, Tolvara Services and all of their figures are illustrative.</p>
+  </div>
+  <ol>
+    <li>Siemens, "The True Cost of Downtime 2024" ($2.3 million an hour in a large automotive plant; 11% of revenue, $1.4 trillion, for the world's 500 largest companies): <a href="https://assets.new.siemens.com/siemens/assets/api/uuid:1b43afb5-2d07-47f7-9eb7-893fe7d0bc59/TCOD-2024_original.pdf" target="_blank" rel="noopener">assets.new.siemens.com</a></li>
+    <li>Gartner, "Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027" (25 Jun 2025): <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" target="_blank" rel="noopener">gartner.com</a></li>
+    <li>EUR-Lex, Regulation (EU) 2023/1230 on machinery products, Annex I, Part A: <a href="https://eur-lex.europa.eu/eli/reg/2023/1230/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a> · European Commission, Machinery: <a href="https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en" target="_blank" rel="noopener">single-market-economy.ec.europa.eu</a></li>
+    <li>Cooley, "Digital AI Omnibus Delays Key Deadlines, Introduces New Rules" (Regulation (EU) 2026/1744): <a href="https://cdp.cooley.com/digital-ai-omnibus-delays-key-deadlines-introduces-new-rules/" target="_blank" rel="noopener">cdp.cooley.com</a> · Freshfields, "EU AI Act unpacked #34: the final Digital Omnibus on AI": <a href="https://www.freshfields.com/en/our-thinking/blogs/technology-quotient/eu-ai-act-unpacked-34-the-final-digital-omnibus-on-ai-key-amendments-to-the-a-102nber" target="_blank" rel="noopener">freshfields.com</a></li>
+    <li>Latham &amp; Watkins, "New EU Product Liability Directive Comes Into Force" (Directive (EU) 2024/2853; Dec 2024): <a href="https://www.lw.com/en/insights/2024/12/New-EU-Product-Liability-Directive-Comes-Into-Force" target="_blank" rel="noopener">lw.com</a></li>
+    <li>Dragos, "Dragos OT Cybersecurity Report: Adversaries Increase Real-World Impact, Map Control Loops Across Industrial Infrastructure" (17 Feb 2026): <a href="https://www.businesswire.com/news/home/20260217364132/en" target="_blank" rel="noopener">businesswire.com</a></li>
+    <li>EUR-Lex, Directive (EU) 2022/2555 (NIS2), Annex II point 5 and Article 23: <a href="https://eur-lex.europa.eu/eli/dir/2022/2555/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a> · National Cyber Security Centre Ireland, NIS2 entities: <a href="https://www.ncsc.gov.ie/pdfs/NCSC_NIS2_2_ENTITIES.pdf" target="_blank" rel="noopener">ncsc.gov.ie</a></li>
+    <li>European Commission, "Cyber Resilience Act: reporting obligations": <a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting" target="_blank" rel="noopener">digital-strategy.ec.europa.eu</a></li>
+    <li>OSHA, 29 CFR 1904.39, "Reporting fatalities, hospitalizations, amputations, and losses of an eye": <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1904/1904.39" target="_blank" rel="noopener">osha.gov</a></li>
+    <li>Health and Safety Executive, RIDDOR, "When do I need to report an incident?": <a href="https://www.hse.gov.uk/riddor/when-do-i-report.htm" target="_blank" rel="noopener">hse.gov.uk</a></li>
+    <li>OSHA, "Top 10 Most Frequently Cited Standards" (preliminary fiscal 2026, 1 Oct 2025 to 31 Aug 2026): <a href="https://www.osha.gov/top10citedstandards" target="_blank" rel="noopener">osha.gov</a></li>
+    <li>Deloitte and The Manufacturing Institute, "US manufacturing could need as many as 3.8 million new employees by 2033" (2024): <a href="https://www2.deloitte.com/us/en/pages/about-deloitte/articles/press-releases/us-manufacturing-could-need-new-employees-by-2033.html" target="_blank" rel="noopener">deloitte.com</a></li>
+    <li>Merca, "Lean skills matrix: managing versatility for continuous improvement" (the ILUO scale): <a href="https://merca.team/en/lean-competency-matrix/" target="_blank" rel="noopener">merca.team</a></li>
+    <li>SAE International, J3016, "Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles": <a href="https://www.sae.org/standards/content/j3016_202104/" target="_blank" rel="noopener">sae.org</a></li>
+  </ol>
+</section>
+
+<footer class="foot">
+  <p><b>Proven Autonomy</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></p>
+  <p>Strathlund Group and Tolvara Services are fictional composites. Industry facts are sourced; company figures are illustrative. Figures marked illustrative are examples, not measurements.</p>
+  <p>Proven Autonomy is an architecture concept, not a product or a standard. The ILUO skills matrix and SAE J3016 are referenced for context only.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function wrap(s,n){var w=String(s).split(" "),L=[],c="";for(var i=0;i<w.length;i++){var t=w[i];if(c&&(c+" "+t).length>n){L.push(c);c=t;}else{c=c?c+" "+t:t;}}if(c)L.push(c);return L;}
+
+/* ---------- data (all illustrative) ---------- */
+var CTX={
+  GER:{n:"Germany plant",s:"plant",d:"Engineered pump and compressor packages for the Projects line."},
+  CZE:{n:"Czechia plant",s:"plant",d:"Standard pumps configured to order for the Products line."},
+  USA:{n:"US plant",s:"plant",d:"Standard pumps and compressors for the Products line."},
+  MEX:{n:"Mexico plant",s:"plant",d:"Standard pumps for the Americas."},
+  AEU:{n:"Aftermarket Europe",s:"service",d:"Parts depots and service centers across Europe."},
+  AAM:{n:"Aftermarket Americas",s:"service",d:"Parts depots and service centers across the Americas."},
+  GRP:{n:"Group-wide",s:"all sites",d:"Every site and function, where one policy applies everywhere."},
+  TOL:{n:"Tolvara Services",s:"acquired",d:"The regional service company bought in 2026, on its own systems. On the matrix so far: Chile and Peru."}
+};
+var CORDER=["GER","CZE","USA","MEX","AEU","AAM","GRP"];
+var AG={
+  MNT:{n:"Maintenance planning agent",line:"Plants · maintenance",own:"Each plant's Head of Maintenance",does:"Turns condition alerts into work orders and plans jobs around production."},
+  PRT:{n:"Spare-parts agent",line:"Aftermarket and plant stores",own:"Director of Aftermarket Supply; plant maintenance heads for plant stores",does:"Keeps spare parts in stock for plants, depots and field technicians."},
+  SQC:{n:"Supplier quality agent",line:"Supply chain and quality",own:"VP Supplier Quality",does:"Opens claims, holds suspect lots and assembles the evidence."},
+  QTE:{n:"Service quote agent",line:"Aftermarket and Tolvara",own:"Head of Service Sales",does:"Quotes repairs and service work from the price book."},
+  SCH:{n:"Scheduling agent",line:"Products plants",own:"Plant Operations Directors",does:"Resequences orders when parts or people move; a planner owns the plan."},
+  EHS:{n:"Safety reporting agent",line:"Group EHS",own:"Group EHS Director",does:"Drafts incident reports and chases corrective actions."},
+  ENG:{n:"Engineering change agent",line:"Engineering",own:"VP Engineering",does:"Builds impact lists and keeps technical files in step with released changes."},
+  ITO:{n:"IT and OT ticket agent",line:"Group IT and OT security",own:"Group CIO; OT Security Lead for plant networks",does:"Handles IT service tickets and prepares plant-network changes for engineers."}
+};
+var AORDER=["MNT","PRT","SQC","QTE","SCH","EHS","ENG","ITO"];
+var LVN=["Shadow","Draft","Supervised","Monitored","Exception-only","Delegated"];
+var LVI=["dot · shadow","I · drafts only","L · supervised","U · works alone, sampled","O · exceptions only","ring · delegated"];
+var CL={
+  wo:{ag:"MNT",n:"Create a preventive work order from a condition alert",s:"Work order from a condition alert",win:"30 days",bad:"the supervisor cancels it as unneeded, or the asset fails inside the window with no order raised for that alert",cap:4},
+  mv:{ag:"MNT",n:"Move a planned maintenance job within its tolerance",s:"Move a job within its tolerance",win:"14 days",bad:"the job is missed, or it collides with a production run",cap:3},
+  loto:{ag:"MNT",n:"Write the lockout/tagout steps for a job",s:"Write lockout/tagout steps",win:"at job close",bad:"any step a person had to correct",cap:1},
+  ro:{ag:"PRT",n:"Reorder a stocked spare part below its minimum",s:"Reorder a stocked spare part",win:"30 days",bad:"a stockout on that part, a duplicate of an open order, a price off contract, or more than 12 months of cover",cap:4},
+  xp:{ag:"PRT",n:"Expedite a backorder with premium freight",s:"Expedite a backorder",win:"30 days",bad:"freight paid and the part still late, or paid for a part nobody was waiting for",cap:3},
+  ss:{ag:"PRT",n:"Order a superseded or non-catalog part",s:"Order a superseded part",win:"30 days",bad:"the wrong revision ordered",cap:1},
+  nc:{ag:"SQC",n:"Open a nonconformance claim against a supplier",s:"Open a supplier claim",win:"60 days",bad:"the claim is withdrawn, rejected on evidence, or opened against the wrong lot",cap:3},
+  qh:{ag:"SQC",n:"Put an incoming supplier lot on quality hold",s:"Hold a supplier lot",win:"7 days",bad:"the hold is lifted with no defect found, or a line stops for lack of the part",cap:4},
+  rl:{ag:"SQC",n:"Release a held supplier lot",s:"Release a held lot",win:"60 days",bad:"a defect from the lot found after release",cap:1},
+  qs:{ag:"QTE",n:"Quote a standard repair from the price book",s:"Quote a standard repair",win:"45 days",bad:"the quote is revised after acceptance, the margin falls under the floor, or the customer disputes it",cap:4},
+  qo:{ag:"QTE",n:"Quote a repair on another maker's pump",s:"Quote another maker's pump",win:"45 days",bad:"as for standard repairs, plus a technician finding the scope wrong on site",cap:2},
+  dc:{ag:"QTE",n:"Offer a discount inside the regional band",s:"Offer a discount in band",win:"90 days",bad:"a discount the contract didn't allow, or margin under the floor",cap:2},
+  rs:{ag:"SCH",n:"Resequence orders inside a shift on one line",s:"Resequence inside a shift",win:"7 days",bad:"a changeover error, a missed ship date, or a quality escape traced to the sequence",cap:3},
+  ml:{ag:"SCH",n:"Move an order to a sister line",s:"Move an order to a sister line",win:"14 days",bad:"a missed ship date or a line overload",cap:2},
+  fz:{ag:"SCH",n:"Change an order inside the frozen four-hour zone",s:"Change the frozen zone",win:"7 days",bad:"any disruption on the line",cap:1},
+  ca:{ag:"EHS",n:"Chase corrective actions with their owners",s:"Chase corrective actions",win:"14 days",bad:"a reminder to the wrong owner, or an action closed late after reminders stopped",cap:4},
+  nm:{ag:"EHS",n:"Log a near miss in the EHS system",s:"Log a near miss",win:"14 days",bad:"wrong site or category, or a near miss that was really a recordable injury",cap:3},
+  ir:{ag:"EHS",n:"Classify and file an injury report",s:"Classify and file an injury",win:"regulator clock",bad:"a wrong classification or a missed deadline",cap:1},
+  wu:{ag:"ENG",n:"Build a where-used impact list for a change",s:"Build a where-used list",win:"30 days",bad:"an affected part, drawing or document found missing later",cap:4},
+  tf:{ag:"ENG",n:"Update the technical-file index after a released change",s:"Update the technical-file index",win:"30 days",bad:"a document missing or out of date at audit",cap:3},
+  eco:{ag:"ENG",n:"Release an engineering change order",s:"Release a change order",win:"n/a",bad:"n/a: the change board releases",cap:1},
+  it:{ag:"ITO",n:"Restart a failed IT application service",s:"Restart an IT service",win:"24 hours",bad:"the alarm returns, users report an outage, or a manual rollback",cap:5},
+  ot:{ag:"ITO",n:"Prepare an OT change ticket",s:"Prepare an OT change",win:"n/a",bad:"n/a: a control engineer executes",cap:1},
+  ra:{ag:"ITO",n:"Grant a vendor remote access to a plant network",s:"Grant vendor remote access",win:"n/a",bad:"n/a: the OT Security Lead approves",cap:1}
+};
+function Gr(k,c,l,env){return {k:k,c:c,l:l,env:env};}
+var G=[
+  Gr("wo","GER",3,"Assets on the condition-monitoring list; priority 3 and 4 only; never energized work; 5% reviewed after"),
+  Gr("wo","USA",3,"As Germany; up to 40 a day; 5% reviewed after"),
+  Gr("wo","MEX",2,"Priority 4 only; flagged orders and 10% wait for the maintenance supervisor"),
+  Gr("mv","GER",2,"Within ±10% of the interval; never into a production run; flagged and 10% wait"),
+  Gr("loto","GRP",1,"Drafts only; the authorized employee writes and signs the procedure"),
+  Gr("ro","CZE",3,"Contract price only; up to $4,000 an order; 60 a day; 5% reviewed after"),
+  Gr("ro","AEU",4,"Contract price only; up to $10,000; 2% reviewed after, plus a monthly review"),
+  Gr("ro","TOL",1,"Drafts only; a coordinator approves every order; spreadsheet stock checked by a person"),
+  Gr("xp","AAM",2,"Up to $1,500 freight an order; flagged and 10% wait for a buyer"),
+  Gr("ss","GRP",1,"Drafts only; engineering confirms every supersession"),
+  Gr("nc","CZE",3,"Evidence pack complete; approved suppliers only; 5% reviewed after"),
+  Gr("qh","GRP",3,"Incoming lots only; reversible; never a lot already at the line; 5% reviewed after"),
+  Gr("rl","GRP",1,"A supplier quality engineer decides every release"),
+  Gr("qs","AEU",3,"Price book only; up to $15,000; margin floor 28%; 5% reviewed after"),
+  Gr("qs","TOL",1,"Drafts only; Tolvara's coordinators approve every quote"),
+  Gr("qo","TOL",0,"Shadow; coordinators quote as before and the drafts are compared"),
+  Gr("dc","AEU",1,"Drafts only; up to 8%; a sales manager approves each one"),
+  Gr("rs","CZE",2,"Same material family only; outside the frozen four-hour zone; flagged and 10% wait for a planner"),
+  Gr("rs","USA",3,"Outside the frozen four-hour zone; cross-family moves go to a planner; 5% reviewed after"),
+  Gr("ml","USA",1,"Drafts only; a planner approves every move"),
+  Gr("fz","GRP",1,"Drafts only; inside the frozen zone a planner decides"),
+  Gr("ca","GRP",3,"Reminders and escalations only; never closes an action; 5% reviewed after"),
+  Gr("nm","GRP",2,"Internal log only; injuries go to a person; flagged and 10% wait"),
+  Gr("ir","GRP",1,"Drafts from the shift log; a named EHS adviser classifies and files"),
+  Gr("wu","GRP",3,"Read-only on PLM and ERP; 5% reviewed after"),
+  Gr("tf","GER",2,"Index entries only, never the documents; flagged and 10% wait"),
+  Gr("eco","GRP",1,"Assembles the pack; the change board releases"),
+  Gr("it","GRP",4,"IT services only; one at a time; never inside a plant network; 2% reviewed after"),
+  Gr("ot","GRP",1,"Reads replicas only; a control engineer executes"),
+  Gr("ra","GRP",1,"Drafts the request; the OT Security Lead approves; access time-boxed")
+];
+G.forEach(function(g,i){g.no=i+1;g.id="G-"+(i<9?"0":"")+(i+1);});
+function find(k,c){for(var i=0;i<G.length;i++){if(G[i].k===k&&G[i].c===c)return G[i];}return null;}
+var ROWS=["wo","loto","ro","xp","nc","rl","qs","rs","ir","ca","wu","it","ot"];
+var TROWS=["ro","qs","qo"];
+var FOCUS={2:["ro:CZE"],3:["ro:CZE"],4:["ro:CZE"],5:["rs:CZE"],6:["wo:GER","wo:USA","wo:MEX"]};
+var SIGN={wo:"14 Sep",loto:"02 Jun",ro:"02 Aug",xp:"21 Sep",nc:"05 Oct",rl:"02 Jun",qs:"28 Sep",rs:"19 Aug",ir:"02 Jun",ca:"30 Sep",wu:"07 Oct",it:"11 Aug",ot:"02 Jun"};
+
+/* level of one grant at beat b (0 = today, the final state) */
+function cellAt(b,k,c){
+  var g=find(k,c); if(!g) return null;
+  var l=g.l, from=null, mode=null;
+  if(k==="ro"&&c==="CZE"){ if(b>=1&&b<4) l=2; else if(b===4){l=3;from=2;mode="up";} }
+  if(k==="rs"&&c==="CZE"){ if(b>=1&&b<5) l=3; else if(b===5){l=2;from=3;mode="down";} else mode="esc"; }
+  if(k==="wo"){ if(b===6){from=g.l;l=Math.max(1,g.l-1);mode="canary";} else if(b===7){from=Math.max(1,g.l-1);mode="up";} }
+  if(c==="TOL"){ if(b>=1&&b<7) return {hidden:true,g:g}; if(b===7){mode="new";} }
+  return {g:g,l:l,from:from,mode:mode};
+}
+function signAt(b,k){
+  if(k==="ro"&&(b===0||b>=4)) return {t:"12 Oct",c:"grn"};
+  if(k==="rs"&&(b===0||b>=5)) return {t:"03 Nov",c:"red"};
+  if(k==="wo"&&b===6) return {t:"canary",c:"amb"};
+  if(k==="wo"&&(b===0||b>=7)) return {t:"24 Nov",c:"grn"};
+  return {t:SIGN[k],c:""};
+}
+
+var LOG=[
+  {b:2,seq:"#000118",ev:"policy",d:"Autonomy policy v1 · 30 grants · 8 caps at L1",st:"loaded",c:"st-m",info:"The autonomy policy is loaded into the gateway: every action class, its contexts, the level today, the envelope per level, the cap and the verification window. Eight classes are capped at L1 by policy."},
+  {b:2,seq:"#000342",ev:"blocked",d:"Reorder $5,200 · Czechia · above the cap",st:"blocked",c:"st-r",g:"ro:CZE",info:"The spare-parts agent tried to place a $5,200 order at L2, where the cap is $2,500. The gateway refused it and wrote a blocked-by-envelope event. The agent can't widen its own limits. Twenty blocked attempts in seven days would demote the class."},
+  {b:3,seq:"#041877",ev:"executed",d:"Reorder 40 seal kits · Czechia · $1,180",st:"in window",c:"st-m",g:"ro:CZE",info:"An executed reorder. It counts toward promotion only after its 30-day window closes with no stockout, no duplicate and no price off contract."},
+  {b:3,seq:"#041902",ev:"outcome",d:"Reorder #039214 · 30 days, no stockout",st:"held up",c:"st-g",g:"ro:CZE",info:"Outcome verified: the window closed and nothing went wrong. Good news counts when the window closes."},
+  {b:3,seq:"#041915",ev:"outcome",d:"Reorder #041460 · duplicate of an open order",st:"bad, day 3",c:"st-r",g:"ro:CZE",info:"Outcome verified early: the order duplicated one already open. Bad news counts the moment it is known, on day 3, without waiting for the window."},
+  {b:4,seq:"#052310",ev:"level",d:"Czechia reorders L2 → L3 · two signatures",st:"signed",c:"st-g",g:"ro:CZE",info:"Promotion decision. The board recommended L3 on 2,310 settled orders; the Head of Maintenance, Czechia plant, and the Supply Chain Risk Lead signed. Effective 12 October 2026."},
+  {b:5,seq:"#055021",ev:"incident",d:"Czechia resequence · seal-kit mix-up · high",st:"incident",c:"st-r",g:"rs:CZE",info:"A resequenced order for seawater pumps ran with standard seal kits. Six pumps shipped before the test-data review caught it. Severity: high."},
+  {b:5,seq:"#055022",ev:"level",d:"Czechia resequence L3 → L2 · automatic",st:"auto",c:"st-r",g:"rs:CZE",info:"Automatic demotion fired by the severe-incident trigger, within a second of the incident event. No signature needed; review due within seven days."},
+  {b:6,seq:"#057400",ev:"version",d:"Maintenance agent · model v2 · canary 5%",st:"reset",c:"st-a",g:"wo:GER",info:"Version change. A new model for the maintenance agent drops each work-order grant one level, never below L1, and runs a canary on 5% of alerts for at least 14 days and 500 actions, with triple sampling."},
+  {b:7,seq:"#061188",ev:"level",d:"Work orders GER, USA, MEX · levels restored",st:"restored",c:"st-g",g:"wo:GER",info:"The canary met the criteria of the prior levels after 14 days and 610 actions, so the prior levels were restored. The old version's record was never handed over by default."},
+  {b:7,seq:"#061240",ev:"context",d:"Tolvara, Chile and Peru · start at L1",st:"new",c:"st-b",g:"ro:TOL",info:"New context. Tolvara's tasks start at L1, and quotes on other makers' pumps at L0. Trust earned in Aftermarket Europe doesn't transfer."},
+  {b:8,seq:"#063015",ev:"sampled",d:"Supplier claim · Czechia · sample upheld",st:"upheld",c:"st-g",g:"nc:CZE",info:"A supplier quality engineer reviewed a sampled claim after it was opened and upheld it. Samples are stratified so high-value and new cases come up more often."},
+  {b:8,seq:"#063016",ev:"sampled",d:"Repair quote · Europe · sample overturned",st:"overturned",c:"st-r",g:"qs:AEU",info:"A sampled quote was overturned: the agent used last year's labor rate for one country. Overturned samples count against the class; one is not a trigger, a run of them is."},
+  {b:9,seq:"#064900",ev:"board",d:"Weekly board · 27 hold · 2 promote · 1 demote",st:"run",c:"st-m",info:"The weekly Promotion Board run. It computed the measures for every grant and recommended: hold 27, promote 2 (waiting for signatures), demote 1 (already applied automatically)."}
+];
+
+var BEATS=[
+  {k:"Overview",t:"The matrix at a glance",p:"Thirty grants across eight agents and eight contexts; the board shows thirteen of the tasks. Each circle is one task at one site. A quarter means the agent drafts and a person approves every action; a full circle means it acts alone and reports exceptions. Red hatching marks quarters that policy will never allow. Press play to see how the board got here."},
+  {k:"Today",t:"Launch day: one decision per agent",p:"Each agent was approved once, as a whole. Six send every action for approval, so planners and buyers click yes about 1,140 times a day with a median look of 3 seconds. Two were given broad access to every line or every plant network, because splitting the access up was hard. Nobody can say what any agent has earned."},
+  {k:"Tasks and limits",t:"Tasks, sites and an envelope outside the agent",p:"Each agent is split into action classes, and each class into the sites where its risk differs. Every circle shows where that grant stands before the stories below. The envelope, the hard limits for each level, sits in the gateway outside the agent: value caps, contract prices, rates, hours, reversible actions only. A reorder above the cap was blocked and logged. Eight classes are capped at L1."},
+  {k:"Ledger",t:"Outcomes settle before they count",p:"Every proposal, decision and action goes into the observation log, an append-only ledger. A reorder counts as held up only after 30 days with no stockout, no duplicate order and no price off contract. Bad news counts the day it arrives: the duplicate found on day 3 is already red. Gray marks are still inside their window."},
+  {k:"Promotion",t:"Czechia reorders earn the third quarter",p:"After 71 days at L2 the board recommends L3 for spare-parts reorders at the Czechia plant: 2,310 settled orders, 99.6% held up, buyers spending a median 36 seconds on each. Two named people sign. The cap rises to $4,000 an order and review becomes a 5% sample after the order goes. Mexico's plant stores stay where they are."},
+  {k:"Escape",t:"A quality escape empties one quarter",p:"A resequenced order for seawater pumps ran with standard seal kits, and six pumps shipped. One high-severity incident fires the trigger: Czechia resequencing drops to L2 within a second, no signature needed. The US plant keeps L3, because its evidence is its own. Any move across material families now goes to a planner."},
+  {k:"New model",t:"A new model requalifies",p:"The maintenance agent moves to a new model version. Its work-order grants each drop one level, never below L1, and the new version takes 5% of condition alerts as a canary for at least 14 days and 500 actions, with triple sampling. The yellow note stays on the row until the canary passes."},
+  {k:"New site",t:"Tolvara gets its own board",p:"The canary passed and the work-order levels are back. Tolvara Services joins the matrix on a board of its own. The spare-parts agent holds L4 in Aftermarket Europe, but at Tolvara it starts at L1: stock lives in spreadsheets, half the work is on other makers' pumps and mine contracts carry their own terms. Other makers' quotes start in shadow."},
+  {k:"Oversight",t:"The layered audit never reaches zero",p:"The Oversight Desk works like a layered process audit. Every level above L1 keeps a sampling floor, and blue dots mark today's samples. The desk also watches the reviewers: edit rates, rejection rates and review times. A long run of four-second approvals in Mexico counts as weak evidence, and the review was redesigned to ask one specific question."},
+  {k:"Outcome",t:"Twelve months later",p:"Across the group, people now approve about 310 actions a day instead of 1,140, and they spend a median 41 seconds on each. Eleven grants work at L3 or above, eight classes are capped at L1 for good, and three automatic demotions happened without anyone having to argue for them. All figures are illustrative."}
+];
+
+/* ---------- svg helpers ---------- */
+function R(x,y,w,h,cls,rx,extra){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'+(rx?' rx="'+rx+'"':'')+' class="'+cls+'" '+(extra||'')+'/>';}
+function T(x,y,s,cls,extra){return '<text x="'+x+'" y="'+y+'" class="'+cls+'" '+(extra||'')+'>'+esc(s)+'</text>';}
+function TL(x,y,lines,lh,cls,extra){var s="";for(var i=0;i<lines.length;i++)s+=T(x,y+i*lh,lines[i],cls,extra);return s;}
+function D(sec){return ' style="animation-delay:'+sec.toFixed(2)+'s"';}
+function wedge(cx,cy,r,i){var a1=(-90+90*i)*Math.PI/180,a2=(-90+90*(i+1))*Math.PI/180;
+  return "M"+cx+" "+cy+"L"+(cx+r*Math.cos(a1)).toFixed(1)+" "+(cy+r*Math.sin(a1)).toFixed(1)+"A"+r+" "+r+" 0 0 1 "+(cx+r*Math.cos(a2)).toFixed(1)+" "+(cy+r*Math.sin(a2)).toFixed(1)+"Z";}
+/* one ILUO circle: l = level 0..5, cap = ceiling, o = {mode, from, an, d} */
+function circ(cx,cy,r,l,cap,o){
+  o=o||{}; var s="", an=!!o.an, d=o.d||0, i;
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" class="q-bg"/>';
+  for(i=Math.min(cap,4);i<4;i++) s+='<path d="'+wedge(cx,cy,r,i)+'" class="q-cap"/>';
+  var filled=Math.min(l,4), from=(o.from==null?null:Math.min(o.from,4));
+  for(i=0;i<4;i++){
+    var dp=wedge(cx,cy,r,i);
+    if(i<filled){
+      var isNew=(o.mode==="up")&&from!=null&&i>=from;
+      var cls=o.mode==="canary"?"q-fill q-can":(o.mode==="new"?"q-fill q-new":"q-fill");
+      var anim=(isNew||o.mode==="new")&&an;
+      s+='<path d="'+dp+'" class="'+cls+(anim?' qi':'')+'" style="transform-origin:'+cx+'px '+cy+'px;'+(anim?'animation-delay:'+(d+(o.mode==="new"?i*.15:0)).toFixed(2)+'s':'')+'"/>';
+    } else if((o.mode==="down"||o.mode==="canary")&&from!=null&&i<from){
+      s+='<path d="'+dp+'" class="'+(o.mode==="down"?"q-ghost":"q-ghosta")+'"/>';
+      if(an) s+='<path d="'+dp+'" class="q-fill qe"'+D(d)+'/>';
+    }
+  }
+  s+='<line x1="'+(cx-r)+'" y1="'+cy+'" x2="'+(cx+r)+'" y2="'+cy+'" class="q-x"/><line x1="'+cx+'" y1="'+(cy-r)+'" x2="'+cx+'" y2="'+(cy+r)+'" class="q-x"/>';
+  if(l===0) s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.28).toFixed(1)+'" class="q-dot"/>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" class="q-ring"/>';
+  if(l>=5) s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r+5)+'" class="q-ring5"/>';
+  if(o.mode==="canary") s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r+5)+'" class="q-canring'+(an?' af':'')+'"'+(an?D(d+.6):'')+'/>';
+  if(o.mode==="new") s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r+5)+'" class="q-newring"/>';
+  if(o.mode==="esc"||o.mode==="down") s+='<circle cx="'+(cx+r*.78).toFixed(1)+'" cy="'+(cy-r*.78).toFixed(1)+'" r="4.5" class="q-esc'+(an?' af':'')+'"'+(an?D(d+.8):'')+'/>';
+  return s;
+}
+function circSVG(l,cap,size,mode){var r=size/2-((l>=5||mode==="canary"||mode==="new")?7:2);var c=size/2;return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" aria-hidden="true">'+circ(c,c,r,l,cap,{mode:mode})+'</svg>';}
+function defs(){return '<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="hatch-l"/></pattern></defs>';}
+
+/* ---------- the board ---------- */
+var sel=null; /* {type, key} */
+function board(x,y,w,h,b,an,n){
+  var s='<g transform="translate('+x+','+y+')">';
+  s+=R(0,0,w,h,"bd-frame",12)+R(6,6,w-12,h-12,"bd-surf",8);
+  var CX0,CW,capC,sigC,RY0,RH,cr,LX=n?16:26;
+  if(!n){
+    s+=T(LX,44,"STRATHLUND GROUP · AGENT SKILLS MATRIX","sv-title");
+    s+=T(w-26,44,"BEAT "+b+" OF 9 · ILLUSTRATIVE","sv-meta",'text-anchor="end"');
+    s+=T(LX,70,"One row per task, one column per site. Circles fill a quarter at a time as outcomes settle.","sv-sub");
+    CX0=352;CW=62;capC=CX0+7*CW+31;sigC=capC+70;RY0=150;RH=46;cr=15;
+    s+=R(12,90,w-24,52,"bd-head",4);
+    s+=T(LX,113,"TASK","sv-meta")+T(LX,131,"agent","sv-colsub");
+    s+=T(capC,113,"CAP","sv-col",'text-anchor="middle"')+T(capC,131,"ceiling","sv-colsub",'text-anchor="middle"');
+    s+=T(sigC,113,"SIGNED","sv-col",'text-anchor="middle"')+T(sigC,131,"last change","sv-colsub",'text-anchor="middle"');
+  } else {
+    s+=T(LX,38,"STRATHLUND · AGENT SKILLS MATRIX","sv-title",'style="font-size:17px"');
+    s+=T(LX,60,"BEAT "+b+" OF 9 · ILLUSTRATIVE","sv-meta");
+    CX0=10;CW=45;capC=CX0+7*CW+(w-10-(CX0+7*CW))/2;RY0=118;RH=64;cr=13;
+    s+=R(10,74,w-20,40,"bd-head",4);
+    s+=T(capC,99,"CAP","sv-col",'text-anchor="middle" style="font-size:14px"');
+  }
+  CORDER.forEach(function(c,i){
+    var cx=CX0+i*CW+CW/2, isSel=sel&&sel.type==="ctx"&&sel.key===c;
+    s+='<g class="clk" data-ctx="'+c+'" tabindex="0" role="button" aria-label="'+esc(CTX[c].n)+'">';
+    s+=R(CX0+i*CW+2,n?76:92,CW-4,n?36:48,isSel?"cellsel":"cellhit",4);
+    s+=T(cx,n?99:113,c,"sv-col",'text-anchor="middle"'+(n?' style="font-size:14px"':''));
+    if(!n) s+=T(cx,131,CTX[c].s,"sv-colsub",'text-anchor="middle"');
+    s+='</g>';
+  });
+  /* grid */
+  var gridTop=n?114:142, gridBot=RY0+ROWS.length*RH;
+  for(var i=0;i<=7;i++){var gx=CX0+i*CW;s+='<line x1="'+gx+'" y1="'+gridTop+'" x2="'+gx+'" y2="'+gridBot+'" class="bd-gridd"/>';}
+  var lastAg=null;
+  ROWS.forEach(function(k,ri){
+    var top=RY0+ri*RH, cy=n?top+44:top+RH/2, cl=CL[k];
+    if(cl.ag!==lastAg){ if(ri>0) s+='<line x1="12" y1="'+top+'" x2="'+(w-12)+'" y2="'+top+'" class="bd-sep"/>'; lastAg=cl.ag; }
+    else s+='<line x1="'+(n?12:LX)+'" y1="'+top+'" x2="'+(w-12)+'" y2="'+top+'" class="bd-grid"/>';
+    var rowSel=sel&&((sel.type==="row"&&sel.key===k)||(sel.type==="ag"&&sel.key===cl.ag));
+    if(rowSel) s+=R(8,top+1,w-16,RH-2,"selrow",3);
+    s+='<g class="clk" data-row="'+k+'" tabindex="0" role="button" aria-label="'+esc(cl.n)+'">';
+    if(!n){
+      s+=R(12,top+2,CX0-16,RH-4,"cellhit",3);
+      s+=T(LX,top+21,cl.s,"sv-lbl");
+      s+=T(LX,top+38,cl.ag+" · "+AG[cl.ag].n.replace(" agent",""),"sv-tag");
+    } else {
+      s+=R(10,top+2,w-20,22,"cellhit",3);
+      s+=T(LX,top+19,cl.ag,"sv-tagb")+T(LX+40,top+19,cl.s,"sv-lbl",'style="font-size:15px"');
+    }
+    s+='</g>';
+    /* cells */
+    CORDER.forEach(function(c,ci){
+      var cx=CX0+ci*CW+CW/2, st=cellAt(b,k,c);
+      if(!st){ s+='<line x1="'+(cx-6)+'" y1="'+cy+'" x2="'+(cx+6)+'" y2="'+cy+'" class="nil"/>'; return; }
+      if(b===1) return;
+      var ccx=n?cx:cx-9, isSel=sel&&sel.type==="cell"&&sel.key===k+":"+c;
+      s+='<g class="clk" data-cell="'+k+':'+c+'" tabindex="0" role="button" aria-label="'+esc(cl.n+", "+CTX[c].n+", L"+st.l)+'">';
+      s+=R(CX0+ci*CW+2,n?top+26:top+3,CW-4,n?RH-28:RH-6,isSel?"cellsel":"cellhit",4);
+      var dd=0.35;
+      if(FOCUS[b]&&FOCUS[b].indexOf(k+":"+c)>=0) s+=R(CX0+ci*CW+3,n?top+26:top+3,CW-6,n?RH-29:RH-6,"focus",6);
+      s+='<g'+(an&&b===2?' class="af"'+D(.1+ci*.05+ri*.03):'')+'>'+circ(ccx,cy,cr,st.l,cl.cap,{mode:st.mode,from:st.from,an:an,d:dd})+'</g>';
+      if(!n){
+        var lc=st.mode==="down"||st.mode==="esc"?"red":st.mode==="canary"?"amb":st.mode==="new"?"blu":(st.mode==="up"?"grn":"");
+        var lan=an&&st.mode&&st.mode!=="esc";
+        s+=T(cx+12,cy+5,"L"+st.l,"sv-lv "+lc+(lan?" af":""),lan?D(dd+.5):'');
+      }
+      if(b===8&&st.l>=2&&!n) s+='<circle cx="'+(ccx-cr-3)+'" cy="'+(cy+cr-2)+'" r="4.5" class="audit'+(an?' af':'')+'"'+(an?D(.3+ri*.06):'')+'/>';
+      if(b===8&&st.l>=2&&n) s+='<circle cx="'+(ccx-cr-2)+'" cy="'+(cy+cr-2)+'" r="4" class="audit'+(an?' af':'')+'"'+(an?D(.3+ri*.06):'')+'/>';
+      s+='</g>';
+    });
+    /* cap column */
+    var capL=cl.cap;
+    if(b===1){}
+    else if(n){ s+=T(capC,cy+5,"L"+capL,"sv-cap",'text-anchor="middle"'); }
+    else if(capL<=4){ s+='<g>'+circ(n?capC:capC-12,cy,n?11:12,capL,capL,{})+'</g>'; s+=T(n?capC:capC+14,n?cy+26:cy+5,"L"+capL,"sv-cap",n?'text-anchor="middle" style="font-size:12.5px"':''); }
+    else { s+=T(capC,cy+5,"L5","sv-cap",'text-anchor="middle"'); }
+    if(!n&&b!==1){ var sg=signAt(b,k); s+=T(sigC,cy+5,sg.t,"sv-date "+sg.c,'text-anchor="middle"'); }
+    if(b===6&&k==="wo"){
+      if(!n){ var sx0=CX0+4*CW+6, sw0=2*CW+CW-12; s+='<g class="'+(an?'as':'')+'"'+(an?D(.2):'')+'>'+R(sx0,top+6,sw0,34,"sticky",2,'transform="rotate(-2 '+(sx0+sw0/2)+' '+(top+23)+')"')+T(sx0+sw0/2,top+28,"REQUALIFY · model v2","sticky-tb",'text-anchor="middle" transform="rotate(-2 '+(sx0+sw0/2)+' '+(top+23)+')"')+'</g>'; }
+      else { var px0=CX0+4*CW+2, pw0=3*CW-4; s+='<g class="'+(an?'as':'')+'"'+(an?D(.2):'')+'>'+R(px0,top+30,pw0,28,"sticky",2,'transform="rotate(-2 '+(px0+pw0/2)+' '+(top+44)+')"')+T(px0+pw0/2,top+49,"REQUALIFY v2","sticky-tb",'text-anchor="middle" style="font-size:13px" transform="rotate(-2 '+(px0+pw0/2)+' '+(top+44)+')"')+'</g>'; }
+    }
+    if(b===5&&k==="rs"){
+      var ci2=CORDER.indexOf("CZE"), tx=CX0+ci2*CW+CW/2;
+      if(!n){ var ex=CX0+3*CW+6, ew=4*CW-12; s+='<g class="'+(an?'as':'')+'"'+(an?D(.9):'')+'>'+R(ex,cy-16,ew,32,"redtag",4)+T(ex+ew/2,cy+5,"QUALITY ESCAPE · CZE","redtag-t",'text-anchor="middle"')+'</g>'; }
+      else { var ex2=CX0+3*CW+2, ew2=4*CW-4; s+='<g class="'+(an?'as':'')+'"'+(an?D(.9):'')+'>'+R(ex2,cy-13,ew2,26,"redtag",3)+T(ex2+ew2/2,cy+5,"ESCAPE · CZE","redtag-t",'text-anchor="middle" style="font-size:13px"')+'</g>'; }
+    }
+  });
+  s+='<line x1="12" y1="'+gridBot+'" x2="'+(w-12)+'" y2="'+gridBot+'" class="bd-sep"/>';
+  /* beat 1: launch-day magnets */
+  if(b===1){
+    var groups=[],cur=null;
+    ROWS.forEach(function(k,ri){var a=CL[k].ag;if(!cur||cur.ag!==a){cur={ag:a,r0:ri,r1:ri};groups.push(cur);}else cur.r1=ri;});
+    if(n){ groups=[]; ROWS.forEach(function(k,ri){groups.push({ag:CL[k].ag,r0:ri,r1:ri});}); }
+    groups.forEach(function(gp,gi){
+      var y0=RY0+gp.r0*RH+(n?28:5), y1=RY0+(gp.r1+1)*RH-(n?6:5), full=(gp.ag==="SCH"||gp.ag==="ITO");
+      var mx=CX0+3, mw=(n?w-12:capC+26)-mx;
+      s+='<g class="'+(an?'as':'')+'"'+(an?D(.15+gi*.12):'')+'>';
+      s+=R(mx,y0,mw,y1-y0,full?"mag-red":"mag",6);
+      var mt=full?"mag-t mag-tw":"mag-t";
+      var label=full?(gp.ag==="SCH"?"FULL ACCESS · EVERY LINE":"FULL ACCESS · EVERY PLANT NETWORK"):"APPROVE EVERY ACTION";
+      var midY=(y0+y1)/2;
+      if(y1-y0>44&&!n){ s+=T(mx+18,midY-2,label,mt)+T(mx+18,midY+18,full?"one broad grant at launch":"one decision at launch · a person clicks yes","mag-s"+(full?" mag-tw":"")); }
+      else s+=T(mx+(n?10:18),midY+5,n&&gp.ag==="ITO"?"FULL ACCESS · EVERY NETWORK":label,mt,n?'style="font-size:13px"':'');
+      s+='</g>';
+    });
+  }
+  /* legend */
+  var ly=gridBot+(n?26:30);
+  if(!n){
+    s+=T(LX,ly,"HOW TO READ A CIRCLE","sv-meta");
+    var items=[[0,"L0 shadow"],[1,"L1 drafts"],[2,"L2 supervised"],[3,"L3 monitored"],[4,"L4 exceptions"],[5,"L5 delegated"]];
+    items.forEach(function(it,ii){var lx=LX+ii*150;s+=circ(lx+14,ly+34,12,it[0],5,{})+T(lx+36,ly+39,it[1],"sv-leg");});
+    var l2=ly+78;
+    s+=circ(LX+14,l2,12,1,1,{})+T(LX+36,l2+5,"red hatching: above the cap","sv-leg");
+    s+='<circle cx="'+(LX+272)+'" cy="'+l2+'" r="12" class="q-bg"/><circle cx="'+(LX+272)+'" cy="'+l2+'" r="16" class="q-canring"/><circle cx="'+(LX+272)+'" cy="'+l2+'" r="12" class="q-ring"/>'+T(LX+296,l2+5,"canary after a new version","sv-leg");
+    s+='<circle cx="'+(LX+514)+'" cy="'+l2+'" r="5" class="q-esc"/>'+T(LX+528,l2+5,"demoted, under review","sv-leg");
+    s+='<circle cx="'+(LX+716)+'" cy="'+l2+'" r="5" class="audit"/>'+T(LX+730,l2+5,"sampled today","sv-leg");
+  } else {
+    var itemsN=[[0,"L0"],[1,"L1"],[2,"L2"],[3,"L3"],[4,"L4"],[5,"L5"]];
+    itemsN.forEach(function(it,ii){var lx=LX+ii*58;s+=circ(lx+12,ly+14,10,it[0],5,{})+T(lx+28,ly+19,it[1],"sv-legb");});
+    var ln=ly+52;
+    s+=circ(LX+12,ln,10,1,1,{})+T(LX+30,ln+5,"above the cap","sv-leg");
+    s+='<circle cx="'+(LX+168)+'" cy="'+ln+'" r="5" class="q-esc"/>'+T(LX+180,ln+5,"demoted","sv-leg");
+    s+='<circle cx="'+(LX+268)+'" cy="'+ln+'" r="5" class="audit"/>'+T(LX+280,ln+5,"sampled","sv-leg");
+  }
+  s+='</g>';
+  return s;
+}
+
+/* ---------- side cards ---------- */
+function cardFrame(x,y,w,h,title,sub){
+  return R(x,y,w,h,"card",8)+R(x,y,w,36,"card-h",8)+R(x,y+20,w,16,"card-h")+T(x+16,y+24,title,"card-ht")+(sub?T(x+w-16,y+24,sub,"card-hs",'text-anchor="end"'):"");
+}
+function logCard(x,y,w,h,b,an){
+  var s=cardFrame(x,y,w,h,"OBSERVATION LOG","append-only");
+  if(b===1){ s+=TL(x+18,y+80,wrap("No log. Each agent was approved once, at launch, and nothing it did since is linked to what happened next.",w<400?40:44),22,"c-p"); return s; }
+  var vis=LOG.filter(function(e){return b===0||e.b<=b;}).slice().reverse().slice(0,6);
+  vis.forEach(function(e,i){
+    var ey=y+46+i*42, idx=LOG.indexOf(e), isNew=an&&e.b===b, isSel=sel&&sel.type==="led"&&sel.key===idx;
+    s+='<g class="clk'+(isNew?' an':'')+'"'+(isNew?D(.3+i*.12):'')+' data-led="'+idx+'" tabindex="0" role="button" aria-label="'+esc(e.d)+'">';
+    s+=R(x+6,ey,w-12,40,isSel?"cellsel":"lg-hit",4);
+    s+=T(x+16,ey+16,e.seq+"  "+e.ev,"lg-seq");
+    s+=T(x+w-16,ey+16,e.st,"lg-st "+e.c);
+    s+=T(x+16,ey+34,e.d,"lg-d");
+    s+='</g>';
+    if(i<vis.length-1) s+='<line x1="'+(x+14)+'" y1="'+(ey+41)+'" x2="'+(x+w-14)+'" y2="'+(ey+41)+'" class="c-line"/>';
+  });
+  return s;
+}
+function sigPath(x,y,seed){var p="M"+x+" "+y;var xx=x;for(var i=0;i<7;i++){var dx=10+((seed*7+i*13)%9),dy=((i%2)?-1:1)*(6+((seed+i*5)%7));p+=" q "+(dx/2)+" "+dy+" "+dx+" "+(dy/3).toFixed(1);xx+=dx;}p+=" l 14 -6";return p;}
+function beatCard(x,y,w,h,b,an){
+  var s="", nn=w<400, wl=nn?40:44, A=function(d){return an?D(d):"";}, ac=an?' class="an"':'';
+  if(b===0){
+    s+=cardFrame(x,y,w,h,"THE BOARD TODAY","illustrative");
+    var tiles=[["30","grants",""],["11","at L3 or above","grn"],["8","classes capped at L1","red"],["1","new context at L1","blu"]];
+    tiles.forEach(function(t,i){var tx=x+16+(i%2)*((w-40)/2+8),ty=y+50+Math.floor(i/2)*78;s+=R(tx,ty,(w-40)/2,68,"c-row",6)+T(tx+12,ty+34,t[0],"c-big "+t[2])+T(tx+12,ty+56,t[1],"c-m");});
+    s+=TL(x+18,y+228,wrap("Last automatic demotion: Czechia resequencing, 3 November. Last canary: maintenance agent v2, passed 24 November.",wl),20,"c-p");
+    return s;
+  }
+  if(b===1){
+    s+=cardFrame(x,y,w,h,"LAUNCH DAY","one decision per agent");
+    s+='<g'+ac+A(.3)+'>'+T(x+18,y+86,"1,140","c-big red",'style="font-size:40px"')+T(x+150,y+72,"approvals a day","c-t")+T(x+150,y+92,"waiting for planners and buyers","c-m")+'</g>';
+    s+='<g'+ac+A(.6)+'>'+T(x+18,y+146,"3 s","c-big red",'style="font-size:40px"')+T(x+150,y+132,"median look per approval","c-t")+T(x+150,y+152,"99.4% approved unedited","c-m")+'</g>';
+    s+='<g'+ac+A(.9)+'>'+T(x+18,y+206,"2","c-big red",'style="font-size:40px"')+T(x+150,y+192,"agents with broad access","c-t")+T(x+150,y+212,"every line, every plant network","c-m")+'</g>';
+    s+='<g'+ac+A(1.2)+'>'+TL(x+18,y+252,wrap("Approval at this speed is a rubber stamp. Broad access has no edges.",wl),19,"c-m")+'</g>';
+    return s;
+  }
+  if(b===2){
+    s+=cardFrame(x,y,w,h,"ENVELOPE · G-06 AT L2","held by the gateway");
+    s+=T(x+18,y+60,"Reorder a stocked part · Czechia","c-t");
+    var rows=[["Value cap","up to $2,500 an order"],["Price","contract price only"],["Rate","60 orders a day"],["Suppliers","approved list only"],["Before it runs","flagged + 10% sample"]];
+    rows.forEach(function(r,i){var ry=y+74+i*32;s+='<g'+ac+A(.2+i*.15)+'>'+R(x+14,ry,w-28,28,"c-row",4)+T(x+24,ry+19,r[0],"c-mono")+T(x+w-24,ry+19,r[1],"c-monob",'text-anchor="end"')+'</g>';});
+    s+='<g'+ac+A(1.1)+'>'+R(x+14,y+240,w-28,46,"redtag",5,'style="opacity:.12"')+T(x+24,y+259,"#000342 BLOCKED","c-bad")+T(x+24,y+278,"a $5,200 order, above the cap","c-p")+'</g>';
+    return s;
+  }
+  if(b===3){
+    s+=cardFrame(x,y,w,h,"TRACK RECORD · G-06","30-day window");
+    s+=T(x+18,y+60,"Reorders at Czechia, last 60 shown","c-t");
+    var gx=x+18, gy=y+76, gw=nn?54:62, k=0;
+    for(var gi=0;gi<12;gi++){
+      var col=gi%6,row=Math.floor(gi/6),bx=gx+col*gw,by=gy+row*48, cls=gi<9?"tal-g":"tal-p";
+      var g='';
+      for(var m=0;m<4;m++){ var isRed=(gi===7&&m===2); g+='<line x1="'+(bx+6+m*9)+'" y1="'+by+'" x2="'+(bx+6+m*9)+'" y2="'+(by+32)+'" class="'+(isRed?"tal-r":cls)+'"/>'; }
+      g+='<line x1="'+(bx)+'" y1="'+(by+28)+'" x2="'+(bx+40)+'" y2="'+(by+4)+'" class="'+cls+'"/>';
+      s+='<g'+(an?' class="af"'+D(.15+gi*.12):'')+'>'+g+'</g>';
+    }
+    s+='<g'+ac+A(1.7)+'>';
+    s+='<line x1="'+(x+22)+'" y1="'+(y+196)+'" x2="'+(x+36)+'" y2="'+(y+196)+'" class="tal-g"/>'+T(x+44,y+201,"held up after 30 days","c-m");
+    s+='<line x1="'+(x+22)+'" y1="'+(y+220)+'" x2="'+(x+36)+'" y2="'+(y+220)+'" class="tal-r"/>'+T(x+44,y+225,"bad: counted the day it's found","c-m");
+    s+='<line x1="'+(x+22)+'" y1="'+(y+244)+'" x2="'+(x+36)+'" y2="'+(y+244)+'" class="tal-p"/>'+T(x+44,y+249,"still inside the window","c-m");
+    s+=T(x+18,y+280,"2,310 settled · 412 in window · 9 bad","c-monob");
+    s+='</g>';
+    return s;
+  }
+  if(b===4){
+    s+=cardFrame(x,y,w,h,"SIGN-OFF · L2 → L3","G-06 Czechia");
+    var ev=[["settled orders","2,310","≥ 2,000"],["held up","99.6%","≥ 99.5%"],["approved unedited","97.8%","≥ 97%"],["median review","36 s",""],["days at L2","71","≥ 60"]];
+    ev.forEach(function(r,i){var ry=y+48+i*27;s+='<g'+ac+A(.15+i*.12)+'>'+T(x+18,ry+16,r[0],"c-m")+T(x+w-108,ry+16,r[1],"c-monob",'text-anchor="end"')+T(x+w-18,ry+16,r[2],"c-ok",'text-anchor="end"')+'</g>'+(i<4?'<line x1="'+(x+16)+'" y1="'+(ry+23)+'" x2="'+(x+w-16)+'" y2="'+(ry+23)+'" class="c-line"/>':'');});
+    var sy=y+190, half=(w-48)/2;
+    [["Head of Maintenance","Czechia plant"],["Supply Chain","Risk Lead"]].forEach(function(p,i){var sx=x+16+i*(half+16);
+      s+='<path d="'+sigPath(sx+8,sy+18,i+2)+'" class="sig'+(an?' ad':'')+'" style="--len:220;'+(an?'animation-delay:'+(1.0+i*.7).toFixed(2)+'s':'')+'"/>';
+      s+='<line x1="'+sx+'" y1="'+(sy+30)+'" x2="'+(sx+half)+'" y2="'+(sy+30)+'" class="sig-line"/>'+T(sx,sy+48,p[0],"c-m")+T(sx,sy+66,p[1],"c-m");});
+    s+='<g'+ac+A(2.2)+'>'+T(x+18,y+290,"effective 12 Oct · cap $2,500 → $4,000","c-ok")+'</g>';
+    return s;
+  }
+  if(b===5){
+    s+=R(x,y,w,h,"card",8)+R(x,y,w,52,"redtag",8)+R(x,y+40,w,12,"redtag");
+    s+=T(x+18,y+32,"QUALITY ESCAPE · AUTOMATIC","redtag-t",'style="font-size:16px"');
+    s+=T(x+18,y+80,"Resequence · Czechia · L3 → L2","c-t");
+    s+='<g'+ac+A(.3)+'>'+TL(x+18,y+106,wrap("Seawater pumps pulled forward after a standard run; six shipped with standard seals before test data caught it.",wl),20,"c-p")+'</g>';
+    s+='<g'+ac+A(.7)+'>'+R(x+14,y+168,w-28,28,"c-row",4)+T(x+24,y+187,"trigger","c-mono")+T(x+w-24,y+187,"1 high-severity incident","c-bad",'text-anchor="end"')+'</g>';
+    s+='<g'+ac+A(.9)+'>'+R(x+14,y+200,w-28,28,"c-row",4)+T(x+24,y+219,"US plant","c-mono")+T(x+w-24,y+219,"keeps L3","c-ok",'text-anchor="end"')+'</g>';
+    s+='<g'+ac+A(1.1)+'>'+TL(x+18,y+252,wrap("No signature needed. Review by 10 Nov. Cross-family moves now go to a planner.",wl),19,"c-m")+'</g>';
+    return s;
+  }
+  if(b===6){
+    s+=R(x,y,w,h,"sticky",3);
+    s+=T(x+20,y+38,"REQUALIFY · MAINTENANCE AGENT v2","sticky-tb",'style="font-size:15px"');
+    s+=TL(x+20,y+66,wrap("A new model version. Work-order grants drop one level, never below L1:",wl),20,"sticky-t");
+    [["Germany","L3 → L2"],["US","L3 → L2"],["Mexico","L2 → L1"]].forEach(function(r,i){var ry=y+112+i*26;s+='<g'+ac+A(.3+i*.2)+'>'+T(x+20,ry,r[0],"sticky-t")+T(x+w-20,ry,r[1],"sticky-tb",'text-anchor="end"')+'</g>';});
+    s+=T(x+20,y+204,"Canary: 5% of alerts · 14 days · 500 actions","sticky-t")+T(x+20,y+224,"Sampling tripled while it runs","sticky-t");
+    s+=R(x+20,y+244,w-40,16,"bar-bg",8);
+    s+=R(x+20,y+244,(w-40)*0.42,16,"bar-a"+(an?" ag":""),8,an?D(.6):'');
+    s+=T(x+20,y+282,"day 6 of 14 · 268 actions · 0 bad so far","sticky-tb",'style="font-size:13.5px"');
+    return s;
+  }
+  if(b===7){
+    s+=cardFrame(x,y,w,h,"TRUST DOESN'T TRANSFER","new context");
+    s+='<g'+ac+A(.2)+'>'+R(x+14,y+48,w-28,30,"c-chip",5)+T(x+24,y+68,"v2 canary passed · levels restored 24 Nov","c-chipt")+'</g>';
+    s+=T(x+18,y+106,"Spare-parts agent, same model and prompt","c-t");
+    s+='<g'+ac+A(.5)+'>'+circ(x+34,y+140,14,4,4,{})+T(x+58,y+136,"Aftermarket Europe","c-t")+T(x+58,y+155,"L4 · exceptions only","c-m")+'</g>';
+    s+='<g'+ac+A(.8)+'>'+circ(x+34,y+186,14,1,4,{mode:"new"})+T(x+58,y+182,"Tolvara, Chile and Peru","c-t")+T(x+58,y+201,"L1 · drafts, a coordinator approves","c-m")+'</g>';
+    s+='<g'+ac+A(1.1)+'>'+TL(x+18,y+236,wrap("Spreadsheet stock, other makers' pumps, mine contracts. Tolvara climbs on Tolvara's record.",wl),19,"c-m")+'</g>';
+    return s;
+  }
+  if(b===8){
+    s+=cardFrame(x,y,w,h,"LAYERED AUDIT · OVERSIGHT DESK","never zero");
+    var fl=[["L2","10% before it runs"],["L3","5% after it runs"],["L4","2% after + monthly"],["L5","0.5% after, never 0"]];
+    fl.forEach(function(r,i){var rx=x+16+(i%2)*((w-40)/2+8),ry=y+48+Math.floor(i/2)*32;s+=R(rx,ry,(w-40)/2,28,"c-row",4)+T(rx+10,ry+19,r[0],"c-monob")+T(rx+40,ry+19,r[1],"c-m",nn?'style="font-size:12.5px"':'');});
+    var hm=[["review coverage","96%","ok"],["median review","41 s","ok"],["edit rate","3.1%",""],["rejection rate","1.4%",""]];
+    hm.forEach(function(r,i){var ry=y+122+i*25;s+='<g'+ac+A(.3+i*.12)+'>'+T(x+18,ry+16,r[0],"c-m")+T(x+w-18,ry+16,r[1],r[2]==="ok"?"c-ok":"c-monob",'text-anchor="end"')+'</g>';});
+    s+='<g'+ac+A(1.0)+'>'+R(x+14,y+228,w-28,60,"c-row",5)+T(x+24,y+250,"Mexico work orders: 900 approvals, 4 s","c-bad")+T(x+24,y+272,"weak evidence; review now asks one question","c-m")+'</g>';
+    return s;
+  }
+  if(b===9){
+    s+=cardFrame(x,y,w,h,"TWELVE MONTHS","illustrative");
+    var t9=[["1,140 → 310","approvals a day",""],["3 s → 41 s","median review","grn"],["0 → 11","grants at L3+","grn"],["14","promotions signed",""],["3","automatic demotions","red"],["0","grants inherited","blu"]];
+    t9.forEach(function(t,i){var tx=x+16+(i%2)*((w-40)/2+8),ty=y+48+Math.floor(i/2)*80;s+='<g'+ac+A(.2+i*.15)+'>'+R(tx,ty,(w-40)/2,72,"c-row",6)+T(tx+12,ty+34,t[0],"c-big "+t[2],'style="font-size:'+(t[0].length>8?(nn?20:22):28)+'px"')+T(tx+12,ty+58,t[1],"c-m")+'</g>';});
+    return s;
+  }
+  return s;
+}
+function tolBoard(x,y,w,h,b,an,n){
+  var s=R(x,y,w,h,"bd-frame",10)+R(x+5,y+5,w-10,h-10,"bd-surf",7);
+  s+=T(x+18,y+34,"TOLVARA SERVICES · ITS OWN BOARD","sv-title",'style="font-size:16px"');
+  s+=T(x+18,y+56,"acquired 2026 · Chile and Peru first","sv-sub",'style="font-size:14px"');
+  var c1=x+w-118, c2=x+w-52;
+  s+=T(c1,y+84,"CHL","sv-col",'text-anchor="middle"')+T(c2,y+84,"PER","sv-col",'text-anchor="middle"');
+  var show=(b===0||b>=7);
+  TROWS.forEach(function(k,i){
+    var ry=y+96+i*42, cy=ry+21, st=cellAt(b,k,"TOL");
+    s+='<line x1="'+(x+14)+'" y1="'+ry+'" x2="'+(x+w-14)+'" y2="'+ry+'" class="bd-grid"/>';
+    s+=T(x+18,cy+5,CL[k].s,"sv-lbl",'style="font-size:15px"');
+    if(show){
+      [c1,c2].forEach(function(cx,ci){
+        var isSel=sel&&sel.type==="cell"&&sel.key===k+":TOL";
+        s+='<g class="clk" data-cell="'+k+':TOL" tabindex="0" role="button" aria-label="'+esc(CL[k].n+", Tolvara, L"+st.l)+'">'+R(cx-28,ry+2,56,38,isSel?"cellsel":"cellhit",4)+circ(cx,cy,14,st.l,CL[k].cap,{mode:b===7?"new":null,an:an,d:.4+i*.25+ci*.1})+'</g>';
+      });
+    }
+  });
+  if(!show){
+    var pw=n?128:160,px=x+w-pw-12,py=y+100;
+    s+='<g transform="rotate(-2 '+(px+pw/2)+' '+(py+50)+')">'+R(px,py,pw,92,"paper",3)+R(px+pw/2-36,py-10,72,20,"tape",2)+T(px+pw/2,py+34,"Not on the","c-t",'text-anchor="middle"')+T(px+pw/2,py+54,"matrix yet","c-t",'text-anchor="middle"')+T(px+pw/2,py+78,"own systems","c-m",'text-anchor="middle"')+'</g>';
+  }
+  return s;
+}
+
+/* ---------- render ---------- */
+var svg=document.getElementById("svg"), stage=document.getElementById("stage");
+var layout=null, beat=0, playing=false, timer=null;
+function render(b,an){
+  var n=layout==="n", s=defs(), H, W;
+  if(!n){
+    W=1360;H=900;
+    s+=board(0,0,930,900,b,an,false);
+    s+=logCard(950,0,410,300,b,an);
+    s+=beatCard(950,316,410,316,b,an);
+    s+=tolBoard(950,648,410,252,b,an,false);
+  } else {
+    W=380;
+    s+=beatCard(0,0,380,300,b,an);
+    var bh=118+ROWS.length*64+96;
+    s+=board(0,316,380,bh,b,an,true);
+    var ty=316+bh+16;
+    s+=tolBoard(0,ty,380,228,b,an,true);
+    s+=logCard(0,ty+244,380,300,b,an);
+    H=ty+244+300;
+  }
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  svg.innerHTML=s;
+  updateUI(b);
+}
+var beatsEl=document.getElementById("beats"), playBtn=document.getElementById("playBtn");
+BEATS.forEach(function(bt,i){var bu=document.createElement("button");bu.type="button";bu.innerHTML="<i>"+i+"</i>"+esc(bt.k);bu.setAttribute("aria-label","Beat "+i+": "+bt.k);bu.addEventListener("click",function(){stop();go(i,true);});beatsEl.appendChild(bu);});
+function updateUI(b){
+  Array.prototype.forEach.call(beatsEl.children,function(c,i){c.classList.toggle("on",i===b);c.setAttribute("aria-pressed",i===b?"true":"false");});
+  document.getElementById("capK").textContent="Beat "+b+" of 9 · "+BEATS[b].k;
+  document.getElementById("capT").textContent=BEATS[b].t;
+  document.getElementById("capP").textContent=BEATS[b].p;
+}
+var DUR=[5000,7000,7500,7500,8000,8000,7500,8000,8000,8000];
+function go(b,an){beat=(b+10)%10;render(beat,an&&!RM);}
+function schedule(){clearTimeout(timer);timer=setTimeout(function(){if(!playing)return;if(beat===9){stop();go(0,false);return;}go(beat+1,true);schedule();},DUR[beat]);}
+function play(){if(RM){go((beat+1)%10,false);return;}playing=true;playBtn.textContent="Pause";playBtn.setAttribute("aria-label","Pause the animation");if(beat===0||beat===9)go(1,true);else go(beat,true);schedule();}
+function stop(){playing=false;clearTimeout(timer);playBtn.textContent="Play";playBtn.setAttribute("aria-label","Play the animation");}
+playBtn.addEventListener("click",function(){autoStarted=true;if(playing)stop();else play();});
+document.getElementById("prevBtn").addEventListener("click",function(){stop();go(beat-1,true);});
+document.getElementById("nextBtn").addEventListener("click",function(){stop();go(beat+1,true);});
+
+/* ---------- inspector ---------- */
+var insp=document.getElementById("insp");
+function dl(rows){return "<dl>"+rows.map(function(r){return "<dt>"+esc(r[0])+"</dt><dd>"+esc(r[1])+"</dd>";}).join("")+"</dl>";}
+function setInsp(k,t,body){insp.innerHTML='<div class="k">'+esc(k)+'</div><h3>'+esc(t)+'</h3>'+body;}
+function showCell(key){
+  var p=key.split(":"), st=cellAt(beat,p[0],p[1]), cl=CL[p[0]];
+  if(!st||!st.g) return; var g=st.g;
+  var lvTxt=st.hidden?"not on the matrix yet at this beat":("L"+st.l+" "+LVN[st.l]+(st.mode==="canary"?" (canary on a new version)":"")+(st.mode==="down"?" (demoted just now)":""));
+  var note="";
+  if(p[0]==="ro"&&p[1]==="CZE") note="Promoted from L2 on 12 October 2026 after 2,310 settled orders. See story one.";
+  if(p[0]==="rs"&&p[1]==="CZE") note="Demoted automatically on 3 November 2026 after a quality escape. See story two.";
+  if(p[0]==="rs"&&p[1]==="USA") note="Kept L3 when Czechia was demoted: its evidence is its own.";
+  if(p[1]==="TOL") note="Tolvara started on its own board. See story three.";
+  if(p[0]==="wo") note="Requalified after the maintenance agent's model v2: one level down with a canary, restored 24 November.";
+  var rows=[["Level",lvTxt],["Cap","L"+cl.cap+(cl.cap<=1?" by policy: a person always decides":"")],["Envelope",g.env],["Window",cl.win],["Bad outcome",cl.bad],["Owner",AG[cl.ag].own]];
+  if(note) rows.push(["Note",note]);
+  setInsp(g.id+" · "+cl.ag+" · "+CTX[p[1]].n,cl.n,dl(rows));
+  sel={type:"cell",key:key}; render(beat,false);
+}
+function showRow(k){
+  var cl=CL[k], gs=G.filter(function(g){return g.k===k;});
+  var rows=[["Agent",AG[cl.ag].n],["Cap","L"+cl.cap],["Window",cl.win],["Bad outcome",cl.bad]];
+  gs.forEach(function(g){var st=cellAt(beat,k,g.c);rows.push([g.id+" "+g.c,st&&!st.hidden?("L"+st.l+" · "+g.env):"not on the matrix yet"]);});
+  setInsp("Action class",cl.n,dl(rows)); sel={type:"row",key:k}; render(beat,false);
+}
+function showCtx(c){
+  var gs=G.filter(function(g){return g.c===c;});
+  var rows=[["Site",CTX[c].d],["Grants",gs.length+" across "+gs.map(function(g){return CL[g.k].ag;}).filter(function(v,i,a){return a.indexOf(v)===i;}).length+" agents"]];
+  gs.forEach(function(g){rows.push([g.id,CL[g.k].s+" · L"+g.l]);});
+  setInsp("Context · "+c,CTX[c].n,dl(rows)); sel={type:"ctx",key:c}; render(beat,false);
+}
+function showLed(i){var e=LOG[i];setInsp("Ledger "+e.seq+" · "+e.ev,e.d,"<p>"+esc(e.info)+"</p>");sel={type:"led",key:i};render(beat,false);}
+svg.addEventListener("click",function(e){
+  var t=e.target.closest("[data-cell],[data-row],[data-ctx],[data-led]"); if(!t) return; stop();
+  if(t.hasAttribute("data-cell")) showCell(t.getAttribute("data-cell"));
+  else if(t.hasAttribute("data-row")) showRow(t.getAttribute("data-row"));
+  else if(t.hasAttribute("data-ctx")) showCtx(t.getAttribute("data-ctx"));
+  else showLed(+t.getAttribute("data-led"));
+});
+svg.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var t=e.target.closest("[data-cell],[data-row],[data-ctx],[data-led]");if(!t)return;e.preventDefault();t.dispatchEvent(new MouseEvent("click",{bubbles:true}));});
+
+function checkLayout(){var w=stage.clientWidth, l=w<760?"n":"w";if(l!==layout){layout=l;render(beat,false);}}
+if(window.ResizeObserver){new ResizeObserver(checkLayout).observe(stage);}else{window.addEventListener("resize",checkLayout);}
+checkLayout();
+var autoStarted=false;
+if(!RM&&window.IntersectionObserver){
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting&&x.intersectionRatio>.35&&!autoStarted){autoStarted=true;play();}});},{threshold:[.35]});
+  io.observe(stage);
+}
+
+/* ---------- legends ---------- */
+var leg=document.getElementById("iluoLegend");
+leg.innerHTML=[0,1,2,3,4,5].map(function(l){return '<div>'+circSVG(l,5,48)+'<div><b>L'+l+' '+LVN[l]+'</b><span>'+esc(LVI[l])+'</span></div></div>';}).join("");
+/* ---------- crew board ---------- */
+var CREWC=["GER","CZE","USA","MEX","AEU","AAM","TOL","GRP"];
+var crew=document.getElementById("crew"), note=document.getElementById("crewNote");
+var h='<div class="crow hd" role="row"><div role="columnheader">Agent · owner</div>'+CREWC.map(function(c){return '<div role="columnheader">'+c+'<small>'+esc(CTX[c].s)+'</small></div>';}).join("")+'</div>';
+AORDER.forEach(function(a){
+  var gs=G.filter(function(g){return CL[g.k].ag===a;}), ks=[];gs.forEach(function(g){if(ks.indexOf(g.k)<0)ks.push(g.k);});
+  h+='<div class="crow ag" role="row" tabindex="0" data-ag="'+a+'"><div class="cmeta" role="cell"><b>'+esc(AG[a].n)+'</b><span>'+esc(AG[a].line)+' · '+ks.length+' tasks · '+gs.length+' grants</span></div>';
+  CREWC.forEach(function(c){
+    var here=gs.filter(function(g){return g.c===c;});
+    h+='<div class="ccell'+(c==="TOL"?" tol":"")+'" role="cell">'+(here.length?here.map(function(g){return '<span title="'+esc(g.id+" "+CL[g.k].n+" · L"+g.l)+'">'+circSVG(g.l,CL[g.k].cap,c==="TOL"?36:32,c==="TOL"?"new":(g.k==="rs"&&g.c==="CZE"?"esc":null))+'</span>';}).join(""):'<i class="nil"></i>')+'</div>';
+  });
+  h+='</div>';
+});
+crew.innerHTML=h;
+function crewPick(a){
+  Array.prototype.forEach.call(crew.querySelectorAll(".crow.ag"),function(r){r.classList.toggle("sel",r.getAttribute("data-ag")===a);});
+  var gs=G.filter(function(g){return CL[g.k].ag===a;});
+  note.innerHTML='<b>'+esc(AG[a].n)+'</b> · owner: '+esc(AG[a].own)+'. '+esc(AG[a].does)+' Tasks: '+gs.map(function(g){return esc(CL[g.k].s)+' ('+g.c+' L'+g.l+')';}).join(" · ")+'.';
+}
+crew.addEventListener("click",function(e){var r=e.target.closest(".crow.ag");if(r)crewPick(r.getAttribute("data-ag"));});
+crew.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var r=e.target.closest(".crow.ag");if(r){e.preventDefault();crewPick(r.getAttribute("data-ag"));}});
+document.getElementById("crewLegend").innerHTML='<span>'+circSVG(1,4,24)+'L1 drafts</span><span>'+circSVG(2,4,24)+'L2 supervised</span><span>'+circSVG(3,4,24)+'L3 monitored</span><span>'+circSVG(4,4,24)+'L4 exceptions only</span><span>'+circSVG(0,2,24)+'L0 shadow</span><span>'+circSVG(1,1,24)+'hatched: above the cap</span><span>'+circSVG(1,4,28,"new")+'Tolvara, the acquired business</span>';
+
+/* ---------- A3: pains ---------- */
+var P=[
+  ["Unplanned downtime","$2.3M / hour","Siemens puts an idle hour at a large automotive plant at $2.3 million and estimates the world's 500 biggest companies lose 11% of revenue, about $1.4 trillion a year, to unplanned downtime.<sup>1</sup> An agent that plans maintenance or moves a job can save those hours or cost them.","Work orders from condition alerts earn their level plant by plant, on a 30-day window that checks whether the asset failed anyway. Moving a job stays inside its maintenance tolerance and never into a production run; anything that would stop a line goes to a planner."],
+  ["Agent projects canceled","40%+","Gartner predicts more than 40% of agentic AI projects will be canceled by the end of 2027, citing escalating costs, unclear business value or inadequate risk controls (June 2025).<sup>2</sup>","The ledger is the business case and the risk control in one record: settled outcomes per class and site, with the limits that applied. Start with classes whose windows close fast, such as IT restarts at 24 hours, so evidence arrives in weeks."],
+  ["New EU machinery rules","20 Jan 2027","Regulation (EU) 2023/1230 applies from 20 January 2027. Safety components with fully or partially self-evolving behavior using machine learning, ensuring safety functions, are on its Annex I list, so their conformity assessment needs a notified body.<sup>3</sup>","No action class at Strathlund touches a safety function. Releasing an engineering change and writing lockout/tagout steps are capped at L1: the agent assembles the pack, engineers and authorized employees sign."],
+  ["The AI Act, after the Omnibus","2 Dec 2027","The Digital Omnibus on AI, Regulation (EU) 2026/1744, entered into force in July 2026. High-risk duties for stand-alone systems now apply from 2 December 2027 and for AI in regulated products from 2 August 2028. AI in machinery moves to a sectoral route, where the Commission may add AI requirements to the Machinery Regulation by delegated act.<sup>4</sup>","Whichever rulebook lands, the evidence of oversight already exists: each grant names its versions, approvers and limits. A cap can be lowered for one class in one policy change, and the change is in the ledger."],
+  ["Software liability","9 Dec 2026","The revised Product Liability Directive (EU) 2024/2853 applies to products placed on the EU market from 9 December 2026, and treats software, AI systems included, as a product under no-fault liability.<sup>5</sup>","Classes that change what ships, such as engineering change orders, stay capped at L1, and the ledger links every change to the people who signed it. Liability stays with the group at every level."],
+  ["Ransomware on the plant floor","3,300","Dragos counted about 3,300 industrial organizations hit by ransomware in 2025, more than two-thirds of them manufacturers. With full OT visibility, incidents were contained in 5 days on average; across the industry, 42.<sup>6</sup>","IT restarts can earn L4. OT change tickets and vendor remote access stay at L1 for good. The gateway blocks any write into a plant network, and twenty blocked attempts in a week demote a class and open an investigation."],
+  ["24-hour cyber clocks","24 hours","Machinery manufacturers are listed in NIS2 Annex II, with an early warning due within 24 hours of a significant incident.<sup>7</sup> Since 11 September 2026 the Cyber Resilience Act also asks manufacturers for a 24-hour early warning on actively exploited vulnerabilities in their products.<sup>8</sup>","An agent can draft the early warning from the ticket and the ledger in minutes. Sending it is capped at L1 by policy: a named person in Product Security or the CISO's office sends every notice."],
+  ["Injury reporting clocks","8 h · 24 h","In the US, a work-related fatality must be reported to OSHA within 8 hours, and an amputation, in-patient hospitalization or loss of an eye within 24.<sup>9</sup> In Great Britain, RIDDOR asks for specified injuries without delay, and within 10 days.<sup>10</sup>","The safety agent drafts the report from the shift log while the clock runs. Classifying and filing are capped at L1 with a named EHS adviser. Chasing corrective actions, low in severity and high in volume, has earned L3."],
+  ["Hazardous energy","No. 3","Control of hazardous energy (lockout/tagout) is third on OSHA's preliminary list of most frequently cited standards for fiscal 2026.<sup>11</sup>","The maintenance agent never writes isolation steps on its own. It drafts, and the authorized employee writes and signs the procedure: capped at L1, whatever the record. Energized work sits outside every envelope."],
+  ["Skills and reviewer time","1.9M","Deloitte and The Manufacturing Institute estimate US manufacturing may need 3.8 million workers between 2024 and 2033, with 1.9 million roles at risk of going unfilled.<sup>12</sup>","The planners, buyers and quality engineers who review agents are the same scarce people. Proven Autonomy spends their attention where the record is thin, and measures review time so a rubber stamp shows up as weak evidence."]
+];
+document.getElementById("a3").innerHTML='<div class="a3-h"><div>Problem</div><div>Evidence</div><div>Countermeasure</div></div>'+P.map(function(p,i){
+  return '<div class="a3-r"><div><div class="a3-n"><i>'+(i<9?"0":"")+(i+1)+'</i><div class="a3-term">'+p[0]+'</div></div><div class="a3-fig">'+p[1]+'</div></div><div><p>'+p[2]+'</p></div><div class="a3-cm"><b>With Proven Autonomy</b><p>'+p[3]+'</p></div></div>';
+}).join("");
+
+/* ---------- autonomy map ---------- */
+var m='<div class="mrow hd" role="row"><div>No.</div><div>Action class</div><div>Context</div><div>Level</div><div>Cap</div><div>Envelope today</div></div>';
+AORDER.forEach(function(a){
+  m+='<div class="mgrp" role="row">'+esc(AG[a].n)+'<span>owner: '+esc(AG[a].own)+'</span></div>';
+  G.forEach(function(g){ if(CL[g.k].ag!==a) return; var cl=CL[g.k], md=g.c==="TOL"?"new":(g.k==="rs"&&g.c==="CZE"?"esc":null);
+    m+='<div class="mrow'+(g.c==="TOL"?" tol":"")+'" role="row"><div class="c1 mno">'+g.id+'</div><div class="c2">'+esc(cl.n)+'</div><div class="c3 mctx">'+g.c+'<small>'+esc(CTX[g.c].n)+'</small></div><div class="c4 mlv">'+circSVG(g.l,cl.cap,32,md)+'<div><b>L'+g.l+'</b><span>'+LVN[g.l]+'</span></div></div><div class="c5 mcap">L'+cl.cap+'</div><div class="c6 menv">'+esc(g.env)+'</div></div>';
+  });
+});
+document.getElementById("map").innerHTML=m;
+
+/* ---------- theme ---------- */
+document.getElementById("themeBtn").addEventListener("click",function(){
+  var r=document.documentElement, cur=r.getAttribute("data-theme");
+  var dark=cur?cur==="dark":(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+  r.setAttribute("data-theme",dark?"light":"dark");
+});
+})();
+</script>
+
+</body>
+</html>

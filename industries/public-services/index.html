@@ -1,0 +1,1287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy Public Services</title>
+<meta name="description" content="A national public-services agency&#x27;s AI agents on Proven Autonomy: claim completeness, permit triage, contact-center replies, tax queries, fraud referrals, procurement checks, records requests and IT, each earning its level per task and per office, drawn as a civic hall of service windows. Decisions about people&#x27;s entitlements stay with caseworkers. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/industries/public-services/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy Public Services">
+<meta property="og:description" content="A national public-services agency&#x27;s AI agents on Proven Autonomy: claim completeness, permit triage, contact-center replies, tax queries, fraud referrals, procurement checks, records requests and IT, each earning its level per task and per office, drawn as a civic hall of service windows. Decisions about people&#x27;s entitlements stay with caseworkers. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/industries/public-services/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/industries/public-services/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Lato:wght@400;700;900&display=swap">
+<style>
+/* Public services edition of Proven Autonomy. Visual world: the service windows of a civic hall.
+   Each window is one action class in one office (context). Its roller shutter shows the level:
+   down = L0, half down = L1, fully up = L5. A brass stop on the rails is the ceiling.
+   Limits are posted under the counter and enforced by the hall's gateway, outside the agent.
+   The delegation register at the side holds the ledger and the Promotion Board's signed decisions.
+   A shutter comes down at once after a bad outcome. A merged office starts with its shutter half down. */
+:root{
+  --f-head:"Merriweather",Georgia,"Times New Roman",serif;
+  --f-body:"Lato","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  color-scheme:light;
+  --bg:#E3E3DE; --bg-2:#D8D8D1; --surface:#F6F5F1; --surface-2:#ECECE6; --line:#C4C3BA; --line-2:#A3A298;
+  --ink:#141C19; --ink-2:#28322E; --muted:#4A544F; --faint:#646E69;
+  --green:#1D4A3A; --green-2:#2D6A53; --green-ink:#1D4A3A; --green-soft:rgba(29,74,58,.10); --on-green:#F4EEDD;
+  --brass:#A9853A; --brass-ink:#76591B; --brass-hi:#E2C47E; --brass-soft:rgba(169,133,58,.18);
+  --red:#B3271D; --red-soft:rgba(179,39,29,.10); --on-red:#FFFFFF;
+  --amber:#A8650A; --amber-soft:rgba(200,122,14,.14); --on-amber:#FFFFFF;
+  --blue:#2A5C91; --blue-soft:rgba(42,92,145,.11); --on-blue:#FFFFFF;
+  --ok:#1D7443; --ok-soft:rgba(29,116,67,.11);
+  --stone:#D0CEC5; --stone-2:#C2BFB4; --stone-line:#9F9B8E; --frieze:#BDB9AD; --frieze-ink:#4A463C;
+  --shutter:#8D958F; --slat:#6F7771; --shutter-ink:#F7F6F1; --rail:#59605B;
+  --interior:#F7EED6; --interior-ink:#463B20;
+  --book:#FBF9F3; --book-line:#DAD5C8; --book-ink:#28241A;
+  --hatch:#B9B8AF;
+  --shadow:0 12px 30px rgba(22,32,28,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0D1412; --bg-2:#111A17; --surface:#17211D; --surface-2:#1E2A25; --line:#2B3833; --line-2:#43524B;
+    --ink:#ECE8DD; --ink-2:#D6D2C7; --muted:#AAB2AC; --faint:#8A938D;
+    --green:#24594A; --green-2:#5FA586; --green-ink:#8FD0B0; --green-soft:rgba(95,165,134,.14); --on-green:#F4EEDD;
+    --brass:#D3AF62; --brass-ink:#E2C27D; --brass-hi:#EBCF8E; --brass-soft:rgba(211,175,98,.17);
+    --red:#F0604F; --red-soft:rgba(240,96,79,.15); --on-red:#1A0503;
+    --amber:#F0AE3C; --amber-soft:rgba(240,174,60,.15); --on-amber:#1C1200;
+    --blue:#72A8E0; --blue-soft:rgba(114,168,224,.15); --on-blue:#06121F;
+    --ok:#5EC28C; --ok-soft:rgba(94,194,140,.14);
+    --stone:#1B2521; --stone-2:#232F2A; --stone-line:#3A4842; --frieze:#202B27; --frieze-ink:#C9C2AE;
+    --shutter:#4C5651; --slat:#363F3B; --shutter-ink:#F1EEE5; --rail:#7D8882;
+    --interior:#3A3322; --interior-ink:#F5E7C2;
+    --book:#18211E; --book-line:#33403A; --book-ink:#E9E4D6;
+    --hatch:#34413B;
+    --shadow:0 14px 34px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0D1412; --bg-2:#111A17; --surface:#17211D; --surface-2:#1E2A25; --line:#2B3833; --line-2:#43524B;
+  --ink:#ECE8DD; --ink-2:#D6D2C7; --muted:#AAB2AC; --faint:#8A938D;
+  --green:#24594A; --green-2:#5FA586; --green-ink:#8FD0B0; --green-soft:rgba(95,165,134,.14); --on-green:#F4EEDD;
+  --brass:#D3AF62; --brass-ink:#E2C27D; --brass-hi:#EBCF8E; --brass-soft:rgba(211,175,98,.17);
+  --red:#F0604F; --red-soft:rgba(240,96,79,.15); --on-red:#1A0503;
+  --amber:#F0AE3C; --amber-soft:rgba(240,174,60,.15); --on-amber:#1C1200;
+  --blue:#72A8E0; --blue-soft:rgba(114,168,224,.15); --on-blue:#06121F;
+  --ok:#5EC28C; --ok-soft:rgba(94,194,140,.14);
+  --stone:#1B2521; --stone-2:#232F2A; --stone-line:#3A4842; --frieze:#202B27; --frieze-ink:#C9C2AE;
+  --shutter:#4C5651; --slat:#363F3B; --shutter-ink:#F1EEE5; --rail:#7D8882;
+  --interior:#3A3322; --interior-ink:#F5E7C2;
+  --book:#18211E; --book-line:#33403A; --book-ink:#E9E4D6;
+  --hatch:#34413B;
+  --shadow:0 14px 34px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:18.5px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.wrap{max-width:1400px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px));padding-block:0 36px}
+a{color:var(--green-ink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:4px}
+b,strong{font-weight:700}
+sup{font-size:.62em;font-weight:700;color:var(--brass-ink);margin-left:1px}
+p{margin:0 0 .9em}
+h1,h2,h3,h4{font-family:var(--f-head);color:var(--ink)}
+cite{font-style:normal}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0 14px;border-bottom:1px solid var(--line-2)}
+.brand{font-family:var(--f-head);font-weight:900;font-size:18px;display:flex;align-items:center;gap:10px;min-width:0}
+.brand i{display:inline-block;width:14px;height:22px;border:2.5px solid var(--brass);border-bottom-width:6px;border-radius:7px 7px 2px 2px;flex:none}
+.brand span{font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:16px}
+.top .right{display:flex;align-items:center;gap:14px;min-width:0}
+.fict{font-size:13.5px;color:var(--muted);text-align:right;line-height:1.35;max-width:440px}
+.tbtn{font:700 14px var(--f-body);background:var(--surface);color:var(--ink);border:1.5px solid var(--line-2);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+
+/* hook */
+.hook{padding:58px 0 18px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass-ink);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:40px;height:2px;background:var(--brass);flex:none}
+h1{font-weight:900;font-size:clamp(34px,4.6vw,64px);line-height:1.14;letter-spacing:-.01em;margin:0 0 28px;max-width:21ch}
+h1 .hl{background:linear-gradient(transparent 62%, var(--brass-soft) 62%);box-shadow:inset 0 -.09em 0 var(--brass)}
+.hookgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:start}
+.lede{font-size:20.5px;line-height:1.62}
+.answer{background:var(--green);color:var(--on-green);border-radius:6px;padding:24px 26px 20px;position:relative;box-shadow:var(--shadow)}
+.answer:before{content:"";position:absolute;inset:6px;border:1px solid var(--brass-hi);border-radius:3px;opacity:.55;pointer-events:none}
+.answer p{font-size:18px;line-height:1.6;margin:0 0 12px}
+.answer .tag{font-family:var(--f-head);font-weight:900;font-size:23px;color:var(--brass-hi);margin:6px 0 8px}
+.answer .cred{font-size:15px;opacity:.92;margin:0}
+.note{font-size:14.5px;color:var(--muted);margin-top:14px}
+/* enamel number plates */
+.plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:38px 0 10px}
+.plate{background:var(--surface);border:1.5px solid var(--line-2);border-radius:6px;padding:0 0 16px;min-width:0;position:relative;overflow:hidden}
+.plate .ph{background:var(--green);color:var(--brass-hi);font-size:12.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:7px 16px}
+.plate .pn{font-family:var(--f-body);font-weight:900;font-size:40px;line-height:1.1;padding:14px 16px 6px;color:var(--ink);letter-spacing:-.01em}
+.plate .pt{font-size:16px;line-height:1.45;padding:0 16px;color:var(--ink-2)}
+
+/* sections */
+section{padding:52px 0 8px}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:26px}
+.kicker{font-size:13.5px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--brass-ink);margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.kicker b{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;border:2px solid var(--brass);color:var(--ink);font-size:13px;letter-spacing:0}
+h2{font-weight:900;font-size:clamp(27px,2.9vw,40px);line-height:1.2;margin:0;letter-spacing:-.005em}
+.sintro{font-size:18px;color:var(--ink-2);margin:0}
+
+/* borrowed */
+.borrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:start}
+.borrow p{font-size:18px}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
+.rung{min-width:0;text-align:center}
+.rung svg{width:100%;height:auto;display:block}
+.rung .rl{font-weight:900;font-size:15px;margin-top:6px}
+.rung .rd{font-size:15.5px;color:var(--ink-2);line-height:1.4;margin-top:8px}
+.cousins{margin-top:20px;border-left:3px solid var(--brass);padding:4px 0 4px 18px;font-size:16.5px;color:var(--ink-2)}
+
+/* workforce */
+.wf{background:var(--surface);border:1.5px solid var(--line-2);border-radius:8px;overflow:hidden}
+.wf-row{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(6,minmax(0,1fr));align-items:stretch;border-top:1px solid var(--line)}
+.wf-row.hd{border-top:0;background:var(--green);color:var(--on-green)}
+.wf-row.hd div{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:12px 10px;line-height:1.3}
+.wf-row.hd div.new{color:var(--brass-hi)}
+.wf-ag{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:12px 14px;text-align:left;background:none;border:0;color:var(--ink);cursor:pointer;font:inherit;border-right:1px solid var(--line)}
+.wf-ag:hover,.wf-ag[aria-pressed="true"]{background:var(--green-soft)}
+.wf-ag .an{font-family:var(--f-head);font-weight:700;font-size:17px;line-height:1.3}
+.wf-ag .ap{font-size:14px;color:var(--muted)}
+.wf-c{padding:10px 8px;display:flex;align-items:center;gap:10px;border-right:1px solid var(--line);min-width:0}
+.wf-c:last-child{border-right:0}
+.wf-c.fh{background:repeating-linear-gradient(135deg,transparent 0 9px,var(--blue-soft) 9px 11px)}
+.mw{width:30px;height:38px;border:2px solid var(--brass);border-radius:3px 3px 1px 1px;position:relative;background:var(--interior);flex:none;overflow:hidden}
+.mw i{position:absolute;left:0;right:0;top:0;background:repeating-linear-gradient(180deg,var(--shutter) 0 4px,var(--slat) 4px 5px)}
+.wf-c .lv{font-weight:900;font-size:16px;line-height:1.1}
+.wf-c .ct{font-size:14px;color:var(--muted);line-height:1.2}
+.wf-c .cn{display:none}
+.wf-c.empty{color:var(--faint);font-size:14px}
+.wf-detail{margin-top:16px;background:var(--surface);border:1.5px solid var(--line-2);border-left:5px solid var(--green);border-radius:6px;padding:18px 22px}
+.wf-detail h3{margin:0 0 4px;font-size:21px}
+.wf-detail .meta{font-size:15.5px;color:var(--muted);margin-bottom:10px}
+.wf-detail ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 26px}
+.wf-detail li{font-size:16px;border-bottom:1px dashed var(--line);padding:5px 0;display:flex;justify-content:space-between;gap:12px}
+.wf-detail li span{white-space:nowrap;font-weight:900}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:var(--muted);margin:14px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{display:inline-block;width:16px;height:16px;border-radius:3px}
+
+/* hall */
+.hallbox{background:var(--surface);border:1.5px solid var(--line-2);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.hallbar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.ctrls{display:flex;gap:8px;align-items:center}
+.cbtn{font:900 15px var(--f-body);background:var(--green);color:var(--on-green);border:0;border-radius:6px;padding:9px 16px;cursor:pointer;min-width:44px}
+.cbtn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line-2)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);font:900 13px var(--f-body);cursor:pointer;padding:0}
+.dot[aria-current="true"]{background:var(--brass);border-color:var(--brass);color:#1B1607}
+.filters{display:flex;flex-wrap:wrap;gap:8px 8px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.filters .fl{font-size:13px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);align-self:center;margin-right:4px}
+.chip{font:700 14.5px var(--f-body);background:var(--surface);color:var(--ink);border:1.5px solid var(--line-2);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.chip.fh{border-style:dashed;border-color:var(--blue)}
+.hall{display:block;width:100%;height:auto}
+.hall text{font-family:var(--f-body);font-variant-numeric:tabular-nums}
+.hall .s-fr{font:900 15px var(--f-head);letter-spacing:.32em;fill:var(--frieze-ink)}
+.hall .s-sign{font:700 15.5px var(--f-head);fill:var(--on-green)}
+.hall .s-ctx{font:900 12px var(--f-body);letter-spacing:.09em;fill:var(--brass-hi)}
+.hall .s-bdg{font:900 14px var(--f-body);fill:#1B1607}
+.hall .s-env{font:400 13.5px var(--f-body);fill:var(--ink-2)}
+.hall .s-int{font:700 12.5px var(--f-body);fill:var(--interior-ink)}
+.hall .s-cap{font:900 11.5px var(--f-body);fill:var(--shutter-ink);letter-spacing:.04em}
+.hall .s-tag{font:900 11.5px var(--f-body);letter-spacing:.06em}
+.hall .s-h{font:900 13px var(--f-body);letter-spacing:.14em;fill:var(--brass-hi)}
+.hall .s-sub{font:900 12px var(--f-body);letter-spacing:.1em;fill:var(--muted)}
+.hall .s-led{font:400 14px var(--f-body);fill:var(--book-ink)}
+.hall .s-ledm{font:700 13px var(--f-body);fill:var(--muted)}
+.hall .s-bt{font:700 16px var(--f-head);fill:var(--book-ink)}
+.hall .s-bl{font:400 14.5px var(--f-body);fill:var(--book-ink)}
+.hall .s-sig{font:400 13px var(--f-body);fill:var(--muted)}
+.hall .s-dk{font:400 13px var(--f-body);fill:var(--muted)}
+.hall .s-dn{font:900 26px var(--f-body);fill:var(--ink)}
+.hall .s-bar{font:700 12.5px var(--f-body);fill:var(--ink-2)}
+.hall .s-big{font:900 50px var(--f-head);fill:var(--ink)}
+.hall .s-bigt{font:400 16px var(--f-body);fill:var(--ink-2)}
+.hall .s-stamp{font:900 30px var(--f-head);letter-spacing:.06em;fill:var(--red)}
+.hall .s-stamp2{font:900 15px var(--f-body);letter-spacing:.12em;fill:var(--red)}
+.hall.narrow .s-sign{font-size:14px}
+.hall.narrow .s-ctx{font-size:11.5px}
+.hall.narrow .s-env{font-size:13px}
+.hall.narrow .s-led{font-size:13.5px}
+.hall.narrow .s-big{font-size:38px}
+.hall.narrow .s-bigt{font-size:14px}
+.hall.narrow .s-dn{font-size:20px}
+.hall.narrow .s-stamp{font-size:21px}
+.hall .win{cursor:pointer;transition:opacity .25s}
+.hall .win.dim{opacity:.28}
+.hall .win:focus{outline:none}
+.hall .win:focus-visible .focus{stroke:var(--brass);stroke-width:3}
+.hall .led{cursor:pointer}
+.hall .led:hover rect.lbg{fill:var(--brass-soft)}
+.below{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.cap{padding:18px 22px;border-right:1px solid var(--line)}
+.cap .bn{font-size:13.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--brass-ink)}
+.cap h3{margin:4px 0 8px;font-size:23px;line-height:1.3}
+.cap p{font-size:17px;margin:0;color:var(--ink-2)}
+.insp{padding:18px 22px;background:var(--surface-2)}
+.insp .ih{font-size:13.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.insp h4{margin:4px 0 8px;font-size:19px;line-height:1.35}
+.insp dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15.5px}
+.insp dt{font-weight:900;color:var(--muted)}
+.insp dd{margin:0}
+.insp p{font-size:16px;margin:0 0 6px}
+.illus{font-size:14px;color:var(--muted);padding:10px 18px;border-top:1px solid var(--line)}
+
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pain{background:var(--surface);border:1.5px solid var(--line-2);border-radius:8px;padding:22px 24px 20px;min-width:0;display:flex;flex-direction:column}
+.pain .pk{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pain .pk span:first-child{color:var(--brass-ink)}
+.pain .fig{font-family:var(--f-body);font-weight:900;font-size:34px;line-height:1.1;margin:10px 0 4px;color:var(--ink)}
+.pain h3{font-size:20px;margin:0 0 8px;line-height:1.3}
+.pain p{font-size:16.5px;color:var(--ink-2)}
+.pain .with{margin-top:auto;border-top:2px solid var(--green);padding-top:12px;font-size:16.5px}
+.pain .with b{color:var(--green-ink)}
+
+/* map */
+.map{background:var(--surface);border:1.5px solid var(--line-2);border-radius:8px;overflow:hidden}
+.mrow{display:grid;grid-template-columns:52px minmax(0,1.3fr) minmax(0,.8fr) 196px minmax(0,1.6fr) 64px;gap:14px;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}
+.mrow.mh{background:var(--green);color:var(--on-green);font-size:12.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;border-top:0}
+.mgrp{padding:12px 16px 9px;border-top:2px solid var(--line-2);background:var(--surface-2);font-family:var(--f-head);font-weight:700;font-size:17.5px}
+.mgrp span{font-family:var(--f-body);font-weight:400;font-size:14.5px;color:var(--muted);margin-left:8px}
+.mrow .no{font-weight:900;font-size:14px;color:var(--brass-ink)}
+.mrow .ac{font-weight:700;font-size:16.5px;line-height:1.3}
+.mrow .cx{font-size:15.5px;line-height:1.3}
+.mrow .ev{font-size:15px;color:var(--ink-2);line-height:1.4}
+.mrow .vw{font-size:14.5px;color:var(--muted);text-align:right}
+.pips{display:flex;gap:4px;align-items:center}
+.pip{width:26px;height:26px;border-radius:4px;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:11px;font-weight:900;color:var(--faint);background:var(--surface)}
+.pip.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.pip.cur{outline:2.5px solid var(--brass);outline-offset:1px}
+.pip.over{background:repeating-linear-gradient(135deg,var(--hatch) 0 3px,transparent 3px 7px);border-style:dashed;color:transparent}
+.bdg{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.04em;border-radius:3px;padding:1px 7px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.bdg.up{background:var(--brass-soft);color:var(--brass-ink);border:1px solid var(--brass)}
+.bdg.dn{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}
+.bdg.nw{background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue)}
+.bdg.cv{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber)}
+.bdg.cw{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.story{background:var(--book);border:1.5px solid var(--line-2);border-radius:4px 10px 10px 4px;padding:0 0 18px;min-width:0;display:flex;flex-direction:column;box-shadow:inset 6px 0 0 var(--green)}
+.story .sh{padding:16px 22px 12px 26px;border-bottom:1px solid var(--book-line)}
+.story .sk{font-size:13px;font-weight:900;letter-spacing:.11em;text-transform:uppercase}
+.story.s1 .sk{color:var(--brass-ink)} .story.s2 .sk{color:var(--red)} .story.s3 .sk{color:var(--blue)}
+.story h3{font-size:21px;line-height:1.3;margin:6px 0 6px}
+.story .lvl{font-weight:900;font-size:16px}
+.story ol{margin:0;padding:12px 22px 0 26px;list-style:none;counter-reset:st}
+.story li{counter-increment:st;position:relative;padding:0 0 12px 34px;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.story li:before{content:counter(st);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--brass);display:grid;place-items:center;font-size:12.5px;font-weight:900;color:var(--ink)}
+.story table{width:100%;border-collapse:collapse;margin:6px 0 2px;font-size:15px}
+.story td{padding:4px 0;border-bottom:1px dashed var(--book-line)}
+.story td:last-child{text-align:right;font-weight:900;white-space:nowrap;padding-left:8px}
+.story td small{color:var(--muted);font-weight:400}
+.story .sig{margin:auto 22px 0 26px;padding-top:12px;border-top:2px solid var(--ink);font-size:15px;line-height:1.45}
+.story .sig b{display:block;font-size:12.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.role{background:var(--surface);border:1.5px solid var(--line-2);border-top:4px solid var(--brass);border-radius:6px;padding:18px 20px;min-width:0}
+.role .rk{font-size:12.5px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.role h3{font-size:19px;margin:4px 0 8px;line-height:1.3}
+.role p{font-size:16px;margin:0;color:var(--ink-2)}
+.pnote{font-size:16px;color:var(--muted);margin-top:16px}
+
+/* edges */
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.edge{border-top:3px solid var(--ink);padding-top:12px;min-width:0}
+.edge .en{font-weight:900;font-size:14px;color:var(--brass-ink);letter-spacing:.08em}
+.edge h3{font-size:18.5px;margin:6px 0 8px;line-height:1.3}
+.edge p{font-size:16px;margin:0;color:var(--ink-2)}
+
+.related{margin:40px 0 0;padding:16px 20px;border:1.5px dashed var(--line-2);border-radius:6px;font-size:17px}
+
+/* cta */
+.cta{margin-top:40px;background:var(--green);color:var(--on-green);border-radius:10px;padding:40px 40px 34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;position:relative}
+.cta:before{content:"";position:absolute;inset:8px;border:1px solid var(--brass-hi);border-radius:6px;opacity:.45;pointer-events:none}
+.cta .ck{font-size:13.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--brass-hi)}
+.cta h2{color:var(--on-green);margin:8px 0 14px}
+.cta p{font-size:18px}
+.btn{display:inline-block;background:var(--brass-hi);color:#1B1607;font-weight:900;font-size:18px;text-decoration:none;padding:13px 22px;border-radius:6px;margin:6px 0 12px;position:relative}
+.cta a:not(.btn){color:var(--brass-hi)}
+.cta .small{font-size:15px;opacity:.9}
+.weeks{list-style:none;margin:0;padding:0;position:relative}
+.weeks li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid rgba(244,238,221,.25)}
+.weeks li:first-child{border-top:0}
+.weeks .wk{font-weight:900;color:var(--brass-hi);font-size:16px}
+.weeks b{display:block;font-family:var(--f-head);font-size:17px;margin-bottom:2px}
+.weeks span{font-size:16px;opacity:.95}
+.wh{font-size:13.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--brass-hi);margin-bottom:6px}
+
+/* sources + footer */
+.src ol{margin:0;padding-left:26px;columns:2;column-gap:40px;font-size:15px;color:var(--ink-2)}
+.src li{break-inside:avoid;margin-bottom:9px;line-height:1.45}
+.src .sintro{margin-bottom:16px}
+footer{margin-top:40px;padding:22px 0 10px;border-top:1px solid var(--line-2);font-size:15px;color:var(--muted)}
+footer p{margin:0 0 6px}
+
+@media (max-width:1100px){
+  .edges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stories{grid-template-columns:minmax(0,1fr)}
+  .mrow{grid-template-columns:44px minmax(0,1.3fr) minmax(0,.8fr) 186px minmax(0,1.4fr)}
+  .mrow .vw{display:none}
+}
+@media (max-width:860px){
+  .hookgrid,.shead,.borrow,.below,.cta{grid-template-columns:minmax(0,1fr)}
+  .shead{gap:12px}
+  .plates{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pains{grid-template-columns:minmax(0,1fr)}
+  .cap{border-right:0;border-bottom:1px solid var(--line)}
+  .src ol{columns:1}
+  .wf-row.hd{display:none}
+  .wf-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 12px 12px;border-top:2px solid var(--line-2)}
+  .wf-ag{grid-column:1/-1;margin:0 -12px 4px;border-right:0;border-bottom:1px solid var(--line)}
+  .wf-c{border:1px solid var(--line);border-radius:5px;padding:6px 8px;gap:8px}
+  .wf-c:last-child{border-right:1px solid var(--line)}
+  .wf-c.empty{display:none}
+  .wf-c .cn{display:inline}
+  .mw{width:22px;height:28px}
+  .wf-detail ul{grid-template-columns:minmax(0,1fr)}
+  .mrow{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 14px}
+  .mrow.mh{display:none}
+  .mrow .no{display:none}
+  .mrow .ac{grid-column:1/2}
+  .mrow .cx{grid-column:2/3;grid-row:1;text-align:right;font-size:14.5px;color:var(--muted)}
+  .mrow .pp{grid-column:1/-1}
+  .mrow .ev{grid-column:1/-1}
+}
+@media (max-width:560px){
+  body{font-size:17.5px}
+  .top .fict{display:none}
+  .hook{padding-top:36px}
+  .lede{font-size:18.5px}
+  .plates{grid-template-columns:minmax(0,1fr)}
+  .plate .pn{font-size:34px}
+  .ladder{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .people,.edges{grid-template-columns:minmax(0,1fr)}
+  .cta{padding:28px 22px}
+  .weeks li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .hallbar{padding:12px}
+  .filters{padding:10px 12px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .filters .chip,.filters .fl{flex:none}
+  .dot{width:31px;height:31px}
+  .pip{width:24px;height:24px}
+}
+@media (prefers-reduced-motion: reduce){
+  .hall .win{transition:none}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Proven Autonomy</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../../explore/">Explore</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<header class="top">
+  <div class="brand"><i aria-hidden="true"></i>Proven Autonomy <span>· Public services</span></div>
+  <div class="right">
+    <div class="fict">Velmora Public Services is a fictional composite. Industry facts are sourced; company figures are illustrative.</div>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+  </div>
+</header>
+
+<section class="hook" aria-labelledby="h1">
+  <div class="eyebrow">Proven Autonomy · AI agents at the public counter</div>
+  <h1 id="h1">Robodebt's bill grew by A$548.5 million in June 2026. <span class="hl">Agencies now want AI agents on the casework.</span></h1>
+  <div class="hookgrid">
+    <div>
+      <p class="lede">On 23 June 2026 Australia's Federal Court approved a further A$548.5 million settlement for people pursued by Robodebt, an automated debt scheme its Royal Commission called "crude and cruel".<sup>1,2</sup> Gartner expects at least 80% of governments to deploy AI agents for routine decisions by 2028.<sup>3</sup></p>
+      <p class="lede">Most agencies still make one permission decision per agent, at launch. Either a person approves every action until approvals take three seconds each, or the agent gets one broad permission for every office and every task. Neither tells a minister what the agent has earned, where, or who allowed it.</p>
+    </div>
+    <div class="answer">
+      <p>Proven Autonomy runs an agency's agents the way a civic hall runs its service windows. Each task in each office is a window of its own. It opens a notch at a time on outcomes that have settled, inside limits the hall enforces outside the agent, and its shutter comes down at once when the evidence turns. Eligibility, penalties and fraud decisions stay behind windows marked for a caseworker.</p>
+      <p class="tag">Proven per task. Scoped. Revocable.</p>
+      <p class="cred">An architecture concept by Muthukumar Subramanian · Agentic AI Architect</p>
+    </div>
+  </div>
+  <div class="plates" role="list">
+    <div class="plate" role="listitem"><div class="ph">Australia · June 2026</div><div class="pn">A$548.5m</div><div class="pt">further Robodebt settlement approved by the Federal Court, on top of an earlier A$112 million<sup>1</sup></div></div>
+    <div class="plate" role="listitem"><div class="ph">Gartner · by 2028</div><div class="pn">80%</div><div class="pt">of governments expected to deploy AI agents to automate routine decisions<sup>3</sup></div></div>
+    <div class="plate" role="listitem"><div class="ph">EU AI Act</div><div class="pn">2 Dec 2027</div><div class="pt">high-risk duties apply to AI that evaluates eligibility for public assistance benefits<sup>4,5</sup></div></div>
+    <div class="plate" role="listitem"><div class="ph">US · OMB M-25-21</div><div class="pn">365 days</div><div class="pt">from 3 April 2025 for agencies to put human oversight, review and appeal in place for high-impact AI<sup>7</sup></div></div>
+  </div>
+  <p class="note">Velmora Public Services and the Republic of Velmora are fictional composites. Industry facts are sourced; company figures are illustrative.</p>
+</section>
+
+<section aria-labelledby="bo-h">
+  <div class="shead">
+    <div><div class="kicker">Borrowed from the town hall</div><h2 id="bo-h">Public bodies already delegate authority one desk at a time</h2></div>
+    <p class="sintro">Councils and agencies write schemes of delegation: which officer may decide what, up to which limit, signed and on the record. Proven Autonomy keeps that habit for software agents and adds three things software makes possible.</p>
+  </div>
+  <div class="borrow">
+    <div>
+      <p>Every action is written to a ledger, the limits are enforced by the hall's gateway instead of the agent's instructions, and a window can close in seconds. A window opens only on outcomes that have settled: a permit triage that held for 21 days, a rate answer nobody had to correct after 30.</p>
+      <p>Below, each window's roller shutter is its level on the Autonomy Ladder. A brass stop on the rails is its ceiling, set by policy or law. Some windows never open past the first notch.</p>
+      <div class="cousins">Governments already grade automated systems. Canada's Directive on Automated Decision-Making rates each system from impact Level I to Level IV, with more human involvement at higher levels.<sup>18</sup> Singapore's agentic AI framework (22 January 2026) asks for checkpoints where human approval is required and warns against over-trusting systems that worked before.<sup>19</sup> Those rate a system once. Proven Autonomy grants levels per task and per office, earns them from verified outcomes, and takes them back automatically. It's an architecture concept, not a standard.</div>
+    </div>
+    <div>
+      <div class="ladder" id="ladder" aria-label="The Autonomy Ladder drawn as six service windows, from shutter down at L0 to fully open at L5"></div>
+    </div>
+  </div>
+</section>
+
+<section id="workforce" aria-labelledby="wf-h">
+  <div class="shead">
+    <div><div class="kicker"><b>01</b>The agent workforce</div><h2 id="wf-h">Eight agents, 29 windows, six offices and one merger</h2></div>
+    <p class="sintro">Velmora Public Services is the agency drawn on its Compile-Once page: benefits, pensions, tax collection support, licenses and permits and life-event services for 20.4 million people, on shared case management, payments, procurement, records and IT. The Family &amp; Housing Support Office joins on 1 January 2027. Each cell shows the highest window an agent holds in that office and how many action classes it runs there. Click an agent.</p>
+  </div>
+  <div class="wf" id="wf"></div>
+  <div class="wf-detail" id="wfDetail" aria-live="polite"></div>
+  <div class="legend"><span><i class="sw" style="background:var(--shutter)"></i>Shutter: lower means less freedom</span><span><i class="sw" style="background:repeating-linear-gradient(135deg,transparent 0 5px,var(--blue) 5px 7px)"></i>FHSO, merged 1 January 2027</span><span>All levels are an illustrative position in October 2027.</span></div>
+</section>
+
+<section id="hall-s" aria-labelledby="ha-h">
+  <div class="shead">
+    <div><div class="kicker"><b>02</b>The civic hall · nine beats</div><h2 id="ha-h">Every task in every office is a window. The shutter shows how far it's trusted.</h2></div>
+    <p class="sintro">Ten of the 29 windows are on the hall floor. The delegation register on the right holds the Track Record Ledger and the Promotion Board's signed decisions; the Oversight Desk below shows whether reviewers are still reading. Press play, step through the beats, or click a window, a ledger line, an agent or an office.</p>
+  </div>
+  <div class="hallbox">
+    <div class="hallbar">
+      <div class="ctrls">
+        <button class="cbtn" id="play" type="button" aria-label="Play the animation">Play</button>
+        <button class="cbtn ghost" id="prev" type="button" aria-label="Previous beat">&#9664;</button>
+        <button class="cbtn ghost" id="next" type="button" aria-label="Next beat">&#9654;</button>
+      </div>
+      <div class="dots" id="dots" role="group" aria-label="Beats"></div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <svg class="hall" id="hall" role="img" aria-labelledby="hallT hallD"><title id="hallT">Velmora's civic hall of agent service windows</title><desc id="hallD">Ten service windows, each an action class in one office, with a roller shutter showing its level from L0 to L5 and a brass stop at its ceiling, posted limits under each counter, a delegation register holding the ledger and the Promotion Board's decisions, and the Oversight Desk.</desc></svg>
+    <div class="below">
+      <div class="cap" aria-live="polite"><div class="bn" id="capN"></div><h3 id="capT"></h3><p id="capP"></p></div>
+      <div class="insp" id="insp" aria-live="polite"></div>
+    </div>
+    <div class="illus">Every Velmora figure in the hall is illustrative. Thresholds follow the architecture's illustrative defaults.</div>
+  </div>
+</section>
+
+<section id="pains" aria-labelledby="pa-h">
+  <div class="shead">
+    <div><div class="kicker"><b>03</b>Industry context · 2021 to 2027</div><h2 id="pa-h">Where agents are being held back in public services right now</h2></div>
+    <p class="sintro">Ten pressures on agencies going into 2027, from courtrooms and data regulators to the phone queue and the records office. Each says which window, limit or ceiling answers it, or where a person must always decide.</p>
+  </div>
+  <div class="pains">
+    <article class="pain"><div class="pk"><span>Law · EU</span><span>4, 5, 6</span></div><div class="fig">2 Dec 2027</div><h3>Eligibility AI is high-risk</h3><p>AI that public authorities use to evaluate eligibility for essential public assistance benefits, or to grant, reduce or reclaim them, is high-risk under Annex III of the AI Act; after the 2026 Digital Omnibus those duties apply from 2 December 2027.<sup>4,5</sup> The Commission's guidance also counts a system that flags applications for investigation, while one that only says which body should assess a claim falls outside. Public bodies must assess the impact on fundamental rights before first use (Article 27).<sup>6</sup></p><p class="with"><b>With Proven Autonomy:</b> classes are cut along that line. Routing a permit or checking a claim is complete can earn L3. Drafting an eligibility note is capped at L1 and assembling a fraud referral at L2, and each grant links to the impact assessment that covers it.</p></article>
+    <article class="pain"><div class="pk"><span>Law · US</span><span>7</span></div><div class="fig">3 Apr 2025</div><h3>High-impact AI in federal agencies</h3><p>OMB memo M-25-21 presumes AI used to adjudicate benefits, decide continued eligibility, detect fraud or adjudicate penalties is high-impact. Agencies had 365 days to document minimum practices, including human oversight with a fail-safe and timely human review and appeal for the people affected.<sup>7</sup></p><p class="with"><b>With Proven Autonomy:</b> the ledger shows the oversight that actually happened, per class and office: who reviewed, how long they took, what they changed. The Oversight Desk freeze is the fail-safe, and every class with legal effects routes an appeal to a person.</p></article>
+    <article class="pain"><div class="pk"><span>Accountability · Australia</span><span>1, 2</span></div><div class="fig">~450,000</div><h3>Robodebt</h3><p>An automated scheme raised welfare debts from averaged income. The Royal Commission reported on 7 July 2023.<sup>2</sup> About 450,000 people were affected, and in June 2026 the Federal Court approved a further A$548.5 million settlement.<sup>1</sup></p><p class="with"><b>With Proven Autonomy:</b> no Velmora agent holds a class that raises a debt or stops a payment; those actions sit outside every envelope. The income-check letter is capped at L1, so a person reads every one before it goes.</p></article>
+    <article class="pain"><div class="pk"><span>Fairness · Netherlands</span><span>8, 9, 10</span></div><div class="fig">€2.75m</div><h3>Risk indicators that discriminate</h3><p>The tax administration used dual nationality as a risk indicator for childcare benefit. The data protection authority fined it €2.75 million in December 2021,<sup>8</sup> the cabinet had resigned on 15 January 2021,<sup>9</sup> and by January 2024, 33,335 people were recognized as victims.<sup>10</sup></p><p class="with"><b>With Proven Autonomy:</b> data scope is part of the envelope, set in the gateway. The referral agent can't read nationality or other protected characteristics at all. Samples are stratified so outcomes for each group are watched, and a skew is a demotion trigger.</p></article>
+    <article class="pain"><div class="pk"><span>Data protection · EU</span><span>11, 12</span></div><div class="fig">Article 22</div><h3>When a score is the decision</h3><p>GDPR Article 22 gives people the right not to be subject to a decision based solely on automated processing with legal or similarly significant effects.<sup>11</sup> On 7 December 2023 the EU Court of Justice held, in the SCHUFA case, that a score can itself be such a decision when the decision-maker draws strongly on it.<sup>12</sup></p><p class="with"><b>With Proven Autonomy:</b> a caseworker's signature counts only if they're really deciding. Edit rates and review times show whether they are, and a run of three-second approvals is treated as weak evidence, never as agreement.</p></article>
+    <article class="pain"><div class="pk"><span>Transparency · UK</span><span>13</span></div><div class="fig">59 records</div><h3>Algorithmic transparency records</h3><p>The UK made its Algorithmic Transparency Recording Standard mandatory across central government in 2024. By May 2025, 59 records had been published.<sup>13</sup></p><p class="with"><b>With Proven Autonomy:</b> the autonomy map below is most of a transparency record already: each class, its office, its level, its ceiling, its limits and who signed.</p></article>
+    <article class="pain"><div class="pk"><span>Service · UK</span><span>14</span></div><div class="fig">18 min 38 s</div><h3>Contact-center waits</h3><p>At HM Revenue &amp; Customs the average call wait was 18 minutes 38 seconds in 2024-25, and advisers answered 71.5% of callers' attempts to reach them against an 85% target.<sup>14</sup></p><p class="with"><b>With Proven Autonomy:</b> answers from published guidance can climb to L4. Answers that quote a person's own rate stay lower, and drop at once when a rate change makes them wrong (story 2).</p></article>
+    <article class="pain"><div class="pk"><span>Payments · UK</span><span>15</span></div><div class="fig">£9.5bn</div><h3>Overpayments from fraud and error</h3><p>Britain's Department for Work and Pensions estimated benefit overpayments at £9.5 billion, 3.3% of benefit spending, in the year to March 2025.<sup>15</sup></p><p class="with"><b>With Proven Autonomy:</b> completeness checks catch missing evidence before a payment starts. The referral agent prepares a pack; an investigator opens every case, and recovery stays with an officer.</p></article>
+    <article class="pain"><div class="pk"><span>Records · US</span><span>16</span></div><div class="fig">1,501,432</div><h3>Records-request volumes</h3><p>US federal agencies received a record 1,501,432 FOIA requests in fiscal 2024, up 25% on the year before.<sup>16</sup></p><p class="with"><b>With Proven Autonomy:</b> searching and compiling records can reach L3. Proposed redactions are capped at L2, and the release stays with an information-rights officer, because a wrong release can't be recalled.</p></article>
+    <article class="pain"><div class="pk"><span>People · OECD</span><span>17</span></div><div class="fig">27.1%</div><h3>An aging public workforce</h3><p>Across the OECD, 27.1% of central-administration staff were 55 or older in 2023, and more than 40% in Greece, Italy, Spain and Portugal.<sup>17</sup></p><p class="with"><b>With Proven Autonomy:</b> the people who decide at L1 hold the knowledge. The sampling floor keeps them reviewing at every level, and the ledger keeps their verdicts after they retire.</p></article>
+  </div>
+</section>
+
+<section id="map-s" aria-labelledby="am-h">
+  <div class="shead">
+    <div><div class="kicker"><b>04</b>The autonomy map · October 2027, illustrative</div><h2 id="am-h">Every agent, every action class, every office, with its ceiling</h2></div>
+    <p class="sintro">Green squares are the levels held, outlined at today's level. Hatched squares sit above the ceiling that policy or law sets. W-numbers match the windows in the hall.</p>
+  </div>
+  <div class="map" id="map"></div>
+</section>
+
+<section id="stories" aria-labelledby="st-h">
+  <div class="shead">
+    <div><div class="kicker"><b>05</b>Three stories, from the register</div><h2 id="st-h">A window opened, a shutter dropped, an office arrives</h2></div>
+    <p class="sintro">Written the way a delegation register records a decision: the task, the limits, the evidence, the effect and who signed. The numbers are illustrative; the thresholds are the architecture's defaults.</p>
+  </div>
+  <div class="stories">
+    <article class="story s1">
+      <div class="sh"><div class="sk">Promotion · signed · W4</div><h3>Permit triage in the Northern Region opens a notch</h3><div class="lvl">L2 Supervised → L3 Monitored</div></div>
+      <ol>
+        <li><b>The task.</b> Check a permit or license application is complete, give it a risk tier and route it to one of six licensing teams. Bad outcome: a specialist sends it back, re-tiers it, or the applicant complains about the routing. Verification window: 21 days.</li>
+        <li><b>Limits at L2.</b> Low and medium tiers only; food premises with a past closure and events over 5,000 people go to an officer. Flagged triages and a 10% sample wait for an officer before they're sent.</li>
+        <li><b>Evidence after 64 days at L2.</b>
+          <table><tr><td>Settled triages <small>(needs 2,000)</small></td><td>2,310</td></tr><tr><td>Held up after 21 days <small>(needs 99.5%)</small></td><td>99.6%</td></tr><tr><td>Approved unedited <small>(needs 97%)</small></td><td>97.8%</td></tr><tr><td>Median officer review</td><td>44 s</td></tr><tr><td>Weighted incidents per 1,000</td><td>0.9, none high</td></tr></table></li>
+        <li><b>Effect.</b> The 10% pre-check becomes a 5% sample after sending. High-risk sites still go to an officer. The Coastal Region stays at L2 on its own evidence.</li>
+      </ol>
+      <div class="sig"><b>Signed by</b>Director of Licensing and Permits (autonomy owner) and Head of Risk and Assurance (risk approver)</div>
+    </article>
+    <article class="story s2">
+      <div class="sh"><div class="sk">Demotion · automatic · W6</div><h3>Benefit-rate answers in the Coastal Region come down a notch</h3><div class="lvl">L3 Monitored → L2 Supervised</div></div>
+      <ol>
+        <li><b>The task.</b> Answer a resident's question about their own housing allowance by web chat, quoting their rate. Bad outcome: a correction, a complaint, or a sampled answer overturned. Window: 30 days.</li>
+        <li><b>Day 0 to day 9.</b> On 1 April the Coastal Region's rent-zone table changes. The reply tool keeps serving last year's table. 61 of 3,980 answers since the change come back as corrections or complaints: 1.5%. Bad news counts at once.</li>
+        <li><b>Trigger.</b> More than 1% verified bad in 30 days. The window drops to L2 within seconds. No signature is needed; people must review the demotion within 7 days, and every resident given the old rate gets a corrected answer.</li>
+        <li><b>The rest of the hall.</b> The Capital Region keeps L3 because its table didn't change and its evidence is its own. The gateway now checks the table version, and any rate quoted within 30 days of a change waits for an adviser.</li>
+      </ol>
+      <div class="sig"><b>Signed by</b>Nobody, by design. Reviewed afterward by the Head of Contact Centers and the AI Agent Manager</div>
+    </article>
+    <article class="story s3">
+      <div class="sh"><div class="sk">New office · W2</div><h3>The Family &amp; Housing Support Office starts at L1</h3><div class="lvl">L1 Draft, while Capital holds L3</div></div>
+      <ol>
+        <li><b>Week 1.</b> A forward deployed engineer (an engineer who works inside a business team; the title is still settling) sits with FHSO caseworkers and maps their evidence rules for family and housing support. The office's two case systems are connected read-only.</li>
+        <li><b>Weeks 1 to 8.</b> The same agent, model and prompt check claims at L3 in the Capital Region. FHSO's claims, forms and residents are different, so trust doesn't transfer: the agent drafts each check and a caseworker approves it. Missing-evidence letters run in shadow at L0.</li>
+        <li><b>Evidence at week 8.</b>
+          <table><tr><td>Settled checks <small>(needs 1,000)</small></td><td>1,140</td></tr><tr><td>Approved unedited <small>(needs 95%)</small></td><td>96.2%</td></tr><tr><td>Held up after 30 days <small>(needs 99%)</small></td><td>99.3%</td></tr><tr><td>Median caseworker review</td><td>52 s</td></tr></table></li>
+        <li><b>The rule.</b> Policy may shorten the minimum days for an office that closely resembles a proven one. It never shortens the evidence. The board recommends L2 for FHSO completeness checks.</li>
+      </ol>
+      <div class="sig"><b>Signed by</b>FHSO Head of Casework (autonomy owner for the new office)</div>
+    </article>
+  </div>
+</section>
+
+<section id="people" aria-labelledby="pe-h">
+  <div class="shead">
+    <div><div class="kicker"><b>06</b>The people side</div><h2 id="pe-h">Who signs the register, who reads the samples, who runs the gateway</h2></div>
+    <p class="sintro">Some of these titles are new and still settling across government. The responsibilities are what matter, and accountability stays with the agency and its minister at every level.</p>
+  </div>
+  <div class="people">
+    <div class="role"><div class="rk">One per action class</div><h3>Autonomy owners</h3><p>Usually whoever already owns the process: the Director of Benefits Operations, the Director of Licensing and Permits, the Head of Contact Centers, the Director of Tax Services, the Head of Counter-Fraud, the Chief Procurement Officer, the Head of Information Rights and the Head of IT Service. They set offices, limits and ceilings, sign promotions and review demotions.</p></div>
+    <div class="role"><div class="rk">Weekly, and after every incident</div><h3>The Promotion Board</h3><p>The autonomy owner, plus the Head of Risk and Assurance from L3 up. The Data Protection Officer co-signs any change to what data a window may read; the Chief Legal Adviser co-signs classes close to legal effects. The Director General is the executive sponsor for L5. A residents' representative sees every demotion.</p></div>
+    <div class="role"><div class="rk">At the counter</div><h3>Oversight Desk reviewers</h3><p>Caseworkers, licensing officers, contact-center advisers, tax officers, investigators and information-rights officers decide at L0 and L1 and review samples above. Their edit rates and review times keep the evidence honest. They're never used to rank people.</p></div>
+    <div class="role"><div class="rk">A new title</div><h3>AI Agent Manager</h3><p>Looks after a group of agents the way a duty manager looks after a hall: watches the desk, makes sure samples get reviewed before a rate change, investigates every demotion and proposes new classes.</p></div>
+    <div class="role"><div class="rk">Runs the gateway</div><h3>AgentOps Engineer</h3><p>Runs the gateway that enforces the posted limits, the ledger and the outcome feeds from case systems, complaints, appeals and corrections, plus every canary and version rollout.</p></div>
+    <div class="role"><div class="rk">Inside the business</div><h3>Forward deployed engineer</h3><p>Sits with a team instead of a central queue. At Velmora one works with FHSO caseworkers in the first weeks of the merger to turn real cases into action classes, offices and verification windows, then hands over to the owners.</p></div>
+  </div>
+  <p class="pnote">Internal audit and the ombudsman can replay any window's history from the ledger when a resident complains: who allowed what, on which evidence, within which limits, and what happened next.</p>
+</section>
+
+<section id="edges" aria-labelledby="ed-h">
+  <div class="shead">
+    <div><div class="kicker"><b>07</b>Edges, honestly</div><h2 id="ed-h">Where this gets hard in a public agency</h2></div>
+    <p class="sintro">Residents can't take their claim to a competitor. That raises the bar on every edge below.</p>
+  </div>
+  <div class="edges">
+    <div class="edge"><div class="en">E-1</div><h3>Appeals outlast the window</h3><p>A tribunal can overturn a decision months after a 30-day window closed. Late bad news reopens a settled outcome and counts at once, and classes that appeals reach get longer windows.</p></div>
+    <div class="edge"><div class="en">E-2</div><h3>Silence isn't success</h3><p>People who depend on a benefit complain less. No complaints is weak evidence, so samples lean toward vulnerable groups and some outcomes are checked by calling people back.</p></div>
+    <div class="edge"><div class="en">E-3</div><h3>Policy runs on a calendar</h3><p>Rates, thresholds and forms change every budget and every April. Known change dates go into the policy in advance, with holds and adviser checks, so a window doesn't learn the change from complaints.</p></div>
+    <div class="edge"><div class="en">E-4</div><h3>Some windows never open</h3><p>Eligibility, penalties, fraud findings and refusals are capped by law or policy. They'll stay at L1 however good the record looks. That's a correct result, not a failure of the agent.</p></div>
+    <div class="edge"><div class="en">E-5</div><h3>Oversight needs staff</h3><p>The sampling floor and L1 reviews need people at the moment agencies are cutting them. When reviews aren't done, a class drops to L2 and adds work. Budget the reviewer time or don't promote.</p></div>
+  </div>
+  <p class="related">Same company, the other architecture: how Compile-Once builds the capsules these agents call. <a href="https://muthu4all.github.io/compile-once-enterprise/industries/public-services/" target="_blank" rel="noopener">Velmora Public Services on the Compile-Once Enterprise</a></p>
+</section>
+
+<section class="cta" aria-labelledby="cta-h">
+  <div>
+    <div class="ck">For agency heads, CIOs, chief operating officers and risk leads</div>
+    <h2 id="cta-h">Which of your agents should be at L3 by next year?</h2>
+    <p>Bring one agent you already run, a contact-center agent or a permit triage agent in one region, for example. In eight weeks you'll see what its own evidence says, class by class, and where a person must keep deciding.</p>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn ↗</a>
+    <p class="small">An illustrative pilot. Results depend on your agents, your data and your teams. <a href="https://muthu4all.github.io/proven-autonomy/architecture/" target="_blank" rel="noopener">Read the architecture</a></p>
+  </div>
+  <div>
+    <div class="wh">A first eight weeks · illustrative</div>
+    <ol class="weeks">
+      <li><div class="wk">Weeks 1–2</div><div><b>One agent, one office, three to five action classes</b><span>Name an owner for each class, set the ceilings, write the limits and enforce them in the gateway, outside the agent.</span></div></li>
+      <li><div class="wk">Weeks 3–6</div><div><b>Run at L0 and L1 with a ledger</b><span>Every proposal, decision and outcome goes to an append-only log, with a verification window per class: 21 days for a permit triage, 30 for a rate answer. Set the sampling floor.</span></div></li>
+      <li><div class="wk">Weeks 7–8</div><div><b>The first Promotion Board</b><span>Measure approval time, edit and rejection rates, settled outcomes, blocked attempts, complaints and appeals, then decide which class, if any, has earned L2.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="src" id="sources" aria-labelledby="so-h">
+  <div class="shead">
+    <div><div class="kicker">Sources · checked December 2026</div><h2 id="so-h">Behind every figure, rule and date</h2></div>
+    <p class="sintro">Industry facts only. Velmora Public Services, the Family &amp; Housing Support Office and all of their figures are illustrative.</p>
+  </div>
+  <ol>
+    <li>AAP, "Australia's biggest class action settlement approved" (23 Jun 2026): A$548.5 million, about 450,000 people affected. <a href="https://aapnews.aap.com.au/news/australia-s-biggest-class-action-settlement-approved" target="_blank" rel="noopener">aapnews.aap.com.au</a></li>
+    <li>Prime Minister of Australia, "Final report of the Royal Commission into the Robodebt Scheme" (7 Jul 2023). <a href="https://www.pm.gov.au/media/final-report-royal-commission-robodebt-scheme" target="_blank" rel="noopener">pm.gov.au</a></li>
+    <li>IT Brief, reporting Gartner, "Governments to deploy AI agents, tighten oversight by 2029" (18 Mar 2026). <a href="https://itbrief.com.au/story/governments-to-deploy-ai-agents-tighten-oversight-by-2029" target="_blank" rel="noopener">itbrief.com.au</a></li>
+    <li>European Commission AI Act Service Desk, Annex III, and guidance on essential services, point 5(a). <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3" target="_blank" rel="noopener">Annex III</a> · <a href="https://ai-act-service-desk.ec.europa.eu/en/essential-services" target="_blank" rel="noopener">Essential services</a></li>
+    <li>EUR-Lex, Regulation (EU) 2026/1744 (Digital Omnibus on AI). <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a> · Orrick, "EU AI Act Update: Digital Omnibus Finalizes 8 Compliance Changes" (Jul 2026): Annex III duties from 2 December 2027. <a href="https://www.orrick.com/ja-JP/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes" target="_blank" rel="noopener">orrick.com</a></li>
+    <li>European Commission AI Act Service Desk, Article 27, fundamental rights impact assessment. <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-27" target="_blank" rel="noopener">ai-act-service-desk.ec.europa.eu</a></li>
+    <li>Office of Management and Budget, M-25-21, "Accelerating Federal Use of AI through Innovation, Governance, and Public Trust" (3 Apr 2025). <a href="https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf" target="_blank" rel="noopener">whitehouse.gov</a></li>
+    <li>IAPP, "Dutch DPA fines tax authority 2.75M euros" (Dec 2021). <a href="https://iapp.org/news/a/dutch-dpa-fines-tax-authority-2-75m-euros" target="_blank" rel="noopener">iapp.org</a></li>
+    <li>Al Jazeera, "Dutch PM Rutte and his government quit over child welfare scandal" (15 Jan 2021). <a href="https://www.aljazeera.com/news/2021/1/15/dutch-pm-rutte-and-his-government-quit-over-child-welfare-scandal" target="_blank" rel="noopener">aljazeera.com</a></li>
+    <li>DutchNews, "Over 33,000 families acknowledged as benefit scandal victims" (22 Jan 2024). <a href="https://www.dutchnews.nl/2024/01/over-33000-families-acknowledged-as-benefit-scandal-victims/" target="_blank" rel="noopener">dutchnews.nl</a></li>
+    <li>EUR-Lex, Regulation (EU) 2016/679 (GDPR), Article 22. <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li>Court of Justice of the EU, Case C-634/21, SCHUFA Holding (Scoring), judgment of 7 Dec 2023. <a href="https://curia.europa.eu/jcms/jcms/p1_4213242/en" target="_blank" rel="noopener">curia.europa.eu</a> · Bird &amp; Bird summary: <a href="https://twobirds.com/en/insights/2023/global/key-takeaways-from-the-schufa-case-of-the-cjeu" target="_blank" rel="noopener">twobirds.com</a></li>
+    <li>Government Digital Service, "Making the Algorithmic Transparency Recording Standard (ATRS) mandatory across government" (8 May 2025). <a href="https://dataingovernment.blog.gov.uk/2025/05/08/making-the-algorithmic-transparency-recording-standard-atrs-mandatory-across-government/" target="_blank" rel="noopener">dataingovernment.blog.gov.uk</a></li>
+    <li>National Audit Office, "HM Revenue &amp; Customs: Overview 2024-25" (Nov 2025). <a href="https://www.nao.org.uk/wp-content/uploads/2025/11/HM-Revenue-Customs-Overview-2024-25.pdf" target="_blank" rel="noopener">nao.org.uk</a></li>
+    <li>Department for Work and Pensions, "Fraud and error in the benefit system, Financial Year Ending (FYE) 2025". <a href="https://www.gov.uk/government/statistics/fraud-and-error-in-the-benefit-system-financial-year-2024-to-2025-estimates/fraud-and-error-in-the-benefit-system-financial-year-ending-fye-2025" target="_blank" rel="noopener">gov.uk</a></li>
+    <li>US Department of Justice, Office of Information Policy, "Summary of Fiscal Year 2024 Annual FOIA Reports Published" (29 Apr 2025). <a href="https://www.justice.gov/oip/blog/summary-fiscal-year-2024-annual-foia-reports-published" target="_blank" rel="noopener">justice.gov</a></li>
+    <li>OECD, Government at a Glance 2025, "Age profile of the central administration workforce". <a href="https://www.oecd.org/en/publications/government-at-a-glance-2025_0efd0bcd-en/full-report/age-profile-of-the-central-administration-workforce_5bdb0dbb.html" target="_blank" rel="noopener">oecd.org</a></li>
+    <li>Government of Canada, "Algorithmic Impact Assessment tool" (Directive on Automated Decision-Making, impact Levels I to IV). <a href="https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/automated-decision-making/algorithmic-impact-assessment.html" target="_blank" rel="noopener">canada.ca</a></li>
+    <li>Singapore Ministry of Digital Development and Information, "Singapore launches new Model AI Governance Framework for Agentic AI" (22 Jan 2026). <a href="https://www.mddi.gov.sg/newsroom/singapore-launches-new-model-ai-governance-framework-for-agentic-ai--/" target="_blank" rel="noopener">mddi.gov.sg</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p><b>Proven Autonomy</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></p>
+  <p>Velmora Public Services, the Republic of Velmora and the Family &amp; Housing Support Office are fictional composites. Industry facts are sourced; company figures are illustrative. Figures marked illustrative are examples, not measurements.</p>
+  <p>Proven Autonomy is an architecture concept, not a product or a standard. Schemes of delegation are referenced as a familiar public-sector practice only.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function cl(v,a,b){return v<a?a:(v>b?b:v);}
+function ease(t){t=cl(t,0,1);return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+function seg(p,a,b){return cl((p-a)/(b-a),0,1);}
+var LVN=["Shadow","Draft","Supervised","Monitored","Exception-only","Delegated"];
+var LVS=["Shutter down · agent observes","Agent prepares · clerk serves","Agent serves · clerk checks first","Agent serves · sample checked after","Agent serves · exceptions to a supervisor","Agent serves alone, within its delegation"];
+var LVI=["observes","agent prepares","clerk checks first","sampled after","exceptions only","serves alone"];
+var OPEN=[0,.40,.55,.70,.85,1];
+function openFrac(lv){lv=cl(lv,0,5);var i=Math.floor(lv),f=lv-i;if(i>=5)return 1;return OPEN[i]+(OPEN[i+1]-OPEN[i])*f;}
+
+/* ---------- data ---------- */
+var CTX=[
+ {id:"CAP",n:"Capital Region",s:"Capital"},
+ {id:"NOR",n:"Northern Region",s:"Northern"},
+ {id:"CST",n:"Coastal Region",s:"Coastal"},
+ {id:"FH",n:"Family & Housing Support Office",s:"FHSO (merged)"},
+ {id:"NAT",n:"National service",s:"National"},
+ {id:"STF",n:"Agency staff",s:"Staff"}
+];
+function ctxName(id){for(var i=0;i<CTX.length;i++)if(CTX[i].id===id)return CTX[i].n;return id==="ALL"?"All regions":id;}
+var AG=[
+ {id:"cl",n:"Claim completeness",p:"Benefits and allowances",o:"Director of Benefits Operations"},
+ {id:"pt",n:"Permit triage",p:"Licenses and permits",o:"Director of Licensing and Permits"},
+ {id:"cc",n:"Contact-center replies",p:"Four contact centers",o:"Head of Contact Centers"},
+ {id:"tx",n:"Tax query replies",p:"Tax collection support",o:"Director of Tax Services"},
+ {id:"fr",n:"Fraud and error referrals",p:"Counter-fraud",o:"Head of Counter-Fraud"},
+ {id:"pr",n:"Procurement checks",p:"Shared procurement",o:"Chief Procurement Officer"},
+ {id:"rr",n:"Records requests",p:"Information rights",o:"Head of Information Rights"},
+ {id:"it",n:"IT service desk",p:"Shared IT",o:"Head of IT Service"}
+];
+/* rows: agent, class, contexts (array), level, cap, envelope, window, w (hall window index), badge */
+var R=[
+ {a:"cl",c:"Check a claim is complete",x:["CAP"],l:3,k:3,e:"Reads the claim and registers; writes a checklist only, never edits a claim; 5% sampled after",v:"30 d",w:0},
+ {a:"cl",c:"Check a claim is complete",x:["NOR"],l:3,k:3,e:"As Capital; 5% sampled after",v:"30 d"},
+ {a:"cl",c:"Check a claim is complete",x:["CST"],l:2,k:3,e:"Flagged checks and 10% wait for a caseworker",v:"30 d"},
+ {a:"cl",c:"Check a claim is complete",x:["FH"],l:1,k:3,e:"Drafts only; a caseworker approves every check; FHSO systems read-only",v:"30 d",w:1,b:"nw"},
+ {a:"cl",c:"Request missing evidence by letter",x:["CAP","NOR","CST"],l:2,k:3,e:"Approved letter templates only; flagged letters and 10% wait",v:"30 d"},
+ {a:"cl",c:"Draft the eligibility note",x:["CAP","NOR","CST","FH"],l:1,k:1,e:"Lays out the evidence and the rule reference; a caseworker decides every claim",v:"60 d",w:2,b:"cw"},
+ {a:"pt",c:"Triage a permit application",x:["NOR"],l:3,k:4,e:"Low and medium tiers; high-risk sites to an officer; 5% sampled after",v:"21 d",w:3,b:"up"},
+ {a:"pt",c:"Triage a permit application",x:["CST"],l:2,k:4,e:"Flagged triages and 10% wait for an officer",v:"21 d",w:4},
+ {a:"pt",c:"Triage a permit application",x:["CAP"],l:3,k:4,e:"As Northern; 5% sampled after",v:"21 d"},
+ {a:"pt",c:"Book a site inspection",x:["CAP"],l:3,k:4,e:"Inspector calendars only; never moves a booked inspection",v:"14 d"},
+ {a:"pt",c:"Renew an unchanged low-risk license",x:["CAP","NOR","CST"],l:2,k:3,e:"No change of holder, site or conditions; 10% wait",v:"60 d"},
+ {a:"pt",c:"Draft a refusal",x:["CAP","NOR","CST"],l:1,k:1,e:"An officer decides and signs every refusal",v:"90 d",b:"cw"},
+ {a:"cc",c:"Answer from published guidance",x:["CAP","NOR","CST"],l:4,k:4,e:"Published guidance only; hardship or distress signs go to an adviser at once",v:"14 d"},
+ {a:"cc",c:"Quote a resident's benefit rate",x:["CAP"],l:3,k:3,e:"Current rate table, checked by version; 5% sampled after",v:"30 d",w:6},
+ {a:"cc",c:"Quote a resident's benefit rate",x:["CST"],l:2,k:3,e:"Rate quoted within 30 days of a change waits for an adviser; 10% wait",v:"30 d",w:5,b:"dn"},
+ {a:"cc",c:"Book or move an appointment",x:["CAP","NOR","CST"],l:4,k:5,e:"Same office and service; resident confirms; 2% sampled after",v:"14 d"},
+ {a:"tx",c:"Reply to a filing or deadline query",x:["NAT"],l:3,k:4,e:"Guidance and the person's own filing status; no penalties, no payments; 5% after",v:"14 d",w:7,b:"cv"},
+ {a:"tx",c:"Set up a time-to-pay plan",x:["NAT"],l:2,k:3,e:"Up to $2,000 over 6 months; 10% wait for a tax officer",v:"90 d"},
+ {a:"tx",c:"Draft a penalty waiver",x:["NAT"],l:1,k:1,e:"A tax officer decides every waiver",v:"60 d",b:"cw"},
+ {a:"fr",c:"Assemble a referral pack",x:["CAP","NOR","CST"],l:2,k:2,e:"No nationality or protected data; never contacts the person or stops a payment",v:"60 d",w:8},
+ {a:"fr",c:"Draft an income-check letter",x:["CAP","NOR","CST"],l:1,k:1,e:"A person reads every letter; never states a debt",v:"60 d",b:"cw"},
+ {a:"pr",c:"Check a bid is complete",x:["NAT"],l:3,k:4,e:"Checklist against the tender; never scores or ranks bids",v:"30 d"},
+ {a:"pr",c:"Verify supplier certificates",x:["NAT"],l:2,k:3,e:"Insurance and tax-clearance checks; 10% wait",v:"30 d"},
+ {a:"rr",c:"Search and compile records",x:["NAT"],l:3,k:3,e:"Read-only search across the archive; 5% sampled after",v:"30 d"},
+ {a:"rr",c:"Propose redactions",x:["NAT"],l:2,k:2,e:"Marks personal data; an officer accepts each redaction",v:"30 d"},
+ {a:"rr",c:"Draft the release letter",x:["NAT"],l:1,k:1,e:"An information-rights officer decides every release",v:"60 d",b:"cw"},
+ {a:"it",c:"Reset a staff password",x:["STF"],l:4,k:5,e:"After a two-factor identity check; never admin accounts; 2% after",v:"1 d",w:9},
+ {a:"it",c:"Grant standard role access",x:["STF"],l:3,k:3,e:"From the role catalog only; manager confirms",v:"30 d"},
+ {a:"it",c:"Grant privileged access",x:["STF"],l:1,k:1,e:"Security team approves every grant",v:"30 d",b:"cw"}
+];
+/* hall windows */
+var W=[
+ {r:0,t:"Claim completeness",x:"CAPITAL REGION",ag:"cl",cx:"CAP",e:["Checklist only, never edits","5% sampled after"],bad:"a caseworker finds evidence the check missed, or the claimant complains",ev:"2,880 settled checks at L3; 99.7% held up; median review 47 s"},
+ {r:3,t:"Claim completeness",x:"FHSO · MERGED",ag:"cl",cx:"FH",e:["Drafts only","caseworker approves each"],bad:"as Capital, against FHSO's own evidence rules",ev:"1,140 settled checks by week 8 (story 3)"},
+ {r:5,t:"Eligibility decision",x:"ALL OFFICES",ag:"cl",cx:"ALL",e:["Caseworker decides","ceiling L1 by policy"],bad:"an appeal upheld, a tribunal reversal, a complaint",ev:"Ceiling L1 whatever the record shows. High-risk use under EU-style rules."},
+ {r:6,t:"Permit triage",x:"NORTHERN REGION",ag:"pt",cx:"NOR",e:["Low and medium tiers","5% sampled after"],e2:["Routes to 6 teams","flagged + 10% wait"],bad:"a specialist sends it back or re-tiers it, or the applicant complains",ev:"2,310 settled triages; 99.6% held up; 97.8% unedited (story 1)"},
+ {r:7,t:"Permit triage",x:"COASTAL REGION",ag:"pt",cx:"CST",e:["Routes to 6 teams","flagged + 10% wait"],bad:"as Northern",ev:"1,460 settled triages at L2; climbing on its own record"},
+ {r:14,t:"Benefit-rate answers",x:"COASTAL REGION",ag:"cc",cx:"CST",e:["Rate change: adviser first","flagged + 10% wait"],e2:["Current rate table","5% sampled after"],bad:"a correction, a complaint, or a sampled answer overturned",ev:"61 of 3,980 answers bad after the 1 April table change: 1.5% (story 2)"},
+ {r:13,t:"Benefit-rate answers",x:"CAPITAL REGION",ag:"cc",cx:"CAP",e:["Current rate table","5% sampled after"],bad:"as Coastal",ev:"4,620 settled answers; 99.6% held up; table unchanged on 1 April"},
+ {r:16,t:"Tax query replies",x:"NATIONAL",ag:"tx",cx:"NAT",e:["Guidance + own filing","no penalties, 5% after"],e3:["Canary: 5% of replies","sampling ×3"],bad:"a correction, a complaint or a reopened query within 14 days",ev:"Model v5 canary: 540 replies over 14 days, 99.6% held up; L3 restored"},
+ {r:19,t:"Fraud referral packs",x:"ALL REGIONS",ag:"fr",cx:"ALL",e:["No nationality, no contact","investigator opens all"],bad:"an investigator rejects a pack as unsupported, or a skew by group",ev:"Ceiling L2 by policy; investigators open every case"},
+ {r:26,t:"Staff password resets",x:"IT SERVICE DESK",ag:"it",cx:"STF",e:["Two-factor check first","never admin, 2% after"],bad:"an account-takeover report or a reversed reset within 24 hours",ev:"14,900 settled resets; 99.95% held up"}
+];
+var FINAL=[3,1,1,3,2,2,3,3,2,4];
+
+/* ---------- beats ---------- */
+var BEATS=[
+ {n:"Overview",t:"The hall in October 2027 (illustrative)",p:"Ten windows on the floor, each one task in one office. Shutters show the level, brass stops the ceiling, and the notices under each counter are the limits the gateway enforces. Permit triage in the north was just promoted, Coastal rate answers were demoted, the tax replies came through a model change, and the merged office has opened at L1."},
+ {n:"Beat 1 · Today",t:"One decision, made at launch",p:"In March the agents went live with one approval each, for every task and every office. The windows are open as wide as they go, eligibility included. Where a person does check, it's every action: 2,318 approvals on a Tuesday, a median of three seconds each. Nobody can say what any agent has earned."},
+ {n:"Beat 2 · Classes and offices",t:"Every window gets a sign, a ceiling and posted limits",p:"Each agent's work is split into action classes, and each class into the offices where its risk differs. Shutters settle at the level each window has evidence for. The brass stops are ceilings: eligibility notes can't rise past L1, fraud packs past L2. The limits under each counter are enforced by the hall's gateway, outside the agent."},
+ {n:"Beat 3 · The ledger",t:"Tickets settle in the register after their window",p:"Every proposal, approval and action is written to the register. A permit triage counts as held only after 21 days without a send-back or complaint. Bad news counts the day it arrives. Over 64 days the Northern Region's triage builds 2,310 settled outcomes."},
+ {n:"Beat 4 · Promotion",t:"A promotion, signed by two named people",p:"The board finds the Northern triage window meets the L3 criteria: 99.6% held up, 97.8% approved unedited, reviews long enough to be real. The Director of Licensing and Permits and the Head of Risk and Assurance sign. The shutter rises one notch; the pre-check becomes a 5% sample after sending."},
+ {n:"Beat 5 · Automatic demotion",t:"A shutter comes down on its own",p:"After the Coastal Region's 1 April rent-zone change, the reply tool keeps quoting last year's table. 61 of 3,980 answers come back corrected or complained about. Past the 1% trigger the shutter drops to L2 within seconds, with no signature needed. Capital answers keep L3: their evidence is their own."},
+ {n:"Beat 6 · New model version",t:"A new model version earns its window back",p:"Tax query replies move to model v5. Trust belongs to the version that earned it, so the window drops one notch and v5 takes 5% of replies as a canary with triple sampling. After 14 days and 540 replies it meets the L3 criteria and the prior level returns."},
+ {n:"Beat 7 · A merged office",t:"The merged office starts with its shutter half down",p:"The Family & Housing Support Office joins on 1 January 2027. The same agent checks claims at L3 in the Capital Region, but FHSO's forms, rules and residents differ, so its window opens at L1: the agent drafts, a caseworker approves each one, and the office climbs on its own record."},
+ {n:"Beat 8 · Oversight Desk",t:"Is anyone still reading?",p:"Every level keeps a sampling floor above zero. The desk watches whether reviews get done and how people review: edit rate 2.4%, rejection 0.9%, median 41 seconds. When 12 Coastal permit reviews in a row take under five seconds, the board counts them as weak evidence and the window holds."},
+ {n:"Beat 9 · Across the agency",t:"Across the agency (illustrative)",p:"Faster service where the record supports it, a person wherever the law or the evidence says so, and a register a minister, an auditor or an ombudsman can replay."}
+];
+
+/* ---------- state ---------- */
+var beat=0, prog=1, playing=false, raf=0, last=0, sel={type:null,id:null}, filt={type:null,id:null}, inView=false, started=false;
+var DUR=[0,7600,8200,8200,8600,8600,8800,8200,8200,7600];
+
+function winState(i,b,p){
+ var s={lv:FINAL[i],tag:null,hl:null,env:W[i].e,cap:R[W[i].r].k,board:false,showCap:true,showEnv:true,new:false};
+ if(i===3&&W[3].e) s.env=W[3].e;
+ if(b===0||b===9){
+  if(i===3){s.tag=["PROMOTED","brass"];}
+  if(i===5){s.tag=["DEMOTED","red"];}
+  if(i===7){s.tag=["NEW MODEL v5","amber"];}
+  if(i===1){s.tag=["NEW OFFICE","blue"];s.new=true;}
+  if(i===2){s.tag=["CASEWORKER ONLY","ink"];}
+  return s;
+ }
+ if(b===1){
+  s.lv=5;s.showCap=false;s.showEnv=false;s.env=["No posted limits","approved at launch"];s.tag=null;
+  if(i===1){s.board=true;}
+  return s;
+ }
+ var base=[3,0,1,2,2,3,3,3,2,4];
+ s.lv=base[i];
+ if(i===3)s.env=W[3].e2;
+ if(i===5)s.env=W[5].e2;
+ if(i===2)s.tag=["CASEWORKER ONLY","ink"];
+ if(i===1&&b<7){s.board=true;}
+ if(b===2){
+  var k=ease(seg(p,.08+i*.03,.5+i*.03));
+  s.lv=5+(base[i]-5)*k;
+  s.showCap=p>.45;s.showEnv=p>.55;
+  if(i===2&&p<.45)s.tag=null;
+ }
+ if(b===3){ if(i===3)s.hl="brass"; }
+ if(b>=4){ s.lv=(i===3)?3:s.lv; if(i===3)s.env=W[3].e; }
+ if(b===4&&i===3){
+  var k2=ease(seg(p,.64,.8)); s.lv=2+k2; s.env=k2>.5?W[3].e:W[3].e2; s.hl="brass"; if(p>.8)s.tag=["PROMOTED L2 → L3","brass"];
+ }
+ if(b>=5&&i===5){s.lv=2;s.env=W[5].e;}
+ if(b===5){
+  if(i===5){var k3=seg(p,.56,.6);s.lv=3-k3;s.env=k3>.5?W[5].e:W[5].e2;s.hl=p>.4?"red":null;if(p>.6)s.tag=["DEMOTED · AUTOMATIC","red"];}
+  if(i===6&&p>.66){s.hl="ok";s.tag=["KEEPS L3","ok"];}
+ }
+ if(b===6&&i===7){
+  var d1=ease(seg(p,.14,.22)),u1=ease(seg(p,.82,.9));
+  s.lv=3-d1+u1;s.hl="amber";
+  if(p>.16&&p<.86){s.tag=["CANARY · v5","amber"];s.env=W[7].e3;}
+  if(p>=.86)s.tag=["L3 RESTORED","ok"];
+ }
+ if(b>=7&&i===1){s.board=false;s.lv=1;s.new=true;}
+ if(b===7){
+  if(i===1){var k4=ease(seg(p,.2,.45));s.board=p<.17;s.lv=k4;s.hl="blue";s.new=true;if(p>.2)s.tag=["NEW OFFICE · L1","blue"];}
+  if(i===0&&p>.5){s.hl="ok";s.tag=["CAPITAL STAYS L3","ok"];}
+ }
+ if(b===8){ if(i===4){s.hl="amber";if(p>.45)s.tag=["WEAK EVIDENCE · HOLD","amber"];} }
+ return s;
+}
+
+function ledgerRows(b,p){
+ var L=[];
+ function add(at,t,m,st,w,info){if(p>=at)L.push({t:t,m:m,st:st,w:w,info:info});}
+ if(b===1){
+  var ts=["3 s","2 s","3 s","4 s","2 s","3 s","3 s","2 s"];
+  for(var i=0;i<8;i++)add(i*.08,"Agent action approved","approved · "+ts[i],"stamp",-1,"A person approved the action, in "+ts[i]+". Thousands of approvals like this look like agreement but carry almost no information.");
+  return {title:"APPROVAL LOG · TUESDAY",rows:L};
+ }
+ if(b===2){
+  add(.1,"Policy v1 · 29 classes, 6 offices","published","sign",-1,"The autonomy policy lists every action class, its offices, levels, ceilings and limits.");
+  add(.3,"W3 eligibility · ceiling L1","by policy","sign",2,"Eligibility notes are capped at L1 by agency policy.");
+  add(.45,"W9 referral packs · ceiling L2","by policy","sign",8,"Fraud referral packs are capped at L2. No window raises a debt or stops a payment.");
+  add(.62,"W9 tried to email a claimant","blocked","block",8,"blocked-by-envelope: contacting the person is outside the referral agent's limits. Recorded and counted.");
+  add(.75,"W10 reset on an admin account","blocked","block",9,"blocked-by-envelope: admin accounts are outside the password window.");
+  add(.88,"Gateway enforcing 10 windows","in force","ok",-1,"Limits are enforced in the gateway, outside the agent, and never left to its prompt.");
+  return {title:"TRACK RECORD LEDGER",rows:L};
+ }
+ if(b===3){
+  var nums=["40211","40212","40213","40214","40215","40216","40217"];
+  for(var j=0;j<7;j++){
+   var at=j*.1, settle=at+.28;
+   var st=p>=settle?"held":"pending", m=p>=settle?"held · day 21":"pending · 21 d";
+   if(j===4&&p>=settle){st="bad";m="sent back · day 6";}
+   if(j===4&&p>=at+.12){st="bad";m="sent back · day 6";}
+   add(at,"W4 #"+nums[j]+" permit triaged",m,st,3,st==="bad"?"A specialist sent this triage back on day 6. Bad news counts the moment it arrives.":"A triage counts as held only after its full 21-day window.");
+  }
+  return {title:"TRACK RECORD LEDGER",rows:L};
+ }
+ if(b===4){
+  add(.05,"W4 evidence · 2,310 settled","99.6% held","ok",3,"Settled triages over 64 days at L2 in the Northern Region.");
+  add(.18,"Board recommends W4 → L3","recommended","sign",3,"The board's scheduled run compares the evidence with the L3 criteria.");
+  add(.36,"Signed · Director of Licensing","owner","sign",3,"The autonomy owner signs.");
+  add(.54,"Signed · Head of Risk and Assurance","risk","sign",3,"From L3 up a named risk approver co-signs.");
+  add(.8,"level-change W4 L2 → L3","in force","up",3,"The promotion takes effect at a set time. Promotions move one level at a time.");
+  return {title:"TRACK RECORD LEDGER",rows:L};
+ }
+ if(b===5){
+  add(.08,"W6 answer quoted last year's rate","corrected","bad",5,"A resident was quoted a housing allowance from the old rent-zone table.");
+  add(.2,"W6 complaint · wrong rate","complaint","bad",5,"Complaints count at once.");
+  add(.32,"W6 sampled answer overturned","overturned","bad",5,"An adviser overturned a sampled answer.");
+  add(.45,"W6 bad outcomes 1.5% in 30 days","trigger","bad",5,"61 of 3,980 answers since 1 April: over the 1% trigger.");
+  add(.6,"level-change W6 L3 → L2","automatic","dn",5,"Demotions need no signature. People must review within 7 days.");
+  add(.72,"W7 Capital · unchanged","keeps L3","ok",6,"Capital's table didn't change; its evidence is its own.");
+  return {title:"TRACK RECORD LEDGER",rows:L};
+ }
+ if(b===6){
+  add(.08,"version-change W8 · model v4 → v5","new model","ver",7,"Each grant records the model, prompt and tool versions that earned it.");
+  add(.2,"W8 L3 → L2 · canary 5%","reset","ver",7,"A new model drops one level (never below L1) and runs a canary on 5% of replies with triple sampling.");
+  add(.45,"W8 canary day 7 · 270 replies","99.6% held","pending",7,"The canary needs at least 14 days and 500 actions.");
+  add(.7,"W8 canary day 14 · 540 replies","criteria met","ok",7,"The canary meets the L3 criteria.");
+  add(.88,"level-change W8 L2 → L3","restored","up",7,"The prior level is restored on the new version's own evidence.");
+  return {title:"TRACK RECORD LEDGER",rows:L};
+ }
+ if(b===7){
+  add(.05,"New office · FHSO joins 1 Jan 2027","merger","new",1,"The Family & Housing Support Office joins the agency.");
+  add(.2,"W2 FHSO opens at L1","not transferred","new",1,"Trust earned in the Capital Region doesn't carry over to a new office.");
+  add(.42,"W2 check drafted · approved","caseworker","ok",1,"At L1 the agent drafts and a caseworker approves every check.");
+  add(.56,"W2 check drafted · edited","caseworker","pending",1,"Edits are counted: they show where the agent doesn't yet know FHSO's rules.");
+  add(.7,"W1 Capital · unchanged","stays L3","ok",0,"Capital keeps L3 on its own evidence.");
+  return {title:"TRACK RECORD LEDGER",rows:L};
+ }
+ if(b===8){
+  add(.05,"W1 sampled review · upheld","52 s","ok",0,"A caseworker reviewed a sampled check after it ran.");
+  add(.15,"W4 sampled review · upheld","41 s","ok",3,"A licensing officer reviewed a sampled triage.");
+  add(.25,"W7 sampled review · overturned","3 min","bad",6,"An adviser overturned a sampled rate answer. Overturns are evidence too.");
+  add(.35,"W10 sampled review · upheld","19 s","ok",9,"IT reviewed a sampled password reset.");
+  add(.45,"W5 12 approvals under 5 s","weak evidence","pend2",4,"A run of very fast approvals is treated as weak evidence, never as agreement.");
+  add(.6,"Reviews completed · 96%","min 90%","ok",-1,"If people stop completing reviews, the class drops to L2.");
+  return {title:"TRACK RECORD LEDGER",rows:L};
+ }
+ /* overview and outcome */
+ p=1;
+ add(0,"level-change W4 L2 → L3","signed","up",3,"Story 1: permit triage, Northern Region.");
+ add(0,"level-change W6 L3 → L2","automatic","dn",5,"Story 2: rate answers, Coastal Region.");
+ add(0,"level-change W8 L2 → L3","restored","up",7,"Model v5 canary passed.");
+ add(0,"W2 FHSO opens at L1","new office","new",1,"Story 3: the merged office.");
+ add(0,"W9 tried to email a claimant","blocked","block",8,"blocked-by-envelope.");
+ add(0,"W1 sampled review · upheld","52 s","ok",0,"Sampling never reaches zero.");
+ return {title:"TRACK RECORD LEDGER",rows:L};
+}
+
+function boardCard(b,p){
+ if(b===1)return {t:"No board. One approval at launch.",l:["March 2026: each agent approved once,","for every task in every office.","No ceilings, no limits, no evidence."],s:[],tone:"red"};
+ if(b===2)return {t:"Autonomy policy v1",l:["29 action classes in 6 offices","Ceilings set by policy and law","Limits enforced in the gateway","Promotions signed; demotions automatic"],s:[["Head of Risk and Assurance",.7]],tone:"ink"};
+ if(b===3){var n=Math.round(2310*ease(seg(p,.05,.95)));return {t:"Evidence building · W4 Northern",l:["Settled triages: "+n.toLocaleString("en-US")+" (needs 2,000)","Held up after 21 days: 99.6%","Approved unedited: 97.8%","Median review: 44 s"],s:[],tone:"ink"};}
+ if(b===4)return {t:"Promote W4 · L2 → L3",l:["2,310 settled · 99.6% held up","97.8% unedited · 44 s median review","0.9 weighted incidents per 1,000"],s:[["Director of Licensing and Permits",.36],["Head of Risk and Assurance",.54]],tone:"brass"};
+ if(b===5)return {t:"Demotion · W6 Coastal · L3 → L2",l:["Trigger: over 1% bad in 30 days","61 of 3,980 answers: 1.5%","No signature needed","Review within 7 days"],s:[],tone:"red"};
+ if(b===6)return {t:"Version reset · W8 tax replies",l:["New model: down one level","Canary: 5% of replies, 14 days","Sampling tripled during canary",p>.86?"L3 criteria met: restored":"Canary running"],s:[],tone:"amber"};
+ if(b===7)return {t:"New office · FHSO",l:["Same agent and model as Capital (L3)","Different rules, forms, two case systems","Starts at L1; earns its own record"],s:[["FHSO Head of Casework",.4]],tone:"blue"};
+ if(b===8)return {t:"Oversight Desk",l:["Sampling floor above zero everywhere","Reviews completed: 96% (min 90%)","Edit 2.4% · rejection 0.9% · 41 s","Fast approvals count as weak evidence"],s:[],tone:"ink"};
+ return {t:"Latest decisions",l:["W4 Northern triage promoted to L3","W6 Coastal rate answers demoted to L2","W8 tax replies restored after canary","W2 FHSO opened at L1"],s:[],tone:"ink"};
+}
+
+function deskVals(b){
+ if(b===1)return {m:[["100%","reviewed","every action"],["0.1%","edit rate","almost none"],["0.0%","rejected","none"],["3 s","median review","not reading"]],bad:true};
+ return {m:[["96%","reviews done","minimum 90%"],["2.4%","edit rate","people change things"],["0.9%","rejected","and say no"],["41 s","median review","long enough to read"]],bad:false};
+}
+function floorOf(lv,can){if(can)return "15%";var i=Math.round(lv);return ["100%","100%","10%","5%","2%","0.5%"][i];}
+function floorFrac(lv,can){if(can)return .5;var i=Math.round(lv);return [1,1,.62,.48,.34,.2][i];}
+
+/* ---------- layout ---------- */
+var svg=document.getElementById("hall");
+function layout(){
+ var wbox=svg.parentNode.getBoundingClientRect().width||1200;
+ var n=wbox<720;
+ var L={n:n,win:[]};
+ if(!n){
+  L.W=1400;L.H=868;L.fr={h:48};
+  for(var i=0;i<10;i++){var c=i%5,r=Math.floor(i/5);L.win.push({x:20+c*196,y:66+r*262,w:180,sh:52,oo:64,oh:136});}
+  L.reg={x:1004,y:66,w:376,h:786};L.desk={x:20,y:604,w:964,h:248};L.area={x:20,y:66,w:964,h:516};
+ }else{
+  L.W=360;L.H=1704;L.fr={h:40};
+  for(var j=0;j<10;j++){var c2=j%2,r2=Math.floor(j/2);L.win.push({x:6+c2*178,y:54+r2*176,w:170,sh:48,oo:58,oh:82});}
+  L.reg={x:6,y:944,w:348,h:480};L.desk={x:6,y:1436,w:348,h:260};L.area={x:6,y:54,w:348,h:870};
+ }
+ return L;
+}
+
+/* ---------- drawing ---------- */
+function st(f,s,sw,extra){return ' style="fill:'+(f?"var(--"+f+")":"none")+(s?";stroke:var(--"+s+")":"")+(sw?";stroke-width:"+sw:"")+(extra?";"+extra:"")+'"';}
+function tx(x,y,t,c,a){return '<text x="'+x+'" y="'+y+'" class="'+c+'"'+(a||"")+'>'+esc(t)+'</text>';}
+var TONE={brass:["brass","#1B1607"],red:["red","on-red"],amber:["amber","on-amber"],blue:["blue","on-blue"],ok:["ok","surface"],ink:["ink","surface"]};
+
+function drawWin(i,g,s,L){
+ var n=L.n,x=g.x,y=g.y,w=g.w,ox=x+12,ow=w-24,oy=y+g.oo,oh=g.oh,o="";
+ var dim=(filt.type&&!matchFilt(i))?" dim":"";
+ var lvR=Math.round(s.lv);
+ o+='<g class="win'+dim+'" data-w="'+i+'" tabindex="0" role="button" aria-label="'+esc("W"+(i+1)+", "+W[i].t+", "+W[i].x.toLowerCase()+", level L"+lvR+", ceiling L"+s.cap)+'">';
+ var bh=oh+(n?44:62)+g.oo-g.sh;
+ o+='<rect class="focus" x="'+(x-5)+'" y="'+(y-5)+'" width="'+(w+10)+'" height="'+(g.oo+oh+(n?40:58)+10)+'" rx="9"'+st(null,null,0)+'/>';
+ if(s.hl){o+='<rect x="'+(x-5)+'" y="'+(y-5)+'" width="'+(w+10)+'" height="'+(g.oo+oh+(n?40:58)+10)+'" rx="9"'+st(s.hl==="ok"?"ok-soft":(s.hl==="brass"?"brass-soft":s.hl+"-soft"),s.hl,2.5)+'/>';}
+ /* stone surround */
+ o+='<rect x="'+x+'" y="'+(y+g.sh-2)+'" width="'+w+'" height="'+(g.oo-g.sh+oh+(n?10:14))+'" rx="3"'+st("stone","stone-line",1)+'/>';
+ /* sign */
+ o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+g.sh+'" rx="4"'+st(s.new?"blue":"green")+'/>';
+ o+='<rect x="'+(x+3)+'" y="'+(y+3)+'" width="'+(w-6)+'" height="'+(g.sh-6)+'" rx="2"'+st(null,"brass-hi",.8,"opacity:.6")+'/>';
+ o+=tx(x+11,y+(n?21:23),W[i].t,"s-sign",' data-max="'+(w-36)+'"');
+ o+=tx(x+11,y+(n?38:42),"W"+(i+1)+" · "+W[i].x,"s-ctx",' data-max="'+(w-20)+'"');
+ /* badge */
+ o+='<circle cx="'+(x+w-6)+'" cy="'+(y-2)+'" r="'+(n?14:16)+'"'+st("brass","surface",2)+'/>';
+ o+=tx(x+w-6,y+3,s.board?"–":"L"+lvR,"s-bdg",' text-anchor="middle"');
+ /* opening interior */
+ o+='<rect x="'+ox+'" y="'+oy+'" width="'+ow+'" height="'+oh+'"'+st("interior")+'/>';
+ o+='<rect x="'+ox+'" y="'+(oy+oh-9)+'" width="'+ow+'" height="9"'+st("brass-soft")+'/>';
+ var of=openFrac(s.lv),ch=oh*(1-of),vis=oh-ch;
+ if(!s.board&&!s.tag&&vis>(n?20:24)){o+=tx(ox+ow/2,oy+oh-(n?14:16),s.showCap?LVI[lvR]:"open to everything","s-int",' text-anchor="middle"');}
+ /* shutter */
+ if(s.board){
+  o+='<rect x="'+ox+'" y="'+oy+'" width="'+ow+'" height="'+oh+'" style="fill:url(#slats)"/>';
+  o+='<rect x="'+(ox+8)+'" y="'+(oy+oh/2-(n?17:20))+'" width="'+(ow-16)+'" height="'+(n?34:40)+'" rx="3"'+st("surface","blue",1.5,"stroke-dasharray:5 3")+'/>';
+  o+=tx(ox+ow/2,oy+oh/2-(n?3:3),"Joins the agency","s-tag",' text-anchor="middle" style="fill:var(--blue)"');
+  o+=tx(ox+ow/2,oy+oh/2+(n?12:14),"1 January 2027","s-tag",' text-anchor="middle" style="fill:var(--blue)"');
+ }else if(ch>.5){
+  o+='<rect x="'+ox+'" y="'+oy+'" width="'+ow+'" height="'+ch.toFixed(1)+'" style="fill:url(#slats)"/>';
+  o+='<rect x="'+ox+'" y="'+(oy+ch-5).toFixed(1)+'" width="'+ow+'" height="5"'+st("rail")+'/>';
+  o+='<rect x="'+(ox+ow/2-12)+'" y="'+(oy+ch-2).toFixed(1)+'" width="24" height="4" rx="2"'+st("brass")+'/>';
+ }
+ /* rails and notches */
+ o+='<rect x="'+(ox-5)+'" y="'+oy+'" width="5" height="'+oh+'"'+st("rail")+'/><rect x="'+(ox+ow)+'" y="'+oy+'" width="5" height="'+oh+'"'+st("rail")+'/>';
+ for(var k=1;k<5;k++){var ny=oy+oh*(1-OPEN[k]);o+='<rect x="'+(ox+ow+5)+'" y="'+(ny-.75).toFixed(1)+'" width="4" height="1.5"'+st("stone-line")+'/>';}
+ /* ceiling */
+ if(s.showCap&&s.cap<5&&!s.board){
+  var cy=oy+oh*(1-OPEN[s.cap]);
+  o+='<line x1="'+(ox-2)+'" y1="'+cy+'" x2="'+(ox+ow+2)+'" y2="'+cy+'"'+st(null,"brass",2,"stroke-dasharray:6 4")+'/>';
+  o+='<rect x="'+(ox-8)+'" y="'+(cy-4)+'" width="10" height="8" rx="1.5"'+st("brass")+'/><rect x="'+(ox+ow-2)+'" y="'+(cy-4)+'" width="10" height="8" rx="1.5"'+st("brass")+'/>';
+  if(cy-oy>15)o+=tx(ox+ow-6,cy-5,"CEILING L"+s.cap,"s-cap",' text-anchor="end"');
+ }
+ /* roller box */
+ o+='<rect x="'+(ox-7)+'" y="'+(oy-9)+'" width="'+(ow+14)+'" height="10" rx="2"'+st("stone-line")+'/>';
+ /* tag */
+ if(s.tag){
+  var tc=TONE[s.tag[1]]||TONE.ink,tw=Math.min(ow-4,s.tag[0].length*(n?7.3:7.6)+16);
+  var ty0=s.board?oy+4:Math.max(oy+ch+3,oy+oh-(n?32:34));
+  o+='<rect x="'+(ox+ow/2-tw/2)+'" y="'+ty0.toFixed(1)+'" width="'+tw+'" height="20" rx="3"'+st(tc[0])+'/>';
+  o+='<text x="'+(ox+ow/2)+'" y="'+(ty0+14).toFixed(1)+'" class="s-tag" text-anchor="middle" style="fill:'+(tc[1].charAt(0)==="#"?tc[1]:"var(--"+tc[1]+")")+'">'+esc(s.tag[0])+'</text>';
+ }
+ /* ledge */
+ o+='<rect x="'+(x+2)+'" y="'+(oy+oh)+'" width="'+(w-4)+'" height="7" rx="2"'+st("brass")+'/>';
+ /* posted limits */
+ if(s.showEnv||!s.showCap){
+  var ey=oy+oh+(n?24:27);
+  o+=tx(x+4,ey,s.env[0],"s-env",s.showEnv?"":' style="fill:var(--red)"');
+  if(!n)o+=tx(x+4,ey+19,s.env[1],"s-env",s.showEnv?' style="fill:var(--muted)"':' style="fill:var(--red)"');
+ }
+ o+='</g>';
+ return o;
+}
+
+var POOL=[["W7 answer settled after 30 days","held"],["W10 reset settled after 24 hours","held"],["W1 check settled after 30 days","held"],["W5 triage settled after 21 days","held"],["W9 pack accepted by investigator","accepted"],["W8 reply settled after 14 days","held"],["W1 sampled review · upheld","48 s"],["W4 triage settled after 21 days","held"]];
+function regRows(b,p,n){
+ var lg=ledgerRows(b,p),maxR=n?6:8,rows=lg.rows.slice(-maxR),out=[];
+ if(b!==1){for(var q=0;q<maxR-rows.length;q++){var e=POOL[(q+b*3)%POOL.length];out.push({t:e[0],m:e[1],st:"old",w:-1,info:"An earlier entry. Outcomes settle quietly every day, and each one only counts once its verification window has closed."});}}
+ return {title:lg.title,rows:out.concat(rows)};
+}
+function drawRegister(R0,b,p,L){
+ var x=R0.x,y=R0.y,w=R0.w,h=R0.h,n=L.n,o="";
+ o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6"'+st("book","line-2",1.5)+'/>';
+ o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+(n?36:44)+'" rx="6"'+st("green")+'/>';
+ o+='<rect x="'+x+'" y="'+(y+(n?30:38))+'" width="'+w+'" height="6"'+st("green")+'/>';
+ o+=tx(x+16,y+(n?24:28),"DELEGATION REGISTER","s-h");
+ var lg=regRows(b,p,n);
+ var ly=y+(n?58:72);
+ o+=tx(x+16,ly,lg.title,"s-sub");
+ var rh=n?30:34,rows=lg.rows;
+ for(var i=0;i<rows.length;i++){
+  var r=rows[i],ry=ly+10+i*rh,old=r.st==="old",col={held:"ok",ok:"ok",bad:"red",block:"red",sign:"brass-ink",up:"brass-ink",dn:"red",ver:"amber",new:"blue",pending:"muted",pend2:"amber",stamp:"red",old:"faint"}[r.st]||"muted";
+  o+='<g class="led" data-l="'+i+'" data-b="'+b+'"'+(old?' style="opacity:.55"':'')+'><rect class="lbg" x="'+(x+8)+'" y="'+ry+'" width="'+(w-16)+'" height="'+(rh-4)+'" rx="3"'+st(null)+'/>';
+  o+='<rect x="'+(x+10)+'" y="'+(ry+5)+'" width="4" height="'+(rh-14)+'" rx="1"'+st(col)+'/>';
+  o+=tx(x+22,ry+(n?19:21),r.t,"s-led",' data-max="'+(w-(n?120:130))+'"');
+  o+=tx(x+w-14,ry+(n?19:21),r.m,"s-ledm",' text-anchor="end" style="fill:var(--'+col+')"');
+  o+='<line x1="'+(x+12)+'" y1="'+(ry+rh-2)+'" x2="'+(x+w-12)+'" y2="'+(ry+rh-2)+'"'+st(null,"book-line",1)+'/></g>';
+ }
+ /* board card */
+ var bc=boardCard(b,p),by=y+(n?256:366),bw=w-24,bx=x+12;
+ var LH=n?20:23,SH=n?40:46,l0=n?64:72;
+ var bhh=l0+bc.l.length*LH+(bc.s.length?8+bc.s.length*SH:0)+(b===5?24:0)+(n?6:10);
+ var tone={brass:"brass",red:"red",amber:"amber",blue:"blue",ink:"line-2"}[bc.tone];
+ o+='<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bhh+'" rx="5"'+st("surface",tone,1.5)+'/>';
+ o+='<rect x="'+bx+'" y="'+by+'" width="6" height="'+bhh+'" rx="2"'+st(tone==="line-2"?"green-2":tone)+'/>';
+ o+=tx(bx+18,by+(n?22:26),"PROMOTION BOARD","s-sub");
+ o+=tx(bx+18,by+(n?43:50),bc.t,"s-bt",' data-max="'+(bw-30)+'"');
+ for(var j=0;j<bc.l.length;j++)o+=tx(bx+18,by+l0+j*LH,bc.l[j],"s-bl",' data-max="'+(bw-30)+'"');
+ var sy=by+l0+bc.l.length*LH-(n?6:4);
+ for(var k=0;k<bc.s.length;k++){
+  var sg=bc.s[k],kk=(b===0||b===9)?1:ease(seg(p,sg[1]-.12,sg[1])),yy=sy+k*SH;
+  var sx=bx+20;
+  o+='<path d="M'+sx+','+(yy+10)+' c8,-18 14,-18 16,-2 s6,14 14,-4 s6,-16 12,2 s10,10 18,-8 c4,-6 10,-4 10,4 s8,6 22,-6 l14,4" pathLength="1"'+st(null,"ink",1.8,"stroke-dasharray:1;stroke-dashoffset:"+(1-kk).toFixed(3)+";stroke-linecap:round;stroke-linejoin:round")+'/>';
+  o+='<line x1="'+sx+'" y1="'+(yy+16)+'" x2="'+(bx+bw-18)+'" y2="'+(yy+16)+'"'+st(null,"line-2",1)+'/>';
+  o+=tx(sx,yy+(n?30:32),sg[0],"s-sig");
+ }
+ if(b===5){o+=tx(bx+18,sy+16,"Signed by: nobody, by design","s-sig",' style="fill:var(--red)"');}
+ /* ceilings panel (wide only) */
+ if(!n){
+  var cy=y+h-164,CL=[["Decide eligibility","L1"],["Refuse a permit, waive a penalty","L1"],["Release records","L1"],["Assemble a fraud referral","L2"],["Raise a debt or stop a payment","no window"]];
+  o+='<rect x="'+bx+'" y="'+cy+'" width="'+bw+'" height="152" rx="5"'+st("surface-2","line",1)+'/>';
+  o+=tx(bx+16,cy+24,"CEILINGS · SET BY POLICY OR LAW","s-sub");
+  for(var c=0;c<CL.length;c++){o+=tx(bx+16,cy+50+c*23,CL[c][0],"s-bl",' style="font-size:14px"');o+=tx(bx+bw-14,cy+50+c*23,CL[c][1],"s-ledm",' text-anchor="end" style="fill:var(--'+(c===4?"red":"brass-ink")+')"');}
+ }
+ return o;
+}
+
+function drawDesk(D,b,p,L){
+ var x=D.x,y=D.y,w=D.w,h=D.h,n=L.n,o="";
+ var em=(b===8||b===1);
+ o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6"'+st("surface-2",em?(b===1?"red":"brass"):"line-2",em?2.5:1.5)+'/>';
+ o+=tx(x+16,y+26,"OVERSIGHT DESK","s-sub",' style="fill:var(--ink)"');
+ o+=tx(x+(n?16:150),y+(n?46:26),n?"sampling floor: never zero":"sampling floor per window: never zero","s-dk");
+ var bw=n?(w-32)/10:52,bx0=x+16,bt=y+(n?62:44),bh=n?70:(em?96:110);
+ for(var i=0;i<10;i++){
+  var s=winState(i,b,p),can=(b===6&&i===7&&p>.16&&p<.86);
+  var fr=s.board?0:floorFrac(s.lv,can),lab=s.board?"–":(b===1?"100%":floorOf(s.lv,can));
+  var cx=bx0+i*bw,hh=bh*fr;
+  o+='<rect x="'+(cx+4)+'" y="'+bt+'" width="'+(bw-8)+'" height="'+bh+'" rx="2"'+st("surface","line",1)+'/>';
+  if(hh>0)o+='<rect x="'+(cx+4)+'" y="'+(bt+bh-hh)+'" width="'+(bw-8)+'" height="'+hh+'" rx="2"'+st(b===1?"red":(can?"amber":"green-2"),null,0,"opacity:.85")+'/>';
+  o+=tx(cx+bw/2,bt+bh+(n?15:18),"W"+(i+1),"s-bar",' text-anchor="middle"');
+  o+=tx(cx+bw/2,bt+bh+(n?30:35),lab,"s-ledm",' text-anchor="middle"'+(n?' style="font-size:10.5px"':''));
+ }
+ var dv=deskVals(b),mx=n?x+12:x+560,my=n?y+176:y+44,mw=n?(w-24)/4:196,mh=n?82:94;
+ for(var k=0;k<4;k++){
+  var m=dv.m[k],cxm=n?mx+k*mw:mx+(k%2)*(mw+8),cym=n?my:my+Math.floor(k/2)*(mh+8);
+  o+='<rect x="'+cxm+'" y="'+cym+'" width="'+(n?mw-6:mw)+'" height="'+mh+'" rx="4"'+st("surface",dv.bad?"red":"line",1)+'/>';
+  o+=tx(cxm+(n?8:14),cym+(n?28:34),m[0],"s-dn",dv.bad?' style="fill:var(--red)"':"");
+  o+=tx(cxm+(n?8:14),cym+(n?48:58),m[1],"s-dk",n?' style="font-size:11.5px"':"");
+  if(!n)o+=tx(cxm+14,cym+78,m[2],"s-dk",' style="fill:var(--'+(dv.bad?"red":"faint")+')"');
+ }
+ if(dv.bad&&!n){o+=tx(x+16,y+h-34,"Every action approved, almost nothing changed:","s-dk",' style="fill:var(--red)"');o+=tx(x+16,y+h-15,"approval fatigue looks like agreement.","s-dk",' style="fill:var(--red)"');}
+ if(b===8&&!n){o+=tx(x+16,y+h-34,"W5: 12 Coastal reviews in a row under 5 seconds.","s-dk",' style="fill:var(--amber)"');o+=tx(x+16,y+h-15,"The board counts them as weak evidence and holds.","s-dk",' style="fill:var(--amber)"');}
+ if(dv.bad&&n)o+=tx(x+12,y+h-10,"Approval fatigue looks like agreement.","s-dk",' style="fill:var(--red)"');
+ if(b===8&&n)o+=tx(x+12,y+h-10,"W5: 12 reviews under 5 s: weak evidence.","s-dk",' style="fill:var(--amber)"');
+ return o;
+}
+
+function drawTickets(b,p,L){
+ var o="",rowsOf={3:[3,0,6,3,3,9,3],5:[5,5,5]};
+ if(!(b===3||b===5))return o;
+ var list=b===3?[0,1,2,3,4,5,6]:[0,1,2];
+ var n=L.n,rh=n?30:34,ly=L.reg.y+(n?58:72);
+ for(var i=0;i<list.length;i++){
+  var at=b===3?i*.1:(.08+i*.12),k=seg(p,at-.07,at);
+  if(k<=0||k>=1)continue;
+  var wi=b===3?3:5,g=L.win[wi];
+  var cnt=regRows(b,at+.001,n).rows.length-1;var sx=g.x+g.w/2,sy=g.y+g.oo+g.oh,tx2=L.reg.x+30,ty=ly+10+Math.min(cnt,(n?5:7))*rh+8;
+  var mx=(sx+tx2)/2,my=Math.min(sy,ty)-(n?40:80);
+  var e=ease(k),px=(1-e)*(1-e)*sx+2*(1-e)*e*mx+e*e*tx2,py=(1-e)*(1-e)*sy+2*(1-e)*e*my+e*e*ty;
+  o+='<g><rect x="'+(px-15)+'" y="'+(py-10)+'" width="30" height="20" rx="2"'+st("book",b===5?"red":"brass",2)+'/><line x1="'+(px-8)+'" y1="'+(py-2)+'" x2="'+(px+8)+'" y2="'+(py-2)+'"'+st(null,"muted",1.5)+'/><line x1="'+(px-8)+'" y1="'+(py+4)+'" x2="'+(px+4)+'" y2="'+(py+4)+'"'+st(null,"muted",1.5)+'/></g>';
+ }
+ return o;
+}
+
+function drawOutcome(L){
+ var A=L.area,n=L.n,o="";
+ o+='<rect x="'+(A.x-4)+'" y="'+(A.y-26)+'" width="'+(A.w+8)+'" height="'+(A.h+30)+'" rx="6"'+st("stone-2",null,0,"opacity:.97")+'/>';
+ var S=[["86%","of claims reach a caseworker complete, up from 58%"],["3 days","median to triage a permit, down from 11"],["29","action classes, each with an owner, a ceiling and a ledger"],["0","eligibility decisions taken by an agent"]];
+ for(var i=0;i<4;i++){
+  var cw=n?A.w-24:(A.w-60)/2,chh=n?186:200,cx=n?A.x+12:A.x+20+(i%2)*(cw+20),cy=n?A.y+20+i*(chh+18):A.y+40+Math.floor(i/2)*(chh+20);
+  o+='<rect x="'+cx+'" y="'+cy+'" width="'+cw+'" height="'+chh+'" rx="6"'+st("bg",i===3?"green":"brass",2)+'/>';
+  o+=tx(cx+24,cy+(n?70:84),S[i][0],"s-big");
+  var words=S[i][1].split(" "),line="",ly=cy+(n?110:126),lines=[];
+  var maxc=n?36:44;
+  for(var j=0;j<words.length;j++){if((line+" "+words[j]).trim().length>maxc){lines.push(line.trim());line=words[j];}else line+=" "+words[j];}
+  lines.push(line.trim());
+  for(var q=0;q<lines.length;q++)o+=tx(cx+24,ly+q*(n?21:24),lines[q],"s-bigt");
+ }
+ o+=tx(A.x+A.w-16,A.y+A.h-14,"Illustrative, after nine months","s-dk",' text-anchor="end"');
+ return o;
+}
+
+function drawStamp(L,p){
+ if(p<.3)return "";
+ var A=L.area,cx=A.x+A.w/2,cy=A.y+(L.n?A.h/2:A.h/2),k=ease(seg(p,.3,.42)),sc=1.25-.25*k;
+ var w=L.n?330:640,h=L.n?84:110;
+ return '<g transform="translate('+cx+','+cy+') rotate(-7) scale('+sc.toFixed(3)+')" style="opacity:'+k.toFixed(2)+'"><rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="8"'+st("surface","red",4,"opacity:.94")+'/>'+
+ '<text x="0" y="'+(L.n?-6:-8)+'" class="s-stamp" text-anchor="middle">APPROVED AT LAUNCH</text>'+
+ '<text x="0" y="'+(L.n?22:30)+'" class="s-stamp2" text-anchor="middle">EVERY TASK · EVERY OFFICE · MARCH 2026</text></g>';
+}
+
+function render(){
+ var L=layout(),b=beat,p=prog,o="";
+ o+='<defs><pattern id="slats" width="12" height="9" patternUnits="userSpaceOnUse"><rect width="12" height="9" style="fill:var(--shutter)"/><rect y="7" width="12" height="2" style="fill:var(--slat)"/></pattern></defs>';
+ o+='<rect x="0" y="0" width="'+L.W+'" height="'+L.H+'"'+st("stone-2")+'/>';
+ o+='<rect x="0" y="0" width="'+L.W+'" height="'+L.fr.h+'"'+st("frieze")+'/>';
+ o+='<line x1="0" y1="'+(L.fr.h-4)+'" x2="'+L.W+'" y2="'+(L.fr.h-4)+'"'+st(null,"stone-line",1.5)+'/>';
+ o+=tx(L.n?L.W/2:(L.area.x+L.area.w/2),L.n?26:31,L.n?"VELMORA · CIVIC HALL":"VELMORA PUBLIC SERVICES · CIVIC HALL","s-fr",' text-anchor="middle"');
+ if(!L.n)o+=tx(L.reg.x+L.reg.w/2,31,"THE REGISTER","s-fr",' text-anchor="middle"');
+ for(var i=0;i<10;i++)o+=drawWin(i,L.win[i],winState(i,b,p),L);
+ o+=drawRegister(L.reg,b,p,L);
+ o+=drawDesk(L.desk,b,p,L);
+ o+=drawTickets(b,p,L);
+ if(b===1)o+=drawStamp(L,p);
+ if(b===9)o+=drawOutcome(L);
+ var fe=document.activeElement,fw=(fe&&fe.getAttribute&&svg.contains(fe))?fe.getAttribute("data-w"):null;
+ svg.setAttribute("viewBox","0 0 "+L.W+" "+L.H);
+ svg.setAttribute("class","hall"+(L.n?" narrow":""));
+ svg.innerHTML='<title id="hallT">Velmora’s civic hall of agent service windows</title><desc id="hallD">Ten service windows, each an action class in one office, with a roller shutter showing its level and a brass stop at its ceiling, a delegation register with the ledger and Promotion Board, and the Oversight Desk.</desc>'+o;
+ Array.prototype.forEach.call(svg.querySelectorAll("text[data-max]"),function(t){var m=+t.getAttribute("data-max"),l=t.getComputedTextLength();if(l>m){var fs=parseFloat(getComputedStyle(t).fontSize);t.style.fontSize=(fs*m/l).toFixed(2)+"px";}});
+ if(fw!==null){var el=svg.querySelector('[data-w="'+fw+'"]');if(el)el.focus({preventScroll:true});}
+}
+
+/* ---------- caption, dots, inspector ---------- */
+var dots=document.getElementById("dots");
+for(var d=0;d<BEATS.length;d++){var bt=document.createElement("button");bt.className="dot";bt.type="button";bt.textContent=d===0?"0":String(d);bt.setAttribute("aria-label",BEATS[d].n+": "+BEATS[d].t);(function(k){bt.addEventListener("click",function(){stop();go(k,true);});})(d);dots.appendChild(bt);}
+function caption(){
+ document.getElementById("capN").textContent=BEATS[beat].n;
+ document.getElementById("capT").textContent=BEATS[beat].t;
+ document.getElementById("capP").textContent=BEATS[beat].p;
+ var bs=dots.children;for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-current",i===beat?"true":"false");
+}
+var insp=document.getElementById("insp");
+function rowCtx(r){var x=r.x;if(x.indexOf("CAP")>=0&&x.indexOf("NOR")>=0&&x.indexOf("CST")>=0)return x.indexOf("FH")>=0?"All three regions and FHSO":"All three regions";return x.map(ctxName).join(", ");}
+function agentOf(id){for(var i=0;i<AG.length;i++)if(AG[i].id===id)return AG[i];}
+function showWin(i){
+ var w=W[i],r=R[w.r],a=agentOf(w.ag),s=winState(i,beat,1),lv=s.board?0:Math.round(s.lv);
+ insp.innerHTML='<div class="ih">Window W'+(i+1)+'</div><h4>'+esc(r.c)+' · '+esc(w.cx==="ALL"?(i===2?"all offices":"all regions"):ctxName(w.cx))+'</h4><dl>'+
+ '<dt>Agent</dt><dd>'+esc(a.n)+' · '+esc(a.p)+'</dd>'+
+ '<dt>Level now</dt><dd>'+(s.board?"Not open yet: the office joins on 1 January 2027":"L"+lv+" "+LVN[lv]+": "+esc(LVS[lv]))+'</dd>'+
+ '<dt>Ceiling</dt><dd>L'+r.k+(r.k<=2?" by policy":"")+'</dd>'+
+ '<dt>Posted limits</dt><dd>'+esc(r.e)+'</dd>'+
+ '<dt>Window</dt><dd>'+esc(r.v)+'. Bad outcome: '+esc(w.bad)+'</dd>'+
+ '<dt>Owner</dt><dd>'+esc(i===1?"FHSO Head of Casework":a.o)+'</dd>'+
+ '<dt>Evidence</dt><dd>'+esc(w.ev)+' (illustrative)</dd></dl>';
+}
+function showAgent(id){
+ var a=agentOf(id),h='<div class="ih">Agent</div><h4>'+esc(a.n)+' · owner: '+esc(a.o)+'</h4>',cnt=0,list="";
+ R.forEach(function(r){if(r.a===id){cnt++;list+='<p><b>L'+r.l+'</b> (cap L'+r.k+') '+esc(r.c)+' · '+esc(rowCtx(r))+'</p>';}});
+ var onFloor=W.filter(function(w){return w.ag===id;}).length;
+ insp.innerHTML=h+'<p>'+cnt+' action classes in the policy; '+(onFloor?onFloor+" on the hall floor, the rest in the autonomy map.":"none on the hall floor; see the autonomy map.")+'</p>'+list;
+}
+function showCtx(id){
+ var h='<div class="ih">Office</div><h4>'+esc(ctxName(id))+'</h4>',list="",c=0;
+ R.forEach(function(r){if(r.x.indexOf(id)>=0){c++;list+='<p><b>L'+r.l+'</b> '+esc(r.c)+' · '+esc(agentOf(r.a).n)+'</p>';}});
+ var extra=id==="FH"?"<p>Joined 1 January 2027. Every window here started at L0 or L1, whatever the same agent holds elsewhere.</p>":"";
+ insp.innerHTML=h+extra+'<p>'+c+' windows open in this office:</p>'+list;
+}
+function showLed(i,b){
+ var r=regRows(b,prog,layout().n).rows[i];if(!r)return;
+ insp.innerHTML='<div class="ih">Ledger entry · '+esc(BEATS[b].n)+'</div><h4>'+esc(r.t)+' · '+esc(r.m)+'</h4><p>'+esc(r.info)+'</p><p>Each entry carries a sequence number and the previous entry’s hash. Corrections are new entries, never edits.</p>'+(r.w>=0?'<p><a href="#hall-s" data-jump="'+r.w+'">Open window W'+(r.w+1)+'</a></p>':'');
+}
+function defaultInsp(){
+ insp.innerHTML='<div class="ih">Inspector</div><h4>Pick anything</h4><p>Click a window for its level, ceiling, posted limits, verification window and owner. Click a ledger line for the entry, or an agent or office above to light up its windows.</p>';
+}
+insp.addEventListener("click",function(e){var a=e.target.closest("[data-jump]");if(a){e.preventDefault();showWin(+a.getAttribute("data-jump"));}});
+
+/* filters */
+var filters=document.getElementById("filters");
+function mkChips(){
+ var h='<span class="fl">Agents</span>';
+ AG.forEach(function(a){h+='<button type="button" class="chip" data-ft="ag" data-id="'+a.id+'" aria-pressed="false">'+esc(a.n)+'</button>';});
+ h+='<span class="fl" style="margin-left:10px">Offices</span>';
+ CTX.forEach(function(c){h+='<button type="button" class="chip'+(c.id==="FH"?" fh":"")+'" data-ft="cx" data-id="'+c.id+'" aria-pressed="false">'+esc(c.s)+'</button>';});
+ filters.innerHTML=h;
+}
+mkChips();
+function matchFilt(i){
+ if(!filt.type)return true;
+ if(filt.type==="ag")return W[i].ag===filt.id;
+ var r=R[W[i].r];if(W[i].cx==="ALL")return r.x.indexOf(filt.id)>=0;return W[i].cx===filt.id;
+}
+filters.addEventListener("click",function(e){
+ var b=e.target.closest(".chip");if(!b)return;
+ var t=b.getAttribute("data-ft"),id=b.getAttribute("data-id");
+ if(filt.type===t&&filt.id===id){filt={type:null,id:null};defaultInsp();}
+ else{filt={type:t,id:id};if(t==="ag")showAgent(id);else showCtx(id);}
+ Array.prototype.forEach.call(filters.querySelectorAll(".chip"),function(c){c.setAttribute("aria-pressed",(c.getAttribute("data-ft")===filt.type&&c.getAttribute("data-id")===filt.id)?"true":"false");});
+ render();
+});
+svg.addEventListener("click",function(e){
+ var g=e.target.closest("[data-w]");if(g){showWin(+g.getAttribute("data-w"));return;}
+ var l=e.target.closest("[data-l]");if(l){showLed(+l.getAttribute("data-l"),+l.getAttribute("data-b"));}
+});
+svg.addEventListener("keydown",function(e){
+ if(e.key!=="Enter"&&e.key!==" ")return;var g=e.target.closest("[data-w]");if(g){e.preventDefault();showWin(+g.getAttribute("data-w"));}
+});
+
+/* ---------- playback ---------- */
+var playBtn=document.getElementById("play");
+function go(k,still){beat=(k+BEATS.length)%BEATS.length;prog=still?1:0;caption();render();}
+function frame(ts){
+ if(!playing)return;
+ if(!last)last=ts;var dt=ts-last;last=ts;
+ if(beat===0){go(1,false);}
+ prog+=dt/(DUR[beat]||8000);
+ if(prog>=1){prog=1;render();
+  if(beat<BEATS.length-1){beat=beat+1;prog=0;caption();}
+  else{prog=1;render();stop();return;}
+ }
+ render();
+ raf=requestAnimationFrame(frame);
+}
+function play(){if(playing)return;playing=true;last=0;if(beat===BEATS.length-1||beat===0){beat=0;}playBtn.textContent="Pause";playBtn.setAttribute("aria-label","Pause the animation");raf=requestAnimationFrame(frame);}
+function stop(){playing=false;cancelAnimationFrame(raf);playBtn.textContent="Play";playBtn.setAttribute("aria-label","Play the animation");}
+playBtn.addEventListener("click",function(){if(playing)stop();else play();});
+document.getElementById("prev").addEventListener("click",function(){stop();go(beat-1,true);});
+document.getElementById("next").addEventListener("click",function(){stop();go(beat+1,true);});
+if("IntersectionObserver" in window){
+ new IntersectionObserver(function(es){es.forEach(function(en){inView=en.isIntersecting;if(inView&&!started&&!RM){started=true;setTimeout(function(){if(inView&&!playing&&beat===0)play();},900);}if(!inView&&playing)stop();});},{threshold:.35}).observe(svg);
+}
+var rt=0;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(render,120);});
+
+/* ---------- ladder ---------- */
+function miniWin(lv){
+ var w=220,h=150,ox=30,ow=160,oy=44,oh=92,ch=oh*(1-OPEN[lv]),o='<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">';
+ o+='<rect x="2" y="2" width="'+(w-4)+'" height="30" rx="4"'+st("green")+'/>';
+ o+='<text x="14" y="23" style="fill:var(--on-green);font:700 15px var(--f-head)">L'+lv+' '+LVN[lv]+'</text>';
+ o+='<rect x="'+(ox-12)+'" y="'+(oy-8)+'" width="'+(ow+24)+'" height="'+(oh+12)+'" rx="2"'+st("stone","stone-line",1)+'/>';
+ o+='<rect x="'+ox+'" y="'+oy+'" width="'+ow+'" height="'+oh+'"'+st("interior")+'/>';
+ if(ch>0){o+='<rect x="'+ox+'" y="'+oy+'" width="'+ow+'" height="'+ch+'"'+st("shutter")+'/>';
+  for(var y=oy+8;y<oy+ch-2;y+=9)o+='<rect x="'+ox+'" y="'+y+'" width="'+ow+'" height="2"'+st("slat")+'/>';
+  o+='<rect x="'+ox+'" y="'+(oy+ch-5)+'" width="'+ow+'" height="5"'+st("rail")+'/>';}
+ o+='<rect x="'+(ox-6)+'" y="'+oy+'" width="6" height="'+oh+'"'+st("rail")+'/><rect x="'+(ox+ow)+'" y="'+oy+'" width="6" height="'+oh+'"'+st("rail")+'/>';
+ o+='<rect x="'+(ox-14)+'" y="'+(oy+oh)+'" width="'+(ow+28)+'" height="8" rx="2"'+st("brass")+'/>';
+ o+='</svg>';
+ return o;
+}
+var lad=document.getElementById("ladder"),LD=["People decide; the agent's silent proposals are compared","The agent drafts; a person approves each one","The agent acts; flagged and 10% wait for a person","The agent acts; 5% sampled after","Exceptions to a supervisor; 2% sampled","Alone within its delegation; 0.5% sampled, never zero"];
+var lh="";for(var q=0;q<6;q++)lh+='<div class="rung">'+miniWin(q)+'<div class="rd">'+LD[q]+'</div></div>';lad.innerHTML=lh;
+
+/* ---------- workforce grid ---------- */
+var wf=document.getElementById("wf"),wfD=document.getElementById("wfDetail");
+function renderWF(selId){
+ var h='<div class="wf-row hd"><div>Agent</div>'+CTX.map(function(c){return '<div class="'+(c.id==="FH"?"new":"")+'">'+esc(c.s)+'</div>';}).join("")+'</div>';
+ AG.forEach(function(a){
+  h+='<div class="wf-row"><button type="button" class="wf-ag" data-ag="'+a.id+'" aria-pressed="'+(selId===a.id)+'"><span class="an">'+esc(a.n)+'</span><span class="ap">'+esc(a.p)+'</span></button>';
+  CTX.forEach(function(c){
+   var rs=R.filter(function(r){return r.a===a.id&&r.x.indexOf(c.id)>=0;});
+   if(!rs.length){h+='<div class="wf-c empty'+(c.id==="FH"?" fh":"")+'" aria-label="'+esc(c.s)+': none"><span aria-hidden="true">–</span></div>';return;}
+   var mx=Math.max.apply(null,rs.map(function(r){return r.l;}));
+   h+='<div class="wf-c'+(c.id==="FH"?" fh":"")+'" title="'+esc(c.n)+'"><span class="mw"><i style="height:'+((1-OPEN[mx])*100).toFixed(0)+'%"></i></span><span><span class="lv">L'+mx+'</span><br><span class="ct"><span class="cn">'+esc(c.s)+' · </span>'+rs.length+' class'+(rs.length>1?"es":"")+'</span></span></div>';
+  });
+  h+='</div>';
+ });
+ wf.innerHTML=h;
+}
+function wfDetail(id){
+ var a=agentOf(id),rs=R.filter(function(r){return r.a===id;});
+ wfD.innerHTML='<h3>'+esc(a.n)+'</h3><div class="meta">'+esc(a.p)+' · autonomy owner: '+esc(a.o)+' · '+rs.length+' action classes</div><ul>'+rs.map(function(r){return '<li>'+esc(r.c)+' · '+esc(rowCtx(r))+'<span>L'+r.l+' / cap L'+r.k+'</span></li>';}).join("")+'</ul>';
+}
+wf.addEventListener("click",function(e){var b=e.target.closest("[data-ag]");if(!b)return;var id=b.getAttribute("data-ag");renderWF(id);wfDetail(id);});
+renderWF("pt");wfDetail("pt");
+
+/* ---------- autonomy map ---------- */
+var map=document.getElementById("map");
+(function(){
+ var h='<div class="mrow mh"><div>W</div><div>Action class</div><div>Office</div><div>Level · ceiling</div><div>Posted limits</div><div>Window</div></div>',no=0;
+ AG.forEach(function(a){
+  h+='<div class="mgrp">'+esc(a.n)+'<span>'+esc(a.p)+' · '+esc(a.o)+'</span></div>';
+  R.forEach(function(r){if(r.a!==a.id)return;no++;
+   var pips="";for(var i=0;i<6;i++){var c="pip";if(i<=r.l)c+=" on";if(i===r.l)c+=" cur";if(i>r.k)c+=" over";pips+='<span class="'+c+'" aria-hidden="true">'+(i>r.k?"":"L"+i)+'</span>';}
+   var bd={up:'<span class="bdg up">promoted</span>',dn:'<span class="bdg dn">demoted</span>',nw:'<span class="bdg nw">new office</span>',cv:'<span class="bdg cv">new model, restored</span>',cw:'<span class="bdg cw">a person decides</span>'}[r.b]||"";
+   var wn=null;for(var j=0;j<W.length;j++)if(W[j].r===R.indexOf(r))wn=j+1;
+   h+='<div class="mrow"><div class="no">'+(wn?"W"+wn:"·")+'</div><div class="ac">'+esc(r.c)+bd+'</div><div class="cx">'+esc(rowCtx(r))+'</div><div class="pp"><div class="pips" role="img" aria-label="Level L'+r.l+', ceiling L'+r.k+'">'+pips+'</div></div><div class="ev">'+esc(r.e)+'</div><div class="vw">'+esc(r.v)+'</div></div>';
+  });
+ });
+ map.innerHTML=h;
+})();
+
+/* ---------- theme ---------- */
+document.getElementById("themeBtn").addEventListener("click",function(){
+ var r=document.documentElement,cur=r.getAttribute("data-theme");
+ var dark=cur?cur==="dark":(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+ r.setAttribute("data-theme",dark?"light":"dark");
+});
+
+caption();defaultInsp();render();
+})();
+</script>
+
+</body>
+</html>
