@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proven Autonomy Real Estate</title>
+<meta name="description" content="A property group&#x27;s AI agents on Proven Autonomy: lease abstraction, tenant service, arrears outreach, service charges, contractor scheduling, energy data, planning and IT, each earning its level per task and per region, drawn as scaffold tags on a building front. Disputed clauses and formal notices stay with people. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proven-autonomy/industries/real-estate/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proven Autonomy Real Estate">
+<meta property="og:description" content="A property group&#x27;s AI agents on Proven Autonomy: lease abstraction, tenant service, arrears outreach, service charges, contractor scheduling, energy data, planning and IT, each earning its level per task and per region, drawn as scaffold tags on a building front. Disputed clauses and formal notices stay with people. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proven-autonomy/industries/real-estate/">
+<meta property="og:image" content="https://muthu4all.github.io/proven-autonomy/industries/real-estate/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@400;500;600;700&display=swap">
+<style>
+/* Real estate edition of Proven Autonomy. Visual world: scaffold tags on a building elevation.
+   Each lift is one action class, each bay that class in one context (region and homes or commercial).
+   The tag on the bay shows the level earned: red L0 (do not use: shadow only), yellow L1-L2 (restricted: a person checks first),
+   green L3-L5 (safe to use, sampled after). A bad outcome pulls the green insert at once; a new model means re-inspection with a canary;
+   the acquired Tarnwell warehouses get their own scaffold on yellow tags. Concrete gray, tag green, yellow and red. */
+:root{
+  --bg:#E7E5E0; --bg-2:#DDDAD3; --surface:#F6F5F2; --surface-2:#EDEBE6; --line:#CBC7BE; --line-2:#9F9A90;
+  --ink:#16181A; --muted:#474B4F; --faint:#62676B;
+  --sky:#EFEEEA; --facade:#D8D5CE; --facade-2:#CCC8C0; --window:#BCC5CA; --steel:#7F878E; --steel-2:#5C646B; --clamp:#394046;
+  --board:#BC9058; --board-2:#9A7140;
+  --g:#1B8A4B; --g-ink:#136536; --g-soft:rgba(27,138,75,.12); --on-g:#FFFFFF;
+  --y:#F0C232; --y-ink:#6E5200; --y-soft:rgba(240,194,50,.22); --on-y:#221A00;
+  --r:#C93A2D; --r-ink:#A3281E; --r-soft:rgba(201,58,45,.10); --on-r:#FFFFFF;
+  --blue:#1D5CB8; --blue-soft:rgba(29,92,184,.12);
+  --hoard:#23272A; --on-hoard:#F2F0EB; --hoard-2:#AEB3B6;
+  --shadow:0 10px 26px rgba(20,22,24,.10);
+  --f-sans:"Asap","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-head:"Chakra Petch","Bahnschrift","DIN Alternate","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111315; --bg-2:#171A1C; --surface:#1A1D20; --surface-2:#212529; --line:#2F3438; --line-2:#4A5056;
+    --ink:#ECEBE7; --muted:#B3B6B8; --faint:#90959A;
+    --sky:#15181A; --facade:#1F2326; --facade-2:#272C30; --window:#2D363C; --steel:#7D868E; --steel-2:#A3ABB2; --clamp:#C6CCD1;
+    --board:#8C6C40; --board-2:#AE8852;
+    --g:#35B66E; --g-ink:#62D395; --g-soft:rgba(53,182,110,.15); --on-g:#03130A;
+    --y:#E9BD36; --y-ink:#F2CB55; --y-soft:rgba(233,189,54,.17); --on-y:#1C1500;
+    --r:#EE5B4D; --r-ink:#FF8073; --r-soft:rgba(238,91,77,.15); --on-r:#1A0503;
+    --blue:#71A6FF; --blue-soft:rgba(113,166,255,.16);
+    --hoard:#0A0B0C; --on-hoard:#ECEBE7; --hoard-2:#9EA4A8;
+    --shadow:0 14px 34px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111315; --bg-2:#171A1C; --surface:#1A1D20; --surface-2:#212529; --line:#2F3438; --line-2:#4A5056;
+  --ink:#ECEBE7; --muted:#B3B6B8; --faint:#90959A;
+  --sky:#15181A; --facade:#1F2326; --facade-2:#272C30; --window:#2D363C; --steel:#7D868E; --steel-2:#A3ABB2; --clamp:#C6CCD1;
+  --board:#8C6C40; --board-2:#AE8852;
+  --g:#35B66E; --g-ink:#62D395; --g-soft:rgba(53,182,110,.15); --on-g:#03130A;
+  --y:#E9BD36; --y-ink:#F2CB55; --y-soft:rgba(233,189,54,.17); --on-y:#1C1500;
+  --r:#EE5B4D; --r-ink:#FF8073; --r-soft:rgba(238,91,77,.15); --on-r:#1A0503;
+  --blue:#71A6FF; --blue-soft:rgba(113,166,255,.16);
+  --hoard:#0A0B0C; --on-hoard:#ECEBE7; --hoard-2:#9EA4A8;
+  --shadow:0 14px 34px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:18px;line-height:1.58;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1400px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px));padding-block:0 40px}
+a{color:var(--g-ink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+b,strong{font-weight:600}
+p{margin:0 0 .9em}
+sup{font-family:var(--f-head);font-weight:700;font-size:.64em;color:var(--g-ink);margin-left:1px}
+h1,h2,h3{margin:0;font-family:var(--f-head);font-weight:700;letter-spacing:-.005em}
+.hd{font-family:var(--f-head)}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:4px solid var(--ink)}
+.brand{font-family:var(--f-head);font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px;min-width:0;text-transform:uppercase;letter-spacing:.03em}
+.brand span{font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0;font-family:var(--f-sans)}
+.brand svg{flex:0 0 auto}
+.top .right{display:flex;align-items:center;gap:14px;min-width:0}
+.fict{font-size:14.5px;color:var(--muted);text-align:right;line-height:1.35}
+.tbtn{font-family:var(--f-head);font-size:14px;font-weight:600;background:var(--surface);color:var(--ink);border:2px solid var(--line-2);border-radius:3px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+
+/* hook */
+.hook{padding:46px 0 10px}
+.eyebrow{font-family:var(--f-head);font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g-ink);margin-bottom:16px}
+.hook h1{font-size:clamp(34px,4.5vw,62px);line-height:1.05;max-width:1200px;letter-spacing:-.015em}
+.hook h1 .mark{background:linear-gradient(transparent 60%, var(--y-soft) 60% 94%, transparent 94%)}
+.hook h1 .q{display:block;font-family:var(--f-sans);font-weight:500;color:var(--muted);margin-top:.22em;font-size:.62em;line-height:1.2;letter-spacing:-.01em}
+.hook-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:46px;margin-top:30px;align-items:start}
+.lead p{font-size:19px}
+.tagbox{position:relative;background:var(--surface);border:2px solid var(--ink);border-radius:4px 4px 4px 4px;box-shadow:var(--shadow);padding:0 0 18px;margin-top:22px}
+.tagbox:before{content:"";position:absolute;left:50%;top:-38px;width:2px;height:40px;background:var(--steel-2)}
+.tagbox .hole{position:absolute;left:calc(50% - 11px);top:14px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.tagbox .band{background:var(--g);color:var(--on-g);font-family:var(--f-head);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;padding:46px 24px 12px;text-align:center}
+.tagbox .in{padding:18px 26px 0}
+.tagbox p{font-size:18px}
+.tagbox .tag{font-family:var(--f-head);font-size:26px;font-weight:700;color:var(--g-ink);margin:.1em 0 .4em;line-height:1.15}
+.credit{font-size:15px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px;border-top:4px solid var(--ink);border-bottom:2px solid var(--line-2)}
+.stat{padding:16px 18px 16px 0;margin-left:18px;min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.stat:first-child{margin-left:0;border-left:0;padding-left:0}
+.stat .k{font-family:var(--f-head);font-size:14px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-family:var(--f-head);font-size:40px;font-weight:700;line-height:1.1;margin:.12em 0 .15em}
+.stat .d{font-size:16px;color:var(--muted);line-height:1.42}
+.stat.r .v{color:var(--r-ink)} .stat.g .v{color:var(--g-ink)} .stat.y .v{color:var(--y-ink)} .stat.b .v{color:var(--blue)}
+.fnote{font-size:14.5px;color:var(--faint);margin-top:12px}
+
+/* borrowed */
+.borrow{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;margin:44px 0 0;padding:30px 32px;background:var(--surface);border-left:8px solid var(--steel-2);align-items:center}
+.borrow h2{font-size:28px;margin-bottom:12px}
+.borrow p{font-size:17.5px}
+.tags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tags3 figure{margin:0;text-align:center;min-width:0}
+.tags3 svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto 8px}
+.tags3 b{display:block;font-family:var(--f-head);font-size:17px}
+.tags3 span{display:block;font-size:15px;color:var(--muted);line-height:1.35}
+
+/* sections */
+.sec{padding:66px 0 6px}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:end;margin-bottom:24px}
+.kick{font-family:var(--f-head);font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g-ink);display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.kick i{font-style:normal;display:inline-grid;place-items:center;min-width:36px;height:26px;background:var(--ink);color:var(--bg);border-radius:2px;padding:0 6px;font-weight:700}
+.sec h2{font-size:clamp(28px,3.1vw,42px);line-height:1.1}
+.sec-h p{font-size:17.5px;color:var(--muted);margin:0}
+
+/* workforce: tubes and couplers */
+.crew{background:var(--surface);border:2px solid var(--line-2);border-radius:3px;box-shadow:var(--shadow);overflow:hidden}
+.crow{display:grid;grid-template-columns:330px minmax(0,1fr);align-items:center;border-top:1px solid var(--line);min-width:0}
+.crow.hdr{border-top:0;background:var(--surface-2);align-items:end}
+.crow.ag{cursor:pointer}
+.crow.ag:hover,.crow.ag.on{background:var(--g-soft)}
+.cl{padding:12px 16px 12px 18px;min-width:0}
+.cl b{display:block;font-family:var(--f-head);font-size:18px;line-height:1.2}
+.cl span{display:block;font-size:14.5px;color:var(--muted);line-height:1.35}
+.cl .code{display:inline-block;font-family:var(--f-head);font-weight:700;font-size:13px;letter-spacing:.06em;background:var(--ink);color:var(--bg);padding:0 6px;border-radius:2px;margin-right:6px;vertical-align:2px}
+.ctrack{position:relative;height:64px;min-width:0;margin-right:10px}
+.ccols{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));height:100%}
+.ccols > div{border-left:1px dashed var(--line);min-width:0}
+.ccols.hd > div{border-left:1px solid var(--line);padding:10px 6px 10px;font-family:var(--f-head);font-weight:600;font-size:14px;line-height:1.15;text-align:center;color:var(--ink);display:flex;align-items:flex-end;justify-content:center}
+.ccols.hd > div.trw{color:var(--y-ink)}
+.ccols.hd small{display:none}
+.tube{position:absolute;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:linear-gradient(var(--steel-2),var(--steel))}
+.coup{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:3px;background:var(--clamp);border:3px solid var(--surface)}
+.coup.t{background:var(--y);border-color:var(--surface)}
+.crew-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:18px 20px;border-top:2px solid var(--line-2);background:var(--surface-2)}
+.crew-foot .note{font-size:15.5px;color:var(--muted)}
+.cdet h3{font-size:20px;margin-bottom:4px}
+.cdet p{font-size:16px;margin-bottom:8px}
+.cdet ul{list-style:none;margin:0;padding:0}
+.cdet li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;padding:5px 0;border-top:1px dashed var(--line);min-width:0}
+.cdet li > span{min-width:0}
+.chip{display:inline-flex;align-items:center;justify-content:center;font-family:var(--f-head);font-weight:700;font-size:14px;min-width:34px;height:24px;padding:0 6px;border-radius:2px;flex:0 0 auto;position:relative}
+.chip.g{background:var(--g);color:var(--on-g)} .chip.y{background:var(--y);color:var(--on-y)} .chip.r{background:var(--r);color:var(--on-r)}
+
+/* stage */
+.stagebox{background:var(--surface);border:2px solid var(--line-2);border-radius:3px;box-shadow:var(--shadow)}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border-bottom:2px solid var(--line)}
+.ctrls .pb{font-family:var(--f-head);font-weight:700;font-size:15px;background:var(--ink);color:var(--bg);border:0;border-radius:3px;padding:8px 16px;cursor:pointer;min-width:84px}
+.ctrls .sb{font-family:var(--f-head);font-weight:700;font-size:15px;background:var(--surface-2);color:var(--ink);border:2px solid var(--line-2);border-radius:3px;padding:6px 12px;cursor:pointer}
+#beats{display:flex;flex-wrap:wrap;gap:6px;min-width:0;flex:1 1 auto}
+#beats button{font-family:var(--f-head);font-size:14px;font-weight:600;background:transparent;color:var(--muted);border:2px solid var(--line);border-radius:3px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+#beats button i{font-style:normal;font-weight:700;color:var(--ink);margin-right:5px}
+#beats button.on{background:var(--y);border-color:var(--y);color:var(--on-y)}
+#beats button.on i{color:var(--on-y)}
+#stage{position:relative;line-height:0;background:var(--sky)}
+#stage svg{display:block;width:100%;height:auto}
+.insp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:26px;padding:18px 20px 20px;border-top:2px solid var(--line)}
+.insp .k{font-family:var(--f-head);font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g-ink)}
+.insp h3{font-size:22px;line-height:1.2;margin:2px 0 6px}
+.insp p{font-size:16px;margin:0 0 6px}
+.insp dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;margin:0;font-size:15.5px}
+.insp dt{font-family:var(--f-head);font-weight:600;color:var(--muted)}
+.insp dd{margin:0;min-width:0}
+.hint{font-size:15px;color:var(--faint)}
+
+/* SVG classes */
+.s-sky{fill:var(--sky)} .s-fac{fill:var(--facade)} .s-fac2{fill:var(--facade-2)} .s-win{fill:var(--window)}
+.s-ground{fill:var(--bg-2)} .s-gl{stroke:var(--ink);stroke-width:3}
+.s-tube{stroke:var(--steel);stroke-width:5;stroke-linecap:round} .s-tube2{stroke:var(--steel);stroke-width:3.5;stroke-linecap:round}
+.s-brace{stroke:var(--steel);stroke-width:3;opacity:.55} .s-clamp{fill:var(--clamp)}
+.s-deck{fill:var(--board)} .s-deck2{fill:var(--board-2)} .s-rail{stroke:var(--steel-2);stroke-width:3} .s-toe{fill:var(--board-2)}
+.s-base{fill:var(--steel-2)}
+.s-hoard{fill:var(--hoard)} .s-hoard-t{fill:var(--on-hoard);font-family:var(--f-head);font-weight:700}
+.s-hoard-s{fill:var(--hoard-2);font-family:var(--f-head);font-weight:600}
+.s-card{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.s-cardb{fill:var(--surface-2)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-faint{fill:var(--faint)}
+.s-g{fill:var(--g)} .s-y{fill:var(--y)} .s-r{fill:var(--r)} .s-blue{fill:var(--blue)}
+.s-gi{fill:var(--g-ink)} .s-yi{fill:var(--y-ink)} .s-ri{fill:var(--r-ink)}
+.s-on-g{fill:var(--on-g)} .s-on-y{fill:var(--on-y)} .s-on-r{fill:var(--on-r)}
+.s-line{stroke:var(--line);stroke-width:1.5} .s-line2{stroke:var(--line-2);stroke-width:2}
+.s-string{stroke:var(--steel-2);stroke-width:1.6}
+.s-sel{fill:none;stroke:var(--blue);stroke-width:3;stroke-dasharray:7 5}
+.s-samp{fill:none;stroke:var(--blue);stroke-width:3}
+.s-hatch{stroke:var(--on-y);stroke-width:3;opacity:.55}
+.s-sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round}
+.s-gate{fill:var(--steel-2)} .s-gate-r{fill:var(--r)}
+.s-tintg{fill:var(--g-soft)} .s-tinty{fill:var(--y-soft)} .s-tintr{fill:var(--r-soft)} .s-tintb{fill:var(--blue-soft)}
+.t-h{font-family:var(--f-head);font-weight:700}
+.t-hm{font-family:var(--f-head);font-weight:600}
+.t-b{font-family:var(--f-sans);font-weight:400}
+.t-bm{font-family:var(--f-sans);font-weight:600}
+[data-tag],[data-lift],[data-ctx],[data-led]{cursor:pointer}
+[data-tag]:focus,[data-lift]:focus,[data-ctx]:focus,[data-led]:focus{outline:none}
+[data-tag]:focus-visible .tg-body,[data-lift]:focus-visible rect,[data-ctx]:focus-visible rect,[data-led]:focus-visible rect{stroke:var(--blue);stroke-width:3}
+.fx-flip{transform-box:fill-box;transform-origin:50% 0;animation:flip .9s ease both}
+@keyframes flip{0%{transform:scaleX(1)}45%{transform:scaleX(.05)}55%{transform:scaleX(.05)}100%{transform:scaleX(1)}}
+.fx-pop{transform-box:fill-box;transform-origin:50% 50%;animation:pop .7s ease both}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+.fx-in{animation:fin .6s ease both}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+.fx-pull{animation:pull 1.1s ease-in both}
+@keyframes pull{0%{transform:translateY(0);opacity:1}100%{transform:translateY(46px);opacity:0}}
+.fx-blink{animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.fx-draw{stroke-dasharray:240;stroke-dashoffset:240;animation:draw 1.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fx-rise{transform-box:fill-box;animation:rise .8s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;counter-reset:p}
+.pain{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;padding:20px 0 18px;border-top:2px solid var(--line-2);min-width:0}
+.pain .ptag{position:relative;width:52px;height:62px;background:var(--surface);border:2px solid var(--ink);border-radius:3px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-family:var(--f-head);font-weight:700;font-size:20px}
+.pain .ptag:before{content:"";position:absolute;top:7px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--bg)}
+.pain .ptag.r{border-top:14px solid var(--r)} .pain .ptag.y{border-top:14px solid var(--y)} .pain .ptag.g{border-top:14px solid var(--g)}
+.pain .ptag.r:before,.pain .ptag.y:before,.pain .ptag.g:before{top:-9px}
+.pain .cat{font-family:var(--f-head);font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pain h3{font-size:21px;line-height:1.2;margin:2px 0 8px}
+.pain p{font-size:16.5px;margin:0 0 10px}
+.pain .with{border-left:4px solid var(--g);padding:2px 0 2px 12px;font-size:16px}
+.pain .with b{font-family:var(--f-head);color:var(--g-ink);display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+
+/* map */
+.map{background:var(--surface);border:2px solid var(--line-2);border-radius:3px;box-shadow:var(--shadow);overflow:hidden}
+.mrow{display:grid;grid-template-columns:62px minmax(0,1.35fr) minmax(0,1fr) 64px 54px minmax(0,2fr);gap:12px;align-items:center;padding:9px 16px;border-top:1px solid var(--line);font-size:15.5px;min-width:0}
+.mrow > *{min-width:0}
+.mrow.h{background:var(--hoard);color:var(--on-hoard);font-family:var(--f-head);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border-top:0}
+.mrow.grp{display:block;background:var(--surface-2);font-family:var(--f-head);font-weight:700;font-size:16px;padding:8px 16px}
+.mrow.grp span{font-family:var(--f-sans);font-weight:400;color:var(--muted);font-size:15px;margin-left:8px}
+.mrow .gid{font-family:var(--f-head);font-weight:600;color:var(--faint);font-size:14.5px}
+.mrow .task b{font-weight:600}
+.mrow .cap{font-family:var(--f-head);font-weight:700;color:var(--muted)}
+.mrow .env{color:var(--muted);font-size:15px;line-height:1.4}
+.mrow .lab{display:none}
+.mk{display:inline-block;font-family:var(--f-head);font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:0 5px;border-radius:2px;margin-left:6px;vertical-align:1px}
+.mk.up{background:var(--g-soft);color:var(--g-ink)} .mk.dn{background:var(--r-soft);color:var(--r-ink)} .mk.nw{background:var(--y-soft);color:var(--y-ink)}
+.mapnote{font-size:15px;color:var(--faint);margin-top:12px}
+
+/* stories */
+.story{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:0;margin-bottom:26px;background:var(--surface);border:2px solid var(--line-2);border-radius:3px;box-shadow:var(--shadow);overflow:hidden}
+.story .meta{padding:22px 24px;border-right:2px dashed var(--line-2);min-width:0;position:relative}
+.story .meta .kind{display:inline-block;font-family:var(--f-head);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:2px;margin-bottom:12px}
+.story.p .kind{background:var(--g);color:var(--on-g)} .story.d .kind{background:var(--r);color:var(--on-r)} .story.n .kind{background:var(--y);color:var(--on-y)}
+.story h3{font-size:24px;line-height:1.18;margin-bottom:10px}
+.story .move{font-family:var(--f-head);font-weight:700;font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.story .meta p{font-size:16px;color:var(--muted)}
+.story .signed{font-size:15.5px;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.story .signed b{display:block;font-family:var(--f-head);font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.story .steps{padding:18px 24px 20px;min-width:0}
+.step{display:grid;grid-template-columns:156px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px dashed var(--line);min-width:0}
+.step:first-child{border-top:0}
+.step > b{font-family:var(--f-head);font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--g-ink)}
+.story.d .step > b{color:var(--r-ink)} .story.n .step > b{color:var(--y-ink)}
+.step p{font-size:16.5px;margin:0}
+.ev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+.ev div{background:var(--surface-2);border-left:4px solid var(--line-2);padding:8px 10px;min-width:0}
+.ev b{display:block;font-family:var(--f-head);font-size:24px;line-height:1.15}
+.ev span{font-size:14px;color:var(--muted);line-height:1.3;display:block}
+.story.p .ev div{border-left-color:var(--g)} .story.d .ev div{border-left-color:var(--r)} .story.n .ev div{border-left-color:var(--y)}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:4px solid var(--ink)}
+.role{padding:20px 22px 18px 0;border-bottom:2px solid var(--line);min-width:0}
+.role + .role{padding-left:22px;border-left:2px solid var(--line)}
+.role:nth-child(3n+1){padding-left:0;border-left:0}
+.role .rk{font-family:var(--f-head);font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g-ink)}
+.role h3{font-size:21px;margin:3px 0 8px}
+.role p{font-size:16px;margin:0}
+.pfoot{font-size:15.5px;color:var(--muted);margin-top:16px;max-width:1000px}
+
+/* edges */
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.edge{background:var(--surface);border-top:8px solid var(--y);padding:18px 18px 16px;min-width:0}
+.edge .n{font-family:var(--f-head);font-weight:700;color:var(--y-ink);font-size:15px}
+.edge h3{font-size:19px;line-height:1.2;margin:4px 0 8px}
+.edge p{font-size:15.5px;margin:0}
+
+.related{margin-top:56px;padding:16px 20px;border:2px dashed var(--line-2);font-size:17px}
+
+/* cta */
+.cta{margin-top:56px;background:var(--hoard);color:var(--on-hoard);padding:40px 40px 34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
+.cta .kick{color:var(--y)}
+.cta h2{font-size:clamp(30px,3.4vw,46px);line-height:1.08;margin-bottom:14px}
+.cta p{font-size:18px;color:var(--on-hoard)}
+.cta .btn{display:inline-flex;align-items:center;gap:10px;background:var(--y);color:#1C1500;font-family:var(--f-head);font-weight:700;font-size:19px;text-decoration:none;padding:14px 22px;border-radius:3px;margin:8px 0 12px}
+.cta .btn:focus-visible{outline:3px solid var(--on-hoard)}
+.cta .small{font-size:15px;color:var(--hoard-2)}
+.cta .small a{color:var(--on-hoard)}
+.pilot{list-style:none;margin:0;padding:0}
+.pilot li{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.18)}
+.pilot li:first-child{border-top:0}
+.pilot b{font-family:var(--f-head);color:var(--y);font-size:16px}
+.pilot h3{font-size:19px;margin-bottom:4px;color:var(--on-hoard)}
+.pilot p{font-size:16px;margin:0;color:var(--hoard-2)}
+.pilot .pk{font-family:var(--f-head);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--hoard-2);margin-bottom:6px}
+
+/* sources */
+.src ol{margin:0;padding-left:26px;columns:2;column-gap:40px}
+.src li{font-size:15px;line-height:1.45;margin-bottom:9px;break-inside:avoid;color:var(--muted)}
+.src li a{word-break:break-word}
+footer{margin-top:44px;padding-top:18px;border-top:4px solid var(--ink);font-size:15px;color:var(--muted)}
+footer p{margin:0 0 6px}
+footer b{color:var(--ink)}
+
+@media (max-width:1100px){
+  .edges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .role,.role + .role,.role:nth-child(3n+1){padding:18px 16px 16px 0;border-left:0}
+  .role:nth-child(2n){padding-left:16px;border-left:2px solid var(--line)}
+  .mrow{grid-template-columns:58px minmax(0,1.3fr) minmax(0,1fr) 60px 50px minmax(0,1.6fr)}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .wrap{padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+  .top{flex-wrap:wrap}
+  .fict{text-align:left;font-size:13.5px}
+  .hook{padding-top:30px}
+  .hook h1{font-size:34px}
+  .hook-grid,.borrow,.sec-h,.cta,.crew-foot,.insp,.story{grid-template-columns:minmax(0,1fr)}
+  .hook-grid{gap:20px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat,.stat:first-child{margin:0;border-left:0;padding:14px 10px 14px 0;border-top:1px solid var(--line)}
+  .stat:nth-child(2n){padding-left:12px;border-left:2px solid var(--line)}
+  .stat .v{font-size:32px}
+  .borrow{padding:22px 18px;gap:22px}
+  .sec{padding-top:50px}
+  .sec-h{gap:10px}
+  .crow{grid-template-columns:minmax(0,1fr)}
+  .crow .cl{padding:10px 12px 0}
+  .crow.hdr .cl{display:none}
+  .ctrack{margin:0 6px 0}
+  .ccols.hd > div{font-size:12px;padding:8px 1px;writing-mode:initial}
+  .ccols.hd span{display:none} .ccols.hd small{display:inline;font-size:12.5px;font-family:var(--f-head);font-weight:700}
+  .ctrack{height:46px}
+  .coup{width:16px;height:16px;margin:-8px 0 0 -8px;border-width:2px}
+  .tube{height:6px;margin-top:-3px}
+  .ctrls{padding:10px}
+  #beats button{font-size:13px;padding:3px 7px}
+  #beats button span{display:none}
+  .insp{padding:14px}
+  .insp dl{grid-template-columns:minmax(0,1fr)}
+  .insp dt{margin-top:6px}
+  .pains{grid-template-columns:minmax(0,1fr)}
+  .pain{grid-template-columns:46px minmax(0,1fr);gap:12px}
+  .pain .ptag{width:42px;height:54px;font-size:17px}
+  .mrow{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 14px}
+  .mrow.h{display:none}
+  .mrow .gid{grid-column:1/2}
+  .mrow .lvl{grid-column:2/3;grid-row:1/3;align-self:start;display:flex;gap:6px;align-items:center}
+  .mrow .task{grid-column:1/2}
+  .mrow .ctx{grid-column:1/3;font-size:15px}
+  .mrow .cap{display:none}
+  .mrow .env{grid-column:1/3}
+  .mrow .lab{display:inline;font-family:var(--f-head);font-weight:600;color:var(--faint);font-size:13.5px;margin-right:4px}
+  .mrow .capm{display:inline}
+  .story .meta{border-right:0;border-bottom:2px dashed var(--line-2);padding:18px}
+  .story .steps{padding:12px 18px 16px}
+  .step{grid-template-columns:minmax(0,1fr);gap:2px}
+  .ev{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .people{grid-template-columns:minmax(0,1fr)}
+  .role,.role + .role,.role:nth-child(3n+1),.role:nth-child(2n){padding:16px 0;border-left:0}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .cta{padding:28px 20px}
+  .pilot li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .src ol{columns:1}
+}
+.capm{display:none;font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){
+  .fx-flip,.fx-pop,.fx-in,.fx-pull,.fx-blink,.fx-draw,.fx-rise{animation:none!important}
+  .fx-draw{stroke-dashoffset:0}
+  .fx-pull{opacity:0}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Proven Autonomy</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../../explore/">Explore</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<header class="top">
+  <div class="brand"><svg width="22" height="28" viewBox="0 0 22 28" aria-hidden="true"><line x1="11" y1="0" x2="11" y2="6" stroke="currentColor" stroke-width="2"/><rect x="1.5" y="5" width="19" height="21.5" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="2.8" y="6.3" width="16.4" height="7" fill="#1B8A4B"/><circle cx="11" cy="9.8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Proven Autonomy <span>· Real estate</span></div>
+  <div class="right"><div class="fict">Dunmarsh Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</div><button class="tbtn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Light / dark</button></div>
+</header>
+
+<section class="hook" aria-labelledby="h1">
+  <div class="eyebrow">Real estate · AI agents across a whole property group</div>
+  <h1 id="h1">New York now bans <span class="mark">rents set on a shared algorithm's advice.</span><span class="q">So who decided how far your AI agents may act on their own?</span></h1>
+  <div class="hook-grid">
+    <div class="lead">
+      <p>Since 15 December 2025, New York law has barred landlords from setting rents or lease terms on the recommendations of software that pools data from several landlords.<sup>1,2</sup> California's AB 325 took effect on 1 January 2026,<sup>3</sup> and in November 2025 the US Justice Department settled with the largest provider of rent-pricing software, which agreed to stop using competitors' live data.<sup>4</sup></p>
+      <p>Property groups already run AI agents that read leases, book repairs, chase arrears, reconcile service charges and fill in energy filings. Most were approved once, at launch, as a whole. A launch-day approval can't say which of those actions an agent may take alone, in which country, for homes or for offices, on what evidence.</p>
+    </div>
+    <div class="tagbox">
+      <div class="hole" aria-hidden="true"></div>
+      <div class="band">Proven per task · Scoped · Revocable</div>
+      <div class="in">
+        <p><b>Proven Autonomy answers that per task.</b> An agent's freedom is earned per action class and per context (a region, homes or commercial, the acquired business), from outcomes that have settled, inside an envelope enforced outside the agent, and taken back automatically when the evidence turns.</p>
+        <div class="tag">Proven per task. Scoped. Revocable.</div>
+        <div class="credit">An architecture concept by Muthukumar Subramanian · Agentic AI Architect</div>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat r"><div class="k">New York City · LL97</div><div class="v">$268</div><div class="d">per metric ton of emissions over a building's limit. About 28,000 buildings filed for 2024.<sup>5</sup></div></div>
+    <div class="stat y"><div class="k">England · renters' rights</div><div class="v">1 May 2026</div><div class="d">Section 21 evictions ended. The mandatory arrears ground rose from two to three months' rent.<sup>6,7</sup></div></div>
+    <div class="stat g"><div class="k">EU buildings directive</div><div class="v">27 of 27</div><div class="d">member states sent formal notices in July 2026 for not fully transposing it in time.<sup>8,9</sup></div></div>
+    <div class="stat b"><div class="k">Building systems</div><div class="v">75%</div><div class="d">of organizations studied had building-management devices with known exploited vulnerabilities.<sup>10</sup></div></div>
+  </div>
+  <div class="fnote">Dunmarsh Group and Tarnwell Logistics are fictional composites. Industry facts are sourced; company figures are illustrative.</div>
+
+  <div class="borrow">
+    <div>
+      <h2>Borrowed from the building site</h2>
+      <p>Construction already grants trust this way. In Great Britain a scaffold used for construction is inspected before first use and then every seven days;<sup>11</sup> in the US a competent person inspects it before each work shift and after anything that could affect it.<sup>12</sup> Many sites hang a tag on each scaffold: green, built to the rules; yellow, usable with restrictions such as a harness; red, do not use. Each one is dated and signed.<sup>13</sup></p>
+      <p>Proven Autonomy borrows the tag for software agents. Each bay is one task in one region. Its tag changes only on settled outcomes and named signatures, and a bad outcome pulls the green insert at once. Driving-automation levels such as SAE J3016 grade a vehicle feature;<sup>14</sup> these tags grade one task in one place.</p>
+    </div>
+    <div class="tags3" aria-label="How the tag colors map to the autonomy ladder">
+      <figure><svg viewBox="0 0 120 150" aria-hidden="true"><line x1="60" y1="0" x2="60" y2="18" class="s-string"/><rect x="16" y="14" width="88" height="128" rx="6" class="s-r"/><circle cx="60" cy="30" r="7" class="s-sky"/><text x="60" y="88" text-anchor="middle" class="t-h s-on-r" font-size="34">L0</text><text x="60" y="118" text-anchor="middle" class="t-hm s-on-r" font-size="13">DO NOT USE</text></svg><b>Red · L0</b><span>Shadow only. The agent proposes; people decide.</span></figure>
+      <figure><svg viewBox="0 0 120 150" aria-hidden="true"><line x1="60" y1="0" x2="60" y2="18" class="s-string"/><rect x="16" y="14" width="88" height="128" rx="6" class="s-y"/><circle cx="60" cy="30" r="7" class="s-sky"/><text x="60" y="88" text-anchor="middle" class="t-h s-on-y" font-size="34">L1·L2</text><text x="60" y="118" text-anchor="middle" class="t-hm s-on-y" font-size="13">RESTRICTED</text></svg><b>Yellow · L1 to L2</b><span>A person checks every draft, or flagged and sampled actions, before they run.</span></figure>
+      <figure><svg viewBox="0 0 120 150" aria-hidden="true"><line x1="60" y1="0" x2="60" y2="18" class="s-string"/><rect x="16" y="14" width="88" height="128" rx="6" class="s-g"/><circle cx="60" cy="30" r="7" class="s-sky"/><text x="60" y="88" text-anchor="middle" class="t-h s-on-g" font-size="34">L3+</text><text x="60" y="118" text-anchor="middle" class="t-hm s-on-g" font-size="13">SAFE TO USE</text></svg><b>Green · L3 to L5</b><span>Acts inside its limits. A sample is reviewed after it runs, never zero.</span></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-h">
+    <div><div class="kick"><i>01</i>The agent workforce</div><h2 id="s1">Eight agents, thirty grants, six contexts</h2></div>
+    <p>Dunmarsh Group is the property group drawn on its Compile-Once page: offices, homes, logistics, retail centers, workspace, developments, investment management and property services across twelve countries. Tarnwell Logistics, the 64-warehouse portfolio it bought in 2026, still runs its own lease system. Each tube is one agent, clamped to the business lines it serves. Click a tube.</p>
+  </div>
+  <div class="crew" id="crew"></div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-h">
+    <div><div class="kick"><i>02</i>The tagged scaffold · nine beats</div><h2 id="s2">Every task in every region earns its own tag</h2></div>
+    <p>The elevation is the group. Lifts are tasks, bays are regions, tags are levels. The register at the foot is the Track Record Ledger, and the site notice changes with each beat. Press play, step through the beats, or click a tag, a lift, a region or a register line.</p>
+  </div>
+  <div class="stagebox">
+    <div class="ctrls">
+      <button class="pb" id="playBtn" type="button" aria-label="Play the animation">Play</button>
+      <button class="sb" id="prevBtn" type="button" aria-label="Previous beat">◀</button>
+      <button class="sb" id="nextBtn" type="button" aria-label="Next beat">▶</button>
+      <div id="beats" role="group" aria-label="Beats"></div>
+    </div>
+    <div id="stage"><svg id="sc" role="img" aria-labelledby="scT" viewBox="0 0 1360 900"><title id="scT">Dunmarsh Group's agents drawn as a scaffold with tagged bays</title></svg></div>
+    <div class="insp" id="insp" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-h">
+    <div><div class="kick"><i>03</i>Industry context, 2025 to 2026</div><h2 id="s3">Where agents are being held back in real estate right now</h2></div>
+    <p>Ten pressures from leasing, homes, energy, service charges, building systems and the supply chain. Each says which task, envelope, cap or rule answers it, or where a person must always decide. Figures are industry context from the cited sources; nothing here describes a real company.</p>
+  </div>
+  <div class="pains">
+    <div class="pain"><div class="ptag r">1</div><div><div class="cat">Pricing · antitrust</div><h3>Rent-setting by shared algorithm</h3><p>New York's General Business Law §340-B has barred rents set on multi-landlord algorithm recommendations since 15 December 2025.<sup>1</sup> California's AB 325 has applied since 1 January 2026,<sup>3</sup> and the Justice Department's November 2025 settlement limits a pricing provider to nonpublic data at least 12 months old.<sup>4</sup></p><div class="with"><b>With Proven Autonomy</b>Setting or recommending a rent is not an action class any Dunmarsh agent holds, so it can never be promoted. G-03 only calculates the index-linked review the lease already states, capped at L2, and an asset manager signs every tenant notice.</div></div></div>
+    <div class="pain"><div class="ptag r">2</div><div><div class="cat">Homes · consumer protection</div><h3>Screening data that's wrong</h3><p>In October 2023 the FTC and CFPB announced a $15 million settlement with a tenant-screening business over eviction records reported inaccurately: $11 million for consumers and a $4 million penalty.<sup>15</sup> A wrong record can cost a family a home.</p><div class="with"><b>With Proven Autonomy</b>No Dunmarsh agent decides an application. Agents that write to residents may read only the rent ledger and the lease; the envelope's data scope keeps screening reports out of reach.</div></div></div>
+    <div class="pain"><div class="ptag y">3</div><div><div class="cat">Homes · England</div><h3>Possession rules changed on 1 May 2026</h3><p>The Renters' Rights Act ended section 21 evictions from 1 May 2026.<sup>6</sup> The mandatory arrears ground now needs three months' rent instead of two, with four weeks' notice instead of two.<sup>7</sup> A wrong balance in a letter is now a legal risk as well as a complaint.</p><div class="with"><b>With Proven Autonomy</b>G-14, formal arrears notices, is capped at L1: a person signs every one, and possession is never an agent's task. The reminder envelope (G-11, G-12) blocks any reminder whose balance doesn't reconcile with that day's bank file.</div></div></div>
+    <div class="pain"><div class="ptag r">4</div><div><div class="cat">Homes · safety</div><h3>Damp, mold and emergency hazards</h3><p>Since 27 October 2025, social landlords in England must make emergency hazards safe within 24 hours and investigate significant damp and mold within 10 working days.<sup>16</sup> A consultation on applying the same law to private renters closes on 18 December 2026.<sup>17</sup></p><div class="with"><b>With Proven Autonomy</b>G-10, classifying a hazard report, is capped at L1: the agent drafts the hazard level and starts the clock, and a person decides. G-09's envelope lets the request agent raise urgency, never lower it.</div></div></div>
+    <div class="pain"><div class="ptag y">5</div><div><div class="cat">Energy · EU</div><h3>The buildings directive (EPBD recast)</h3><p>Directive (EU) 2024/1275 entered into force on 28 May 2024, with national law due by 29 May 2026. Countries must renovate their worst 16% of non-residential buildings by 2030 and 26% by 2033.<sup>9</sup> On 15 July 2026 the Commission opened proceedings against all 27 member states.<sup>8</sup></p><div class="with"><b>With Proven Autonomy</b>G-22 collects meter readings at L3 because a missing reading is reported as a gap, never estimated. When a country sets its threshold, it arrives as a new context and climbs on its own record.</div></div></div>
+    <div class="pain"><div class="ptag y">6</div><div><div class="cat">Energy · New York City</div><h3>Local Law 97 penalties</h3><p>Buildings over their emissions limit face $268 for each metric ton of CO2e over it. About 28,000 buildings filed for 2024, 93% of covered properties, and reports for each year are due on 1 May.<sup>5</sup></p><div class="with"><b>With Proven Autonomy</b>G-24, preparing an emissions or energy filing, is capped at L1. The agent assembles the data and the calculation; a person checks and files every report.</div></div></div>
+    <div class="pain"><div class="ptag y">7</div><div><div class="cat">Energy · England and Wales</div><h3>Minimum energy standards (MEES)</h3><p>Most rented commercial property must already meet EPC E. The government's interim response of 18 June 2026 sets EPC B from 2031 for rented buildings over 1,000 m², where cost-effective, once secondary legislation passes.<sup>18</sup></p><div class="with"><b>With Proven Autonomy</b>G-23 chases tenants for energy data under the lease's own clause, at L2 with a cap of L3. Any letting decision an EPC blocks stays with the asset manager.</div></div></div>
+    <div class="pain"><div class="ptag y">8</div><div><div class="cat">Service charges</div><h3>Year-end statements on a clock</h3><p>RICS's second edition of <i>Service charges in commercial property</i> took effect on 31 December 2025.<sup>19</sup> It expects year-end statements within four months of the service-charge year end.<sup>20</sup> Apportionment errors surface months after the bill goes out.</p><div class="with"><b>With Proven Autonomy</b>G-15 codes invoices at L3. G-16 apportions shared costs at L2, with a 120-day verification window, and an accountant signs the statement. Ambiguous outcomes never count as good.</div></div></div>
+    <div class="pain"><div class="ptag r">9</div><div><div class="cat">Cyber · building systems</div><h3>Building-management systems are exposed</h3><p>A 2025 study of nearly half a million building-management systems across more than 500 organizations found 75% of organizations had devices with known exploited vulnerabilities.<sup>10</sup></p><div class="with"><b>With Proven Autonomy</b>G-30, changing a building-management integration, is capped at L1, and the gateway gives the IT agent read-only access to building systems. An engineer makes every change.</div></div></div>
+    <div class="pain"><div class="ptag g">10</div><div><div class="cat">Supply chain</div><h3>Contractors that fail mid-job</h3><p>Construction had 3,841 company insolvencies in England and Wales in the 12 months to July 2026, 17% of cases where the industry was recorded and more than any other industry.<sup>21</sup></p><div class="with"><b>With Proven Autonomy</b>G-20 checks a contractor's insurance and company status before every booking, at L4. It can block a booking; it can never override a failed check.</div></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-h">
+    <div><div class="kick"><i>04</i>The autonomy map · 30 grants</div><h2 id="s4">Every agent, every task, every context, with its level and its cap</h2></div>
+    <p>Today's position for every grant at Dunmarsh and Tarnwell. The tag is the level held now; the cap is the highest level policy or law will ever allow. Grant numbers match the scaffold above. All levels and limits are illustrative.</p>
+  </div>
+  <div class="map" id="map"></div>
+  <p class="mapnote">Contexts: UK commercial, UK homes, EU commercial (NL, DE, FR, ES, PL, IE), US homes, US commercial, Tarnwell (NL, DE, PL). Dunmarsh's Irish and Dutch homes join later, each as a new context.</p>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-h">
+    <div><div class="kick"><i>05</i>Three stories · illustrative evidence</div><h2 id="s5">A promotion, a pulled tag and a new scaffold</h2></div>
+    <p>Each one written like a page from the site register: the task, the limits, the evidence, the effect and who signed. The numbers are illustrative; the thresholds are the architecture's defaults.</p>
+  </div>
+
+  <article class="story p">
+    <div class="meta">
+      <span class="kind">Promotion · signed · G-05</span>
+      <h3>Repairs for UK homes turn green</h3>
+      <div class="move"><span class="chip y">L2</span> Supervised → <span class="chip g">L3</span> Monitored</div>
+      <p>US homes stay at L2 on their own evidence. Commercial repairs already hold L3 with a higher cap.</p>
+      <div class="signed"><b>Signed by</b>Director of Resident Services, UK (autonomy owner) and the Operational Risk Lead (risk approver), effective 14 October 2026</div>
+    </div>
+    <div class="steps">
+      <div class="step"><b>The task</b><p>Book a routine repair with a framework contractor for a resident in a UK build-to-rent home. Bad outcomes inside the 14-day window: the job reopens, the resident complains, the cost runs over the quote, or the hazard was worse than booked.</p></div>
+      <div class="step"><b>Limits at L2</b><p>Up to $1,500 a job, framework contractors only, 08:00 to 18:00, homes in England and Scotland. Flagged jobs and a 10% sample wait for a resident services coordinator. A $4,800 roof repair was blocked by the gateway and logged; the agent never saw a way around it.</p></div>
+      <div class="step"><b>Evidence, 70 days</b><div><p>Every job settles 14 days after it's done.</p><div class="ev"><div><b>2,240</b><span>settled jobs (needs 2,000)</span></div><div><b>99.6%</b><span>held up (needs 99.5%)</span></div><div><b>97.6%</b><span>approved unedited (needs 97%)</span></div><div><b>41 s</b><span>median review, so people read them</span></div></div></div></div>
+      <div class="step"><b>Effect</b><p>Weighted incidents 0.9 per 1,000, none high. The cap rises to $2,500 a job and review becomes a 5% sample after the job is booked. Nine reopened jobs were counted the day they reopened, including three where damp had been booked as a routine leak; damp reports now go to G-10, where a person decides.</p></div>
+    </div>
+  </article>
+
+  <article class="story d">
+    <div class="meta">
+      <span class="kind">Demotion · automatic · G-12</span>
+      <h3>Reminders for US homes lose their green tag</h3>
+      <div class="move"><span class="chip g">L3</span> Monitored → <span class="chip y">L2</span> Supervised</div>
+      <p>UK homes and every commercial context keep L3 on their own evidence. Nobody had to sign the demotion; people had seven days to review it.</p>
+      <div class="signed"><b>Reviewed by 28 October</b>Head of Credit Control, US, and the AI Agent Manager for finance agents</div>
+    </div>
+    <div class="steps">
+      <div class="step"><b>The task</b><p>Send a monthly balance statement and a polite reminder to a resident with rent outstanding. Window: 30 days. Bad outcome: a disputed balance, a complaint, or a statement later corrected.</p></div>
+      <div class="step"><b>Day 0</b><p>A regional bank changed its payment file format and one day's rent payments reached the rent ledger a day late. The agent sent reminders that evening. 63 residents in Austin and Denver were told they owed rent they had already paid.</p></div>
+      <div class="step"><b>Day 0, 21:40</b><div><p>The post-send sample caught two of them; eleven residents called within the hour. One high-severity incident fired the trigger, and US homes reminders dropped from L3 to L2 at once. Bad news counts the moment it's known.</p><div class="ev"><div><b>63</b><span>reminders with a wrong balance</span></div><div><b>1</b><span>high-severity incident</span></div><div><b>&lt; 1 s</b><span>from trigger to new level</span></div><div><b>L3</b><span>kept by UK homes</span></div></div></div></div>
+      <div class="step"><b>The fix</b><p>People sent apologies and corrected statements the next morning. A new envelope rule: no reminder goes out until that day's bank file has landed and reconciles. US homes earn L3 back on fresh evidence; the board can't restore it by hand.</p></div>
+    </div>
+  </article>
+
+  <article class="story n">
+    <div class="meta">
+      <span class="kind">New context · G-02, G-07, G-19</span>
+      <h3>Tarnwell gets its own scaffold, on yellow tags</h3>
+      <div class="move"><span class="chip y">L1</span> Draft, and <span class="chip r">L0</span> Shadow for repairs</div>
+      <p>The same agents hold L3 for these tasks across Dunmarsh. None of that carries over.</p>
+      <div class="signed"><b>Signed by</b>Tarnwell's Head of Property (autonomy owner for the new context), with the group's Head of Lease Administration</div>
+    </div>
+    <div class="steps">
+      <div class="step"><b>Week 1</b><p>A forward deployed engineer (an engineer who works inside a business team instead of a central queue; the title is still settling) sits with Tarnwell's property managers in Rotterdam and Poznań. Together they write the tasks from real work: abstract a lease, book planned maintenance, book a repair.</p></div>
+      <div class="step"><b>Why L1</b><p>Tarnwell's leases are in Polish, Dutch and German, kept in its own lease system, and its contractors aren't on group frameworks yet. The agents draft and a person approves every lease and every booking. Repairs run in shadow at L0, compared with what Tarnwell's help desk books.</p></div>
+      <div class="step"><b>Evidence, week 8</b><div><p>Leases settle 30 days after they're abstracted.</p><div class="ev"><div><b>410</b><span>settled leases (L2 needs 1,000)</span></div><div><b>93.4%</b><span>approved unedited (needs 95%)</span></div><div><b>81%</b><span>repair proposals matched the desk (L1 needs 85%)</span></div><div><b>Hold</b><span>board decision on both</span></div></div></div></div>
+      <div class="step"><b>The rule</b><p>The policy may shorten the minimum days for a context that closely resembles a proven one. It never shortens the evidence. Tarnwell's tags change on Tarnwell's record.</p></div>
+    </div>
+  </article>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-h">
+    <div><div class="kick"><i>06</i>The people side</div><h2 id="s6">Who signs the tags, who inspects, who keeps it honest</h2></div>
+    <p>Property groups already work this way for people and buildings: authority limits for property managers, inspections that never stop, and a named person on every certificate. The same habits carry over to agents.</p>
+  </div>
+  <div class="people">
+    <div class="role"><div class="rk">One per action class</div><h3>Autonomy owners</h3><p>Usually the person who already owns the process: the Head of Lease Administration, the Director of Resident Services, the Head of Credit Control, the Head of Service Charge Accounting, the Head of Facilities Management, the Head of ESG and Energy, the Group Planning Director and the Head of IT Service. They set contexts, envelopes and caps, sign promotions and review demotions.</p></div>
+    <div class="role"><div class="rk">Weekly, and after every incident</div><h3>The Promotion Board</h3><p>The autonomy owner, plus a risk approver from L3 up: the Operational Risk Lead, the Head of Compliance for anything touching residents' money, or the Chief Information Security Officer for anything near building systems. The Group COO joins as executive sponsor for L5. Promotions need signatures. Demotions never wait for one.</p></div>
+    <div class="role"><div class="rk">Coordinators, managers, accountants</div><h3>Oversight Desk reviewers</h3><p>Resident services coordinators, lease administrators, credit controllers, service-charge accountants and facilities coordinators decide at L0 and L1 and review samples above. Their review time and edit rate keep the evidence honest; they're never used to rank people.</p></div>
+    <div class="role"><div class="rk">A new title</div><h3>AI Agent Manager</h3><p>Looks after a group of agents the way a property manager looks after a portfolio: watches the Oversight Desk, makes sure samples get reviewed, investigates every pulled tag and proposes new tasks.</p></div>
+    <div class="role"><div class="rk">Runs the gateway</div><h3>AgentOps Engineer</h3><p>Runs the gateway that enforces the envelopes, the register pipeline and the outcome feeds from the lease systems, the rent ledger, the maintenance system, meters and the help desk, plus every canary and version rollout.</p></div>
+    <div class="role"><div class="rk">Works inside the business</div><h3>Forward deployed engineer</h3><p>Sits with a business team at the start, at Dunmarsh with Tarnwell's property managers, to turn real work into tasks, contexts and verification windows, then hands over to the owners.</p></div>
+  </div>
+  <p class="pfoot">Internal audit replays any grant's history from the register. Some of these titles are new and still settling across the industry; the responsibilities are what matter.</p>
+</section>
+
+<section class="sec" aria-labelledby="s7">
+  <div class="sec-h">
+    <div><div class="kick"><i>07</i>Edges, honestly</div><h2 id="s7">Where this gets hard in a property group</h2></div>
+    <p>An architecture is credible when it says where it stops. These are the places Dunmarsh would feel friction first.</p>
+  </div>
+  <div class="edges">
+    <div class="edge"><div class="n">E-1</div><h3>Some outcomes take a year to show</h3><p>A service-charge apportionment is tested when the tenant reads the year-end statement, months later. Long windows mean slow promotions. Ambiguous outcomes stay in their own category and never count as good.</p></div>
+    <div class="edge"><div class="n">E-2</div><h3>Homes are people's lives</h3><p>A wrong letter to a resident isn't the same as a wrong one to a retailer. Homes get lower caps, wider samples and harsher severity scores for the same task, and that will look slow next to commercial.</p></div>
+    <div class="edge"><div class="n">E-3</div><h3>Some decisions belong to people by law</h3><p>Possession, hazard classification, certified filings and planning submissions stay with named people whatever the record shows. Caps exist for this, and that's the right answer.</p></div>
+    <div class="edge"><div class="n">E-4</div><h3>Old leases and patchy data</h3><p>A 1990s lease with side letters, a meter that drops out, a bank file that changes format. Outcome feeds are only as good as the systems behind them, and a broken feed can make an agent look worse or better than it is.</p></div>
+    <div class="edge"><div class="n">E-5</div><h3>The reviewers are the busy people</h3><p>Coordinators and credit controllers review samples on top of their day. A tired reviewer rubber-stamps. Sampling costs real hours, and liability stays with the group at every level.</p></div>
+  </div>
+
+  <p class="related">Same company, the other architecture: how Compile-Once builds the capsules these agents call. <a href="https://muthu4all.github.io/compile-once-enterprise/industries/real-estate/" target="_blank" rel="noopener">Dunmarsh Group on the Compile-Once Enterprise</a></p>
+</section>
+
+<section class="cta" aria-labelledby="s8">
+  <div>
+    <div class="kick">For COOs, CIOs, heads of property management, finance and ESG</div>
+    <h2 id="s8">Which of your agents should be at L3 by next year?</h2>
+    <p>Bring one agent you already run, a repairs or arrears agent in one region for example. In eight weeks you can see what its own evidence says, task by task, and where a person must keep deciding.</p>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn <span aria-hidden="true">↗</span></a>
+    <p class="small">An illustrative pilot. Results depend on your agents, your data and your teams. <a href="https://muthu4all.github.io/proven-autonomy/architecture/" target="_blank" rel="noopener">Read the architecture</a></p>
+  </div>
+  <div>
+    <div class="pilot"><div class="pk">A first eight weeks · illustrative</div></div>
+    <ol class="pilot">
+      <li><b>Weeks 1–2</b><div><h3>One agent, one context, three to five action classes</h3><p>Name an owner for each class, set the caps, write the envelopes and enforce them in the gateway, outside the agent.</p></div></li>
+      <li><b>Weeks 3–6</b><div><h3>Run at L0 and L1 with a register</h3><p>Every proposal, decision and outcome goes to an append-only log, with a verification window per class: 14 days for a repair, 30 for a reminder. Set the sampling floor.</p></div></li>
+      <li><b>Weeks 7–8</b><div><h3>The first Promotion Board</h3><p>Measure approval time, edit and rejection rates, settled outcomes and blocked attempts, then decide which class, if any, has earned L2.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec src" aria-labelledby="s9">
+  <div class="sec-h">
+    <div><div class="kick"><i>08</i>Sources · checked December 2026</div><h2 id="s9">Behind every figure, rule and date</h2></div>
+    <p>Industry facts only. Dunmarsh Group, Tarnwell Logistics and all of their figures are illustrative. Source titles appear as published.</p>
+  </div>
+  <ol>
+    <li>New York State Senate, General Business Law §340-B (effective 15 December 2025): <a href="https://www.nysenate.gov/legislation/laws/GBS/340-B" target="_blank" rel="noopener">nysenate.gov</a></li>
+    <li>Governor of New York, "Governor Hochul Signs Legislative Package to Bolster Homeownership and Strengthen Protections" (16 Oct 2025): <a href="https://www.governor.ny.gov/news/governor-hochul-signs-legislative-package-bolster-homeownership-and-strengthen-protections" target="_blank" rel="noopener">governor.ny.gov</a></li>
+    <li>National Law Review, "California Passes Broad Limits on 'Common Pricing Algorithms'" (AB 325): <a href="https://natlawreview.com/article/california-passes-broad-limits-common-pricing-algorithms" target="_blank" rel="noopener">natlawreview.com</a></li>
+    <li>US Department of Justice, "Justice Department Requires RealPage to End the Sharing of Competitively Sensitive Information and Alignment of Pricing Among Competitors" (24 Nov 2025): <a href="https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and" target="_blank" rel="noopener">justice.gov</a></li>
+    <li>NYC Department of Buildings, "New Compliance Data Shows Impact of Local Law 97" (22 Apr 2026): <a href="https://www.nyc.gov/site/buildings/dob/pr-ll97-improve-sustainability.page" target="_blank" rel="noopener">nyc.gov</a></li>
+    <li>GOV.UK, "When will the Renters' Right Act come into force?" (30 Apr 2026): <a href="https://www.gov.uk/government/news/when-will-the-renters-right-act-come-into-force" target="_blank" rel="noopener">gov.uk</a></li>
+    <li>Shelter England, "What the Renters' Rights Act means for possession claims": <a href="https://england.shelter.org.uk/professional_resources/news_and_updates/what_the_renters_rights_act_means_for_possession_claims" target="_blank" rel="noopener">england.shelter.org.uk</a></li>
+    <li>ESG Today, "EU Commission Launches Legal Action Against All 27 Member States for Failing to Implement Zero Emission Building Law" (15 Jul 2026): <a href="https://www.esgtoday.com/?p=24765" target="_blank" rel="noopener">esgtoday.com</a></li>
+    <li>European Commission, "Energy Performance of Buildings Directive": <a href="https://energy.ec.europa.eu/topics/energy-efficiency/energy-performance-buildings/energy-performance-buildings-directive_en" target="_blank" rel="noopener">energy.ec.europa.eu</a></li>
+    <li>Claroty, "New Research from Claroty's Team82 Reveals Riskiest Building Management System Exposures" (25 Jun 2025): <a href="https://claroty.com/press-releases/new-research-from-clarotys-team82-reveals-riskiest-building-management-system-exposures" target="_blank" rel="noopener">claroty.com</a></li>
+    <li>Health and Safety Executive, "Construction: Work at height" FAQ (scaffold inspection every 7 days): <a href="https://www.hse.gov.uk/Construction/faq-height.htm" target="_blank" rel="noopener">hse.gov.uk</a></li>
+    <li>OSHA, Scaffolding eTool, FAQs (inspection before each work shift): <a href="https://www.osha.gov/etools/scaffolding/faqs" target="_blank" rel="noopener">osha.gov</a></li>
+    <li>OSHA, Shipyard eTool, "Sample Scaffold Tagging Program": <a href="https://www.osha.gov/etools/shipyard/general-requirements/scaffolds/hanging-staging/preparing-pop2" target="_blank" rel="noopener">osha.gov</a></li>
+    <li>SAE International, J3016, "Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles": <a href="https://www.sae.org/standards/content/j3016_202104/" target="_blank" rel="noopener">sae.org</a></li>
+    <li>Federal Trade Commission, "FTC and CFPB Settlement to Require Trans Union to Pay $15 Million over Charges It Failed to Ensure Accuracy of Tenant Screening Reports" (12 Oct 2023): <a href="https://www.ftc.gov/news-events/news/press-releases/2023/10/ftc-cfpb-settlement-require-trans-union-pay-15-million-over-charges-it-failed-ensure-accuracy-tenant" target="_blank" rel="noopener">ftc.gov</a></li>
+    <li>GOV.UK, "Awaab's Law: guidance for tenants in social housing": <a href="https://www.gov.uk/government/publications/awaabs-law-guidance-for-tenants-in-social-housing/awaabs-law-guidance-for-tenants-in-social-housing" target="_blank" rel="noopener">gov.uk</a></li>
+    <li>GOV.UK, "Clampdown on dangerous homes to protect more tenants and families" (8 Oct 2026): <a href="https://www.gov.uk/government/news/clampdown-on-dangerous-homes-to-protect-more-tenants-and-families" target="_blank" rel="noopener">gov.uk</a></li>
+    <li>GOV.UK, "Minimum energy efficiency standards (MEES) in the non-domestic private rented sector: interim response" (18 Jun 2026): <a href="https://www.gov.uk/government/consultations/non-domestic-private-rented-sector-minimum-energy-efficiency-standards-epc-b-implementation/outcome/minimum-energy-efficiency-standards-mees-in-the-non-domestic-private-rented-sector-interim-response" target="_blank" rel="noopener">gov.uk</a></li>
+    <li>RICS, "Service charges in commercial property", 2nd edition (effective 31 December 2025): <a href="https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/real-estate-standards/service-charges-in-commercial-property" target="_blank" rel="noopener">rics.org</a></li>
+    <li>Browne Jacobson, "Essential updates to the RICS Service Charges in Commercial Property": <a href="https://www.brownejacobson.com/insights/essential-updates-to-the-rics-service-charges-in-commercial-property" target="_blank" rel="noopener">brownejacobson.com</a></li>
+    <li>GOV.UK Insolvency Service, "Commentary: Company Insolvency Statistics July 2026": <a href="https://www.gov.uk/government/statistics/company-insolvencies-july-2026/commentary-company-insolvency-statistics-july-2026" target="_blank" rel="noopener">gov.uk</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p><b>Proven Autonomy</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></p>
+  <p>Dunmarsh Group and Tarnwell Logistics are fictional composites. Industry facts are sourced; company figures are illustrative. Figures marked illustrative are examples, not measurements.</p>
+  <p>Proven Autonomy is an architecture concept, not a product or a standard. Scaffold tagging practice and SAE J3016 are referenced for context only.</p>
+</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var RM=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function wrap(s,n){var w=String(s).split(" "),L=[],c="";for(var i=0;i<w.length;i++){var t=w[i];if(c&&(c+" "+t).length>n){L.push(c);c=t;}else{c=c?c+" "+t:t;}}if(c)L.push(c);return L;}
+var LVN=["Shadow","Draft","Supervised","Monitored","Exception-only","Delegated"];
+var SAMP=["every case","100% before","10% + flags","5% after","2% after","0.5% after"];
+function col(l){return l===0?"r":(l<=2?"y":"g");}
+
+/* ---------- data (all company figures illustrative) ---------- */
+var CTX=[
+ {k:"UKC",s:"UK com",n:"UK commercial",sub:"offices · retail",d:"Offices and retail centers across the UK."},
+ {k:"UKH",s:"UK homes",n:"UK homes",sub:"build-to-rent",d:"Build-to-rent homes in England and Scotland."},
+ {k:"EUC",s:"EU com",n:"EU commercial",sub:"offices · logistics",d:"Offices and logistics in the Netherlands, Germany, France, Spain, Poland and Ireland."},
+ {k:"USH",s:"US homes",n:"US homes",sub:"build-to-rent",d:"Build-to-rent homes in Austin, Denver and other US cities."},
+ {k:"USC",s:"US com",n:"US commercial",sub:"offices · logistics",d:"Offices and logistics across the US."},
+ {k:"TRW",s:"Tarnwell",n:"Tarnwell",sub:"64 warehouses",d:"64 warehouses in the Netherlands, Germany and Poland, acquired in 2026, with their own lease system and their own contractors."}
+];
+var AG={
+ LSE:{n:"Lease abstraction agent",job:"Reads signed leases and puts dates, rents and clauses into the lease system.",own:"Head of Lease Administration",lines:[0,1,2,3,4,8],cx:"UK, EU, US and Tarnwell"},
+ TSR:{n:"Tenant service agent",job:"Takes repair and service requests from residents and tenants, sets priority and books routine work.",own:"Director of Resident Services (homes) and Head of Property Management (commercial)",lines:[0,1,2,3,6,8],cx:"UK, EU, US and Tarnwell"},
+ ARR:{n:"Arrears outreach agent",job:"Sends balance statements and reminders, agrees short payment plans and drafts formal notices for a person to sign.",own:"Head of Credit Control",lines:[0,1,2,3,7],cx:"UK, EU and US"},
+ SVC:{n:"Service-charge agent",job:"Codes supplier invoices, apportions shared costs and answers tenants' service-charge queries.",own:"Head of Service Charge Accounting",lines:[0,2,3,6],cx:"UK, EU and US commercial"},
+ CON:{n:"Contractor scheduling agent",job:"Books planned maintenance, checks contractors before every booking and drafts permits to work.",own:"Head of Facilities Management",lines:[0,1,2,3,6,8],cx:"every context"},
+ ESG:{n:"Energy and ESG data agent",job:"Collects meter readings, chases tenants for energy data and assembles city and national filings.",own:"Head of ESG and Energy",lines:[0,1,2,3,6,7],cx:"UK, EU and US"},
+ PLN:{n:"Planning and permit agent",job:"Checks planning and permit packs for completeness and tracks conditions and deadlines.",own:"Group Planning Director",lines:[0,2,5],cx:"UK, EU and US"},
+ ITS:{n:"IT service desk agent",job:"Resets passwords, grants standard access and handles building-system integration tickets.",own:"Head of IT Service",lines:[0,1,2,3,4,5,6,7],cx:"the group directory"}
+};
+var ORDER=["LSE","TSR","ARR","SVC","CON","ESG","PLN","ITS"];
+var LINES=[["Offices","OFF"],["Living","LIV"],["Logistics","LOG"],["Retail centers","RET"],["Workspace","WSP"],["Developments","DEV"],["Property services","PRS"],["Group functions","GRP"],["Tarnwell","TRW"]];
+function g(id,a,t,w,l,cap,win,env,ev,mk){return {id:id,a:a,t:t,w:w,l:l,cap:cap,win:win,env:env,ev:ev,mk:mk||""};}
+var G=[
+ g("G-01","LSE","Abstract a signed lease","UK com · UK homes · EU com · US homes · US com",3,4,"30 days","English, Dutch or German leases; clauses read below the confidence bar go to a lease administrator; 5% audited after.","3,120 settled abstracts at L3, 99.6% held up. Restored on 10 November after a new-model canary."),
+ g("G-02","LSE","Abstract a signed lease","Tarnwell",1,4,"30 days","Polish, Dutch and German leases; a lease administrator approves every abstract.","Week 8: 410 settled, 93.4% approved unedited. Hold at L1.","nw"),
+ g("G-03","LSE","Calculate an index-linked rent review","UK com · EU com",2,2,"90 days","Posts the rent the lease formula gives; flagged and 10% wait; an asset manager signs every tenant notice.","Capped at L2 by policy: rent changes reach tenants."),
+ g("G-04","LSE","Interpret a disputed clause","All contexts",0,0,"none","Finds and quotes the clause, silently; legal decides.","Capped at L0: legal judgment stays with people."),
+ g("G-05","TSR","Book a routine repair","UK homes",3,3,"14 days","Up to $2,500 a job; framework contractors; 08:00 to 18:00; 5% reviewed after.","2,240 settled jobs, 99.6% held up, 97.6% approved unedited, 41 s median review.","up"),
+ g("G-06","TSR","Book a routine repair","US homes",2,3,"14 days","Up to $1,500 a job; flagged jobs and 10% wait for a coordinator.","1,310 settled jobs at L2, 99.3% held up. Needs 60 days and 2,000 jobs for L3."),
+ g("G-07","TSR","Book a routine repair","Tarnwell",0,4,"14 days","Shadow: proposes silently; Tarnwell's help desk books as before.","81% of proposals matched the desk; L1 needs 85%.","nw"),
+ g("G-08","TSR","Book a routine repair","UK com · EU com · US com",3,4,"14 days","Up to $3,000 a job; inside the tenant's access window; 5% reviewed after.","4,860 settled jobs at L3, 99.7% held up."),
+ g("G-09","TSR","Log a request and set its priority","UK homes · US homes · all commercial",4,4,"7 days","Priority from the repair matrix; may raise urgency, never lower it; 2% reviewed after.","21,400 settled, 99.8% held up."),
+ g("G-10","TSR","Classify a damp, mold or safety report","UK homes · US homes",1,1,"none","Drafts the hazard level and starts the clock; a person decides every one.","Capped at L1 by policy: residents' safety."),
+ g("G-11","ARR","Send a balance statement and reminder","UK homes · UK com · EU com · US com",3,3,"30 days","Balance must reconcile with that day's bank file; at most one a month per tenant; 5% reviewed after.","UK homes: 2,610 settled at L3, 99.6% held up."),
+ g("G-12","ARR","Send a balance statement and reminder","US homes",2,3,"30 days","Flagged and 10% wait for a credit controller; no reminder until the bank file reconciles.","Demoted automatically on 21 October after 63 wrong balances. Earning L3 back on fresh evidence.","dn"),
+ g("G-13","ARR","Agree a short payment plan","UK homes · UK com",2,2,"60 days","Up to 3 months, no fees; any mention of hardship goes to a person.","Capped at L2 by policy."),
+ g("G-14","ARR","Prepare a formal arrears notice","UK homes · US homes",1,1,"none","Drafts only; a person signs every notice; possession is never an agent's task.","Capped at L1 by policy and law."),
+ g("G-15","SVC","Code a supplier invoice to a service-charge line","UK com · EU com · US com",3,4,"90 days","Approved budget lines only; up to $10,000 an invoice; 5% reviewed after.","6,900 settled, 99.6% held up."),
+ g("G-16","SVC","Apportion shared costs to tenants","UK com · EU com · US com",2,3,"120 days","Lease caps and exclusions applied; flagged and 10% wait; an accountant signs the year-end statement.","The window is long: 1,140 settled so far."),
+ g("G-17","SVC","Answer a service-charge query with the invoices","UK com · EU com",2,3,"30 days","Sends only documents from the tenant's own building; disputes go to a property manager.","880 settled, 98.9% held up."),
+ g("G-18","CON","Book a planned maintenance visit","UK com · UK homes · EU com · US homes · US com",3,4,"14 days","Inside the maintenance plan; framework contractors; residents told 48 hours ahead; 5% reviewed after.","9,700 settled, 99.7% held up."),
+ g("G-19","CON","Book a planned maintenance visit","Tarnwell",1,4,"14 days","Every booking approved by Tarnwell's facilities team.","Week 8: 260 settled. Hold at L1.","nw"),
+ g("G-20","CON","Check a contractor's insurance and status before booking","All contexts",4,5,"30 days","Can block a booking; can never override a failed check.","38,000 checks; no failed check overridden."),
+ g("G-21","CON","Draft a permit to work (roof, hot works)","All contexts",1,1,"none","Drafts the permit; a person issues every one.","Capped at L1: work at height and hot works."),
+ g("G-22","ESG","Collect meter readings and flag gaps","UK · EU · US",3,4,"30 days","Reads only; a gap is reported as a gap, never estimated.","14,200 settled, 99.5% held up."),
+ g("G-23","ESG","Chase a tenant for energy data","UK com · EU com",2,3,"30 days","One request a month, under the lease's own data clause.","Building evidence at L2."),
+ g("G-24","ESG","Prepare an emissions or energy filing","New York City · UK · EU",1,1,"none","Assembles data and the calculation; a person checks and files every report.","Capped at L1 by policy."),
+ g("G-25","PLN","Check a planning or permit pack for completeness","UK · EU · US",2,2,"28 days","Against the authority's published checklist; reads only; flagged and 10% wait.","Reviews were too fast to count: see the Oversight Desk."),
+ g("G-26","PLN","Track planning conditions and deadlines","UK · EU",3,3,"30 days","Reminders to the project team only.","1,020 settled, 99.7% held up."),
+ g("G-27","PLN","Submit to a planning or building authority","All contexts",0,0,"none","The design team submits; the agent never holds the portal login.","Capped at L0."),
+ g("G-28","ITS","Reset a password after an identity check","Group directory",4,4,"7 days","No admin accounts; identity check through the directory; 2% reviewed after.","Tarnwell's own directory isn't in scope yet."),
+ g("G-29","ITS","Grant standard access to a property system","Group directory",2,2,"30 days","Role catalog only; manager's approval on file; flagged and 10% wait.","Capped at L2 by the CISO."),
+ g("G-30","ITS","Change a building-management integration","Group",1,1,"none","Read-only to building systems; an engineer makes every change.","Capped at L1: building systems are safety systems.")
+];
+var GI={};G.forEach(function(x){GI[x.id]=x;});
+var TOK={"UK com":[0],"UK homes":[1],"EU com":[2],"US homes":[3],"US com":[4],"Tarnwell":[5],"all commercial":[0,2,4],"UK":[0,1],"EU":[2],"US":[3,4],"New York City":[4],"All contexts":[0,1,2,3,4,5],"Group directory":[0,1,2,3,4],"Group":[0,1,2,3,4]};
+G.forEach(function(x){var m={};x.w.split(" · ").forEach(function(t){(TOK[t]||[]).forEach(function(c){m[c]=1;});});x.cx=Object.keys(m).map(Number);});
+
+function S(s,e,gid,c){return {s:s,e:e,g:gid,c:c};}
+var LIFTS=[
+ {a:"PLN",t:"Check a planning pack",cap:"cap L2",win:"28-day window",sp:[S(0,1,"G-25","UK"),S(2,2,"G-25","EU"),S(3,4,"G-25","US")]},
+ {a:"ITS",t:"Reset a password",cap:"cap L4",win:"7-day window",sp:[S(0,4,"G-28","Group directory")]},
+ {a:"ESG",t:"Collect meter readings",cap:"cap L4",win:"30-day window",sp:[S(0,1,"G-22","UK"),S(2,2,"G-22","EU"),S(3,4,"G-22","US")]},
+ {a:"ARR",t:"Send a balance reminder",cap:"cap L3",win:"30-day window",sp:[S(0,0,"G-11"),S(1,1,"G-11"),S(2,2,"G-11"),S(3,3,"G-12"),S(4,4,"G-11")]},
+ {a:"SVC",t:"Apportion shared costs",cap:"cap L3",win:"120-day window",sp:[S(0,0,"G-16"),S(2,2,"G-16"),S(4,4,"G-16")]},
+ {a:"TSR",t:"Book a routine repair",cap:"cap L3–L4",win:"14-day window",sp:[S(0,0,"G-08"),S(1,1,"G-05"),S(2,2,"G-08"),S(3,3,"G-06"),S(4,4,"G-08"),S(5,5,"G-07")]},
+ {a:"CON",t:"Book planned maintenance",cap:"cap L4",win:"14-day window",sp:[S(0,0,"G-18"),S(1,1,"G-18"),S(2,2,"G-18"),S(3,3,"G-18"),S(4,4,"G-18"),S(5,5,"G-19")]},
+ {a:"LSE",t:"Abstract a signed lease",cap:"cap L4",win:"30-day window",sp:[S(0,0,"G-01"),S(1,1,"G-01"),S(2,2,"G-01"),S(3,3,"G-01"),S(4,4,"G-01"),S(5,5,"G-02")]}
+];
+function spanCtx(sp){if(sp.c)return sp.c;return CTX[sp.s].n;}
+
+/* level of one bay at one beat */
+function st(k,j,b){
+  var sp=LIFTS[k].sp[j], fin=GI[sp.g].l, m="";
+  if(sp.s===5&&b>0&&b<7)return null;
+  if(b===1)return {l:fin,m:"today"};
+  if(b===2)return {l:(k===0?0:1),m:""};
+  var l=fin;
+  if(k===5&&sp.s===1){ if(b===3)l=2; if(b===4)m="up"; }
+  if(k===3&&sp.s===3){ if(b===3||b===4)l=3; if(b===5||b===6)m="dn"; }
+  if(k===7&&sp.s<5&&b===6){ l=2; m="can"; }
+  if(sp.s===5&&b===7)m="new";
+  if(b===8&&((k===5&&sp.s===1)||(k===0&&sp.s===0)||(k===3&&sp.s===3)||(k===2&&sp.s===2)))m="samp";
+  return {l:l,m:m};
+}
+
+var E=[
+ {b:2,seq:"000118",d:"02 Mar",ev:"policy",t:"Autonomy policy v1 · 30 grants · 7 capped at L1 or below",r:"loaded",c:"n",info:"The policy names every action class, its contexts, envelopes, caps, verification windows and owners. Every tag starts at L0 or L1."},
+ {b:2,seq:"000342",d:"11 Mar",ev:"blocked",t:"Repair $4,800 · UK homes · above the envelope",r:"blocked",c:"r",info:"A roof repair over the $1,500 limit. The gateway refused it and logged the attempt; a coordinator booked it. Twenty blocked attempts in seven days would itself be a demotion trigger."},
+ {b:3,seq:"018233",d:"22 Jun",ev:"outcome",t:"Repair #55021 · UK homes · 14 days, not reopened",r:"held up",c:"g",info:"Good news waits for the window. This job counted as held up only when 14 days passed without it reopening or a complaint."},
+ {b:3,seq:"018241",d:"23 Jun",ev:"outcome",t:"Reminder #20877 · UK com · balance disputed on day 2",r:"bad, day 2",c:"r",info:"Bad news counts at once. The dispute was recorded on day 2, not when the 30-day window closed."},
+ {b:3,seq:"018260",d:"23 Jun",ev:"executed",t:"Lease abstracted · Unit 4, Building 12 · EU com",r:"in window",c:"n",info:"Executed, envelope check passed at the gateway, outcome pending until the 30-day window closes."},
+ {b:4,seq:"052310",d:"14 Oct",ev:"level",t:"UK homes repairs L2 → L3 · two signatures",r:"signed",c:"g",info:"Promotion decision: 2,240 settled jobs over 70 days, signed by the Director of Resident Services, UK and the Operational Risk Lead."},
+ {b:5,seq:"054418",d:"21 Oct",ev:"incident",t:"63 reminders with a wrong balance · US homes",r:"high",c:"r",info:"A late bank file left a day's payments unposted. Residents were told they owed rent they had paid. Severity: high."},
+ {b:5,seq:"054419",d:"21 Oct",ev:"level",t:"US homes reminders L3 → L2 · automatic",r:"< 1 s",c:"r",info:"Automatic demotion by the severe-incident trigger. No signature needed; review by 28 October."},
+ {b:6,seq:"055020",d:"27 Oct",ev:"version",t:"Lease reader model v3 → v4 · canary on 5%",r:"reset",c:"y",info:"A new model version: every lease context dropped one level and ran a canary on 5% of leases for at least 14 days and 500 actions, with triple sampling."},
+ {b:7,seq:"056001",d:"02 Nov",ev:"context",t:"Tarnwell added · leases L1 · maintenance L1 · repairs L0",r:"new",c:"y",info:"A new context starts low. Trust earned at Dunmarsh doesn't transfer to Tarnwell's warehouses."},
+ {b:7,seq:"056910",d:"10 Nov",ev:"level",t:"Lease canary met L3 criteria on 612 leases · restored",r:"restored",c:"g",info:"The new version earned the prior level back, context by context, on its own record."},
+ {b:8,seq:"058450",d:"23 Nov",ev:"sampled-review",t:"UK homes repairs · 5% sample · 2 overturned",r:"sampled",c:"b",info:"Sampled reviews never stop above L1. Two of 118 sampled jobs were overturned, both reopened leaks."}
+];
+function entriesFor(b){var bb=(b===0||b===9)?99:b;return E.filter(function(e){return e.b<=bb;});}
+
+/* beat cards */
+var B=[
+ {k:"Overview",kc:"n",t:"The scaffold at a glance",body:"Each lift is one task. Each bay is that task in one region. The tag shows the level it has earned from settled outcomes, and who signed it. Click any tag, lift or region.",rows:[["agents","8"],["grants","30"],["contexts","6"],["capped at L1 or below","7"]],foot:"All Dunmarsh and Tarnwell figures are illustrative.",fc:"n"},
+ {k:"Before · today",kc:"r",t:"One tag for the whole scaffold",body:"Each agent was approved once, at launch, for everything its tools could reach. Where people do review, the queue is long and the clicks are fast.",rows:[["approvals a day","1,240"],["median review","3 s"],["edited before approval","0.2%"],["tags per agent","1"]],foot:"An approval click is not evidence.",fc:"r"},
+ {k:"Step 1 · tasks, regions, limits",kc:"y",t:"Every bay gets its own tag",body:"Tasks split by region and by homes or commercial. Each starts at L0 or L1. The envelope is the load limit, held by the gateway outside the agent. Repairs, UK homes:",rows:[["per job","up to $1,500"],["hours","08:00 to 18:00"],["contractors","framework only"],["waits for a person","flags + 10%"]],foot:"$4,800 roof repair: blocked at the gate.",fc:"r"},
+ {k:"Step 2 · the register",kc:"g",t:"Outcomes settle before they count",body:"Every proposal, decision and outcome goes in an append-only register. Good news waits for the window; bad news counts the day it arrives.",rows:[["book a repair","14 days"],["send a reminder","30 days"],["abstract a lease","30 days"],["apportion costs","120 days"]],foot:"Tags climb one level at a time.",fc:"g"},
+ {k:"Promotion · signed",kc:"g",t:"UK homes repairs: L2 → L3",body:"US homes stay at L2 on their own record.",rows:[["settled jobs","2,240","≥ 2,000"],["held up","99.6%","≥ 99.5%"],["approved unedited","97.6%","≥ 97%"],["days at L2","70","≥ 60"],["median review","41 s",""]],sigs:["Director of Resident Services, UK","Operational Risk Lead"],foot:"Effective 14 Oct · cap $1,500 → $2,500",fc:"g"},
+ {k:"Demotion · automatic",kc:"r",t:"US homes reminders: L3 → L2",body:"A late bank file left a day's rent unposted. 63 residents got reminders for rent they had already paid. UK homes keep L3.",rows:[["wrong reminders","63"],["trigger","1 high-severity"],["trigger to new level","< 1 s"],["people review by","28 Oct"]],foot:"New rule: no reminder until the bank file lands.",fc:"r"},
+ {k:"Version change · re-inspect",kc:"y",t:"A new lease-reading model",body:"Every lease context drops from L3 to L2 and runs a canary on 5% of leases, with triple sampling, until it proves itself again.",rows:[["canary share","5%"],["at least","14 days · 500"],["sampling","3 ×"],["restored","10 Nov"]],foot:"612 leases met L3 criteria. Restored per context.",fc:"g"},
+ {k:"New context",kc:"y",t:"Tarnwell starts on yellow tags",body:"64 warehouses with their own lease system and contractors. Trust earned at Dunmarsh doesn't transfer.",rows:[["abstract a lease","L1"],["planned maintenance","L1"],["book a repair","L0 shadow"],["same tasks at Dunmarsh","L3"]],foot:"Signed: Tarnwell's Head of Property",fc:"y"},
+ {k:"Oversight Desk",kc:"b",t:"Inspections never stop",body:"Every tag above L1 keeps a sampling floor. Edit rates and review times show whether people still read. Edited, median review:",rows:[["UK homes repairs","2.1% · 41 s"],["US homes reminders","1.8% · 37 s"],["planning packs","0.3% · 4 s"],["sampled reviews done","96%"]],foot:"4-second reviews are weak evidence: redesigned.",fc:"r"},
+ {k:"Outcome · illustrative",kc:"g",t:"Nine months on, across the group",body:"People now review where the record is thin or the stakes are high.",rows:[["waiting for a person a day","1,240 → 380"],["median repair booking","2.1 d → 5 h"],["grants above their cap","0"],["demotions, all automatic","4"],["sampled reviews done","96%"]],foot:"Figures are illustrative.",fc:"n"}
+];
+var BLAB=["Overview","Today","Tasks and limits","Register","Promotion","Demotion","New model","Tarnwell","Oversight","Outcome"];
+var DUR=[5200,7200,7600,7200,7600,7600,7600,7200,7200,7600];
+
+/* ---------- svg helpers ---------- */
+function R(x,y,w,h,cls,rx,ex){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'+(rx?' rx="'+rx+'"':'')+' class="'+cls+'"'+(ex||'')+'/>';}
+function T(x,y,s,cls,fs,anc,ex){return '<text x="'+x+'" y="'+y+'" font-size="'+fs+'"'+(anc?' text-anchor="'+anc+'"':'')+' class="'+cls+'"'+(ex||'')+'>'+esc(s)+'</text>';}
+function Ln(x1,y1,x2,y2,cls,ex){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+cls+'"'+(ex||'')+'/>';}
+function D(s){return ' style="animation-delay:'+s.toFixed(2)+'s"';}
+function sig(x,y,seed){var p="M"+x+" "+y;for(var i=0;i<7;i++){var dx=9+((seed*7+i*13)%8),dy=((i%2)?-1:1)*(5+((seed+i*5)%6));p+=" q "+(dx/2)+" "+dy+" "+dx+" "+(dy/3).toFixed(1);}p+=" l 12 -5";return p;}
+function defs(){return '<defs><pattern id="hp" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="s-hatch"/></pattern></defs>';}
+
+/* one tag */
+function tag(cx,ty,w,h,fs,stt,an,dl,key,isN){
+  var c=col(stt.l), s="";
+  var cls=(an&&stt.ch)?' class="fx-flip"'+D(dl):'';
+  if(an&&stt.nw)cls=' class="fx-pop"'+D(dl);
+  s+='<g data-tag="'+key+'" tabindex="0" role="button" aria-label="'+esc(stt.aria)+'"><g'+cls+'>';
+  s+=Ln(cx,ty-8,cx,ty+4,"s-string");
+  s+=R(cx-w/2,ty,w,h,"tg-body s-"+c,4,' stroke-width="0"');
+  if(stt.m==="can")s+=R(cx+w/2-20,ty,20,h,"",0,' fill="url(#hp)"');
+  s+='<circle cx="'+cx+'" cy="'+(ty+(isN?7:8))+'" r="'+(isN?2.6:3.6)+'" class="s-sky"/>';
+  s+=T(cx-(stt.m==="can"?6:0),ty+h-(isN?8:9),"L"+stt.l,"t-h s-on-"+c,fs,"middle");
+  if(stt.m==="dn"){s+='<path d="M'+(cx+w/2-15)+' '+ty+' L'+(cx+w/2)+' '+ty+' L'+(cx+w/2)+' '+(ty+15)+' Z" class="s-r"/>';}
+  s+='</g>';
+  if(an&&stt.m==="dn"&&stt.pull){s+=R(cx-w/2,ty,w,h,"s-g fx-pull",4,D(dl+.5));}
+  if(stt.m==="up"){s+=R(cx-w/2-5,ty-5,w+10,h+10,an?"fx-blink":"",6,' fill="none" stroke="var(--g)" stroke-width="3"');}
+  if(stt.m==="dn"&&!isN){s+=R(cx-w/2-5,ty-5,w+10,h+10,"",6,' fill="none" stroke="var(--r)" stroke-width="3"');}
+  if(stt.m==="samp"){s+=R(cx-w/2-5,ty-5,w+10,h+10,an?"s-samp fx-blink":"s-samp",6);}
+  s+='</g>';
+  return s;
+}
+
+/* card (site notice) */
+function card(x,y,w,b,isN){
+  var C=B[b],s="",pad=16,cy=y+pad,iw=w-2*pad;
+  var tN=isN?31:28,bN=isN?44:35;
+  var kcol={n:"s-muted",g:"s-gi",y:"s-yi",r:"s-ri",b:"s-blue"}[C.kc];
+  var body="";
+  body+=T(x+pad,cy+12,C.k.toUpperCase(),"t-hm "+kcol,isN?13:13.5,"",' letter-spacing="1.2"');cy+=24;
+  wrap(C.t,tN).forEach(function(l){cy+=22;body+=T(x+pad,cy,l,"t-h s-ink",19);});cy+=8;
+  if(C.body){wrap(C.body,bN).forEach(function(l){cy+=19;body+=T(x+pad,cy,l,"t-b s-ink",15);});cy+=10;}
+  C.rows.forEach(function(r){
+    cy+=4;body+=Ln(x+pad,cy,x+w-pad,cy,"s-line");cy+=18;
+    body+=T(x+pad,cy,r[0],"t-b s-muted",14.5);
+    if(r[2]!==undefined){body+=T(x+w-pad-74,cy,r[1],"t-h s-ink",16,"end");if(r[2])body+=T(x+w-pad,cy,r[2],"t-hm s-gi",14,"end");}
+    else body+=T(x+w-pad,cy,r[1],"t-h s-ink",16,"end");
+  });
+  cy+=8;
+  if(C.sigs){
+    var half=iw/2;
+    C.sigs.forEach(function(n,i){var sx=x+pad+i*half;body+='<path d="'+sig(sx+2,cy+16,i+3)+'" class="s-sig'+(b===4&&!RM?' fx-draw':'')+'"'+(b===4?D(.6+i*.5):'')+'/>';
+      wrap(n,isN?24:20).forEach(function(l,j){body+=T(sx,cy+38+j*16,l,"t-b s-muted",13.5);});});
+    cy+=38+2*16+4;
+  }
+  var fcol={n:"s-muted",g:"s-gi",y:"s-yi",r:"s-ri",b:"s-blue"}[C.fc];
+  wrap(C.foot,isN?44:36).forEach(function(l){cy+=19;body+=T(x+pad,cy,l,"t-hm "+fcol,14);});
+  cy+=pad;
+  var h=cy-y;
+  var stripe={n:"s-muted",g:"s-g",y:"s-y",r:"s-r",b:"s-blue"}[C.kc];
+  s+=R(x,y,w,h,"s-card",3)+R(x+1,y+1,6,h-2,stripe.replace("s-muted","s-line2"),0)+body;
+  return {s:s,h:h};
+}
+
+/* ---------- the scaffold ---------- */
+var svg=document.getElementById("sc"), stage=document.getElementById("stage");
+var beat=0, playing=false, timer=null, layout="w", sel=null, prev={};
+function bayState(k,j,b,an){
+  var x=st(k,j,b); if(!x)return null;
+  var sp=LIFTS[k].sp[j], key=k+"-"+j, pv=prev[key];
+  x.ch=an&&pv!==undefined&&pv!==null&&pv!==x.l;
+  x.nw=an&&(pv===undefined||pv===null)&&b!==0;
+  x.pull=(b===5&&x.m==="dn");
+  x.aria=LIFTS[k].t+", "+spanCtx(sp)+": L"+x.l+" "+LVN[x.l];
+  return x;
+}
+function render(b,an){
+  var isN=layout==="n";
+  var s=defs(), cur={};
+  var VW=isN?390:1360;
+  var X0=isN?14:290, BW=isN?54:145, TX=isN?300:1120, TW=isN?74:150;
+  function cx0(c){return c===5?TX:X0+c*BW;} function cw(c){return c===5?TW:BW;}
+  var hdrH=isN?58:52;
+  // header band (hoarding)
+  var top="";
+  top+=R(0,0,VW,hdrH,"s-hoard");
+  if(isN){top+=T(14,25,"DUNMARSH · AGENT SCAFFOLD","s-hoard-t",17,"",' letter-spacing="1"');top+=T(14,46,"Beat "+b+" of 9 · "+BLAB[b]+" · illustrative","s-hoard-s",13.5);}
+  else{top+=T(22,33,"DUNMARSH GROUP · AGENT SCAFFOLD · SOUTH ELEVATION","s-hoard-t",20,"",' letter-spacing="1.2"');top+=T(1338,32,"BEAT "+b+" OF 9 · "+BLAB[b].toUpperCase()+" · ILLUSTRATIVE","s-hoard-s",15,"end",' letter-spacing="1"');}
+  // card
+  var cd=isN?card(12,hdrH+10,366,b,true):card(1046,62,300,b,false);
+  var LT,LH,lab=0,GY,yL=[];
+  if(isN){LT=hdrH+10+cd.h+30;lab=24;LH=82;}else{LT=86;LH=66;}
+  for(var k=0;k<8;k++)yL.push(LT+k*LH+lab);
+  GY=LT+8*LH;
+  var VH;
+  var bg=R(0,0,VW,4000,"s-sky");
+  // facade
+  var fac="";
+  var fx0=isN?X0-6:X0-12, fx1=isN?X0+5*BW+6:X0+5*BW+12, ftop=isN?LT-10:LT-18;
+  fac+=R(fx0,ftop,fx1-fx0,GY-ftop,"s-fac");
+  fac+=R(fx0-4,ftop-8,fx1-fx0+8,10,"s-fac2");
+  for(k=0;k<8;k++){var yy=yL[k];for(var c=0;c<5;c++){var bx=X0+c*BW;
+    if(isN){fac+=R(bx+8,yy+14,BW-16,22,"s-win",1);}else{fac+=R(bx+16,yy+14,46,30,"s-win",1)+R(bx+86,yy+14,46,30,"s-win",1);}}}
+  // annex (Tarnwell warehouse)
+  var showT=(b===0||b>=7);
+  var ax0=isN?TX-8:1060, ax1=isN?TX+TW+6:1340, atop=yL[5]+(isN?6:12);
+  fac+=R(ax0,atop,ax1-ax0,GY-atop,"s-fac2");
+  fac+=R(ax0-4,atop-8,ax1-ax0+8,9,"s-fac");
+  if(!isN){for(var dd=0;dd<3;dd++){fac+=R(ax0+18+dd*92,GY-78,70,78,"s-fac",1);for(var rr=0;rr<6;rr++)fac+=Ln(ax0+18+dd*92,GY-72+rr*12,ax0+88+dd*92,GY-72+rr*12,"s-line");}}
+  // scaffold tubes
+  var sc="";
+  var topY=isN?yL[0]-6:LT-16;
+  for(var i=0;i<=5;i++){var xx=X0+i*BW;sc+=Ln(xx,topY,xx,GY,"s-tube");}
+  for(k=0;k<=8;k++){var ly=(k<8?yL[k]:GY)-(k<8?0:0);if(k===8)ly=GY-2;sc+=Ln(X0,k<8?yL[k]:GY-2,X0+5*BW,k<8?yL[k]:GY-2,"s-tube2");}
+  if(!isN){for(k=0;k<8;k+=2){sc+=Ln(X0,yL[k]+LH,X0+BW,yL[k],"s-brace")+Ln(X0+4*BW,yL[k],X0+5*BW,yL[k]+LH,"s-brace");}}
+  if(showT){
+    var tTop=yL[5]-(isN?4:14);
+    sc+=Ln(TX,tTop,TX,GY,"s-tube")+Ln(TX+TW,tTop,TX+TW,GY,"s-tube");
+    for(k=5;k<8;k++)sc+=Ln(TX,yL[k],TX+TW,yL[k],"s-tube2");
+    sc+=Ln(TX,GY-2,TX+TW,GY-2,"s-tube2");
+    if(!isN)sc+=Ln(TX,yL[5]+LH,TX+TW,yL[5],"s-brace")+Ln(TX,yL[7]+LH,TX+TW,yL[7],"s-brace");
+  }
+  // clamps
+  for(i=0;i<=5;i++){for(k=0;k<8;k++){sc+=R(X0+i*BW-(isN?3:4),yL[k]-(isN?3:4),isN?6:8,isN?6:8,"s-clamp",1);}}
+  // base plates
+  for(i=0;i<=5;i++)sc+=R(X0+i*BW-(isN?7:10),GY-3,isN?14:20,5,"s-base",1);
+  if(showT){sc+=R(TX-(isN?7:10),GY-3,isN?14:20,5,"s-base",1)+R(TX+TW-(isN?7:10),GY-3,isN?14:20,5,"s-base",1);}
+
+  // decks, rails, tags
+  var decks="",tags="",marks="",n=0;
+  var tw=isN?44:66, th=isN?38:44, tfs=isN?17:22;
+  for(k=0;k<8;k++){
+    var yb=yL[k]+(isN?58:LH);
+    if(b===1){ // today: everything boarded, no tags
+      decks+=R(X0+3,yb-8,5*BW-6,7,"s-deck");
+      decks+=Ln(X0,yb-(isN?30:36),X0+5*BW,yb-(isN?30:36),"s-rail");
+      continue;
+    }
+    LIFTS[k].sp.forEach(function(sp,j){
+      var x=bayState(k,j,b,an); var key=k+"-"+j;
+      if(!x){cur[key]=null;return;}
+      cur[key]=x.l;
+      var x1=cx0(sp.s), x2=(sp.s===5)?TX+TW:X0+(sp.e+1)*BW;
+      decks+=R(x1+3,yb-8,x2-x1-6,7,"s-deck");
+      decks+=Ln(x1+2,yb-(isN?30:36),x2-2,yb-(isN?30:36),"s-rail");
+      var tcx=(x1+x2)/2, ty=yL[k]+(isN?7:9);
+      var dl=(b===3)?(0.15+k*0.12+j*0.05):(b===7?0.3+(k-5)*0.25:0.2);
+      tags+=tag(tcx,ty,tw,th,tfs,x,an,dl,key,isN);
+      if(b===8&&!isN&&x.l>0&&sp.s!==5){marks+=R(tcx+tw/2+8,ty+th/2-11,34,22,"s-sky",3)+T(tcx+tw/2+25,ty+th/2+5,SAMP[x.l].split(" ")[0],"t-hm s-blue",13,"middle");}
+      if(sel&&sel.type==="tag"&&sel.key===key){marks+=R(x1+3,yL[k]+3,x2-x1-6,(isN?58:LH)-6,"s-sel",3);}
+    });
+  }
+  // today: the single tag
+  if(b===1){
+    var bx0=isN?X0+5*BW/2:X0+5*BW/2, bty=isN?yL[2]+10:yL[2]+12, bw=isN?150:200, bh=isN?170:206;
+    marks+=Ln(bx0,yL[2]-(isN?0:0),bx0,bty+14,"s-string",' stroke-width="2.5"');
+    marks+='<g class="'+(an?'fx-pop':'')+'">'+R(bx0-bw/2,bty,bw,bh,"s-g",8)+'<circle cx="'+bx0+'" cy="'+(bty+18)+'" r="7" class="s-sky"/>';
+    marks+=T(bx0,bty+(isN?60:66),"SAFE TO USE","t-h s-on-g",isN?20:26,"middle");
+    marks+=T(bx0,bty+(isN?88:100),"every task","t-hm s-on-g",isN?16:20,"middle");
+    marks+=T(bx0,bty+(isN?110:126),"every region","t-hm s-on-g",isN?16:20,"middle");
+    marks+=T(bx0,bty+(isN?138:162),"signed once at launch","t-b s-on-g",isN?13.5:16,"middle");
+    marks+=T(bx0,bty+(isN?158:186),"03 Feb 2025","t-hm s-on-g",isN?13.5:16,"middle");
+    marks+='</g>';
+  }
+  // lift labels and gates
+  var labs="";
+  for(k=0;k<8;k++){
+    var L=LIFTS[k], hl=(b===2&&k===5), sl=(sel&&sel.type==="lift"&&sel.k===k);
+    if(isN){
+      var ly0=yL[k]-lab;
+      labs+='<g data-lift="'+k+'" tabindex="0" role="button" aria-label="Task: '+esc(L.t)+'">'+R(0,ly0,VW,lab,hl?"s-tinty":(sl?"s-tintb":"s-sky"))+R(14,ly0+4,38,17,"s-ink",2)+T(33,ly0+17,L.a,"t-h s-sky",12.5,"middle")+T(60,ly0+17,L.t,"t-bm s-ink",14.5)+T(376,ly0+17,L.cap,"t-hm s-muted",13,"end")+'</g>';
+    }else{
+      var yy0=yL[k];
+      labs+='<g data-lift="'+k+'" tabindex="0" role="button" aria-label="Task: '+esc(L.t)+'">'+R(8,yy0+4,250,LH-8,hl?"s-tinty":(sl?"s-tintb":"s-sky"),3)+R(16,yy0+13,48,22,"s-ink",2)+T(40,yy0+29,L.a,"t-h s-sky",14,"middle")+T(70,yy0+30,L.t,"t-bm s-ink",15.5);
+      if(hl)labs+=T(70,yy0+52,"$4,800 job: blocked","t-hm s-ri",14);
+      else labs+=T(70,yy0+52,L.cap+" · "+L.win,"t-b s-muted",14);
+      labs+='</g>';
+      labs+=R(266,yy0+16,12,LH-30,hl?"s-gate-r":"s-gate",2);
+      if(hl)labs+=Ln(267,yy0+22,277,yy0+LH-20,"",' stroke="var(--on-r)" stroke-width="2.5"')+Ln(277,yy0+22,267,yy0+LH-20,"",' stroke="var(--on-r)" stroke-width="2.5"');
+    }
+  }
+  // ground + context labels
+  var gr="";
+  gr+=R(0,GY+2,VW,isN?10:12,"s-ground")+Ln(0,GY+2,VW,GY+2,"s-gl");
+  var cy0=GY+(isN?16:22);
+  if(isN){
+    for(c=0;c<6;c++){if(c===5&&!showT)continue;var px=cx0(c)+cw(c)/2, sl2=sel&&sel.type==="ctx"&&sel.c===c;
+      gr+='<g data-ctx="'+c+'" tabindex="0" role="button" aria-label="Context: '+esc(CTX[c].n)+'">'+R(px-25,cy0,50,22,sl2?"s-blue":(c===5?"s-y":"s-ink"),2)+T(px,cy0+16,CTX[c].k,"t-h "+(sl2?"s-sky":(c===5?"s-on-y":"s-sky")),12.5,"middle")+'</g>';}
+    var lg=cy0+40;
+    for(c=0;c<6;c++){var lx=c%2===0?14:200, lyy=lg+Math.floor(c/2)*20;gr+=T(lx,lyy,CTX[c].k,"t-h s-ink",13)+T(lx+38,lyy,CTX[c].n,"t-b s-muted",13.5);}
+    cy0=lg+3*20;
+  }else{
+    for(c=0;c<6;c++){if(c===5&&!showT)continue;var px2=cx0(c)+cw(c)/2, sl3=sel&&sel.type==="ctx"&&sel.c===c;
+      gr+='<g data-ctx="'+c+'" tabindex="0" role="button" aria-label="Context: '+esc(CTX[c].n)+'">'+R(px2-66,cy0-4,132,46,sl3?"s-tintb":"s-sky",3)+T(px2,cy0+14,CTX[c].n,"t-h "+(c===5?"s-yi":"s-ink"),16,"middle")+T(px2,cy0+34,CTX[c].sub,"t-b s-muted",14,"middle")+'</g>';}
+    if(!showT)gr+=T(TX+TW/2,cy0+14,"Tarnwell joins in beat 7","t-b s-faint",14,"middle");
+    cy0+=56;
+  }
+  // register
+  var reg="", ents=entriesFor(b), last=ents.slice(-(isN?4:5)).reverse();
+  var rx=isN?12:16, rw=isN?366:996, ry=cy0+(isN?8:6);
+  var rows=last.length, rh=isN?0:34;
+  var rH=isN?(40+Math.max(1,rows)*52):(44+5*rh+8);
+  reg+=R(rx,ry,rw,rH,"s-card",3)+R(rx+1,ry+1,rw-2,30,"s-cardb",0);
+  reg+=T(rx+14,ry+21,isN?"SITE REGISTER · THE LEDGER":"SITE REGISTER · TRACK RECORD LEDGER","t-hm s-ink",isN?13:14,"",' letter-spacing="1"')+T(rx+rw-14,ry+21,"append-only","t-b s-muted",isN?13:14,"end");
+  if(b===1){reg+=T(rx+14,ry+60,"No register yet: approvals are clicks,","t-b s-ri",15)+T(rx+14,ry+80,"and outcomes are never linked back.","t-b s-ri",15);}
+  var rc={g:"s-gi",r:"s-ri",y:"s-yi",n:"s-muted",b:"s-blue"};
+  last.forEach(function(e,ii){
+    var idx=E.indexOf(e), isNew=an&&e.b===b, sl4=sel&&sel.type==="led"&&sel.i===idx;
+    var a='<g data-led="'+idx+'" tabindex="0" role="button" aria-label="Register entry '+e.seq+'"'+(isNew?' class="fx-in"'+D(.3+ii*.15):'')+'>';
+    if(isN){var yy2=ry+40+ii*52;a+=R(rx+2,yy2-4,rw-4,50,sl4?"s-tintb":"s-card",0,' stroke="none"');
+      a+=T(rx+14,yy2+12,"#"+e.seq+" · "+e.d+" · "+e.ev,"t-hm s-faint",13)+T(rx+rw-14,yy2+12,e.r,"t-h "+rc[e.c],13.5,"end");
+      a+=T(rx+14,yy2+33,e.t.length>48?e.t.slice(0,46)+"…":e.t,"t-b s-ink",14);}
+    else{var yy3=ry+34+ii*rh;a+=R(rx+2,yy3,rw-4,rh,sl4?"s-tintb":"s-card",0,' stroke="none"')+Ln(rx+12,yy3,rx+rw-12,yy3,"s-line");
+      a+=T(rx+14,yy3+23,"#"+e.seq,"t-hm s-faint",14)+T(rx+96,yy3+23,e.d,"t-hm s-muted",14)+T(rx+166,yy3+23,e.ev,"t-hm s-muted",14)+T(rx+300,yy3+23,e.t,"t-b s-ink",15.5)+T(rx+rw-14,yy3+23,e.r,"t-h "+rc[e.c],14.5,"end");}
+    reg+=a+'</g>';
+  });
+  // legend
+  var leg="", lx0=isN?12:1046, ly0b=isN?ry+rH+12:ry, lw=isN?366:300;
+  var items=[["r","L0","Red: do not use. Shadow only."],["y","L2","Yellow: a person checks first."],["g","L3","Green: safe to use, sampled after."]];
+  var marksL=[["can","Hatched: canary after a new version"],["dn","Red corner: demoted, under review"],["samp","Blue ring: sampled for review"],["bare","No boards: no grant in this bay"]];
+  var lH=isN?(34+7*26+8):rH;
+  leg+=R(lx0,ly0b,lw,lH,"s-card",3)+T(lx0+14,ly0b+22,"HOW TO READ A TAG","t-hm s-ink",14,"",' letter-spacing="1"');
+  var yy4=ly0b+34;
+  items.forEach(function(it){leg+=R(lx0+14,yy4,34,22,"s-"+it[0],3)+T(lx0+31,yy4+16,it[1],"t-h s-on-"+it[0],13,"middle")+T(lx0+58,yy4+16,it[2],"t-b s-ink",14);yy4+=isN?26:24;});
+  marksL.forEach(function(it){
+    if(it[0]==="can")leg+=R(lx0+14,yy4,34,22,"s-y",3)+R(lx0+34,yy4,14,22,"",0,' fill="url(#hp)"');
+    if(it[0]==="dn")leg+=R(lx0+14,yy4,34,22,"s-y",3)+'<path d="M'+(lx0+38)+' '+yy4+' L'+(lx0+48)+' '+yy4+' L'+(lx0+48)+' '+(yy4+10)+' Z" class="s-r"/>';
+    if(it[0]==="samp")leg+=R(lx0+16,yy4+1,30,20,"s-samp",4);
+    if(it[0]==="bare")leg+=Ln(lx0+16,yy4+2,lx0+16,yy4+22,"s-tube2")+Ln(lx0+46,yy4+2,lx0+46,yy4+22,"s-tube2")+Ln(lx0+14,yy4+12,lx0+48,yy4+12,"s-tube2");
+    leg+=T(lx0+58,yy4+16,it[1],"t-b s-ink",14);yy4+=isN?26:24;
+  });
+  VH=isN?(ly0b+lH+12):Math.max(912,ry+rH+12);
+  svg.setAttribute("viewBox","0 0 "+VW+" "+VH);
+  svg.innerHTML='<title id="scT">Dunmarsh Group agents drawn as a scaffold with tagged bays, beat '+b+': '+esc(BLAB[b])+'</title>'+s+bg+fac+sc+decks+labs+tags+marks+gr+reg+leg+top+cd.s;
+  prev=cur;
+  updateUI(b);
+}
+
+/* ---------- controls ---------- */
+var beatsEl=document.getElementById("beats"), playBtn=document.getElementById("playBtn");
+BLAB.forEach(function(l,i){var bu=document.createElement("button");bu.type="button";bu.innerHTML="<i>"+i+"</i><span>"+esc(l)+"</span>";bu.setAttribute("aria-label","Beat "+i+": "+l);bu.addEventListener("click",function(){stop();go(i,true);});beatsEl.appendChild(bu);});
+function updateUI(b){var bs=beatsEl.children;for(var i=0;i<bs.length;i++){bs[i].classList.toggle("on",i===b);bs[i].setAttribute("aria-pressed",i===b?"true":"false");}}
+function go(b,an){beat=(b+10)%10;render(beat,an&&!RM);}
+function schedule(){clearTimeout(timer);timer=setTimeout(function(){if(!playing)return;if(beat===9){stop();return;}go(beat+1,true);schedule();},DUR[beat]);}
+function play(){if(RM){go((beat+1)%10,false);return;}playing=true;playBtn.textContent="Pause";playBtn.setAttribute("aria-label","Pause the animation");if(beat===9){prev={};go(1,true);}else if(beat===0)go(1,true);schedule();}
+function stop(){playing=false;clearTimeout(timer);playBtn.textContent="Play";playBtn.setAttribute("aria-label","Play the animation");}
+playBtn.addEventListener("click",function(){started=true;if(playing)stop();else play();});
+document.getElementById("prevBtn").addEventListener("click",function(){stop();go(beat-1,true);});
+document.getElementById("nextBtn").addEventListener("click",function(){stop();go(beat+1,true);});
+
+/* ---------- inspector ---------- */
+var insp=document.getElementById("insp");
+function dl(rows){return "<dl>"+rows.map(function(r){return "<dt>"+esc(r[0])+"</dt><dd>"+r[1]+"</dd>";}).join("")+"</dl>";}
+function chip(l){return '<span class="chip '+col(l)+'">L'+l+'</span>';}
+function setInsp(k,t,p,rows){insp.innerHTML='<div><div class="k">'+esc(k)+'</div><h3>'+esc(t)+'</h3>'+(p?'<p>'+p+'</p>':'')+'</div><div>'+dl(rows)+'</div>';}
+function defInsp(){setInsp("Inspector","Pick anything","Click a tag, a lift label, a region or a register line to see its level, cap, envelope, verification window, owner and evidence. All Dunmarsh and Tarnwell figures are illustrative.",[["Red tag","L0 Shadow: the agent proposes, people decide"],["Yellow tag","L1 Draft or L2 Supervised: a person checks before it runs"],["Green tag","L3 Monitored to L5 Delegated: sampled after it runs, never zero"],["Cap","The highest level a task may ever reach, set by law or policy"]]);}
+function showTag(key){
+  var p=key.split("-"),k=+p[0],j=+p[1],sp=LIFTS[k].sp[j],gg=GI[sp.g],x=st(k,j,beat)||{l:gg.l,m:""};
+  var note={up:"Promoted this beat, with two signatures.",dn:"Demoted automatically; under review.",can:"Canary on 5% of leases after a model change.",new:"New context: starts low because trust doesn't transfer.",samp:"Sampled for review this week.",today:"Before: one launch-day approval covered everything."}[x.m]||"";
+  sel={type:"tag",key:key};
+  setInsp(gg.id+" · "+AG[gg.a].n,LIFTS[k].t+" · "+spanCtx(sp),esc(note),[["Level now",chip(x.l)+" "+esc(LVN[x.l])],["Cap",esc("L"+gg.cap+" "+LVN[gg.cap])],["Envelope",esc(gg.env)],["Verification window",esc(gg.win)],["Sampling floor",esc(SAMP[x.l])],["Autonomy owner",esc(AG[gg.a].own)],["Evidence (illustrative)",esc(gg.ev)]]);
+  render(beat,false);
+}
+function showLift(k){
+  var L=LIFTS[k],ids={};L.sp.forEach(function(s){ids[s.g]=1;});
+  var rows=[["Agent",esc(AG[L.a].n)],["Autonomy owner",esc(AG[L.a].own)],["Window",esc(L.win)],["Cap",esc(L.cap)]];
+  Object.keys(ids).forEach(function(id){var gg=GI[id];rows.push([id,chip(gg.l)+" "+esc(gg.w)]);});
+  sel={type:"lift",k:k};
+  setInsp("Lift "+(8-k)+" · action class",L.t,esc(AG[L.a].job),rows);
+  render(beat,false);
+}
+function showCtx(c){
+  var C=CTX[c],cnt=[0,0,0,0,0,0],n=0;
+  G.forEach(function(gg){if(gg.cx.indexOf(c)>=0){cnt[gg.l]++;n++;}});
+  sel={type:"ctx",c:c};
+  setInsp("Context",C.n,esc(C.d),[["Grants here",String(n)],["At L0",String(cnt[0])],["At L1 or L2",String(cnt[1]+cnt[2])],["At L3 or above",String(cnt[3]+cnt[4]+cnt[5])],["Rule","Trust doesn't transfer between contexts by default. Each climbs on its own evidence."]]);
+  render(beat,false);
+}
+function showLed(i){var e=E[i];sel={type:"led",i:i};setInsp("Register #"+e.seq+" · "+e.ev,e.t,esc(e.info),[["Date",esc(e.d+" 2026")],["Result",esc(e.r)],["Append-only","Each entry carries the previous entry's hash. Corrections are new entries."]]);render(beat,false);}
+svg.addEventListener("click",function(e){
+  var t=e.target.closest("[data-tag],[data-lift],[data-ctx],[data-led]");if(!t)return;stop();
+  if(t.hasAttribute("data-tag"))showTag(t.getAttribute("data-tag"));
+  else if(t.hasAttribute("data-lift"))showLift(+t.getAttribute("data-lift"));
+  else if(t.hasAttribute("data-ctx"))showCtx(+t.getAttribute("data-ctx"));
+  else showLed(+t.getAttribute("data-led"));
+});
+svg.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var t=e.target.closest("[data-tag],[data-lift],[data-ctx],[data-led]");if(!t)return;e.preventDefault();t.dispatchEvent(new MouseEvent("click",{bubbles:true}));});
+
+function checkLayout(){var w=stage.clientWidth,l=w<760?"n":"w";if(l!==layout){layout=l;render(beat,false);}}
+layout=stage.clientWidth<760?"n":"w";
+defInsp();
+render(0,false);
+if(window.ResizeObserver){new ResizeObserver(checkLayout).observe(stage);}else{window.addEventListener("resize",checkLayout);}
+var started=false;
+if(!RM&&window.IntersectionObserver){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting&&x.intersectionRatio>0.3&&!started){started=true;play();}});},{threshold:[0.3]});io.observe(stage);}
+
+/* ---------- workforce: tubes and couplers ---------- */
+var crew=document.getElementById("crew"), selAg="ARR";
+function crewHTML(){
+  var h='<div class="crow hdr"><div class="cl"><span>Business line</span></div><div class="ctrack" style="height:auto"><div class="ccols hd">'+LINES.map(function(l,i){return '<div class="'+(i===8?"trw":"")+'"><span>'+esc(l[0])+'</span><small>'+l[1]+'</small></div>';}).join("")+'</div></div></div>';
+  ORDER.forEach(function(a){
+    var A=AG[a], gs=G.filter(function(x){return x.a===a;}), tasks={};gs.forEach(function(x){tasks[x.t]=1;});
+    var mn=Math.min.apply(null,A.lines), mx=Math.max.apply(null,A.lines);
+    var left=((mn+.5)/9*100).toFixed(2), wd=((mx-mn)/9*100).toFixed(2);
+    h+='<div class="crow ag'+(a===selAg?" on":"")+'" data-ag="'+a+'" tabindex="0" role="button" aria-pressed="'+(a===selAg)+'" aria-label="'+esc(A.n)+'"><div class="cl"><b><span class="code">'+a+'</span>'+esc(A.n)+'</b><span>'+Object.keys(tasks).length+' tasks · '+esc(A.cx)+'</span></div><div class="ctrack"><div class="ccols">'+LINES.map(function(){return "<div></div>";}).join("")+'</div><div class="tube" style="left:'+left+'%;width:'+wd+'%"></div>'+A.lines.map(function(i){return '<div class="coup'+(i===8?" t":"")+'" style="left:'+((i+.5)/9*100).toFixed(2)+'%"></div>';}).join("")+'</div></div>';
+  });
+  var A2=AG[selAg], gs2=G.filter(function(x){return x.a===selAg;});
+  h+='<div class="crew-foot"><div class="note">Each tube is one agent; each clamp is a business line it works for. Yellow clamps are Tarnwell, where every task starts again at L0 or L1. Shared functions (finance, ESG, IT) sit under Group functions.</div><div class="cdet"><h3>'+esc(A2.n)+'</h3><p>'+esc(A2.job)+' Owner: '+esc(A2.own)+'.</p><ul>'+gs2.map(function(x){return '<li>'+chip(x.l)+'<span><b>'+esc(x.t)+'</b> · '+esc(x.w)+' · cap L'+x.cap+'</span></li>';}).join("")+'</ul></div></div>';
+  crew.innerHTML=h;
+}
+crew.addEventListener("click",function(e){var r=e.target.closest(".crow.ag");if(!r)return;selAg=r.getAttribute("data-ag");crewHTML();var n=crew.querySelector('.crow.ag[data-ag="'+selAg+'"]');if(n)n.focus({preventScroll:true});});
+crew.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var r=e.target.closest(".crow.ag");if(r){e.preventDefault();r.click();}});
+crewHTML();
+
+/* ---------- autonomy map ---------- */
+var MK={up:"promoted 14 Oct",dn:"demoted 21 Oct",nw:"new context"};
+var mh='<div class="mrow h"><div>Grant</div><div>Task</div><div>Where</div><div>Now</div><div>Cap</div><div>Envelope · verification window</div></div>';
+ORDER.forEach(function(a){
+  mh+='<div class="mrow grp">'+esc(AG[a].n)+'<span>owner: '+esc(AG[a].own)+'</span></div>';
+  G.filter(function(x){return x.a===a;}).forEach(function(x){
+    var mkc={up:"up",dn:"dn",nw:"nw"}[x.mk];
+    mh+='<div class="mrow"><div class="gid">'+x.id+'</div><div class="task"><b>'+esc(x.t)+'</b>'+(x.mk?'<span class="mk '+mkc+'">'+MK[x.mk]+'</span>':'')+'</div><div class="ctx"><span class="lab">Where</span>'+esc(x.w)+'</div><div class="lvl">'+chip(x.l)+'<span class="capm">cap L'+x.cap+'</span></div><div class="cap">L'+x.cap+'</div><div class="env"><span class="lab">Envelope</span>'+esc(x.env)+(x.win!=="none"?' Window: '+esc(x.win)+'.':' No window: a person decides.')+'</div></div>';
+  });
+});
+document.getElementById("map").innerHTML=mh;
+
+/* ---------- theme ---------- */
+document.getElementById("themeBtn").addEventListener("click",function(){
+  var r=document.documentElement, cur=r.getAttribute("data-theme");
+  var dark=cur?cur==="dark":(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  r.setAttribute("data-theme",dark?"light":"dark");
+});
+})();
+</script>
+
+</body>
+</html>
