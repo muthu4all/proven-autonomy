@@ -2,6 +2,8 @@
 
 **Proven per task. Scoped. Revocable.**
 
+[![Proven Autonomy: proven per task, scoped, revocable](assets/og/home.png)](https://muthu4all.github.io/proven-autonomy/)
+
 An open architecture for trusting AI agents by **Muthukumar Subramanian** (Agentic AI Architect · [linkedin.com/in/muthu4all](https://www.linkedin.com/in/muthu4all)).
 
 An AI agent's freedom is earned per task from its track record, and it can be taken back. Proven Autonomy grants authority to one kind of action in one context at a time, checks what actually happened once each action's verification window closes, and withdraws the authority automatically when the evidence turns.
@@ -41,7 +43,18 @@ An AI agent's freedom is earned per task from its track record, and it can be ta
 
 Schemas follow JSON Schema 2020-12. Every example validates against its schema.
 
-## Licence
+## Check your own files against the spec
+
+Write your document, name it `<anything>.<kind>.json`, and run:
+
+```
+pip install jsonschema
+python spec/validate.py my-file.policy.json
+```
+
+It picks the schema from the file name (or pass `--schema spec/schemas/<name>.schema.json`), lists every problem with its path, and exits non-zero if anything fails. `python spec/validate.py --examples` checks the worked examples. Needs Python 3 and jsonschema 4 or newer.
+
+## License
 
 - Text, pages and media: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Share and adapt with attribution. See [`LICENSE`](LICENSE).
 - Code and schemas: MIT. See [`LICENSE-CODE`](LICENSE-CODE).
@@ -56,4 +69,14 @@ See [`CITATION.cff`](CITATION.cff).
 
 Questions, critiques and proposals for the specification are welcome as GitHub issues. Companies in the industry illustrations and examples are fictional; figures are illustrative. Regulatory references are sourced on the architecture page and are orientation, not legal advice.
 
-Part of the [Architecture Atlas](https://muthu4all.github.io/).
+## Part of the Architecture Atlas
+
+Named, specified architectures for the agent era, by Muthukumar Subramanian: https://muthu4all.github.io/
+
+| | | |
+|---|---|---|
+| [The Compile-Once Enterprise](https://muthu4all.github.io/compile-once-enterprise/) | The LLM builds, code runs: models build tested programs once, plain code runs them | [repo](https://github.com/muthu4all/compile-once-enterprise) |
+| [Proof Before Price](https://muthu4all.github.io/proof-before-price/) | Buy AI on a working preview scored against hidden tests, with the price read last | [repo](https://github.com/muthu4all/proof-before-price) |
+| [Agent Motifs](https://muthu4all.github.io/agent-motifs/) | 14 small circuits that keep AI agents honest, each with an on/off simulation | [repo](https://github.com/muthu4all/agent-motifs) |
+
+If this is useful to you, a star on the repo helps other people find it. Questions, critiques and real-world cases are welcome in [Discussions](https://github.com/muthu4all/proven-autonomy/discussions).
